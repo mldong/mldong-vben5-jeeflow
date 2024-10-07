@@ -101,7 +101,12 @@ export const useAuthStore = defineStore('auth', () => {
     userStore.setUserInfo(userInfo);
     return userInfo;
   }
-
+  async function fetchAccessCodes() {
+    let accessCodes: Array<string> = [];
+    accessCodes = await getAccessCodesApi();
+    accessStore.setAccessCodes(accessCodes);
+    return accessCodes;
+  }
   function $reset() {
     loginLoading.value = false;
   }
@@ -111,6 +116,7 @@ export const useAuthStore = defineStore('auth', () => {
     authLogin,
     fetchUserInfo,
     loginLoading,
+    fetchAccessCodes,
     logout,
   };
 });
