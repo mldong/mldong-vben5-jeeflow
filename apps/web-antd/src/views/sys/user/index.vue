@@ -9,6 +9,10 @@ import FormModal from './form.vue';
 
 const formModalRef = ref();
 const openAddFormModal = () => {
+  formModalRef.value.setData({
+    content: '外部传递的数据 content',
+    payload: '外部传递的数据 payload',
+  });
   formModalRef.value.open();
 };
 </script>
