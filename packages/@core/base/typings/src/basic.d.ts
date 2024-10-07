@@ -19,7 +19,7 @@ interface BasicUserInfo {
   /**
    * 用户角色
    */
-  roles?: string[];
+  roleCodes?: string[];
   /**
    * 用户id
    */
