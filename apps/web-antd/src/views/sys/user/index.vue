@@ -3,8 +3,9 @@ import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
 
-import { Button } from 'ant-design-vue';
+import { Button, Space } from 'ant-design-vue';
 
+import DetailDrawer from './detail.vue';
 import FormModal from './form.vue';
 
 const formModalRef = ref();
@@ -15,11 +16,24 @@ const openAddFormModal = () => {
   });
   formModalRef.value.open();
 };
+
+const detailDrawerRef = ref();
+const openDetailDrawer = () => {
+  detailDrawerRef.value.setData({
+    content: '外部传递的数据 content',
+    payload: '外部传递的数据 payload',
+  });
+  detailDrawerRef.value.open();
+};
 </script>
 <template>
   <Page>
-    <Button type="primary" @click="openAddFormModal">新增用户</Button>
+    <Space>
+      <Button type="primary" @click="openAddFormModal">新增用户</Button>
+      <Button type="primary" @click="openDetailDrawer">打开用户详情</Button>
+    </Space>
     <FormModal ref="formModalRef" />
+    <DetailDrawer ref="detailDrawerRef" />
   </Page>
 </template>
 <style lang="less" scoped></style>
