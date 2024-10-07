@@ -100,10 +100,11 @@ function setupAccessGuard(router: Router) {
     const userInfo = userStore.userInfo || (await authStore.fetchUserInfo());
     const userRoles = userInfo.roleCodes ?? [];
     // 重新获取权限码
-    await authStore.fetchAccessCodes();
+    const accessCodes = await authStore.fetchAccessCodes();
     // 生成菜单和路由
     const { accessibleMenus, accessibleRoutes } = await generateAccess({
       roles: userRoles,
+      accessCodes,
       router,
       // 则会在菜单中显示，但是访问会被重定向到403
       routes: dynamicRoutes,
