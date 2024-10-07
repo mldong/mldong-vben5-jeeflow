@@ -22,6 +22,28 @@ const [UserForm] = useVbenForm({
         placeholder: '请输入用户名',
       },
     },
+    {
+      fieldName: 'sex',
+      label: '性别',
+      component: 'Select',
+      componentProps: {
+        placeholder: '请选择用户名',
+        options: [
+          {
+            label: '男',
+            value: '1',
+          },
+          {
+            label: '女',
+            value: '2',
+          },
+          {
+            label: '未知',
+            value: '3',
+          },
+        ],
+      },
+    },
   ],
 });
 defineExpose(modalApi);
