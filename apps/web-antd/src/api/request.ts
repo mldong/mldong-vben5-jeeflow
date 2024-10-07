@@ -74,9 +74,11 @@ function createRequestClient(baseURL: string) {
     fulfilled: (response) => {
       const { data: responseData, status } = response;
 
-      const { code, data, message: msg } = responseData;
+      const { code, data, msg } = responseData;
       if (status >= 200 && status < 400 && code === 0) {
         return data;
+      } else if (status >= 200 && status < 400 && code !== 0) {
+        return Promise.reject(response);
       }
       throw new Error(`Error ${status}: ${msg}`);
     },
@@ -97,7 +99,11 @@ function createRequestClient(baseURL: string) {
   client.addResponseInterceptor(
     errorMessageResponseInterceptor((msg: string, _error) => {
       // 这里可以根据业务进行定制,你可以拿到 error 内的信息进行定制化处理，根据不同的 code 做不同的提示，而不是直接使用 message.error 提示 msg
-      message.error(msg);
+      if (_error?.data?.code === 0) {
+        message.error(msg);
+      } else {
+        message.error(_error?.data?.msg);
+      }
     }),
   );
 
