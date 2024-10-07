@@ -100,7 +100,12 @@ function setupAccessGuard(router: Router) {
     const userInfo = userStore.userInfo || (await authStore.fetchUserInfo());
     const userRoles = userInfo.roleCodes ?? [];
     // 重新获取权限码
-    const accessCodes = await authStore.fetchAccessCodes();
+    const accessCodes = userStore.accessCodes;
+
+    if (accessCodes.length === 0) {
+      accessCodes.push(...(await authStore.fetchAccessCodes()));
+      userStore.setAccessCodes(accessCodes);
+    }
     // 生成菜单和路由
     const { accessibleMenus, accessibleRoutes } = await generateAccess({
       roles: userRoles,

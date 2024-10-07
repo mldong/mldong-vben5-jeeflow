@@ -25,6 +25,8 @@ interface BasicUserInfo {
 }
 
 interface AccessState {
+  // 权限码
+  accessCodes: string[];
   /**
    * 用户信息
    */
@@ -40,6 +42,9 @@ interface AccessState {
  */
 export const useUserStore = defineStore('core-user', {
   actions: {
+    setAccessCodes(accessCodes: string[]) {
+      this.accessCodes = accessCodes;
+    },
     setUserInfo(userInfo: BasicUserInfo | null) {
       // 设置用户信息
       this.userInfo = userInfo;
@@ -52,6 +57,7 @@ export const useUserStore = defineStore('core-user', {
     },
   },
   state: (): AccessState => ({
+    accessCodes: [],
     userInfo: null,
     userRoles: [],
   }),
