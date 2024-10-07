@@ -22,6 +22,12 @@ const { hasAccessByCodes } = useAccess();
       <Button v-if="hasAccessByCodes(['sys:post:save'])" type="primary">
         添加岗位
       </Button>
+      <Button type="primary" v-access:code="['admin', 'sys:dept:save']">
+        添加部门
+      </Button>
+      <Button type="primary" v-access:code="['admin', 'sys:dept:update']">
+        修改部门
+      </Button>
     </Space>
   </Page>
 </template>
