@@ -27,6 +27,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'ant-design:team-outlined',
           title: '角色管理',
+          authority: ['admin'], // 拥有admin角色才能访问
         },
         name: 'sys:role:index',
         path: '/sys/role/index',
