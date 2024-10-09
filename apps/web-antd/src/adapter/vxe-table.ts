@@ -16,9 +16,9 @@ setupVbenVxeTable({
         proxyConfig: {
           autoLoad: true,
           response: {
-            result: 'items',
-            total: 'total',
-            list: 'items',
+            result: 'rows',
+            total: 'recordCount',
+            list: 'rows',
           },
           showActiveMsg: true,
           showResponseMsg: false,

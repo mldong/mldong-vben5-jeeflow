@@ -6,12 +6,8 @@ import { useVbenModal } from '@vben/common-ui';
 import { useVbenForm } from '#/adapter';
 
 const record = ref();
-const [Modal, modalApi] = useVbenModal({
-  onOpenChange(isOpen) {
-    record.value = isOpen ? modalApi.getData() : null;
-  },
-});
-const [UserForm] = useVbenForm({
+
+const [UserForm, formApi] = useVbenForm({
   showDefaultActions: false,
   schema: [
     {
@@ -45,6 +41,12 @@ const [UserForm] = useVbenForm({
       },
     },
   ],
+});
+const [Modal, modalApi] = useVbenModal({
+  onOpenChange(isOpen) {
+    record.value = isOpen ? modalApi.getData() : null;
+    formApi.setValues(record.value);
+  },
 });
 defineExpose(modalApi);
 </script>

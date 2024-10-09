@@ -20,7 +20,7 @@ const routes: RouteRecordRaw[] = [
           title: '用户管理',
           perms: ['admin', 'sys:user'], // 拥有权限码才能访问
         },
-        name: 'sys:user:index',
+        name: 'sys:user',
         path: '/sys/user/index',
         component: () => import('#/views/sys/user/index.vue'),
       },
@@ -31,7 +31,7 @@ const routes: RouteRecordRaw[] = [
           // authority: ['admin'], // 拥有admin角色才能访问
           perms: ['admin', 'sys:role'], // 拥有权限码才能访问
         },
-        name: 'sys:role:index',
+        name: 'sys:role',
         path: '/sys/role/index',
         component: () => import('#/views/sys/role/index.vue'),
       },
