@@ -13,66 +13,27 @@ import { resetPassword, sysUserPage, sysUserRemove } from '#/api/sys/user';
 import { TableAction } from '#/components/TableAction';
 
 import UserForm from './form.vue';
+import { gridSchemas, searchFormSchemas } from './schemas';
 
 const hasTopTableDropDownActions = ref(false);
 const userFormRef = ref();
 const formOptions: VbenFormProps = {
+  ...searchFormSchemas,
   collapsed: true,
-  schema: [
-    {
-      component: 'Input',
-      fieldName: 'm_LIKE_userName',
-      label: '用户名',
-    },
-    {
-      component: 'Input',
-      fieldName: 'm_LIKE_realName',
-      label: '姓名',
-    },
-    {
-      component: 'Input',
-      fieldName: 'm_LIKE_mobilePhone',
-      label: '手机号码',
-    },
-  ],
 };
 
 const gridOptions: VxeGridProps<any> = {
-  checkboxConfig: {
-    highlight: true,
-  },
+  ...gridSchemas,
   toolbarConfig: {
+    ...gridSchemas.toolbarConfig,
     slots: {
       buttons: 'toolbar-buttons',
     },
-    refresh: true, // 刷新
-    print: false, // 打印
-    export: false, // 导出
-    // custom: true, // 自定义列
-    zoom: true, // 最大化最小化
     custom: {
       // 自定义列-图标
       icon: 'vxe-icon-menu',
     },
   },
-  columns: [
-    { type: 'checkbox', width: 60 },
-    { field: 'userName', title: '用户名' },
-    { field: 'roleIds', title: '所属角色' },
-    { field: 'realName', title: '姓名' },
-    { field: 'nickName', title: '昵称' },
-    { field: 'sex', title: '性别' },
-    { field: 'isLocked', title: '是否锁定' },
-    { field: 'mobilePhone', title: '手机号码' },
-    { field: 'tel', title: '联系电话' },
-    {
-      width: 160,
-      title: '操作',
-      align: 'center',
-      slots: { default: 'ACTION' },
-      fixed: 'right',
-    },
-  ],
   height: 'auto',
   keepSource: true,
   pagerConfig: {},

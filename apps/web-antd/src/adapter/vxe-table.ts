@@ -4,6 +4,8 @@ import { setupVbenVxeTable, useVbenVxeGrid } from '@vben/plugins/vxe-table';
 
 import { Button, Image } from 'ant-design-vue';
 
+import { componentMap } from '#/components/View/componentMap';
+
 import { useVbenForm } from './form';
 
 setupVbenVxeTable({
@@ -47,7 +49,20 @@ setupVbenVxeTable({
         );
       },
     });
-
+    // 注册@/components/view/下面所有列渲染器
+    componentMap.forEach((comp, key) => {
+      // 创建一个渲染器
+      vxeUI.renderer.add(key, {
+        // 默认显示模板
+        renderDefault(renderOpts, params) {
+          const { row, column } = params;
+          return h(comp, {
+            ...renderOpts.props,
+            value: row[column.field],
+          });
+        },
+      });
+    });
     // 这里可以自行扩展 vxe-table 的全局配置，比如自定义格式化
     // vxeUI.formats.add
   },

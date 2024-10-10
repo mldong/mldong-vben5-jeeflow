@@ -4,6 +4,8 @@ import type {
   VbenFormProps,
 } from '@vben/common-ui';
 
+import type { CustomComponentType } from '#/components/Form/types';
+
 import type { Component, SetupContext } from 'vue';
 import { h } from 'vue';
 
@@ -34,6 +36,14 @@ import {
   Upload,
 } from 'ant-design-vue';
 
+import {
+  ApiCheckboxGroup,
+  ApiDict,
+  ApiRadioGroup,
+  ApiSelect,
+  ApiTreeSelect,
+} from '#/components/Form';
+
 // 这里需要自行根据业务组件库进行适配，需要用到的组件都需要在这里类型说明
 export type FormComponentType =
   | 'AutoComplete'
@@ -56,7 +66,8 @@ export type FormComponentType =
   | 'TimePicker'
   | 'TreeSelect'
   | 'Upload'
-  | BaseFormComponentType;
+  | BaseFormComponentType
+  | CustomComponentType;
 
 const withDefaultPlaceholder = <T extends Component>(
   component: T,
@@ -99,6 +110,11 @@ setupVbenForm<FormComponentType>({
     TimePicker,
     TreeSelect: withDefaultPlaceholder(TreeSelect, 'select'),
     Upload,
+    ApiSelect,
+    ApiDict,
+    ApiTreeSelect,
+    ApiRadioGroup,
+    ApiCheckboxGroup,
   },
   config: {
     // ant design vue组件库默认都是 v-model:value
