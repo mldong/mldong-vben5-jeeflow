@@ -8,6 +8,20 @@ export async function sysUserPage(data: any) {
   return requestClient.post<any>('/sys/user/page', data);
 }
 /**
+ * 添加用户
+ * @param data 参数
+ */
+export async function sysUserSave(data: any) {
+  return requestClient.post('/sys/user/save', data);
+}
+/**
+ * 修改用户
+ * @param data 参数
+ */
+export async function sysUserUpdate(data: any) {
+  return requestClient.post('/sys/user/update', data);
+}
+/**
  * 删除用户
  * @param data 参数
  */

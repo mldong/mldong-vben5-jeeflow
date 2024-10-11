@@ -12,11 +12,13 @@ import { useVbenVxeGrid } from '#/adapter';
 import { resetPassword, sysUserPage, sysUserRemove } from '#/api/sys/user';
 import { TableAction } from '#/components/TableAction';
 
+import DetailForm from './detail.vue';
 import UserForm from './form.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
 const hasTopTableDropDownActions = ref(false);
 const userFormRef = ref();
+const detailFormRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
   collapsed: true,
@@ -69,6 +71,11 @@ const handleAdd = () => {
 const handleEdit = (record: any) => {
   userFormRef.value.setData(record);
   userFormRef.value.open();
+};
+// 打开详情
+const handleDetail = (record: any) => {
+  detailFormRef.value.setData(record);
+  detailFormRef.value.open();
 };
 // 重置密码
 const handleResetPassword = (row: any) => {
@@ -148,6 +155,13 @@ const handleDelete = (row: any) => {
         <TableAction
           :actions="[
             {
+              label: '详情',
+              type: 'link',
+              size: 'small',
+              auth: ['admin', 'sys:user:detail'],
+              onClick: handleDetail.bind(null, row),
+            },
+            {
               label: '编辑',
               type: 'link',
               size: 'small',
@@ -179,5 +193,6 @@ const handleDelete = (row: any) => {
       </template>
     </Grid>
     <UserForm ref="userFormRef" />
+    <DetailForm ref="detailFormRef" />
   </Page>
 </template>

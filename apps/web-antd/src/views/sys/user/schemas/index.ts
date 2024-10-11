@@ -56,25 +56,33 @@ export const gridSchemas: VxeGridProps<any> = {
 };
 // 搜索表单参数定义
 export const searchFormSchemas: VbenFormProps = {
-  wrapperClass: 'grid-cols-12', // 24栅格,
-  commonConfig: {
-    formItemClass: 'col-span-3',
-  },
   schema: [
     {
       component: 'Input',
       fieldName: 'm_LIKE_userName',
       label: '用户名',
+      componentProps: {
+        placeholder: '请输入用户名',
+        allowClear: true,
+      },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_realName',
       label: '姓名',
+      componentProps: {
+        placeholder: '请输入姓名',
+        allowClear: true,
+      },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_mobilePhone',
       label: '手机号码',
+      componentProps: {
+        placeholder: '请输入手机号码',
+        allowClear: true,
+      },
     },
   ],
 };
@@ -85,6 +93,29 @@ export const formSchamas: VbenFormProps = {
     formItemClass: 'col-span-12',
   },
   schema: [
+    {
+      fieldName: 'id',
+      label: '用户ID',
+      component: 'Input',
+      dependencies: {
+        show: false,
+        triggerFields: ['id'],
+      },
+    },
+    {
+      fieldName: 'baseinfo',
+      component: 'Divider',
+      formItemClass: 'col-span-12',
+      componentProps: {},
+      hideLabel: true,
+      renderComponentContent: () => {
+        return {
+          default: () => {
+            return '基础信息';
+          },
+        };
+      },
+    },
     {
       fieldName: 'userName',
       label: '用户名',
@@ -117,6 +148,12 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       rules: 'required',
+      dependencies: {
+        if({ id }) {
+          return !id;
+        },
+        triggerFields: ['id'],
+      },
     },
     {
       fieldName: 'confirmPassword',
@@ -128,6 +165,12 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       rules: 'required',
+      dependencies: {
+        if({ id }) {
+          return !id;
+        },
+        triggerFields: ['id'],
+      },
     },
     {
       fieldName: 'nickName',
@@ -174,14 +217,18 @@ export const formSchamas: VbenFormProps = {
       rules: 'required',
     },
     {
-      fieldName: 'tel',
-      label: '联系电话',
-      component: 'Input',
-      componentProps: {
-        placeholder: '请输入联系电话',
-        allowClear: true,
+      fieldName: 'baseinfo',
+      component: 'Divider',
+      formItemClass: 'col-span-12',
+      componentProps: {},
+      hideLabel: true,
+      renderComponentContent: () => {
+        return {
+          default: () => {
+            return '其他信息';
+          },
+        };
       },
-      formItemClass: 'col-span-6',
     },
     {
       fieldName: 'deptId',
@@ -208,6 +255,16 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       rules: 'selectRequired',
+    },
+    {
+      fieldName: 'tel',
+      label: '联系电话',
+      component: 'Input',
+      componentProps: {
+        placeholder: '请输入联系电话',
+        allowClear: true,
+      },
+      formItemClass: 'col-span-12',
     },
     // {
     //   fieldName: 'avatar',

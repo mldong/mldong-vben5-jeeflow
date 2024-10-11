@@ -3,7 +3,10 @@ import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
+import { message } from 'ant-design-vue';
+
 import { useVbenForm } from '#/adapter';
+import { sysUserSave, sysUserUpdate } from '#/api/sys/user';
 
 import { formSchamas } from './schemas';
 
@@ -15,12 +18,19 @@ const [UserForm, formApi] = useVbenForm({
 });
 const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen) {
-    record.value = isOpen ? modalApi.getData() : null;
+    record.value = isOpen ? modalApi.getData() : {};
     formApi.setValues(record.value);
   },
   onConfirm() {
-    formApi.getValues().then((values) => {
-      console.error(values);
+    formApi.validate().then(async (e: any) => {
+      if (e.valid) {
+        const values = await formApi.getValues();
+        const submitApi = record.value?.id ? sysUserUpdate : sysUserSave;
+        submitApi(values).then(() => {
+          message.success('保存成功');
+          modalApi.close();
+        });
+      }
     });
   },
 });
@@ -28,6 +38,11 @@ defineExpose(modalApi);
 </script>
 <template>
   <Modal class="w-[60%]" title="添加用户">
-    <UserForm />
+    <div class="common-form">
+      <UserForm />
+    </div>
   </Modal>
 </template>
+<style scoped lang="less">
+@import '#/assets/styles/common-form.less';
+</style>
