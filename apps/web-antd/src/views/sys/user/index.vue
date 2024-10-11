@@ -36,6 +36,7 @@ const gridOptions: VxeGridProps<any> = {
       icon: 'vxe-icon-menu',
     },
   },
+  border: false,
   height: 'auto',
   keepSource: true,
   pagerConfig: {},
