@@ -97,6 +97,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'id',
       label: '用户ID',
       component: 'Input',
+      ifDetail: false,
       dependencies: {
         show: false,
         triggerFields: ['id'],
@@ -105,6 +106,7 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'baseinfo',
       component: 'Divider',
+      label: '基础信息',
       formItemClass: 'col-span-12',
       componentProps: {},
       hideLabel: true,
@@ -126,6 +128,7 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       rules: 'required',
+      detailSpan: 6,
     },
     {
       fieldName: 'realName',
@@ -137,6 +140,7 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       rules: 'required',
+      detailSpan: 6,
     },
     {
       fieldName: 'password',
@@ -154,6 +158,7 @@ export const formSchamas: VbenFormProps = {
         },
         triggerFields: ['id'],
       },
+      ifDetail: false,
     },
     {
       fieldName: 'confirmPassword',
@@ -171,6 +176,7 @@ export const formSchamas: VbenFormProps = {
         },
         triggerFields: ['id'],
       },
+      ifDetail: false,
     },
     {
       fieldName: 'nickName',
@@ -181,6 +187,7 @@ export const formSchamas: VbenFormProps = {
         allowClear: true,
       },
       formItemClass: 'col-span-6',
+      detailSpan: 6,
     },
     {
       fieldName: 'sex',
@@ -194,6 +201,7 @@ export const formSchamas: VbenFormProps = {
         isBtn: true,
       },
       formItemClass: 'col-span-6',
+      detailSpan: 6,
     },
     {
       fieldName: 'email',
@@ -204,6 +212,7 @@ export const formSchamas: VbenFormProps = {
         allowClear: true,
       },
       formItemClass: 'col-span-6',
+      detailSpan: 6,
     },
     {
       fieldName: 'mobilePhone',
@@ -215,9 +224,11 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       rules: 'required',
+      detailSpan: 6,
     },
     {
       fieldName: 'baseinfo',
+      label: '其他信息',
       component: 'Divider',
       formItemClass: 'col-span-12',
       componentProps: {},
@@ -243,6 +254,7 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       rules: 'selectRequired',
+      detailSpan: 6,
     },
     {
       fieldName: 'postId',
@@ -255,6 +267,7 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       rules: 'selectRequired',
+      detailSpan: 6,
     },
     {
       fieldName: 'tel',
@@ -265,6 +278,7 @@ export const formSchamas: VbenFormProps = {
         allowClear: true,
       },
       formItemClass: 'col-span-12',
+      detailSpan: 12,
     },
     // {
     //   fieldName: 'avatar',
@@ -283,6 +297,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入备注',
       },
       formItemClass: 'col-span-12',
+      detailSpan: 12,
     },
   ],
 };

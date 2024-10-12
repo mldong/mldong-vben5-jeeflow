@@ -1,3 +1,8 @@
+import type { VbenFormProps } from '#/adapter';
+import type { DescItem } from '#/components/Description';
+
+import { isFunction } from '@vben/utils';
+
 export const omit = (obj: any, keysToOmit: string[]) => {
   // 如果 obj 不是对象或者 keysToOmit 不是数组，则直接返回 obj
   if (typeof obj !== 'object' || !Array.isArray(keysToOmit)) {
@@ -47,4 +52,90 @@ export const get = (object: any, path: string) => {
 
   // 返回最终找到的值
   return current;
+};
+export const ifDetail = (renderCallbackParams: any): boolean => {
+  const schema = renderCallbackParams.schema;
+  if (isFunction(schema.ifDetail)) {
+    return schema.ifDetail(renderCallbackParams);
+  }
+  return schema.ifDetail !== false;
+};
+
+/**
+ * 将表单元数据转换为详情表单
+ * @param formOptions
+ * @param values
+ */
+export const schemaToDetailForm = (
+  formOptions: VbenFormProps,
+  values: any,
+): DescItem[] => {
+  const group: Array<DescItem> = [];
+  const formSchemas = formOptions.schema;
+  if (!Array.isArray(formSchemas)) return group;
+  for (let i = 0; i < formSchemas.length; i++) {
+    const item = formSchemas[i];
+    // 找到分割线
+    if (item?.component === 'Divider') {
+      group.push({
+        field: item.fieldName,
+        label: item.label,
+        children: [],
+      } as unknown as DescItem);
+      // 将分割线后面的数据添加到group中
+      for (let j = i + 1; j < formSchemas.length; j++) {
+        const nextItem = formSchemas[j];
+        // 找到下面的分割线
+        if (nextItem?.component === 'Divider') {
+          // 中断
+          i = j - 1;
+          break;
+        } else {
+          if (
+            ifDetail({
+              schema: nextItem,
+              values,
+              model: values,
+              field: item.fieldName,
+            })
+          ) {
+            group[group.length - 1]?.children?.push({
+              field: nextItem?.fieldName,
+              label: nextItem?.label,
+              span: nextItem?.detailSpan || 12,
+              component: nextItem?.component,
+              componentProps: nextItem?.componentProps,
+            } as DescItem);
+          }
+        }
+      }
+    }
+  }
+  if (group.length > 0) {
+    return group;
+  }
+  return [
+    {
+      field: 'baseinfo',
+      label: '基本信息',
+      children: formSchemas
+        .filter((item) => {
+          return ifDetail({
+            schema: item,
+            values,
+            model: values,
+            field: item.fieldName,
+          });
+        })
+        .map((item) => {
+          return {
+            field: item.fieldName,
+            label: item.label,
+            span: item.detailSpan || 12,
+            component: item.component,
+            componentProps: item.componentProps,
+          } as DescItem;
+        }),
+    } as DescItem,
+  ];
 };
