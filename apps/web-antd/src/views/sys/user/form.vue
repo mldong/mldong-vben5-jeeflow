@@ -25,11 +25,16 @@ const [Modal, modalApi] = useVbenModal({
     formApi.validate().then(async (e: any) => {
       if (e.valid) {
         const values = await formApi.getValues();
+        modalApi.setState({ loading: true, confirmLoading: true });
         const submitApi = record.value?.id ? sysUserUpdate : sysUserSave;
-        submitApi(values).then(() => {
-          message.success('保存成功');
-          modalApi.close();
-        });
+        submitApi(values)
+          .then(() => {
+            message.success('保存成功');
+            modalApi.close();
+          })
+          .finally(() => {
+            modalApi.setState({ loading: false, confirmLoading: false });
+          });
       }
     });
   },
