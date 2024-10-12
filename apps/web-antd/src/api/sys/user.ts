@@ -57,3 +57,17 @@ export async function unPlayUser(data: any) {
 export async function grantRole(data: any) {
   return requestClient.post('/sys/user/grantRole', data);
 }
+/**
+ * 锁定用户
+ * @param data 参数
+ */
+export async function locked(data: any) {
+  return requestClient.post('/sys/user/locked', data);
+}
+/**
+ * 取消锁定用户
+ * @param data 参数
+ */
+export async function unLocked(data: any) {
+  return requestClient.post('/sys/user/unLocked', data);
+}

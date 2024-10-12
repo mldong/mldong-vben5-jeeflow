@@ -3,19 +3,22 @@ import type { VbenFormProps, VxeGridListeners, VxeGridProps } from '#/adapter';
 
 import { ref } from 'vue';
 
+import { useAccess } from '@vben/access';
 import { Page } from '@vben/common-ui';
 import { useTabs } from '@vben/hooks';
-import { useAccessStore } from '@vben/stores';
+import { useAccessStore, useUserStore } from '@vben/stores';
 
 import { DownOutlined } from '@ant-design/icons-vue';
 import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter';
 import {
+  locked,
   playUser,
   resetPassword,
   sysUserPage,
   sysUserRemove,
+  unLocked,
 } from '#/api/sys/user';
 import { TableAction } from '#/components/TableAction';
 
@@ -23,6 +26,9 @@ import DetailForm from './detail.vue';
 import UserForm from './form.vue';
 import GrantRole from './grantRole.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
+
+const { hasAccessByCodes } = useAccess();
+const userStore = useUserStore();
 
 const accessStore = useAccessStore();
 const hasTopTableDropDownActions = ref(false);
@@ -113,6 +119,7 @@ const handleResetPassword = (row: any) => {
     gridApi.reload();
   });
 };
+// 扮演用户
 const handlePlayUser = (row: any) => {
   playUser({
     userId: row.id,
@@ -127,6 +134,33 @@ const handlePlayUser = (row: any) => {
     }, 600);
   });
 };
+// 锁定用户
+const handleLocked = (record: any) => {
+  const ids = [];
+  if (record && record.id) {
+    ids.push(record.id);
+  }
+  locked({
+    ids,
+  }).then(() => {
+    message.success('锁定用户成功');
+    gridApi.reload();
+  });
+};
+// 取消锁定用户
+const handleUnLocked = (record: any) => {
+  const ids = [];
+  if (record && record.id) {
+    ids.push(record.id);
+  }
+  unLocked({
+    ids,
+  }).then(() => {
+    message.success('取消锁定用户成功');
+    gridApi.reload();
+  });
+};
+
 // 删除
 const handleDelete = (row: any) => {
   let ids = [];
@@ -217,12 +251,6 @@ const handleDelete = (row: any) => {
               },
             },
             {
-              label: '授权角色',
-              icon: 'ant-design:usergroup-add-outlined',
-              auth: ['admin', 'sys:user:grantRole'],
-              onClick: handleGrantRole.bind(null, row),
-            },
-            {
               label: '重置密码',
               icon: 'ant-design:setting-outlined',
               auth: ['admin', 'sys:user:resetPassword'],
@@ -230,6 +258,44 @@ const handleDelete = (row: any) => {
                 title: `是否重置该用户密码？`,
                 confirm: handleResetPassword.bind(null, row),
               },
+            },
+            {
+              label: '授权角色',
+              icon: 'ant-design:usergroup-add-outlined',
+              auth: ['admin', 'sys:user:grantRole'],
+              onClick: handleGrantRole.bind(null, row),
+            },
+            {
+              label: '锁定用户',
+              icon: 'ant-design:lock-outlined',
+              auth: ['admin', 'sys:user:locked'],
+              popConfirm: {
+                title: `是否锁定该用户？`,
+                confirm: handleLocked.bind(null, row),
+              },
+              ifShow() {
+                return (
+                  hasAccessByCodes(['admin', 'sys:user:locked']) &&
+                  row.isLocked === 0
+                );
+              },
+              disabled: userStore.$state.userInfo?.id === row.id,
+            },
+            {
+              label: '取消锁定',
+              icon: 'ant-design:unlock-outlined',
+              auth: ['admin', 'sys:user:unLocked'],
+              popConfirm: {
+                title: `是否取消锁定该用户？`,
+                confirm: handleUnLocked.bind(null, row),
+              },
+              ifShow() {
+                return (
+                  hasAccessByCodes(['admin', 'sys:user:unLocked']) &&
+                  row.isLocked === 1
+                );
+              },
+              disabled: userStore.$state.userInfo?.id === row.id,
             },
             {
               label: '删除',

@@ -22,14 +22,18 @@ defineExpose(ModalApi);
 <template>
   <div>
     <Modal class="w-[60%]" title="用户详情">
-      <div class="desc-card">
-        <Description
+      <div class="desc-wrap">
+        <div
           v-for="schema in schemaGroup"
           :key="schema.field"
-          :data="record"
-          :schema="schema.children"
-          :title="schema.label"
-        />
+          class="desc-card"
+        >
+          <Description
+            :data="record"
+            :schema="schema.children"
+            :title="schema.label"
+          />
+        </div>
       </div>
     </Modal>
   </div>
