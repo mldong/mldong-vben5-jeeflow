@@ -7,7 +7,7 @@ import { computed, ref } from 'vue';
 import { LockKeyhole, LogOut } from '@vben/icons';
 import { $t } from '@vben/locales';
 import { preferences, usePreferences } from '@vben/preferences';
-import { useLockStore } from '@vben/stores';
+import { useAccessStore, useLockStore } from '@vben/stores';
 import { isWindowsOs } from '@vben/utils';
 import { useVbenModal } from '@vben-core/popup-ui';
 import {
@@ -69,12 +69,13 @@ const props = withDefaults(defineProps<Props>(), {
   text: '',
 });
 
-const emit = defineEmits<{ logout: [] }>();
+const emit = defineEmits<{ logout: []; logoutPlay: [] }>();
 const openPopover = ref(false);
 
 const { globalLockScreenShortcutKey, globalLogoutShortcutKey } =
   usePreferences();
 const lockStore = useLockStore();
+const accessStore = useAccessStore();
 const [LockModal, lockModalApi] = useVbenModal({
   connectedComponent: LockScreenModal,
 });
@@ -83,7 +84,12 @@ const [LogoutModal, logoutModalApi] = useVbenModal({
     handleSubmitLogout();
   },
 });
-
+const [LogoutPlayModal, logoutPlayModalApi] = useVbenModal({
+  onConfirm() {
+    emit('logoutPlay');
+    logoutPlayModalApi.close();
+  },
+});
 const altView = computed(() => (isWindowsOs() ? 'Alt' : '⌥'));
 
 const enableLogoutShortcutKey = computed(() => {
@@ -97,7 +103,9 @@ const enableLockScreenShortcutKey = computed(() => {
 const enableShortcutKey = computed(() => {
   return props.enableShortcutKey && preferences.shortcutKeys.enable;
 });
-
+const isPlayer = computed<boolean>(() => {
+  return accessStore.$state.isPlayer;
+});
 function handleOpenLock() {
   lockModalApi.open();
 }
@@ -110,6 +118,10 @@ function handleSubmitLock(lockScreenPassword: string) {
 function handleLogout() {
   // emit
   logoutModalApi.open();
+  openPopover.value = false;
+}
+function handleLogoutPlay() {
+  logoutPlayModalApi.open();
   openPopover.value = false;
 }
 
@@ -154,7 +166,18 @@ if (enableShortcutKey.value) {
   >
     {{ $t('widgets.logoutTip') }}
   </LogoutModal>
-
+  <LogoutPlayModal
+    :cancel-text="$t('common.cancel')"
+    :confirm-text="$t('common.confirm')"
+    :fullscreen-button="false"
+    :title="$t('common.prompt')"
+    centered
+    content-class="px-8 min-h-10"
+    footer-class="border-none mb-4 mr-4"
+    header-class="border-none"
+  >
+    是否退出扮演？
+  </LogoutPlayModal>
   <DropdownMenu>
     <DropdownMenuTrigger>
       <div class="hover:bg-accent ml-1 mr-2 cursor-pointer rounded-full p-1.5">
@@ -212,6 +235,14 @@ if (enableShortcutKey.value) {
         </DropdownMenuShortcut>
       </DropdownMenuItem>
       <DropdownMenuSeparator v-if="preferences.widget.lockScreen" />
+      <DropdownMenuItem
+        v-if="isPlayer"
+        class="mx-1 flex cursor-pointer items-center rounded-sm py-1 leading-8"
+        @click="handleLogoutPlay"
+      >
+        <LogOut class="mr-2 size-4" />
+        退出扮演
+      </DropdownMenuItem>
       <DropdownMenuItem
         class="mx-1 flex cursor-pointer items-center rounded-sm py-1 leading-8"
         @click="handleLogout"

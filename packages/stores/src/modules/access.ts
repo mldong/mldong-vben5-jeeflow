@@ -27,6 +27,10 @@ interface AccessState {
    */
   isAccessChecked: boolean;
   /**
+   * 是否扮演用户
+   */
+  isPlayer: boolean;
+  /**
    * 登录是否过期
    */
   loginExpired: boolean;
@@ -59,13 +63,16 @@ export const useAccessStore = defineStore('core-access', {
     setLoginExpired(loginExpired: boolean) {
       this.loginExpired = loginExpired;
     },
+    setPlayer(isPlayer: boolean) {
+      this.isPlayer = isPlayer;
+    },
     setRefreshToken(token: AccessToken) {
       this.refreshToken = token;
     },
   },
   persist: {
     // 持久化
-    pick: ['accessToken', 'refreshToken', 'accessCodes'],
+    pick: ['accessToken', 'refreshToken', 'accessCodes', 'isPlayer'],
   },
   state: (): AccessState => ({
     accessCodes: [],
@@ -73,6 +80,7 @@ export const useAccessStore = defineStore('core-access', {
     accessRoutes: [],
     accessToken: null,
     isAccessChecked: false,
+    isPlayer: false,
     loginExpired: false,
     refreshToken: null,
   }),

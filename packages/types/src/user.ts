@@ -15,6 +15,8 @@ interface UserInfo extends BasicUserInfo {
    * accessToken
    */
   token: string;
+  // 扩展信息
+  ext?: any;
 }
 
 export type { UserInfo };

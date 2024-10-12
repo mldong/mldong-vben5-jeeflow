@@ -36,3 +36,17 @@ export async function sysUserRemove(data: any) {
 export async function resetPassword(data: any) {
   return requestClient.post('/sys/user/resetPassword', data);
 }
+/**
+ * 扮演用户
+ * @param data 参数
+ */
+export async function playUser(data: any) {
+  return requestClient.post('/sys/playUser', data);
+}
+/**
+ * 退出扮演
+ * @param data 参数
+ */
+export async function unPlayUser(data: any) {
+  return requestClient.post('/sys/unPlayUser', data);
+}

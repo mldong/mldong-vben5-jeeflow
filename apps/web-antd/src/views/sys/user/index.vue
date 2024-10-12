@@ -4,18 +4,26 @@ import type { VbenFormProps, VxeGridListeners, VxeGridProps } from '#/adapter';
 import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { useTabs } from '@vben/hooks';
+import { useAccessStore } from '@vben/stores';
 
 import { DownOutlined } from '@ant-design/icons-vue';
 import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter';
-import { resetPassword, sysUserPage, sysUserRemove } from '#/api/sys/user';
+import {
+  playUser,
+  resetPassword,
+  sysUserPage,
+  sysUserRemove,
+} from '#/api/sys/user';
 import { TableAction } from '#/components/TableAction';
 
 import DetailForm from './detail.vue';
 import UserForm from './form.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
+const accessStore = useAccessStore();
 const hasTopTableDropDownActions = ref(false);
 const userFormRef = ref();
 const detailFormRef = ref();
@@ -89,6 +97,20 @@ const handleResetPassword = (row: any) => {
   resetPassword({ ids }).then(() => {
     message.success('重置密码成功');
     gridApi.reload();
+  });
+};
+const handlePlayUser = (row: any) => {
+  playUser({
+    userId: row.id,
+  }).then((data) => {
+    accessStore.setAccessToken(data.token);
+    accessStore.setRefreshToken(data.refreshToken);
+    message.success('用户扮演成功！');
+    const { closeCurrentTab } = useTabs();
+    closeCurrentTab();
+    setTimeout(() => {
+      location.reload();
+    }, 600);
   });
 };
 // 删除
@@ -171,6 +193,15 @@ const handleDelete = (row: any) => {
             },
           ]"
           :drop-down-actions="[
+            {
+              label: '扮演用户',
+              icon: 'ant-design:play-square-outlined',
+              auth: ['admin', 'sys:playUser'],
+              popConfirm: {
+                title: `是否扮演该用户？`,
+                confirm: handlePlayUser.bind(null, row),
+              },
+            },
             {
               label: '重置密码',
               icon: 'ant-design:setting-outlined',
