@@ -28,7 +28,13 @@ export async function sysUserUpdate(data: any) {
 export async function sysUserRemove(data: any) {
   return requestClient.post('/sys/user/remove', data);
 }
-
+/**
+ * 用户详情
+ * @param data 参数
+ */
+export async function sysUserDetail(data: any) {
+  return requestClient.post('/sys/user/detail', data);
+}
 /**
  * 重置密码
  * @param data 参数

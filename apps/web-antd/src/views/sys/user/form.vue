@@ -6,7 +6,7 @@ import { useVbenModal } from '@vben/common-ui';
 import { message } from 'ant-design-vue';
 
 import { useVbenForm } from '#/adapter';
-import { sysUserSave, sysUserUpdate } from '#/api/sys/user';
+import { sysUserDetail, sysUserSave, sysUserUpdate } from '#/api/sys/user';
 
 import { formSchamas } from './schemas';
 
@@ -19,7 +19,11 @@ const [UserForm, formApi] = useVbenForm({
 const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen) {
     record.value = isOpen ? modalApi.getData()?.record : {};
-    formApi.setValues(record.value);
+    sysUserDetail({
+      id: record.value?.id,
+    }).then((data) => {
+      formApi.setValues(data);
+    });
   },
   onConfirm() {
     formApi.validate().then(async (e: any) => {

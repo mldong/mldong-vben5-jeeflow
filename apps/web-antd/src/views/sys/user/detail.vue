@@ -3,6 +3,7 @@ import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
+import { sysUserDetail } from '#/api/sys/user';
 import { type DescItem, Description } from '#/components/Description';
 import { schemaToDetailForm } from '#/util/tool';
 
@@ -14,7 +15,11 @@ const [Modal, ModalApi] = useVbenModal({
   footer: false,
   onOpenChange(isOpen) {
     record.value = isOpen ? ModalApi.getData()?.record : {};
-    schemaGroup.value = schemaToDetailForm(formSchamas, record.value);
+    sysUserDetail({
+      id: record.value?.id,
+    }).then((data) => {
+      schemaGroup.value = schemaToDetailForm(formSchamas, data);
+    });
   },
 });
 defineExpose(ModalApi);
