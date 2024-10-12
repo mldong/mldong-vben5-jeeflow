@@ -13,7 +13,7 @@ const schemaGroup = ref<DescItem[]>([]);
 const [Modal, ModalApi] = useVbenModal({
   footer: false,
   onOpenChange(isOpen) {
-    record.value = isOpen ? ModalApi.getData() : {};
+    record.value = isOpen ? ModalApi.getData()?.record : {};
     schemaGroup.value = schemaToDetailForm(formSchamas, record.value);
   },
 });

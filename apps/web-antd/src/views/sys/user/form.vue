@@ -18,7 +18,7 @@ const [UserForm, formApi] = useVbenForm({
 });
 const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen) {
-    record.value = isOpen ? modalApi.getData() : {};
+    record.value = isOpen ? modalApi.getData()?.record : {};
     formApi.setValues(record.value);
   },
   onConfirm() {

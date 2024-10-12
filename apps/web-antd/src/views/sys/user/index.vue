@@ -21,12 +21,14 @@ import { TableAction } from '#/components/TableAction';
 
 import DetailForm from './detail.vue';
 import UserForm from './form.vue';
+import GrantRole from './grantRole.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
 const accessStore = useAccessStore();
 const hasTopTableDropDownActions = ref(false);
 const userFormRef = ref();
 const detailFormRef = ref();
+const grantRoleRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
   collapsed: true,
@@ -78,13 +80,25 @@ const handleAdd = () => {
 };
 // 打开编辑表单
 const handleEdit = (record: any) => {
-  userFormRef.value.setData(record);
+  userFormRef.value.setData({
+    record,
+  });
   userFormRef.value.open();
 };
 // 打开详情
 const handleDetail = (record: any) => {
-  detailFormRef.value.setData(record);
+  detailFormRef.value.setData({
+    record,
+  });
   detailFormRef.value.open();
+};
+// 打开授权角色
+const handleGrantRole = (record: any) => {
+  grantRoleRef.value.setData({
+    record,
+    gridApi,
+  });
+  grantRoleRef.value.open();
 };
 // 重置密码
 const handleResetPassword = (row: any) => {
@@ -203,6 +217,12 @@ const handleDelete = (row: any) => {
               },
             },
             {
+              label: '授权角色',
+              icon: 'ant-design:usergroup-add-outlined',
+              auth: ['admin', 'sys:user:grantRole'],
+              onClick: handleGrantRole.bind(null, row),
+            },
+            {
               label: '重置密码',
               icon: 'ant-design:setting-outlined',
               auth: ['admin', 'sys:user:resetPassword'],
@@ -226,5 +246,6 @@ const handleDelete = (row: any) => {
     </Grid>
     <UserForm ref="userFormRef" />
     <DetailForm ref="detailFormRef" />
+    <GrantRole ref="grantRoleRef" />
   </Page>
 </template>

@@ -50,3 +50,10 @@ export async function playUser(data: any) {
 export async function unPlayUser(data: any) {
   return requestClient.post('/sys/unPlayUser', data);
 }
+/**
+ * 授权角色
+ * @param data 参数
+ */
+export async function grantRole(data: any) {
+  return requestClient.post('/sys/user/grantRole', data);
+}
