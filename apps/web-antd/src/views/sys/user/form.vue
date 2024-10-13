@@ -20,11 +20,15 @@ const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen) {
     isUpdate.value = modalApi.getData()?.isUpdate ?? false;
     record.value = isOpen ? modalApi.getData()?.record : {};
-    sysUserDetail({
-      id: record.value?.id,
-    }).then((data) => {
-      formApi.setValues(data);
-    });
+    if (isOpen && isUpdate.value) {
+      sysUserDetail({
+        id: record.value?.id,
+      }).then((data) => {
+        formApi.setValues(data);
+      });
+    } else {
+      formApi.setValues(record.value);
+    }
   },
   onConfirm() {
     formApi.validate().then(async (e: any) => {

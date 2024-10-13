@@ -21,11 +21,13 @@ const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen) {
     isUpdate.value = modalApi.getData()?.isUpdate ?? false;
     record.value = isOpen ? modalApi.getData()?.record : {};
-    sysRoleDetail({
-      id: record.value?.id,
-    }).then((data) => {
-      formApi.setValues(data);
-    });
+    if (isOpen && isUpdate.value) {
+      sysRoleDetail({
+        id: record.value?.id,
+      }).then((data) => {
+        formApi.setValues(data);
+      });
+    }
   },
   onConfirm() {
     formApi.validate().then(async (e: any) => {

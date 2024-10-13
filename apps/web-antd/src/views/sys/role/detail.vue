@@ -15,11 +15,13 @@ const [Modal, ModalApi] = useVbenModal({
   footer: false,
   onOpenChange(isOpen) {
     record.value = isOpen ? ModalApi.getData()?.record : {};
-    sysRoleDetail({
-      id: record.value?.id,
-    }).then((data) => {
-      schemaGroup.value = schemaToDetailForm(formSchamas, data);
-    });
+    if (isOpen) {
+      sysRoleDetail({
+        id: record.value?.id,
+      }).then((data) => {
+        schemaGroup.value = schemaToDetailForm(formSchamas, data);
+      });
+    }
   },
 });
 defineExpose(ModalApi);
