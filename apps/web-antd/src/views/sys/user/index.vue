@@ -81,13 +81,16 @@ const [Grid, gridApi] = useVbenVxeGrid({
 
 // 打开新增表单
 const handleAdd = () => {
-  userFormRef.value.setData({});
+  userFormRef.value.setData({
+    isUpdate: false,
+  });
   userFormRef.value.open();
 };
 // 打开编辑表单
 const handleEdit = (record: any) => {
   userFormRef.value.setData({
     record,
+    isUpdate: true,
   });
   userFormRef.value.open();
 };

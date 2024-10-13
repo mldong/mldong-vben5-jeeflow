@@ -227,7 +227,7 @@ export const formSchamas: VbenFormProps = {
       detailSpan: 6,
     },
     {
-      fieldName: 'baseinfo',
+      fieldName: 'otherinfo',
       label: '其他信息',
       component: 'Divider',
       formItemClass: 'col-span-12',

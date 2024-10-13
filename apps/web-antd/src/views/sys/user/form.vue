@@ -11,13 +11,14 @@ import { sysUserDetail, sysUserSave, sysUserUpdate } from '#/api/sys/user';
 import { formSchamas } from './schemas';
 
 const record = ref();
-
+const isUpdate = ref(false);
 const [UserForm, formApi] = useVbenForm({
   showDefaultActions: false,
   ...formSchamas,
 });
 const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen) {
+    isUpdate.value = modalApi.getData()?.isUpdate ?? false;
     record.value = isOpen ? modalApi.getData()?.record : {};
     sysUserDetail({
       id: record.value?.id,
@@ -30,7 +31,7 @@ const [Modal, modalApi] = useVbenModal({
       if (e.valid) {
         const values = await formApi.getValues();
         modalApi.setState({ loading: true, confirmLoading: true });
-        const submitApi = record.value?.id ? sysUserUpdate : sysUserSave;
+        const submitApi = isUpdate.value ? sysUserUpdate : sysUserSave;
         submitApi(values)
           .then(() => {
             message.success('保存成功');
@@ -46,7 +47,7 @@ const [Modal, modalApi] = useVbenModal({
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal class="w-[60%]" title="添加用户">
+  <Modal :title="isUpdate ? '编辑用户' : '新增用户'" class="w-[60%]">
     <div class="common-form">
       <UserForm />
     </div>
