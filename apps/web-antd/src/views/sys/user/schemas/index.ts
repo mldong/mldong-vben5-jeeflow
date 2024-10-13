@@ -1,4 +1,6 @@
 import type { VbenFormProps, VxeGridProps } from '#/adapter';
+
+import { z } from '#/adapter';
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -151,7 +153,9 @@ export const formSchamas: VbenFormProps = {
         allowClear: true,
       },
       formItemClass: 'col-span-6',
-      rules: 'required',
+      rules: z
+        .string()
+        .regex(/[\w!@#$%^&*]{5,18}/, '密码由5-18位数字、字母、特殊字符组成。'),
       dependencies: {
         if({ id }) {
           return !id;
@@ -169,7 +173,9 @@ export const formSchamas: VbenFormProps = {
         allowClear: true,
       },
       formItemClass: 'col-span-6',
-      rules: 'required',
+      rules: z
+        .string()
+        .regex(/[\w!@#$%^&*]{5,18}/, '密码由5-18位数字、字母、特殊字符组成。'),
       dependencies: {
         if({ id }) {
           return !id;
