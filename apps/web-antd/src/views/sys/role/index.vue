@@ -1,34 +1,174 @@
-<script setup lang="ts">
-import { AccessControl, useAccess } from '@vben/access';
+<script lang="ts" setup>
+import type { VbenFormProps, VxeGridListeners, VxeGridProps } from '#/adapter';
+
+import { ref } from 'vue';
+
 import { Page } from '@vben/common-ui';
 
-import { Button, Space } from 'ant-design-vue';
+import { DownOutlined } from '@ant-design/icons-vue';
+import { Button, message } from 'ant-design-vue';
 
-const { hasAccessByCodes } = useAccess();
+import { useVbenVxeGrid } from '#/adapter';
+import { sysRolePage, sysRoleRemove } from '#/api/sys/role';
+import { TableAction } from '#/components/TableAction';
+
+import DetailForm from './detail.vue';
+import RoleForm from './form.vue';
+import { gridSchemas, searchFormSchemas } from './schemas';
+
+const hasTopTableDropDownActions = ref(false);
+const roleFormRef = ref();
+const detailFormRef = ref();
+const formOptions: VbenFormProps = {
+  ...searchFormSchemas,
+  collapsed: true,
+};
+
+const gridOptions: VxeGridProps<any> = {
+  ...gridSchemas,
+  toolbarConfig: {
+    ...gridSchemas.toolbarConfig,
+    slots: {
+      buttons: 'toolbar-buttons',
+    },
+    custom: {
+      // 自定义列-图标
+      icon: 'vxe-icon-menu',
+    },
+  },
+  border: false,
+  height: 'auto',
+  keepSource: true,
+  pagerConfig: {},
+  proxyConfig: {
+    ajax: {
+      query: async ({ page }, formValues) => {
+        return await sysRolePage({
+          pageNum: page.currentPage,
+          pageSize: page.pageSize,
+          ...formValues,
+        });
+      },
+    },
+  },
+};
+const gridEvents: VxeGridListeners<any> = {
+  checkboxChange(e: any) {
+    hasTopTableDropDownActions.value = e.records.length > 0;
+  },
+};
+const [Grid, gridApi] = useVbenVxeGrid({
+  formOptions,
+  gridOptions,
+  gridEvents,
+});
+
+// 打开新增表单
+const handleAdd = () => {
+  roleFormRef.value.setData({
+    isUpdate: false,
+  });
+  roleFormRef.value.open();
+};
+// 打开编辑表单
+const handleEdit = (record: any) => {
+  roleFormRef.value.setData({
+    record,
+    isUpdate: true,
+  });
+  roleFormRef.value.open();
+};
+// 打开详情
+const handleDetail = (record: any) => {
+  detailFormRef.value.setData({
+    record,
+  });
+  detailFormRef.value.open();
+};
+// 删除
+const handleDelete = (row: any) => {
+  let ids = [];
+  if (row) {
+    ids.push(row.id);
+  } else {
+    ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
+  }
+  sysRoleRemove({ ids }).then(() => {
+    message.success('删除成功');
+    gridApi.reload();
+  });
+};
 </script>
+
 <template>
-  <Page>
-    角色管理
-    <Space>
-      <AccessControl :codes="['admin', 'sys:role:save']" type="code">
-        <Button type="primary">添加按钮</Button>
-      </AccessControl>
-      <AccessControl :codes="['sys:role:remove']" type="code">
-        <Button type="primary">删除按钮</Button>
-      </AccessControl>
-      <Button v-if="hasAccessByCodes(['sys:role:update'])" type="primary">
-        修改按钮
-      </Button>
-      <Button v-if="hasAccessByCodes(['sys:post:save'])" type="primary">
-        添加岗位
-      </Button>
-      <Button type="primary" v-access:code="['admin', 'sys:dept:save']">
-        添加部门
-      </Button>
-      <Button type="primary" v-access:code="['admin', 'sys:dept:update']">
-        修改部门
-      </Button>
-    </Space>
+  <Page auto-content-height>
+    <Grid>
+      <template #toolbar-buttons>
+        <TableAction
+          :actions="[
+            {
+              label: '新增',
+              type: 'primary',
+              icon: 'ant-design:plus-outlined',
+              auth: ['admin', 'sys:role:save'],
+              onClick: handleAdd.bind(null),
+            },
+          ]"
+          :drop-down-actions="[
+            {
+              label: '删除',
+              icon: 'ant-design:delete-outlined',
+              ifShow: hasTopTableDropDownActions,
+              auth: ['admin', 'sys:role:remove'],
+              popConfirm: {
+                title: '确定删除吗？',
+                confirm: handleDelete.bind(null),
+              },
+            },
+          ]"
+        >
+          <template #more>
+            <Button style="margin-left: 8px">
+              批量操作
+              <DownOutlined />
+            </Button>
+          </template>
+        </TableAction>
+      </template>
+      <template #toolbar-tools></template>
+      <template #ACTION="{ row }">
+        <TableAction
+          :actions="[
+            {
+              label: '详情',
+              type: 'link',
+              size: 'small',
+              auth: ['admin', 'sys:role:detail'],
+              onClick: handleDetail.bind(null, row),
+            },
+            {
+              label: '编辑',
+              type: 'link',
+              size: 'small',
+              auth: ['admin', 'sys:role:save'],
+              onClick: handleEdit.bind(null, row),
+            },
+          ]"
+          :drop-down-actions="[
+            {
+              label: '删除',
+              icon: 'ant-design:delete-outlined',
+              auth: ['admin', 'sys:role:remove'],
+              popConfirm: {
+                title: '确定删除吗？',
+                confirm: handleDelete.bind(null, row),
+              },
+            },
+          ]"
+        />
+      </template>
+    </Grid>
+    <RoleForm ref="roleFormRef" />
+    <DetailForm ref="detailFormRef" />
   </Page>
 </template>
-<style lang="less" scoped></style>
