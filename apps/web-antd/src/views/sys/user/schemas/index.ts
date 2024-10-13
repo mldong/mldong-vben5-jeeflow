@@ -148,6 +148,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'password',
       label: '密码',
       component: 'InputPassword',
+      help: '5-18位数字、字母、特殊字符组成。',
       componentProps: {
         placeholder: '请输入密码',
         allowClear: true,
