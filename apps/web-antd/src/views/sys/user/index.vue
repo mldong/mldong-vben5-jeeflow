@@ -239,7 +239,7 @@ const handleDelete = (row: any) => {
               label: '编辑',
               type: 'link',
               size: 'small',
-              auth: ['admin', 'sys:user:save'],
+              auth: ['admin', 'sys:user:update'],
               onClick: handleEdit.bind(null, row),
             },
           ]"
