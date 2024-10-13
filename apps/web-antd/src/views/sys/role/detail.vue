@@ -19,6 +19,7 @@ const [Modal, ModalApi] = useVbenModal({
       sysRoleDetail({
         id: record.value?.id,
       }).then((data) => {
+        record.value = data;
         schemaGroup.value = schemaToDetailForm(formSchamas, data);
       });
     }
