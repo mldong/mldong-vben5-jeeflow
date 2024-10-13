@@ -9,7 +9,7 @@ import { useAccess } from '@vben/access';
 import { isBoolean, isFunction } from '@vben/utils';
 
 import { MoreOutlined } from '@ant-design/icons-vue';
-import { Button, Dropdown, Menu, Popconfirm } from 'ant-design-vue';
+import { Button, Dropdown, Menu, Popconfirm, Space } from 'ant-design-vue';
 
 import { Icon } from '#/components/Icon';
 
@@ -52,7 +52,11 @@ function isIfShow(action: ActionItem): boolean {
 const getActions = computed(() => {
   return (toRaw(props.actions) || [])
     .filter((action) => {
-      return hasAccessByCodes(action.auth || []) && isIfShow(action);
+      return (
+        (hasAccessByCodes(action.auth || []) ||
+          (action.auth || []).length === 0) &&
+        isIfShow(action)
+      );
     })
     .map((action) => {
       const { popConfirm } = action;
@@ -70,7 +74,11 @@ const getActions = computed(() => {
 const getDropdownList = computed((): any[] => {
   return (toRaw(props.dropDownActions) || [])
     .filter((action) => {
-      return hasAccessByCodes(action.auth || []) && isIfShow(action);
+      return (
+        (hasAccessByCodes(action.auth || []) ||
+          (action.auth || []).length === 0) &&
+        isIfShow(action)
+      );
     })
     .map((action, index) => {
       const { label, popConfirm } = action;
@@ -116,24 +124,26 @@ const handleMenuClick = (e: any) => {
 
 <template>
   <div class="m-table-action">
-    <template v-for="(action, index) in getActions" :key="index">
-      <Popconfirm
-        v-if="action.popConfirm"
-        v-bind="getPopConfirmProps(action.popConfirm)"
-      >
-        <template v-if="action.popConfirm.icon" #icon>
-          <Icon :icon="action.popConfirm.icon" />
-        </template>
-        <div>
+    <Space>
+      <template v-for="(action, index) in getActions" :key="index">
+        <Popconfirm
+          v-if="action.popConfirm"
+          v-bind="getPopConfirmProps(action.popConfirm)"
+        >
+          <template v-if="action.popConfirm.icon" #icon>
+            <Icon :icon="action.popConfirm.icon" />
+          </template>
+          <div>
+            <Icon v-if="action.icon" :icon="action.icon" />
+            <span class="ml-1">{{ action.label }}</span>
+          </div>
+        </Popconfirm>
+        <Button v-else v-bind="getButtonProps(action)" @click="action.onClick">
           <Icon v-if="action.icon" :icon="action.icon" />
-          <span class="ml-1">{{ action.label }}</span>
-        </div>
-      </Popconfirm>
-      <Button v-else v-bind="getButtonProps(action)" @click="action.onClick">
-        <Icon v-if="action.icon" :icon="action.icon" />
-        {{ action.label }}
-      </Button>
-    </template>
+          {{ action.label }}
+        </Button>
+      </template>
+    </Space>
 
     <Dropdown v-if="getDropdownList.length > 0" :trigger="['hover']">
       <slot name="more">

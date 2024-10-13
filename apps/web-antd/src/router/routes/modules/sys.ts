@@ -28,12 +28,21 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'ant-design:team-outlined',
           title: '角色管理',
-          // authority: ['admin'], // 拥有admin角色才能访问
           perms: ['admin', 'sys:role'], // 拥有权限码才能访问
         },
         name: 'sys:role',
         path: '/sys/role/index',
         component: () => import('#/views/sys/role/index.vue'),
+      },
+      {
+        meta: {
+          icon: 'ant-design:deployment-unit-outlined',
+          title: '部门管理',
+          perms: ['admin', 'sys:dept'], // 拥有权限码才能访问
+        },
+        name: 'sys:dept',
+        path: '/sys/dept/index',
+        component: () => import('#/views/sys/dept/index.vue'),
       },
     ],
   },

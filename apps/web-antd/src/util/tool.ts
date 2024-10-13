@@ -139,3 +139,12 @@ export const schemaToDetailForm = (
     } as DescItem,
   ];
 };
+
+// 获取子节点id
+export const getChildIds = (record: any) => {
+  const ids = [record.id];
+  record.children?.forEach((item: any) => {
+    ids.push(...getChildIds(item));
+  });
+  return ids;
+};

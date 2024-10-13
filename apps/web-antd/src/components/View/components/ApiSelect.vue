@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, type PropType } from 'vue';
+import { computed, onMounted, type PropType, watch } from 'vue';
 
 import { requestClient } from '#/api/request';
 import { useDictStore } from '#/store/dict';
@@ -110,7 +110,7 @@ const cValue = computed(() => {
 
   return res.join(props.join);
 });
-onMounted(() => {
+const requestData = () => {
   const api: (...arg: any) => Promise<any> =
     typeof props.api === 'string'
       ? (params: any) => {
@@ -130,7 +130,16 @@ onMounted(() => {
     },
     cacheKey,
   );
+};
+onMounted(() => {
+  requestData();
 });
+watch(
+  () => props.value,
+  () => {
+    requestData();
+  },
+);
 </script>
 <template>
   <div>{{ cValue }}</div>
