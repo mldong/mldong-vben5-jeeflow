@@ -65,12 +65,12 @@ export const searchFormSchemas: VbenFormProps = {
     },
     {
       component: 'ApiDict',
-      fieldName: 'm_LIKE_enabled',
+      fieldName: 'm_EQ_enabled',
       label: '是否启用',
       componentProps: {
         placeholder: '请选择',
         allowClear: true,
-        code: 'yex_no',
+        code: 'yes_no',
         renderType: 'Select',
       },
     },
