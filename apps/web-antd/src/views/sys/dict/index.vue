@@ -13,11 +13,13 @@ import { sysDictPage, sysDictRemove } from '#/api/sys/dict';
 import { TableAction } from '#/components/TableAction';
 
 import DetailForm from './detail.vue';
+import DictItemWrap from './dictItemWrap.vue';
 import DictForm from './form.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
 const hasTopTableDropDownActions = ref(false);
 const dictFormRef = ref();
+const dictItemWrapRef = ref();
 const detailFormRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
@@ -85,6 +87,13 @@ const handleDetail = (record: any) => {
   });
   detailFormRef.value.open();
 };
+// 字典项
+const handleDictItem = (record: any) => {
+  dictItemWrapRef.value.setData({
+    record,
+  });
+  dictItemWrapRef.value.open();
+};
 // 删除
 const handleDelete = (row: any) => {
   let ids = [];
@@ -147,14 +156,22 @@ const handleDelete = (row: any) => {
               onClick: handleDetail.bind(null, row),
             },
             {
-              label: '编辑',
+              label: '字典项',
               type: 'link',
               size: 'small',
-              auth: ['admin', 'sys:dict:update'],
-              onClick: handleEdit.bind(null, row),
+              auth: ['admin', 'sys:dictDict:page'],
+              onClick: handleDictItem.bind(null, row),
             },
           ]"
           :drop-down-actions="[
+            {
+              label: '编辑',
+              type: 'link',
+              size: 'small',
+              icon: 'ant-design:edit-outlined',
+              auth: ['admin', 'sys:dict:update'],
+              onClick: handleEdit.bind(null, row),
+            },
             {
               label: '删除',
               icon: 'ant-design:delete-outlined',
@@ -170,5 +187,6 @@ const handleDelete = (row: any) => {
     </Grid>
     <DictForm ref="dictFormRef" />
     <DetailForm ref="detailFormRef" />
+    <DictItemWrap ref="dictItemWrapRef" />
   </Page>
 </template>
