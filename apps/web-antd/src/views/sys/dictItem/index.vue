@@ -74,6 +74,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
 const handleAdd = () => {
   dictItemFormRef.value.setData({
     isUpdate: false,
+    gridApi,
   });
   dictItemFormRef.value.open();
 };
@@ -82,6 +83,7 @@ const handleEdit = (record: any) => {
   dictItemFormRef.value.setData({
     record,
     isUpdate: true,
+    gridApi,
   });
   dictItemFormRef.value.open();
 };

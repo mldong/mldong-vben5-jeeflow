@@ -12,7 +12,7 @@ import { formSchamas } from './schemas';
 
 const record = ref();
 const isUpdate = ref(false);
-
+const gridApi = ref();
 const [PostForm, formApi] = useVbenForm({
   showDefaultActions: false,
   ...formSchamas,
@@ -21,6 +21,7 @@ const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen) {
     isUpdate.value = modalApi.getData()?.isUpdate ?? false;
     record.value = isOpen ? modalApi.getData()?.record || {} : {};
+    gridApi.value = isOpen ? modalApi.getData()?.gridApi : null;
     if (isOpen && isUpdate.value) {
       sysPostDetail({
         id: record.value?.id,
@@ -40,6 +41,7 @@ const [Modal, modalApi] = useVbenModal({
         submitApi(values)
           .then(() => {
             message.success('保存成功');
+            gridApi.value?.reload();
             modalApi.close();
           })
           .finally(() => {

@@ -22,7 +22,7 @@ const props = defineProps({
 });
 const record = ref();
 const isUpdate = ref(false);
-
+const gridApi = ref();
 const [DictItemForm, formApi] = useVbenForm({
   showDefaultActions: false,
   ...formSchamas,
@@ -31,6 +31,7 @@ const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen) {
     isUpdate.value = modalApi.getData()?.isUpdate ?? false;
     record.value = isOpen ? modalApi.getData()?.record || {} : {};
+    gridApi.value = isOpen ? modalApi.getData()?.gridApi : null;
     if (isOpen && isUpdate.value) {
       sysDictItemDetail({
         id: record.value?.id,
@@ -55,6 +56,7 @@ const [Modal, modalApi] = useVbenModal({
         })
           .then(() => {
             message.success('保存成功');
+            gridApi.value?.reload();
             modalApi.close();
           })
           .finally(() => {

@@ -67,6 +67,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
 const handleAdd = () => {
   configFormRef.value.setData({
     isUpdate: false,
+    gridApi,
   });
   configFormRef.value.open();
 };
@@ -75,6 +76,7 @@ const handleEdit = (record: any) => {
   configFormRef.value.setData({
     record,
     isUpdate: true,
+    gridApi,
   });
   configFormRef.value.open();
 };

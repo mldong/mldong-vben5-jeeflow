@@ -67,6 +67,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
 const handleAdd = () => {
   roleFormRef.value.setData({
     isUpdate: false,
+    gridApi,
   });
   roleFormRef.value.open();
 };
@@ -75,6 +76,7 @@ const handleEdit = (record: any) => {
   roleFormRef.value.setData({
     record,
     isUpdate: true,
+    gridApi,
   });
   roleFormRef.value.open();
 };

@@ -70,6 +70,7 @@ const handleAdd = (record: any) => {
   deptFormRef.value.setData({
     record,
     isUpdate: false,
+    gridApi,
   });
   deptFormRef.value.open();
 };
@@ -78,6 +79,7 @@ const handleEdit = (record: any) => {
   deptFormRef.value.setData({
     record,
     isUpdate: true,
+    gridApi,
   });
   deptFormRef.value.open();
 };
