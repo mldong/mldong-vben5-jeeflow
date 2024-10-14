@@ -56,6 +56,16 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
+          icon: 'ant-design:database-outlined',
+          title: '数据字典',
+          perms: ['admin', 'sys:dict'], // 拥有权限码才能访问
+        },
+        name: 'sys:dict',
+        path: '/sys/dict/index',
+        component: () => import('#/views/sys/dict/index.vue'),
+      },
+      {
+        meta: {
           icon: 'ant-design:file-text-outlined',
           title: '参数配置',
           perms: ['admin', 'sys:config'], // 拥有权限码才能访问
