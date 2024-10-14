@@ -14,6 +14,7 @@ import { TableAction } from '#/components/TableAction';
 
 import DetailForm from './detail.vue';
 import DictItemWrap from './dictItemWrap.vue';
+import EnumDict from './enumDict.vue';
 import DictForm from './form.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
@@ -21,6 +22,7 @@ const hasTopTableDropDownActions = ref(false);
 const dictFormRef = ref();
 const dictItemWrapRef = ref();
 const detailFormRef = ref();
+const enumDictRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
   collapsed: true,
@@ -96,6 +98,13 @@ const handleDictItem = (record: any) => {
   });
   dictItemWrapRef.value.open();
 };
+// 枚举字典和自定义字典
+const handleEnumDict = (type: string) => {
+  enumDictRef.value.setData({
+    type,
+  });
+  enumDictRef.value.open();
+};
 // 删除
 const handleDelete = (row: any) => {
   let ids = [];
@@ -123,6 +132,20 @@ const handleDelete = (row: any) => {
               icon: 'ant-design:plus-outlined',
               auth: ['admin', 'sys:dict:save'],
               onClick: handleAdd.bind(null),
+            },
+            {
+              label: '枚举字典',
+              type: 'primary',
+              icon: 'ant-design:unordered-list-outlined',
+              auth: ['admin', 'sys:dict:enumDictList'],
+              onClick: handleEnumDict.bind(null, 'enum'),
+            },
+            {
+              label: '自定义字典',
+              type: 'primary',
+              icon: 'ant-design:unordered-list-outlined',
+              auth: ['admin', 'sys:dict:customDictList'],
+              onClick: handleEnumDict.bind(null, 'custom'),
             },
           ]"
           :drop-down-actions="[
@@ -190,5 +213,6 @@ const handleDelete = (row: any) => {
     <DictForm ref="dictFormRef" />
     <DetailForm ref="detailFormRef" />
     <DictItemWrap ref="dictItemWrapRef" />
+    <EnumDict ref="enumDictRef" />
   </Page>
 </template>

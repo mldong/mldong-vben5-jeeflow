@@ -35,3 +35,17 @@ export async function sysDictRemove(data: any) {
 export async function sysDictDetail(data: any) {
   return requestClient.post('/sys/dict/detail', data);
 }
+/**
+ * 枚举字典
+ * @param data 参数
+ */
+export async function enumDictList(data: any) {
+  return requestClient.post('/sys/dict/enumDictList', data);
+}
+/**
+ * 自定义字典
+ * @param data 参数
+ */
+export async function customDictList(data: any) {
+  return requestClient.post('/sys/dict/customDictList', data);
+}
