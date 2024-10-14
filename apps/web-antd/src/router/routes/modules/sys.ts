@@ -54,6 +54,16 @@ const routes: RouteRecordRaw[] = [
         path: '/sys/post/index',
         component: () => import('#/views/sys/post/index.vue'),
       },
+      {
+        meta: {
+          icon: 'ant-design:file-text-outlined',
+          title: '参数配置',
+          perms: ['admin', 'sys:config'], // 拥有权限码才能访问
+        },
+        name: 'sys:config',
+        path: '/sys/config/index',
+        component: () => import('#/views/sys/config/index.vue'),
+      },
     ],
   },
 ];
