@@ -12,13 +12,17 @@ import { useVbenVxeGrid } from '#/adapter';
 import { sysRolePage, sysRoleRemove } from '#/api/sys/role';
 import { TableAction } from '#/components/TableAction';
 
+import AuthMenu from './authMenu.vue';
 import DetailForm from './detail.vue';
 import RoleForm from './form.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
+import UserRole from './userRole.vue';
 
 const hasTopTableDropDownActions = ref(false);
 const roleFormRef = ref();
 const detailFormRef = ref();
+const authMenuRef = ref();
+const userRoleRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
   collapsed: true,
@@ -100,6 +104,20 @@ const handleDelete = (row: any) => {
     gridApi.reload();
   });
 };
+// 授权菜单
+const handleAuthMenu = (record: any) => {
+  authMenuRef.value.setData({
+    record,
+  });
+  authMenuRef.value.open();
+};
+// 成员管理
+const handleUserRole = (record: any) => {
+  userRoleRef.value.setData({
+    record,
+  });
+  userRoleRef.value.open();
+};
 </script>
 
 <template>
@@ -149,14 +167,29 @@ const handleDelete = (row: any) => {
               onClick: handleDetail.bind(null, row),
             },
             {
+              label: '授权菜单',
+              type: 'link',
+              size: 'small',
+              auth: ['admin', 'sys:rbac:saveRoleMenu'],
+              onClick: handleAuthMenu.bind(null, row),
+            },
+            {
+              label: '成员管理',
+              type: 'link',
+              size: 'small',
+              auth: ['admin', 'sys:rbac:userListByRoleId'],
+              onClick: handleUserRole.bind(null, row),
+            },
+          ]"
+          :drop-down-actions="[
+            {
               label: '编辑',
+              icon: 'ant-design:edit-outlined',
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:role:update'],
               onClick: handleEdit.bind(null, row),
             },
-          ]"
-          :drop-down-actions="[
             {
               label: '删除',
               icon: 'ant-design:delete-outlined',
@@ -172,5 +205,7 @@ const handleDelete = (row: any) => {
     </Grid>
     <RoleForm ref="roleFormRef" />
     <DetailForm ref="detailFormRef" />
+    <AuthMenu ref="authMenuRef" />
+    <UserRole ref="userRoleRef" />
   </Page>
 </template>

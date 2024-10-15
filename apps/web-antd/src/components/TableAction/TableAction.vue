@@ -124,7 +124,7 @@ const handleMenuClick = (e: any) => {
 
 <template>
   <div class="m-table-action">
-    <Space>
+    <Space :size="2">
       <template v-for="(action, index) in getActions" :key="index">
         <Popconfirm
           v-if="action.popConfirm"

@@ -34,7 +34,7 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     { field: 'remark', title: '备注' },
     {
-      width: 160,
+      width: 250,
       title: '操作',
       align: 'center',
       slots: { default: 'ACTION' },
