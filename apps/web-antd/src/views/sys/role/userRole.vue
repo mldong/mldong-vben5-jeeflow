@@ -3,17 +3,178 @@ import { ref } from 'vue';
 
 import { useVbenDrawer } from '@vben/common-ui';
 
+import { message } from 'ant-design-vue';
+
+import {
+  useVbenVxeGrid,
+  type VbenFormProps,
+  type VxeGridListeners,
+  type VxeGridProps,
+} from '#/adapter';
+import { removeUserRole, userListByRoleId } from '#/api/sys/rbac';
+import { TableAction } from '#/components/TableAction';
+
+import AddUser from './addUser.vue';
+
 const record = ref();
+const hasTopTableDropDownActions = ref(false);
+const addUserRef = ref();
+const formOptions: VbenFormProps = {
+  collapsed: true,
+  commonConfig: {
+    labelWidth: 60,
+  },
+  schema: [
+    {
+      component: 'Input',
+      fieldName: 'm_LIKE_userName',
+      label: '用户名',
+      componentProps: {
+        placeholder: '请输入用户名',
+        allowClear: true,
+      },
+    },
+    {
+      component: 'Input',
+      fieldName: 'm_LIKE_realName',
+      label: '姓名',
+      componentProps: {
+        placeholder: '请输入姓名',
+        allowClear: true,
+      },
+    },
+    {
+      component: 'Input',
+      fieldName: 'm_LIKE_mobilePhone',
+      label: '手机号码',
+      componentProps: {
+        placeholder: '请输入手机号码',
+        allowClear: true,
+      },
+    },
+  ],
+};
+const gridOptions: VxeGridProps<any> = {
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { field: 'userName', title: '用户名' },
+    { field: 'realName', title: '姓名' },
+    { field: 'mobilePhone', title: '手机号码' },
+    {
+      width: 160,
+      title: '操作',
+      align: 'center',
+      slots: { default: 'ACTION' },
+      fixed: 'right',
+    },
+  ],
+  toolbarConfig: {
+    refresh: true, // 刷新
+    print: false, // 打印
+    export: false, // 导出
+    // custom: true, // 自定义列
+    zoom: true, // 最大化最小化
+    slots: {
+      buttons: 'toolbar-buttons',
+    },
+    custom: {
+      // 自定义列-图标
+      icon: 'vxe-icon-menu',
+    },
+  },
+  border: false,
+  height: 'auto',
+  keepSource: true,
+  pagerConfig: {},
+  proxyConfig: {
+    ajax: {
+      query: async ({ page }, formValues) => {
+        return await userListByRoleId({
+          pageNum: page.currentPage,
+          pageSize: page.pageSize,
+          ...formValues,
+          roleId: record.value.id,
+        });
+      },
+    },
+  },
+};
+const gridEvents: VxeGridListeners<any> = {
+  checkboxChange(e: any) {
+    hasTopTableDropDownActions.value = e.records.length > 0;
+  },
+};
+const [Grid, gridApi] = useVbenVxeGrid({
+  formOptions,
+  gridOptions,
+  gridEvents,
+});
+
 const [Drawer, DrawerApi] = useVbenDrawer({
   footer: false,
   onOpenChange(isOpen) {
     record.value = isOpen ? DrawerApi.getData()?.record : {};
   },
 });
+// 添加成员
+const handleAdd = () => {
+  addUserRef.value.setData({
+    record: record.value,
+    gridApi,
+  });
+  addUserRef.value.open();
+};
+// 删除用户角色关系
+const handleUserRole = (row: any) => {
+  removeUserRole([
+    {
+      userId: row.id,
+      roleId: record.value.id,
+    },
+  ]).then(() => {
+    message.success('删除成功');
+    gridApi.reload();
+  });
+};
 defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[60%]" title="成员管理"> == </Drawer>
+    <Drawer class="w-[60%]" title="成员管理">
+      <Grid>
+        <template #toolbar-buttons>
+          <TableAction
+            :actions="[
+              {
+                label: '添加用户',
+                type: 'primary',
+                icon: 'ant-design:plus-outlined',
+                auth: ['admin', 'sys:rbac:saveUserRole'],
+                onClick: handleAdd.bind(null),
+              },
+            ]"
+          />
+        </template>
+        <template #ACTION="{ row }">
+          <TableAction
+            :actions="[
+              {
+                label: '移除用户',
+                type: 'link',
+                icon: 'ant-design:delete-outlined',
+                size: 'small',
+                auth: ['admin', 'sys:rbac:removeUserRole'],
+                popConfirm: {
+                  title: '确定删除吗？',
+                  confirm: handleUserRole.bind(null, row),
+                },
+              },
+            ]"
+          />
+        </template>
+        <template #toolbar-tools></template>
+      </Grid>
+    </Drawer>
+    <AddUser ref="addUserRef" />
   </div>
 </template>

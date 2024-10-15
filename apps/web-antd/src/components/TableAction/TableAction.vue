@@ -133,10 +133,10 @@ const handleMenuClick = (e: any) => {
           <template v-if="action.popConfirm.icon" #icon>
             <Icon :icon="action.popConfirm.icon" />
           </template>
-          <div>
+          <Button v-bind="getButtonProps(action)">
             <Icon v-if="action.icon" :icon="action.icon" />
-            <span class="ml-1">{{ action.label }}</span>
-          </div>
+            {{ action.label }}
+          </Button>
         </Popconfirm>
         <Button v-else v-bind="getButtonProps(action)" @click="action.onClick">
           <Icon v-if="action.icon" :icon="action.icon" />
