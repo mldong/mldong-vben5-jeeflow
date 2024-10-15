@@ -174,3 +174,30 @@ export const getLeafNodeIds = (treeData: any) => {
   }
   return leafNodeIds;
 };
+
+/**
+ * 获取所有节点id
+ * @param treeData
+ */
+export const getAllNodeIds = (treeData: any) => {
+  const allNodeIds: any = [];
+
+  function traverse(node: any) {
+    // 收集当前节点的 id
+    allNodeIds.push(node.id);
+
+    // 如果当前节点有 children，则递归遍历每个子节点
+    if (node.children && node.children.length > 0) {
+      for (const child of node.children) {
+        traverse(child);
+      }
+    }
+  }
+
+  // 遍历树的根节点
+  for (const root of treeData) {
+    traverse(root);
+  }
+
+  return allNodeIds;
+};
