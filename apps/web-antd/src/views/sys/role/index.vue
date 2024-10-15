@@ -142,7 +142,7 @@ const handleUserRole = (record: any) => {
               auth: ['admin', 'sys:role:remove'],
               popConfirm: {
                 title: '确定删除吗？',
-                confirm: handleDelete.bind(null),
+                confirm: handleDelete.bind(null, false),
               },
             },
           ]"

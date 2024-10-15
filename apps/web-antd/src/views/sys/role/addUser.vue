@@ -15,6 +15,7 @@ import { saveUserRole, userListExcludeRoleId } from '#/api/sys/rbac';
 
 const record = ref();
 const hasTopTableDropDownActions = ref(false);
+const parentGridApi = ref();
 const formOptions: VbenFormProps = {
   collapsed: true,
   commonConfig: {
@@ -100,6 +101,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
 const [Modal, ModalApi] = useVbenModal({
   onOpenChange(isOpen) {
     record.value = isOpen ? ModalApi.getData()?.record || {} : {};
+    parentGridApi.value = isOpen ? ModalApi.getData()?.gridApi : null;
   },
   onConfirm() {
     const checkedKeys = gridApi.grid
@@ -114,6 +116,7 @@ const [Modal, ModalApi] = useVbenModal({
     saveUserRole(userRole).then(() => {
       message.success('添加成功');
       gridApi.reload();
+      parentGridApi.value.reload();
     });
   },
 });

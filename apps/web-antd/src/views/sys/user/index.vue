@@ -213,7 +213,7 @@ const handleDelete = (row: any) => {
               auth: ['admin', 'sys:user:remove'],
               popConfirm: {
                 title: '确定删除吗？',
-                confirm: handleDelete.bind(null),
+                confirm: handleDelete.bind(null, false),
               },
             },
           ]"

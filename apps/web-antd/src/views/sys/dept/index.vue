@@ -145,7 +145,7 @@ const handleExpandAndCollapse = () => {
               auth: ['admin', 'sys:dept:remove'],
               popConfirm: {
                 title: '确定删除吗？',
-                confirm: handleDelete.bind(null),
+                confirm: handleDelete.bind(null, false),
               },
             },
           ]"

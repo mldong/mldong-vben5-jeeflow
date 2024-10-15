@@ -3,7 +3,8 @@ import { ref } from 'vue';
 
 import { useVbenDrawer } from '@vben/common-ui';
 
-import { message } from 'ant-design-vue';
+import { DownOutlined } from '@ant-design/icons-vue';
+import { Button, message } from 'ant-design-vue';
 
 import {
   useVbenVxeGrid,
@@ -125,13 +126,20 @@ const handleAdd = () => {
   addUserRef.value.open();
 };
 // 删除用户角色关系
-const handleUserRole = (row: any) => {
-  removeUserRole([
-    {
-      userId: row.id,
+const handleRemoveUserRole = (row: any) => {
+  let ids = [];
+  if (row) {
+    ids.push(row.id);
+  } else {
+    ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
+  }
+  const userRoles = ids.map((id) => {
+    return {
+      userId: id,
       roleId: record.value.id,
-    },
-  ]).then(() => {
+    };
+  });
+  removeUserRole(userRoles).then(() => {
     message.success('删除成功');
     gridApi.reload();
   });
@@ -153,7 +161,26 @@ defineExpose(DrawerApi);
                 onClick: handleAdd.bind(null),
               },
             ]"
-          />
+            :drop-down-actions="[
+              {
+                label: '移除用户',
+                icon: 'ant-design:delete-outlined',
+                ifShow: hasTopTableDropDownActions,
+                auth: ['admin', 'sys:rbac:removeUserRole'],
+                popConfirm: {
+                  title: '确定移除用户吗？',
+                  confirm: handleRemoveUserRole.bind(null, false),
+                },
+              },
+            ]"
+          >
+            <template #more>
+              <Button style="margin-left: 8px">
+                批量操作
+                <DownOutlined />
+              </Button>
+            </template>
+          </TableAction>
         </template>
         <template #ACTION="{ row }">
           <TableAction
@@ -165,8 +192,8 @@ defineExpose(DrawerApi);
                 size: 'small',
                 auth: ['admin', 'sys:rbac:removeUserRole'],
                 popConfirm: {
-                  title: '确定删除吗？',
-                  confirm: handleUserRole.bind(null, row),
+                  title: '确定移除用户吗？',
+                  confirm: handleRemoveUserRole.bind(null, row),
                 },
               },
             ]"
