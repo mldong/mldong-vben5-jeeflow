@@ -9,12 +9,6 @@ import { componentMap } from '#/components/View/componentMap';
 
 defineProps({
   title: { type: String, default: '' },
-  size: {
-    type: String,
-    validator: (v: string) =>
-      ['default', 'middle', 'small', undefined].includes(v),
-    default: 'small',
-  },
   bordered: { type: Boolean, default: true },
   column: {
     type: [Number, Object],
