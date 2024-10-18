@@ -5,11 +5,11 @@ import { computed, type PropType, ref, watch, watchEffect } from 'vue';
 
 import { isFunction } from '@vben/utils';
 
-import { LoadingOutlined } from '@ant-design/icons-vue';
 import { useVModel } from '@vueuse/core';
 import { Select } from 'ant-design-vue';
 
 import { requestClient } from '#/api/request';
+import { Icon } from '#/components/Icon';
 import { get, omit } from '#/util/tool';
 
 type OptionsItem = { disabled?: boolean; label: string; value: string };
@@ -128,11 +128,11 @@ watch(
       <slot :name="item" v-bind="data || {}"></slot>
     </template>
     <template v-if="loading" #suffixIcon>
-      <LoadingOutlined spin />
+      <Icon icon="ant-design:loading-outlined" spin />
     </template>
     <template v-if="loading" #notFoundContent>
       <span>
-        <LoadingOutlined class="mr-1" spin />
+        <Icon class="mr-1" icon="ant-design:loading-outlined" spin />
         请等待数据加载完成
       </span>
     </template>

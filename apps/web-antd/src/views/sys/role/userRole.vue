@@ -3,7 +3,6 @@ import { ref } from 'vue';
 
 import { useVbenDrawer } from '@vben/common-ui';
 
-import { DownOutlined } from '@ant-design/icons-vue';
 import { Button, message } from 'ant-design-vue';
 
 import {
@@ -13,6 +12,7 @@ import {
   type VxeGridProps,
 } from '#/adapter';
 import { removeUserRole, userListByRoleId } from '#/api/sys/rbac';
+import { Icon } from '#/components/Icon';
 import { TableAction } from '#/components/TableAction';
 
 import AddUser from './addUser.vue';
@@ -177,7 +177,7 @@ defineExpose(DrawerApi);
             <template #more>
               <Button style="margin-left: 8px">
                 批量操作
-                <DownOutlined />
+                <Icon icon="ant-design:down-outlined" />
               </Button>
             </template>
           </TableAction>

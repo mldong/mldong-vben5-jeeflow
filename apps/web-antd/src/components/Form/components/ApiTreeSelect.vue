@@ -5,11 +5,11 @@ import { computed, type PropType, ref, watch, watchEffect } from 'vue';
 
 import { isFunction } from '@vben/utils';
 
-import { LoadingOutlined } from '@ant-design/icons-vue';
 import { useVModel } from '@vueuse/core';
 import { TreeSelect } from 'ant-design-vue';
 
 import { requestClient } from '#/api/request';
+import { Icon } from '#/components/Icon';
 import { get } from '#/util/tool';
 
 const props = defineProps({
@@ -122,7 +122,7 @@ watch(
       <slot :name="item" v-bind="data || {}"></slot>
     </template>
     <template v-if="loading" #suffixIcon>
-      <LoadingOutlined spin />
+      <Icon icon="ant-design:loading-outlined" spin />
     </template>
   </TreeSelect>
 </template>

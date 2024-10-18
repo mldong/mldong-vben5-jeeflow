@@ -5,11 +5,11 @@ import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
 
-import { DownOutlined } from '@ant-design/icons-vue';
 import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter';
 import { sysRolePage, sysRoleRemove } from '#/api/sys/role';
+import { Icon } from '#/components/Icon';
 import { TableAction } from '#/components/TableAction';
 
 import AuthMenu from './authMenu.vue';
@@ -150,7 +150,7 @@ const handleUserRole = (record: any) => {
           <template #more>
             <Button style="margin-left: 8px">
               批量操作
-              <DownOutlined />
+              <Icon icon="ant-design:down-outlined" />
             </Button>
           </template>
         </TableAction>

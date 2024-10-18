@@ -5,11 +5,11 @@ import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
 
-import { DownOutlined } from '@ant-design/icons-vue';
 import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter';
 import { sysDictItemPage, sysDictItemRemove } from '#/api/sys/dictItem';
+import { Icon } from '#/components/Icon';
 import { TableAction } from '#/components/TableAction';
 
 import DetailForm from './detail.vue';
@@ -139,7 +139,7 @@ const handleDelete = (row: any) => {
           <template #more>
             <Button style="margin-left: 8px">
               批量操作
-              <DownOutlined />
+              <Icon icon="ant-design:down-outlined" />
             </Button>
           </template>
         </TableAction>

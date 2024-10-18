@@ -5,8 +5,7 @@ import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
 
-import { DownOutlined } from '@ant-design/icons-vue';
-import { Button, message } from 'ant-design-vue';
+import { message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter';
 import { sysDeptList, sysDeptRemove } from '#/api/sys/dept';
@@ -137,26 +136,7 @@ const handleExpandAndCollapse = () => {
               onClick: handleExpandAndCollapse.bind(null),
             },
           ]"
-          :drop-down-actions="[
-            {
-              label: '删除',
-              icon: 'ant-design:delete-outlined',
-              ifShow: hasTopTableDropDownActions,
-              auth: ['admin', 'sys:dept:remove'],
-              popConfirm: {
-                title: '确定删除吗？',
-                confirm: handleDelete.bind(null, false),
-              },
-            },
-          ]"
-        >
-          <template #more>
-            <Button style="margin-left: 8px">
-              批量操作
-              <DownOutlined />
-            </Button>
-          </template>
-        </TableAction>
+        />
       </template>
       <template #toolbar-tools></template>
       <template #ACTION="{ row }">

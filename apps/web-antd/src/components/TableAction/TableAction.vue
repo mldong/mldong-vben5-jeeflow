@@ -8,7 +8,6 @@ import { computed, type PropType, toRaw } from 'vue';
 import { useAccess } from '@vben/access';
 import { isBoolean, isFunction } from '@vben/utils';
 
-import { MoreOutlined } from '@ant-design/icons-vue';
 import { Button, Dropdown, Menu, Popconfirm, Space } from 'ant-design-vue';
 
 import { Icon } from '#/components/Icon';
@@ -148,7 +147,7 @@ const handleMenuClick = (e: any) => {
     <Dropdown v-if="getDropdownList.length > 0" :trigger="['hover']">
       <slot name="more">
         <Button size="small" type="link">
-          <MoreOutlined class="icon-more" />
+          <Icon class="icon-more" icon="ant-design:more-outlined" />
         </Button>
       </slot>
       <template #overlay>
