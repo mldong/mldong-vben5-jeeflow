@@ -9,3 +9,5 @@
 
 # Denote all files that are truly binary and should not be modified.
 *.{ico,png,jpg,jpeg,gif,webp,svg,woff,woff2} binary
+# 大小写敏感
+* case-sensitive
