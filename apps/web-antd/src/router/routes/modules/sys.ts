@@ -36,6 +36,16 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
+          icon: 'ant-design:menu-outlined',
+          title: '菜单管理',
+          perms: ['admin', 'sys:menu'], // 拥有权限码才能访问
+        },
+        name: 'sys:menu',
+        path: '/sys/menu/index',
+        component: () => import('#/views/sys/menu/index.vue'),
+      },
+      {
+        meta: {
           icon: 'ant-design:deployment-unit-outlined',
           title: '部门管理',
           perms: ['admin', 'sys:dept'], // 拥有权限码才能访问
