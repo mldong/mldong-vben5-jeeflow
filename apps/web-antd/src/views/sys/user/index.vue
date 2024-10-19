@@ -19,12 +19,12 @@ import {
   sysUserRemove,
   unLocked,
 } from '#/api/sys/user';
-import { Icon } from '#/components/Icon';
-import { TableAction } from '#/components/TableAction';
+import { Icon } from '#/components/icon';
+import { TableAction } from '#/components/table-action';
 
 import DetailForm from './detail.vue';
 import UserForm from './form.vue';
-import GrantRole from './grantRole.vue';
+import GrantRole from './grant-role.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
 const { hasAccessByCodes } = useAccess();

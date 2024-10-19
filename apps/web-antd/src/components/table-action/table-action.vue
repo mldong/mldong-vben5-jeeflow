@@ -10,7 +10,7 @@ import { isBoolean, isFunction } from '@vben/utils';
 
 import { Button, Dropdown, Menu, Popconfirm, Space } from 'ant-design-vue';
 
-import { Icon } from '#/components/Icon';
+import { Icon } from '#/components/icon';
 
 const props = defineProps({
   actions: {

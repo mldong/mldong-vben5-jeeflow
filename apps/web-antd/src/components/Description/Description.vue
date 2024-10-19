@@ -5,7 +5,7 @@ import type { PropType } from 'vue';
 
 import { Descriptions, DescriptionsItem } from 'ant-design-vue';
 
-import { componentMap } from '#/components/View/componentMap';
+import { componentMap } from '#/components/view/component-map';
 
 defineProps({
   title: { type: String, default: '' },

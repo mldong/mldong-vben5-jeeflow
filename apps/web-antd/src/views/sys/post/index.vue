@@ -9,8 +9,8 @@ import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter';
 import { sysPostPage, sysPostRemove } from '#/api/sys/post';
-import { Icon } from '#/components/Icon';
-import { TableAction } from '#/components/TableAction';
+import { Icon } from '#/components/icon';
+import { TableAction } from '#/components/table-action';
 
 import DetailForm from './detail.vue';
 import PostForm from './form.vue';

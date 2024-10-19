@@ -4,7 +4,7 @@ import { ref } from 'vue';
 import { useVbenModal } from '@vben/common-ui';
 
 import { sysDeptDetail } from '#/api/sys/dept';
-import { type DescItem, Description } from '#/components/Description';
+import { type DescItem, Description } from '#/components/description';
 import { schemaToDetailForm } from '#/util/tool';
 
 import { formSchamas } from './schemas';

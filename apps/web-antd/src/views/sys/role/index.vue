@@ -9,8 +9,8 @@ import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter';
 import { sysRolePage, sysRoleRemove } from '#/api/sys/role';
-import { Icon } from '#/components/Icon';
-import { TableAction } from '#/components/TableAction';
+import { Icon } from '#/components/icon';
+import { TableAction } from '#/components/table-action';
 
 import AuthMenu from './authMenu.vue';
 import DetailForm from './detail.vue';

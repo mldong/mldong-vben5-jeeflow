@@ -9,8 +9,8 @@ import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter';
 import { sysConfigPage, sysConfigRemove } from '#/api/sys/config';
-import { Icon } from '#/components/Icon';
-import { TableAction } from '#/components/TableAction';
+import { Icon } from '#/components/icon';
+import { TableAction } from '#/components/table-action';
 
 import DetailForm from './detail.vue';
 import ConfigForm from './form.vue';

@@ -4,7 +4,7 @@ import type {
   VbenFormProps,
 } from '@vben/common-ui';
 
-import type { CustomComponentType } from '#/components/Form/types';
+import type { CustomComponentType } from '#/components/form/types';
 
 import type { Component, SetupContext } from 'vue';
 import { h } from 'vue';
@@ -42,7 +42,7 @@ import {
   ApiRadioGroup,
   ApiSelect,
   ApiTreeSelect,
-} from '#/components/Form';
+} from '#/components/form';
 
 // 这里需要自行根据业务组件库进行适配，需要用到的组件都需要在这里类型说明
 export type FormComponentType =

@@ -9,7 +9,7 @@ import { message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter';
 import { sysMenuList, sysMenuRemove } from '#/api/sys/menu';
-import { TableAction } from '#/components/TableAction';
+import { TableAction } from '#/components/table-action';
 import { getChildIds } from '#/util/tool';
 
 import DetailForm from './detail.vue';

@@ -12,8 +12,8 @@ import {
   type VxeGridProps,
 } from '#/adapter';
 import { removeUserRole, userListByRoleId } from '#/api/sys/rbac';
-import { Icon } from '#/components/Icon';
-import { TableAction } from '#/components/TableAction';
+import { Icon } from '#/components/icon';
+import { TableAction } from '#/components/table-action';
 
 import AddUser from './addUser.vue';
 

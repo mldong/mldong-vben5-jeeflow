@@ -9,7 +9,7 @@ import { useVModel } from '@vueuse/core';
 import { Select } from 'ant-design-vue';
 
 import { requestClient } from '#/api/request';
-import { Icon } from '#/components/Icon';
+import { Icon } from '#/components/icon';
 import { get, omit } from '#/util/tool';
 
 type OptionsItem = { disabled?: boolean; label: string; value: string };

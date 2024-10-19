@@ -2,7 +2,7 @@ import type { VbenFormProps, VxeGridProps } from '#/adapter';
 
 import { h } from 'vue';
 
-import { Icon } from '#/components/Icon';
+import { Icon } from '#/components/icon';
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {

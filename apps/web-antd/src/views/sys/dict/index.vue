@@ -9,12 +9,12 @@ import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter';
 import { sysDictPage, sysDictRemove } from '#/api/sys/dict';
-import { Icon } from '#/components/Icon';
-import { TableAction } from '#/components/TableAction';
+import { Icon } from '#/components/icon';
+import { TableAction } from '#/components/table-action';
 
 import DetailForm from './detail.vue';
-import DictItemWrap from './dictItemWrap.vue';
-import EnumDict from './enumDict.vue';
+import DictItemWrap from './dict-item-wrap.vue';
+import EnumDict from './enum-dict.vue';
 import DictForm from './form.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 

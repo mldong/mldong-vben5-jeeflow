@@ -9,7 +9,7 @@ import { useVModel } from '@vueuse/core';
 import { TreeSelect } from 'ant-design-vue';
 
 import { requestClient } from '#/api/request';
-import { Icon } from '#/components/Icon';
+import { Icon } from '#/components/icon';
 import { get } from '#/util/tool';
 
 const props = defineProps({

@@ -4,7 +4,7 @@ import { setupVbenVxeTable, useVbenVxeGrid } from '@vben/plugins/vxe-table';
 
 import { Button, Image } from 'ant-design-vue';
 
-import { componentMap } from '#/components/View/componentMap';
+import { componentMap } from '#/components/view/component-map';
 
 import { useVbenForm } from './form';
 

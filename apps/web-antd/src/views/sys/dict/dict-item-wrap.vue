@@ -3,7 +3,7 @@ import { ref } from 'vue';
 
 import { useVbenDrawer } from '@vben/common-ui';
 
-import DictItemIndex from '../dictItem/index.vue';
+import DictItemIndex from '../dict-item/index.vue';
 
 const record = ref();
 const [Drawer, DrawerApi] = useVbenDrawer({
