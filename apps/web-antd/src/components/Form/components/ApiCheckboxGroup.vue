@@ -112,7 +112,12 @@ watch(
 
 <template>
   <Spin :spinning="loading" style="margin-left: 20px">
-    <CheckboxGroup v-model:value="mValue" :options="getOptions" class="w-full">
+    <CheckboxGroup
+      v-bind="$attrs"
+      v-model:value="mValue"
+      :options="getOptions"
+      class="w-full"
+    >
       <template v-for="item in Object.keys($slots)" #[item]="data">
         <slot :name="item" v-bind="data || {}"></slot>
       </template>

@@ -117,6 +117,7 @@ watch(
 <template>
   <Spin :spinning="loading" style="margin-left: 20px">
     <RadioGroup
+      v-bind="$attrs"
       v-model:value="mValue"
       :button-style="isBtn ? 'solid' : 'outline'"
       :option-type="isBtn ? 'button' : 'default'"
