@@ -3,4 +3,5 @@ export type CustomComponentType =
   | 'ApiDict'
   | 'ApiRadioGroup'
   | 'ApiSelect'
-  | 'ApiTreeSelect';
+  | 'ApiTreeSelect'
+  | 'IconPicker';

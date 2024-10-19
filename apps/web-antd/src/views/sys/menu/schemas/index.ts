@@ -175,9 +175,9 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'icon',
       label: '图标',
-      component: 'Input',
+      component: 'IconPicker',
       componentProps: {
-        placeholder: '请输入图标',
+        placeholder: '请选择图标',
         allowClear: true,
       },
       formItemClass: 'col-span-6',

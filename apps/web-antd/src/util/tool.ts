@@ -221,3 +221,20 @@ export const toPascalCase = (str: any) => {
   // 将处理后的单词拼接成一个新的字符串
   return pascalCaseWords.join('');
 };
+
+/**
+ * 转-kebab
+ */
+export const toKebabCase = (str: string) => {
+  // 将每个单词的首字母小写，并在单词之间插入连字符
+  return str
+    .replaceAll(/([A-Z])/g, (match, _p1, offset) => {
+      // 如果是第一个字符，直接转为小写
+      if (offset === 0) {
+        return match.toLowerCase();
+      }
+      // 否则，在大写字母前加上连字符，并将大写字母转为小写
+      return `-${match.toLowerCase()}`;
+    })
+    .toLowerCase(); // 确保整个字符串都是小写
+};
