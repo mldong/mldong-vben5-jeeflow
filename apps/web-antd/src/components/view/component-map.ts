@@ -1,5 +1,7 @@
 import type { Component } from 'vue';
 
+import { toPascalCase } from '#/util/tool';
+
 const componentMap = new Map<string, Component>();
 // import.meta.glob() 直接引入所有的模块 Vite 独有的功能
 const modules = import.meta.glob('./components/**/*.vue', { eager: true });
@@ -10,7 +12,7 @@ Object.keys(modules).forEach((key) => {
     // ./components/ApiDict.vue
     // 获取ApiDict
     const compName = key.replace('./components/', '').replace('.vue', '');
-    componentMap.set(compName, mod);
+    componentMap.set(toPascalCase(compName), mod);
   }
 });
 
