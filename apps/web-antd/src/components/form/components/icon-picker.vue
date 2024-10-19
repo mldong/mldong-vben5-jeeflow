@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, ref } from 'vue';
 
 import * as icons from '@ant-design/icons-vue';
 import { useVModel } from '@vueuse/core';
@@ -38,11 +38,22 @@ const triggerPopover = () => {
     trigger.value.click();
   }
 };
-onMounted(() => {
-  triggerPopover();
+const getIconKeys = computed(() => {
+  return Object.keys(icons).filter((key) => {
+    // 移除双色的图标
+    return (
+      !key.endsWith('TwoTone') &&
+      ![
+        'createFromIconfontCN',
+        'default',
+        'getTwoToneColor',
+        'setTwoToneColor',
+      ].includes(key)
+    );
+  });
 });
 const iconData = computed(() => {
-  const keys = Object.keys(icons).slice(
+  const keys = getIconKeys.value.slice(
     (pageNum.value - 1) * pageSize.value,
     pageNum.value * pageSize.value,
   );
@@ -60,7 +71,9 @@ const iconData = computed(() => {
     });
 });
 const getTotal = computed(() => {
-  return searchValue.value ? iconData.value.length : Object.keys(icons).length;
+  return searchValue.value
+    ? iconData.value.length
+    : Object.keys(getIconKeys.value).length;
 });
 const handlePageChange = (page: number) => {
   pageNum.value = page;
