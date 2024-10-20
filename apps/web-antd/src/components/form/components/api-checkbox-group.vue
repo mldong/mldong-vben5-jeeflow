@@ -32,6 +32,11 @@ const props = defineProps({
     type: Object as PropType<any>,
     default: () => ({}),
   },
+  requestMethod: {
+    // 请求方法
+    type: String,
+    default: 'post',
+  },
   // support xxx.xxx.xx
   resultField: {
     type: String,
@@ -77,7 +82,10 @@ const fetch = async () => {
   const api: any =
     typeof props.api === 'string' && props.api
       ? (params: any) => {
-          return requestClient.post(props.api as any, params);
+          return (requestClient as any)[props.requestMethod](
+            props.api as any,
+            params,
+          );
         }
       : props.api;
   if (!api || !isFunction(api)) return;

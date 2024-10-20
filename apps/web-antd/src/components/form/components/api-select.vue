@@ -28,6 +28,10 @@ const props = defineProps({
     >,
     default: null,
   },
+  requestMethod: {
+    type: String,
+    default: 'post',
+  },
   // api params
   params: {
     type: Object as PropType<any>,
@@ -78,7 +82,10 @@ const fetch = async () => {
   const api: any =
     typeof props.api === 'string' && props.api
       ? (params: any) => {
-          return requestClient.post(props.api as any, params);
+          return (requestClient as any)[props.requestMethod](
+            props.api as any,
+            params,
+          );
         }
       : props.api;
   if (!api || !isFunction(api)) return;

@@ -18,6 +18,11 @@ const props = defineProps({
     >,
     default: null,
   },
+  requestMethod: {
+    // 请求方法
+    type: String,
+    default: 'post',
+  },
   // api params
   params: {
     type: Object as PropType<any>,
