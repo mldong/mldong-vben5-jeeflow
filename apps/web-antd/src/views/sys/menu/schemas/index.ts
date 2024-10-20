@@ -147,6 +147,13 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       detailSpan: 6,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 组件地址只有目录、菜单才需配置
+          return ![1, 2].includes(values.type);
+        },
+      },
     },
     {
       fieldName: 'component',
@@ -159,6 +166,13 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       detailSpan: 6,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 组件地址只有目录、菜单才需配置
+          return ![1, 2].includes(values.type);
+        },
+      },
     },
     {
       fieldName: 'openType',
@@ -173,6 +187,13 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       detailSpan: 6,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 打开方式只有菜单==2才需配置
+          return values.type !== 2;
+        },
+      },
     },
     {
       fieldName: 'icon',
@@ -184,6 +205,13 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       detailSpan: 6,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 组件地址只有目录、菜单才需配置
+          return ![1, 2].includes(values.type);
+        },
+      },
     },
     {
       fieldName: 'url',
@@ -196,6 +224,13 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-6',
       detailSpan: 6,
+      dependencies: {
+        triggerFields: ['openType'],
+        disabled: (values) => {
+          // 组件地址只有目录、菜单才需配置
+          return ![2, 3].includes(values.openType);
+        },
+      },
     },
     {
       fieldName: 'sort',
@@ -235,6 +270,13 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-3',
       detailSpan: 3,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 组件地址只有目录、菜单才需配置
+          return ![1, 2].includes(values.type);
+        },
+      },
     },
     {
       fieldName: 'isSync',
@@ -263,6 +305,13 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-3',
       detailSpan: 3,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 组件地址只有目录、菜单才需配置
+          return ![1, 2].includes(values.type);
+        },
+      },
     },
   ],
 };
