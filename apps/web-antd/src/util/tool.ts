@@ -1,4 +1,4 @@
-import type { VbenFormProps } from '#/adapter';
+import type { VbenFormProps } from '#/adapter/form';
 import type { DescItem } from '#/components/description';
 
 import { isFunction } from '@vben/utils';
