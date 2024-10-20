@@ -5,12 +5,12 @@ import { useVbenModal } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
+import { type VbenFormProps } from '#/adapter/form';
 import {
   useVbenVxeGrid,
-  type VbenFormProps,
   type VxeGridListeners,
   type VxeGridProps,
-} from '#/adapter';
+} from '#/adapter/vxe-table';
 import { saveUserRole, userListExcludeRoleId } from '#/api/sys/rbac';
 
 const record = ref();

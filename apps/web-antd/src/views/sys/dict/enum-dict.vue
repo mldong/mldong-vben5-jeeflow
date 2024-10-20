@@ -9,7 +9,7 @@ import {
   useVbenVxeGrid,
   type VxeGridListeners,
   type VxeGridProps,
-} from '#/adapter';
+} from '#/adapter/vxe-table';
 import { customDictList, enumDictList } from '#/api/sys/dict';
 
 const type = ref('enum');

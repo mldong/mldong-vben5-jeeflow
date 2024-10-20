@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import type { VbenFormProps, VxeGridListeners, VxeGridProps } from '#/adapter';
+import type { VbenFormProps } from '#/adapter/form';
+import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
 import { ref } from 'vue';
 
@@ -10,7 +11,7 @@ import { useAccessStore, useUserStore } from '@vben/stores';
 
 import { Button, message } from 'ant-design-vue';
 
-import { useVbenVxeGrid } from '#/adapter';
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import {
   locked,
   playUser,

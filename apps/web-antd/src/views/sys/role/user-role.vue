@@ -5,17 +5,17 @@ import { useVbenDrawer } from '@vben/common-ui';
 
 import { Button, message } from 'ant-design-vue';
 
+import { type VbenFormProps } from '#/adapter/form';
 import {
   useVbenVxeGrid,
-  type VbenFormProps,
   type VxeGridListeners,
   type VxeGridProps,
-} from '#/adapter';
+} from '#/adapter/vxe-table';
 import { removeUserRole, userListByRoleId } from '#/api/sys/rbac';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
 
-import AddUser from './addUser.vue';
+import AddUser from './add-user.vue';
 
 const record = ref();
 const hasTopTableDropDownActions = ref(false);

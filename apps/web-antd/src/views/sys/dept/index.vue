@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { VxeGridListeners, VxeGridProps } from '#/adapter';
+import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
 import { ref } from 'vue';
 
@@ -7,7 +7,7 @@ import { Page } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
-import { useVbenVxeGrid } from '#/adapter';
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { sysDeptList, sysDeptRemove } from '#/api/sys/dept';
 import { TableAction } from '#/components/table-action';
 import { getChildIds } from '#/util/tool';

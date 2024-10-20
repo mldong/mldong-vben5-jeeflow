@@ -1,4 +1,6 @@
-import type { VbenFormProps, VxeGridProps } from '#/adapter';
+import type { VxeGridProps } from '@vben/plugins/vxe-table';
+
+import type { VbenFormProps } from '#/adapter/form';
 
 import { h } from 'vue';
 

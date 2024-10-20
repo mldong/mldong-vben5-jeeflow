@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import type { VbenFormProps, VxeGridListeners, VxeGridProps } from '#/adapter';
+import type { VbenFormProps } from '#/adapter/form';
+import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
 import { ref } from 'vue';
 
@@ -7,16 +8,16 @@ import { Page } from '@vben/common-ui';
 
 import { Button, message } from 'ant-design-vue';
 
-import { useVbenVxeGrid } from '#/adapter';
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { sysRolePage, sysRoleRemove } from '#/api/sys/role';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
 
-import AuthMenu from './authMenu.vue';
+import AuthMenu from './auth-menu.vue';
 import DetailForm from './detail.vue';
 import RoleForm from './form.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
-import UserRole from './userRole.vue';
+import UserRole from './user-role.vue';
 
 const hasTopTableDropDownActions = ref(false);
 const roleFormRef = ref();

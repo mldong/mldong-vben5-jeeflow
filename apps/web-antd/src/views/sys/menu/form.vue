@@ -5,7 +5,7 @@ import { useVbenModal } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
-import { useVbenForm } from '#/adapter';
+import { useVbenForm } from '#/adapter/form';
 import { sysMenuDetail, sysMenuSave, sysMenuUpdate } from '#/api/sys/menu';
 
 import { formSchamas } from './schemas';

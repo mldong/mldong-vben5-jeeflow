@@ -5,7 +5,7 @@ import { useVbenModal } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
-import { useVbenForm, type VbenFormProps } from '#/adapter';
+import { useVbenForm, type VbenFormProps } from '#/adapter/form';
 import { grantRole } from '#/api/sys/user';
 
 const record = ref();

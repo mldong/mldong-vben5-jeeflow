@@ -5,7 +5,7 @@ import { useVbenModal, z } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
-import { useVbenForm } from '#/adapter';
+import { useVbenForm } from '#/adapter/form';
 import { sysUserDetail, sysUserSave, sysUserUpdate } from '#/api/sys/user';
 
 import { formSchamas } from './schemas';

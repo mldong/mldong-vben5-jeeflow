@@ -1,4 +1,6 @@
-import type { VbenFormProps, VxeGridProps } from '#/adapter';
+import type { VxeGridProps } from '@vben/plugins/vxe-table';
+
+import type { VbenFormProps } from '#/adapter/form';
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
