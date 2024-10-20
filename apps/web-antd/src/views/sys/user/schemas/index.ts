@@ -183,7 +183,23 @@ export const formSchamas: VbenFormProps = {
         if({ id }) {
           return !id;
         },
-        triggerFields: ['id'],
+        triggerFields: ['id', 'confirmPassword'],
+        rules: (values) => {
+          return z
+            .string()
+            .regex(
+              /[\w!@#$%^&*]{5,18}/,
+              '密码由5-18位数字、字母、特殊字符组成。',
+            )
+            .refine(
+              (confirmPassword) => {
+                return confirmPassword === values.password;
+              },
+              {
+                message: '确认密码必须与密码一致',
+              },
+            );
+        },
       },
       ifDetail: false,
     },

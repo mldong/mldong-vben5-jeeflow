@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 
-import { useVbenModal, z } from '@vben/common-ui';
+import { useVbenModal } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
@@ -20,28 +20,6 @@ const [UserForm, formApi] = useVbenForm({
 });
 const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen) {
-    if (!isUpdate.value) {
-      formApi.updateSchema([
-        {
-          fieldName: 'confirmPassword',
-          rules: z
-            .string()
-            .regex(
-              /[\w!@#$%^&*]{5,18}/,
-              '密码由5-18位数字、字母、特殊字符组成。',
-            )
-            .refine(
-              async (confirmPassword) => {
-                const values = await formApi.getValues();
-                return confirmPassword === values.password;
-              },
-              {
-                message: '确认密码必须与密码一致',
-              },
-            ),
-        },
-      ]);
-    }
     isUpdate.value = modalApi.getData()?.isUpdate ?? false;
     record.value = isOpen ? modalApi.getData()?.record || {} : {};
     gridApi.value = isOpen ? modalApi.getData()?.gridApi : null;
