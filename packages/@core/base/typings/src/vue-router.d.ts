@@ -107,6 +107,10 @@ interface RouteMeta {
    */
   perms?: string[];
   /**
+   * 菜单所携带的参数
+   */
+  query?: Recordable;
+  /**
    * 标题名称
    */
   title: string;

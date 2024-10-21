@@ -81,8 +81,7 @@ function createRequestClient(baseURL: string) {
         return Promise.reject(response);
       }
 
-      const error = { response };
-      throw error;
+      throw Object.assign({}, response, { response });
     },
   });
 
