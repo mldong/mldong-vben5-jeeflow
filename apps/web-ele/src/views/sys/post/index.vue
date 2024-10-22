@@ -6,7 +6,7 @@ import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
 
-import { Button, message } from 'ant-design-vue';
+import { ElButton as Button, ElMessage as message } from 'element-plus';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { sysPostPage, sysPostRemove } from '#/api/sys/post';
@@ -112,7 +112,7 @@ const handleDelete = (row: any) => {
             {
               label: '新增',
               type: 'primary',
-              icon: 'ant-design:plus-outlined',
+              icon: 'ep:plus',
               auth: ['admin', 'sys:post:save'],
               onClick: handleAdd.bind(null),
             },
@@ -120,7 +120,7 @@ const handleDelete = (row: any) => {
           :drop-down-actions="[
             {
               label: '删除',
-              icon: 'ant-design:delete-outlined',
+              icon: 'ep:delete',
               ifShow: hasTopTableDropDownActions,
               auth: ['admin', 'sys:post:remove'],
               popConfirm: {
@@ -133,7 +133,7 @@ const handleDelete = (row: any) => {
           <template #more>
             <Button style="margin-left: 8px">
               批量操作
-              <Icon icon="ant-design:down-outlined" />
+              <Icon icon="ep:arrow-down" />
             </Button>
           </template>
         </TableAction>
@@ -144,14 +144,16 @@ const handleDelete = (row: any) => {
           :actions="[
             {
               label: '详情',
-              type: 'link',
+              type: 'primary',
+              link: true,
               size: 'small',
               auth: ['admin', 'sys:post:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
               label: '编辑',
-              type: 'link',
+              type: 'primary',
+              link: true,
               size: 'small',
               auth: ['admin', 'sys:post:update'],
               onClick: handleEdit.bind(null, row),
@@ -160,7 +162,7 @@ const handleDelete = (row: any) => {
           :drop-down-actions="[
             {
               label: '删除',
-              icon: 'ant-design:delete-outlined',
+              icon: 'ep:delete',
               auth: ['admin', 'sys:post:remove'],
               popConfirm: {
                 title: '确定删除吗？',
