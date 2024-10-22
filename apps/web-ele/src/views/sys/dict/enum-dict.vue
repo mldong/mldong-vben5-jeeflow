@@ -3,7 +3,7 @@ import { reactive, ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
-import { Col, Row } from 'ant-design-vue';
+import { ElCol as Col, ElRow as Row } from 'element-plus';
 
 import {
   useVbenVxeGrid,

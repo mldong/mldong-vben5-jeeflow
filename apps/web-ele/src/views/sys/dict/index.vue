@@ -6,7 +6,7 @@ import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
 
-import { Button, message } from 'ant-design-vue';
+import { ElButton as Button, ElMessage as message } from 'element-plus';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { sysDictPage, sysDictRemove } from '#/api/sys/dict';
@@ -130,21 +130,21 @@ const handleDelete = (row: any) => {
             {
               label: '新增',
               type: 'primary',
-              icon: 'ant-design:plus-outlined',
+              icon: 'ep:plus',
               auth: ['admin', 'sys:dict:save'],
               onClick: handleAdd.bind(null),
             },
             {
               label: '枚举字典',
               type: 'primary',
-              icon: 'ant-design:unordered-list-outlined',
+              icon: 'ep:discount',
               auth: ['admin', 'sys:dict:enumDictList'],
               onClick: handleEnumDict.bind(null, 'enum'),
             },
             {
               label: '自定义字典',
               type: 'primary',
-              icon: 'ant-design:unordered-list-outlined',
+              icon: 'ep:school',
               auth: ['admin', 'sys:dict:customDictList'],
               onClick: handleEnumDict.bind(null, 'custom'),
             },
@@ -152,7 +152,7 @@ const handleDelete = (row: any) => {
           :drop-down-actions="[
             {
               label: '删除',
-              icon: 'ant-design:delete-outlined',
+              icon: 'ep:delete',
               ifShow: hasTopTableDropDownActions,
               auth: ['admin', 'sys:dict:remove'],
               popConfirm: {
@@ -165,7 +165,7 @@ const handleDelete = (row: any) => {
           <template #more>
             <Button style="margin-left: 8px">
               批量操作
-              <Icon icon="ant-design:down-outlined" />
+              <Icon icon="ep:arrow-down" />
             </Button>
           </template>
         </TableAction>
@@ -176,14 +176,16 @@ const handleDelete = (row: any) => {
           :actions="[
             {
               label: '详情',
-              type: 'link',
+              type: 'primary',
+              link: true,
               size: 'small',
               auth: ['admin', 'sys:dict:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
               label: '字典项',
-              type: 'link',
+              type: 'primary',
+              link: true,
               size: 'small',
               auth: ['admin', 'sys:dictDict:page'],
               onClick: handleDictItem.bind(null, row),
@@ -192,15 +194,16 @@ const handleDelete = (row: any) => {
           :drop-down-actions="[
             {
               label: '编辑',
-              type: 'link',
+              type: 'primary',
+              link: true,
               size: 'small',
-              icon: 'ant-design:edit-outlined',
+              icon: 'ep:edit',
               auth: ['admin', 'sys:dict:update'],
               onClick: handleEdit.bind(null, row),
             },
             {
               label: '删除',
-              icon: 'ant-design:delete-outlined',
+              icon: 'ep:delete',
               auth: ['admin', 'sys:dict:remove'],
               popConfirm: {
                 title: '确定删除吗？',
