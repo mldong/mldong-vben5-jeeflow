@@ -12,7 +12,8 @@ mldong-vben5基于vben5的快速开发框架前端工程
 
 ## 预览
 
-- [antd-vben5](https://antd-vben5.mldong.com/) - 完整版中文站点
+- [antd-vben5](https://antd-vben5.mldong.com/)
+- [ele-vben5](https://ele-vben5.mldong.com/)
 
 测试账号: admin/123456
 
