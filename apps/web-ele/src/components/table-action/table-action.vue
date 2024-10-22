@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ActionItem, PopConfirm } from './types';
 
-import { computed, type PropType, reactive, toRaw } from 'vue';
+import { computed, h, type PropType, reactive, toRaw, type VNode } from 'vue';
 
 import { useAccess } from '@vben/access';
 import { isBoolean, isFunction } from '@vben/utils';
@@ -35,6 +35,12 @@ const props = defineProps({
     default: true,
   },
 });
+const renderIcon = (icon: string | VNode) => {
+  if (typeof icon === 'string') {
+    return h(Icon, { icon });
+  }
+  return h(icon);
+};
 const { hasAccessByCodes } = useAccess();
 const popconfirmRef = reactive<any>({});
 function isIfShow(action: ActionItem): boolean {
@@ -62,10 +68,12 @@ const getActions = computed(() => {
     })
     .map((action) => {
       const { popConfirm } = action;
+      const icon = action.icon ? renderIcon(action.icon) : undefined;
       return {
         // getPopupContainer: document.body,
         ...action,
         ...popConfirm,
+        icon,
         onConfirm: popConfirm?.confirm,
         onCancel: popConfirm?.cancel,
         enable: !!popConfirm,
@@ -112,7 +120,6 @@ const getButtonProps = (action: ActionItem): any => {
     ...action,
     type: action.type || 'primary',
   };
-  delete res.icon;
   return res;
 };
 const handleCommand = (index: number) => {
@@ -137,20 +144,17 @@ const handleRef = (e: any, index: number) => {
           v-if="action.popConfirm"
           v-bind="getPopConfirmProps(action.popConfirm)"
         >
-          <template v-if="action.popConfirm.icon" #icon>
-            <Icon :icon="action.popConfirm.icon" />
+          <template #reference>
+            <ElButton v-bind="getButtonProps(action)">
+              {{ action.label }}
+            </ElButton>
           </template>
-          <ElButton v-bind="getButtonProps(action)">
-            <Icon v-if="action.icon" :icon="action.icon" />
-            {{ action.label }}
-          </ElButton>
         </ElPopconfirm>
         <ElButton
           v-else
           v-bind="getButtonProps(action)"
           @click="action.onClick"
         >
-          <Icon v-if="action.icon" :icon="action.icon" />
           {{ action.label }}
         </ElButton>
       </template>

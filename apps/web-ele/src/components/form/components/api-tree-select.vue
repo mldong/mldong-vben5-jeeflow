@@ -7,7 +7,7 @@ import { useVModel } from '@vueuse/core';
 import { ElTreeSelect } from 'element-plus';
 
 import { requestClient } from '#/api/request';
-import { get, transformTreeData } from '#/util/tool';
+import { get } from '#/util/tool';
 
 const props = defineProps({
   value: {
@@ -58,15 +58,8 @@ const mValue = useVModel(props, 'value', emits, {
 const treeData = ref<any>([]);
 const loading = ref(false);
 const isFirstLoad = ref(true);
-const fieldNames = computed<any>(() => {
-  return {
-    label: props.labelField,
-    value: props.valueField,
-    children: props.childrenField,
-  };
-});
 const getTreeData = computed(() => {
-  return transformTreeData(treeData.value, fieldNames.value);
+  return treeData.value;
 });
 
 const fetch = async () => {
@@ -120,6 +113,11 @@ watch(
   <ElTreeSelect
     v-model:value="mValue"
     :data="getTreeData"
+    :node-key="props.valueField"
+    :props="{
+      label: props.labelField,
+      children: props.childrenField,
+    }"
     class="w-full"
     @dropdown-visible-change="handleFetch"
   >

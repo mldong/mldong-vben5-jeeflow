@@ -1,3 +1,5 @@
+import type { VNode } from 'vue';
+
 import { TooltipProps } from 'element-plus';
 
 export interface PopConfirm {
@@ -15,7 +17,7 @@ export interface ActionItem {
   onClick?: Fn;
   label?: string;
   color?: 'error' | 'success' | 'warning';
-  icon?: string;
+  icon?: string | VNode;
   popConfirm?: PopConfirm;
   disabled?: boolean;
   divider?: boolean;

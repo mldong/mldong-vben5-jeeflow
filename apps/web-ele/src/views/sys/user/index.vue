@@ -191,7 +191,7 @@ const handleDelete = (row: any) => {
             {
               label: '新增',
               type: 'primary',
-              icon: 'ant-design:plus-outlined',
+              icon: 'ep:plus',
               auth: ['admin', 'sys:user:save'],
               onClick: handleAdd.bind(null),
             },
