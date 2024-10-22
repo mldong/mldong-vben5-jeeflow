@@ -113,7 +113,7 @@ async function initComponentAdapter() {
     Upload,
   };
   // 自动注册自定义组件
-  componentMap.keys().forEach((key) => {
+  (componentMap.keys() as any).forEach((key: any) => {
     components[key as ComponentType] = componentMap.get(
       key as CustomComponentType,
     ) as Component;
