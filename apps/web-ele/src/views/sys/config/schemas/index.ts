@@ -211,8 +211,9 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'remark',
       label: '备注',
-      component: 'Textarea',
+      component: 'Input',
       componentProps: {
+        type: 'textarea',
         placeholder: '请输入备注',
       },
       formItemClass: 'col-span-12',

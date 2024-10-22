@@ -3,7 +3,7 @@ import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
-import { message } from 'ant-design-vue';
+import { ElMessage as message } from 'element-plus';
 
 import { useVbenForm } from '#/adapter/form';
 import {
