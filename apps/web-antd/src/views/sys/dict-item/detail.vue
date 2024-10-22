@@ -3,7 +3,7 @@ import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
-import { sysDictItemDetail } from '#/api/sys/dictItem';
+import { sysDictItemDetail } from '#/api/sys/dict-item';
 import { type DescItem, Description } from '#/components/description';
 import { schemaToDetailForm } from '#/util/tool';
 

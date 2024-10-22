@@ -10,7 +10,7 @@ import {
   sysDictItemDetail,
   sysDictItemSave,
   sysDictItemUpdate,
-} from '#/api/sys/dictItem';
+} from '#/api/sys/dict-item';
 
 import { formSchamas } from './schemas';
 

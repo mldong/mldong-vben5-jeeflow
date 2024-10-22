@@ -9,7 +9,7 @@ import { Page } from '@vben/common-ui';
 import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
-import { sysDictItemPage, sysDictItemRemove } from '#/api/sys/dictItem';
+import { sysDictItemPage, sysDictItemRemove } from '#/api/sys/dict-item';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
 
