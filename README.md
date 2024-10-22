@@ -69,13 +69,19 @@ export default defineConfig(async () => {
 - 运行
 
 ```bash
+# antd版本
 pnpm dev:antd
+# ele版本
+pnpm dev:ele
 ```
 
 - 打包
 
 ```bash
+# antd版本
 pnpm build:antd
+# ele版本
+pnpm build:ele
 ```
 
 ## 相关项目
