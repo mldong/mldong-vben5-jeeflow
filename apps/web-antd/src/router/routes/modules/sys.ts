@@ -10,6 +10,7 @@ const routes: RouteRecordRaw[] = [
       keepAlive: true,
       order: 1000,
       title: '系统设置',
+      perms: ['admin', 'sys:manager'],
     },
     name: 'sys:manager',
     path: '/sys/manager',
