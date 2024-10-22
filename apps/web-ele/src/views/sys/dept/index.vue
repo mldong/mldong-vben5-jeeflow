@@ -5,7 +5,7 @@ import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
 
-import { message } from 'ant-design-vue';
+import { ElMessage as message } from 'element-plus';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { sysDeptList, sysDeptRemove } from '#/api/sys/dept';
@@ -123,16 +123,14 @@ const handleExpandAndCollapse = () => {
             {
               label: '新增',
               type: 'primary',
-              icon: 'ant-design:plus-outlined',
+              icon: 'ep:plus',
               auth: ['admin', 'sys:dept:save'],
               onClick: handleAdd.bind(null, {}),
             },
             {
               label: isExpand ? '折叠' : '展开',
               type: 'primary',
-              icon: isExpand
-                ? 'ant-design:menu-fold-outlined'
-                : 'ant-design:menu-unfold-outlined',
+              icon: isExpand ? 'ep:folder-opened' : 'ep:folder',
               onClick: handleExpandAndCollapse.bind(null),
             },
           ]"
@@ -144,14 +142,16 @@ const handleExpandAndCollapse = () => {
           :actions="[
             {
               label: '详情',
-              type: 'link',
+              type: 'primary',
+              link: true,
               size: 'small',
               auth: ['admin', 'sys:dept:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
               label: '编辑',
-              type: 'link',
+              type: 'primary',
+              link: true,
               size: 'small',
               auth: ['admin', 'sys:dept:update'],
               onClick: handleEdit.bind(null, row),
@@ -160,8 +160,9 @@ const handleExpandAndCollapse = () => {
           :drop-down-actions="[
             {
               label: '添加下级',
-              type: 'link',
-              icon: 'ant-design:plus-outlined',
+              type: 'primary',
+              link: true,
+              icon: 'ep:plus',
               size: 'small',
               auth: ['admin', 'sys:dept:save'],
               onClick: handleAdd.bind(null, {
@@ -170,7 +171,7 @@ const handleExpandAndCollapse = () => {
             },
             {
               label: '删除',
-              icon: 'ant-design:delete-outlined',
+              icon: 'ep:delete',
               auth: ['admin', 'sys:dept:remove'],
               popConfirm: {
                 title: '确定删除吗？',
