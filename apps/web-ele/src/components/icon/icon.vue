@@ -1,9 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { Icon as VbenIcon } from '@vben/icons';
 
-import { capitalizeFirstLetter, kebabToCamelCase } from '@vben/utils';
-
-import * as icons from '@element-plus/icons-vue';
 import { ElIcon } from 'element-plus';
 
 const props = defineProps({
@@ -12,19 +9,10 @@ const props = defineProps({
     default: '',
   },
 });
-const iconComp = computed(() => {
-  if (props.icon.startsWith('ep:')) {
-    const icon = capitalizeFirstLetter(
-      kebabToCamelCase(props.icon.replace('ep:', '')),
-    );
-    return (icons as any)[icon];
-  }
-  return '';
-});
 </script>
 
 <template>
   <ElIcon>
-    <component :is="iconComp" v-if="iconComp" />
+    <VbenIcon :icon="props.icon" />
   </ElIcon>
 </template>
