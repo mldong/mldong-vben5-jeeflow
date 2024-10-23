@@ -24,6 +24,8 @@ import { $t } from '#/locales';
 import { useAuthStore } from '#/store';
 import LoginForm from '#/views/_core/authentication/login.vue';
 
+import Ad from './ad.vue';
+
 const message = useMessage();
 const notifications = ref<NotificationItem[]>([
   {
@@ -166,6 +168,7 @@ watch(
       >
         <LoginForm />
       </AuthenticationLoginExpiredModal>
+      <Ad />
     </template>
     <template #lock-screen>
       <LockScreen :avatar @to-login="handleLogout" />
