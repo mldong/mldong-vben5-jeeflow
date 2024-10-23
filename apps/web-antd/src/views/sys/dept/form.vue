@@ -26,6 +26,9 @@ const [Modal, modalApi] = useVbenModal({
       sysDeptDetail({
         id: record.value?.id,
       }).then((data) => {
+        if (data.sort) {
+          data.sort = Number(data.sort);
+        }
         formApi.setValues(data);
       });
     } else {
