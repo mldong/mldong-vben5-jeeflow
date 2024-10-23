@@ -133,12 +133,16 @@ const handleMenuClick = (e: any) => {
             <Icon :icon="action.popConfirm.icon" />
           </template>
           <Button v-bind="getButtonProps(action)">
-            <Icon v-if="action.icon" :icon="action.icon" />
+            <template v-if="action.icon" #icon>
+              <Icon :icon="action.icon" />
+            </template>
             {{ action.label }}
           </Button>
         </Popconfirm>
         <Button v-else v-bind="getButtonProps(action)" @click="action.onClick">
-          <Icon v-if="action.icon" :icon="action.icon" />
+          <template v-if="action.icon" #icon>
+            <Icon :icon="action.icon" />
+          </template>
           {{ action.label }}
         </Button>
       </template>
@@ -147,7 +151,9 @@ const handleMenuClick = (e: any) => {
     <Dropdown v-if="getDropdownList.length > 0" :trigger="['hover']">
       <slot name="more">
         <Button size="small" type="link">
-          <Icon class="icon-more" icon="ant-design:more-outlined" />
+          <template #icon>
+            <Icon class="icon-more" icon="ant-design:more-outlined" />
+          </template>
         </Button>
       </slot>
       <template #overlay>
@@ -174,3 +180,28 @@ const handleMenuClick = (e: any) => {
     </Dropdown>
   </div>
 </template>
+<style lang="less">
+/** 修复 iconify 位置问题 **/
+.m-table-action {
+  .ant-btn > .iconify + span,
+  .ant-btn > span + .iconify {
+    margin-inline-start: 8px;
+  }
+
+  .ant-btn > .iconify {
+    display: inline-flex;
+    align-items: center;
+    width: 1em;
+    height: 1em;
+    font-style: normal;
+    line-height: 0;
+    color: inherit;
+    text-align: center;
+    text-transform: none;
+    vertical-align: -0.125em;
+    text-rendering: optimizelegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+</style>

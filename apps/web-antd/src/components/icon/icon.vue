@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+import { Icon as VbenIcon } from '@vben/icons';
 import { capitalizeFirstLetter, kebabToCamelCase } from '@vben/utils';
 
 import * as icons from '@ant-design/icons-vue';
@@ -24,4 +25,5 @@ const iconComp = computed(() => {
 
 <template>
   <component :is="iconComp" v-if="iconComp" />
+  <VbenIcon v-else :icon="props.icon" />
 </template>
