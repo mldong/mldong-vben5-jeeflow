@@ -14,6 +14,7 @@ mldong-vben5基于vben5的快速开发框架前端工程
 
 - [antd-vben5](https://antd-vben5.mldong.com/)
 - [ele-vben5](https://ele-vben5.mldong.com/)
+- [naive-vben5](https://naive-vben5.mldong.com/)
 
 测试账号: admin/123456
 
@@ -73,6 +74,8 @@ export default defineConfig(async () => {
 pnpm dev:antd
 # ele版本
 pnpm dev:ele
+# naive版本
+pnpm dev:naive
 ```
 
 - 打包
@@ -82,6 +85,8 @@ pnpm dev:ele
 pnpm build:antd
 # ele版本
 pnpm build:ele
+# naive版本
+pnpm build:naive
 ```
 
 ## 相关项目
