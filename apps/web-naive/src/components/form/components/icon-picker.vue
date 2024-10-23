@@ -88,11 +88,12 @@ const handlePageChange = (page: number) => {
     v-model:value="mValue"
     :allow-clear="allowClear"
     :readonly="readonly"
+    size="small"
     @click="triggerPopover"
   >
-    <template #addonAfter>
+    <template #suffix>
       <Popover v-model="visible" placement="bottom-start" trigger="click">
-        <template #title>
+        <template #default>
           <div class="flex justify-between">
             <Input
               v-model:value="searchValue"
@@ -100,9 +101,6 @@ const handlePageChange = (page: number) => {
               placeholder="搜索图标"
             />
           </div>
-        </template>
-
-        <template #content>
           <div class="grid grid-cols-12" style="height: 200px; overflow: auto">
             <div
               v-for="item in iconData"
@@ -131,9 +129,11 @@ const handlePageChange = (page: number) => {
             />
           </div>
         </template>
-        <div ref="trigger">
-          <Icon :icon="mValue || 'ant-design:table-outlined'" />
-        </div>
+        <template #trigger>
+          <div ref="trigger">
+            <Icon :icon="mValue || 'ant-design:table-outlined'" />
+          </div>
+        </template>
       </Popover>
     </template>
   </Input>
