@@ -21,6 +21,6 @@ export const VBEN_PREVIEW_URL = 'https://www.vben.pro';
 
 export const VBEN_ELE_PREVIEW_URL = 'https://ele-vben5.mldong.com/';
 
-export const VBEN_NAIVE_PREVIEW_URL = 'https://naive.vben.pro';
+export const VBEN_NAIVE_PREVIEW_URL = 'https://naive-vben5.mldong.com/';
 
 export const VBEN_ANT_PREVIEW_URL = 'https://antd-vben5.mldong.com/';
