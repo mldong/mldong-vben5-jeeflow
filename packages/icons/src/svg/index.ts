@@ -11,7 +11,7 @@ const SvgCardIcon = createIconifyIcon('svg:card');
 const SvgBellIcon = createIconifyIcon('svg:bell');
 const SvgCakeIcon = createIconifyIcon('svg:cake');
 const SvgAntdvLogoIcon = createIconifyIcon('svg:antdv-logo');
-
+const SvgGiteeIcon = createIconifyIcon('svg:gitee');
 export {
   SvgAntdvLogoIcon,
   SvgAvatar1Icon,
@@ -22,4 +22,5 @@ export {
   SvgCakeIcon,
   SvgCardIcon,
   SvgDownloadIcon,
+  SvgGiteeIcon,
 };
