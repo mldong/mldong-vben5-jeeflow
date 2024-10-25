@@ -48,9 +48,9 @@ const routes: RouteRecordRaw[] = [
         path: '/vben-admin/github',
         component: IFrameView,
         meta: {
-          icon: 'mdi:github',
+          icon: 'svg:gitee',
           link: VBEN_GITHUB_URL,
-          title: 'Github',
+          title: '源码',
         },
       },
       {
