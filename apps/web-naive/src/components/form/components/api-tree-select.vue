@@ -76,7 +76,9 @@ const fetch = async () => {
   if (!api || !isFunction(api)) return;
   try {
     loading.value = true;
-    const res = await api(props.params);
+    const params =
+      props.requestMethod === 'get' ? { params: props.params } : props.params;
+    const res = await api(params);
     if (Array.isArray(res)) {
       treeData.value = res;
       emits('treeDataChange', treeData.value);
