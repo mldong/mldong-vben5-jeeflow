@@ -4,7 +4,7 @@ export namespace AuthApi {
   /** 登录接口参数 */
   export interface LoginParams {
     password?: string;
-    username?: string;
+    userName?: string;
   }
 
   /** 登录接口返回值 */
@@ -22,10 +22,7 @@ export namespace AuthApi {
  * 登录
  */
 export async function loginApi(data: AuthApi.LoginParams) {
-  return requestClient.post<AuthApi.LoginResult>('/sys/login', {
-    userName: data.username,
-    password: data.password,
-  });
+  return requestClient.post<AuthApi.LoginResult>('/sys/login', data);
 }
 
 /**
@@ -51,4 +48,16 @@ export async function logoutApi() {
  */
 export async function getAccessCodesApi() {
   return requestClient.post<string[]>('/sys/user/permCode');
+}
+/**
+ * 图片验证码
+ */
+export async function captcha() {
+  return requestClient.post('/sys/captcha');
+}
+/**
+ * 获取登录图片验证码是否启用标识
+ */
+export async function getCaptchaOpenFlag() {
+  return requestClient.post('/sys/getCaptchaOpenFlag');
 }

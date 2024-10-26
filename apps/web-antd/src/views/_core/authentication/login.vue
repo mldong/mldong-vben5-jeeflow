@@ -1,91 +1,95 @@
 <script lang="ts" setup>
 import type { VbenFormSchema } from '@vben/common-ui';
-import type { BasicOption } from '@vben/types';
 
-import { computed } from 'vue';
+import { computed, markRaw, ref } from 'vue';
 
-import { AuthenticationLogin, z } from '@vben/common-ui';
+import { AuthenticationLogin, ImageCaptcha, z } from '@vben/common-ui';
 import { $t } from '@vben/locales';
 
+import { captcha, getCaptchaOpenFlag } from '#/api/core';
 import { useAuthStore } from '#/store';
 
 defineOptions({ name: 'Login' });
-
 const authStore = useAuthStore();
-
-const MOCK_USER_OPTIONS: BasicOption[] = [
-  {
-    label: 'Super',
-    value: 'vben',
-  },
-  {
-    label: 'Admin',
-    value: 'admin',
-  },
-  {
-    label: 'User',
-    value: 'jack',
-  },
-];
-
+const captchaFlag = ref(true);
+getCaptchaOpenFlag().then((res: any) => {
+  // 判断是否启用图验证码
+  captchaFlag.value = res.flag;
+});
 const formSchema = computed((): VbenFormSchema[] => {
-  return [
-    // {
-    //   component: 'VbenSelect',
-    //   componentProps: {
-    //     options: MOCK_USER_OPTIONS,
-    //     placeholder: $t('authentication.selectAccount'),
-    //   },
-    //   fieldName: 'selectAccount',
-    //   label: $t('authentication.selectAccount'),
-    //   rules: z
-    //     .string()
-    //     .min(1, { message: $t('authentication.selectAccount') })
-    //     .optional()
-    //     .default('vben'),
-    // },
-    {
-      component: 'VbenInput',
-      componentProps: {
-        placeholder: $t('authentication.usernameTip'),
-      },
-      dependencies: {
-        trigger(values, form) {
-          if (values.selectAccount) {
-            const findUser = MOCK_USER_OPTIONS.find(
-              (item) => item.value === values.selectAccount,
-            );
-            if (findUser) {
-              form.setValues({
-                password: '123456',
-                username: findUser.value,
-              });
-            }
-          }
+  return captchaFlag.value
+    ? [
+        {
+          component: 'VbenInput',
+          componentProps: {
+            placeholder: $t('authentication.usernameTip'),
+          },
+          fieldName: 'userName',
+          label: $t('authentication.username'),
+          rules: z
+            .string()
+            .min(1, { message: $t('authentication.usernameTip') }),
+          formItemClass: 'col-span-12',
         },
-        triggerFields: ['selectAccount'],
-      },
-      fieldName: 'username',
-      label: $t('authentication.username'),
-      rules: z.string().min(1, { message: $t('authentication.usernameTip') }),
-    },
-    {
-      component: 'VbenInputPassword',
-      componentProps: {
-        placeholder: $t('authentication.password'),
-      },
-      fieldName: 'password',
-      label: $t('authentication.password'),
-      rules: z.string().min(1, { message: $t('authentication.passwordTip') }),
-    },
-    // {
-    //   component: markRaw(SliderCaptcha),
-    //   fieldName: 'captcha',
-    //   rules: z.boolean().refine((value) => value, {
-    //     message: $t('authentication.verifyRequiredTip'),
-    //   }),
-    // },
-  ];
+        {
+          component: 'VbenInputPassword',
+          componentProps: {
+            placeholder: $t('authentication.password'),
+          },
+          fieldName: 'password',
+          label: $t('authentication.password'),
+          rules: z
+            .string()
+            .min(1, { message: $t('authentication.passwordTip') }),
+          formItemClass: 'col-span-12',
+        },
+        {
+          component: 'VbenInput',
+          componentProps: {
+            placeholder: '请输入图片验证码',
+          },
+          formItemClass: 'col-span-8',
+          fieldName: 'code',
+          label: '验证码',
+          rules: z.string().min(1, { message: '请输入图片验证码' }),
+        },
+        {
+          component: markRaw(ImageCaptcha),
+          fieldName: 'uuid',
+          componentProps: {
+            api: captcha,
+            uuidField: 'uuid',
+            base64Field: 'base64',
+          },
+          formItemClass: 'col-span-4',
+        },
+      ]
+    : [
+        {
+          component: 'VbenInput',
+          componentProps: {
+            placeholder: $t('authentication.usernameTip'),
+          },
+          fieldName: 'userName',
+          label: $t('authentication.username'),
+          rules: z
+            .string()
+            .min(1, { message: $t('authentication.usernameTip') }),
+          formItemClass: 'col-span-12',
+        },
+        {
+          component: 'VbenInputPassword',
+          componentProps: {
+            placeholder: $t('authentication.password'),
+          },
+          fieldName: 'password',
+          label: $t('authentication.password'),
+          rules: z
+            .string()
+            .min(1, { message: $t('authentication.passwordTip') }),
+          formItemClass: 'col-span-12',
+        },
+      ];
 });
 </script>
 
