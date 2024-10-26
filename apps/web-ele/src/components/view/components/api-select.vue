@@ -121,15 +121,21 @@ const requestData = () => {
         }
       : (props.api as (...arg: any) => Promise<any>);
   const cacheKey = getCacheKey();
-  dictStore.select(
-    api,
-    {
-      ...props.params,
-      includeType: 2,
-      includeIds: getIncludeIds(),
-    },
-    cacheKey,
-  );
+  const params =
+    props.requestMethod === 'get'
+      ? {
+          params: {
+            ...props.params,
+            includeType: 2,
+            includeIds: getIncludeIds(),
+          },
+        }
+      : {
+          ...props.params,
+          includeType: 2,
+          includeIds: getIncludeIds(),
+        };
+  dictStore.select(api, params, cacheKey);
 };
 onMounted(() => {
   requestData();
