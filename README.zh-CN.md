@@ -10,7 +10,7 @@ mldong-vben5基于vben5的快速开发框架前端工程
 - **国际化**：内置完善的国际化方案
 - **权限** 内置完善的动态路由权限生成方案
 
-## 预览
+## 演示地址(apifox云mock版)
 
 - [antd-vben5](https://antd-vben5.mldong.com/)
 - [ele-vben5](https://ele-vben5.mldong.com/)
@@ -91,7 +91,8 @@ pnpm build:naive
 
 ## 相关项目
 
-- [配套后端](https://gitee.com/mldong/mldong)
+- [配套后端-java版](https://gitee.com/mldong/mldong)
+- [配套后端-python版](https://gitee.com/mldong666/mldong-python)
 - [vben5文档](https://doc.vben.pro/)
 
 ## 学习视频
