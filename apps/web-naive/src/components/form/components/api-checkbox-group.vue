@@ -123,7 +123,7 @@ watch(
 </script>
 
 <template>
-  <Spin :spinning="loading" style="margin-left: 20px">
+  <Spin :show="loading" style="margin-left: 20px">
     <CheckboxGroup
       v-bind="$attrs"
       v-model:value="mValue"
