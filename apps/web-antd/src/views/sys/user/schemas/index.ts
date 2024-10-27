@@ -305,15 +305,15 @@ export const formSchamas: VbenFormProps = {
       formItemClass: 'col-span-12',
       detailSpan: 12,
     },
-    // {
-    //   fieldName: 'avatar',
-    //   label: '头像',
-    //   component: 'Upload',
-    //   componentProps: {
-    //     placeholder: '请选择头像',
-    //   },
-    //   formItemClass: 'col-span-12',
-    // },
+    {
+      fieldName: 'avatar',
+      label: '头像',
+      component: 'Avatar',
+      componentProps: {
+        placeholder: '请选择头像',
+      },
+      formItemClass: 'col-span-12',
+    },
     {
       fieldName: 'remark',
       label: '备注',
