@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-import { Icon as VbenIcon } from '@vben/icons';
+import { IconifyIcon as VbenIcon } from '@vben/icons';
 import { capitalizeFirstLetter, kebabToCamelCase } from '@vben/utils';
 
 import * as icons from '@ant-design/icons-vue';

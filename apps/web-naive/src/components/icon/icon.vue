@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Icon as VbenIcon } from '@vben/icons';
+import { IconifyIcon as VbenIcon } from '@vben/icons';
 
 import { NIcon } from 'naive-ui';
 

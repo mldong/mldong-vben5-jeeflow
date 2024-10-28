@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { Icon } from '@vben/icons';
-
 import { useVModel } from '@vueuse/core';
 import { ElUpload as Upload } from 'element-plus';
 
 import { uploadFile } from '#/api/sys/file-info';
+import { Icon } from '#/components/icon';
 
 defineOptions({
   inheritAttrs: false,

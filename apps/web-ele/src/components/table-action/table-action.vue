@@ -162,8 +162,6 @@ const handleRef = (e: any, index: number) => {
 
     <ElDropdown
       v-if="getDropdownList.length > 0"
-      :hide-on-click="false"
-      :teleported="false"
       trigger="hover"
       @command="handleCommand"
     >
