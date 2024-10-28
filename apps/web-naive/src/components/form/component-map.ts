@@ -18,12 +18,20 @@ Object.keys(modules).forEach((key) => {
   }
 });
 
-export function add(compName: string, component: Component) {
+export function add(compName: any, component: Component) {
   componentMap.set(compName, component);
 }
 
-export function del(compName: string) {
+export function del(compName: any) {
   componentMap.delete(compName);
 }
-
+/**
+ * 注册组件
+ * @param components
+ */
+export const registerComponent = (components: any) => {
+  componentMap.forEach((value, key) => {
+    components[key] = value as Component;
+  });
+};
 export { componentMap };

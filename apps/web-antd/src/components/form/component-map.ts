@@ -4,7 +4,7 @@ import type { Component } from 'vue';
 
 import { toPascalCase } from '#/util/tool';
 
-const componentMap = new Map<CustomComponentType, Component>();
+const componentMap = new Map<CustomComponentType | string, Component>();
 // import.meta.glob() 直接引入所有的模块 Vite 独有的功能
 const modules = import.meta.glob('./components/**/*.vue', { eager: true });
 // 加入到路由集合中
@@ -25,5 +25,13 @@ export function add(compName: string, component: Component) {
 export function del(compName: string) {
   componentMap.delete(compName);
 }
-
+/**
+ * 注册组件
+ * @param components
+ */
+export const registerComponent = (components: any) => {
+  componentMap.forEach((value, key) => {
+    components[key] = value as Component;
+  });
+};
 export { componentMap };

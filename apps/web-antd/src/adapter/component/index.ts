@@ -38,7 +38,7 @@ import {
   Upload,
 } from 'ant-design-vue';
 
-import { componentMap } from '#/components/form/component-map';
+import { registerComponent } from '#/components/form/component-map';
 
 const withDefaultPlaceholder = <T extends Component>(
   component: T,
@@ -113,11 +113,7 @@ async function initComponentAdapter() {
     Upload,
   };
   // 自动注册自定义组件
-  (componentMap.keys() as any).forEach((key: any) => {
-    components[key as ComponentType] = componentMap.get(
-      key as CustomComponentType,
-    ) as Component;
-  });
+  registerComponent(components);
   // 将组件注册到全局共享状态中
   globalShareState.setComponents(components);
 

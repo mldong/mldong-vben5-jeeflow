@@ -25,5 +25,13 @@ export function add(compName: any, component: Component) {
 export function del(compName: any) {
   componentMap.delete(compName);
 }
-
+/**
+ * 注册组件
+ * @param components
+ */
+export const registerComponent = (components: any) => {
+  componentMap.forEach((value, key) => {
+    components[key] = value as Component;
+  });
+};
 export { componentMap };
