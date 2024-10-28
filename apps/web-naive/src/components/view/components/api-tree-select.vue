@@ -65,10 +65,19 @@ onMounted(() => {
           );
         }
       : (props.api as (...arg: any) => Promise<any>);
-  api({
-    ...props.params,
-    [`m_EQ_${props.valueField}`]: props.value,
-  }).then((res) => {
+  const params =
+    props.requestMethod === 'get'
+      ? {
+          params: {
+            ...props.params,
+            [`m_EQ_${props.valueField}`]: props.value,
+          },
+        }
+      : {
+          ...props.params,
+          [`m_EQ_${props.valueField}`]: props.value,
+        };
+  api(params).then((res) => {
     if (res.length > 0) {
       currentData.value = res[0];
     }

@@ -56,8 +56,10 @@ const gridOptions: VxeGridProps<any> = {
   },
 };
 const gridEvents: VxeGridListeners<any> = {
-  checkboxChange(e: any) {
-    hasTopTableDropDownActions.value = e.records.length > 0;
+  checkboxChange() {
+    // eslint-disable-next-line no-use-before-define
+    const records = gridApi.grid.getCheckboxRecords();
+    hasTopTableDropDownActions.value = records.length > 0;
   },
 };
 const [Grid, gridApi] = useVbenVxeGrid({

@@ -25,5 +25,22 @@ const iconComp = computed(() => {
 
 <template>
   <component :is="iconComp" v-if="iconComp" />
-  <VbenIcon v-else :icon="props.icon" />
+  <VbenIcon v-else :icon="props.icon" class="m-icon__" />
 </template>
+<style lang="less" scoped>
+.m-icon__ {
+  display: inline-flex;
+  align-items: center;
+  width: 1em;
+  height: 1em;
+  font-style: normal;
+  line-height: 0;
+  color: inherit;
+  text-align: center;
+  text-transform: none;
+  vertical-align: -0.125em;
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+</style>

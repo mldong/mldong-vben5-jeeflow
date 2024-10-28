@@ -151,7 +151,7 @@ export const formSchamas: VbenFormProps = {
         triggerFields: ['type'],
         disabled: (values) => {
           // 组件地址只有目录、菜单才需配置
-          return ![1, 2].includes(values.type);
+          return ![1, 2, 4].includes(values.type);
         },
       },
     },
@@ -208,7 +208,7 @@ export const formSchamas: VbenFormProps = {
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
-          // 组件地址只有目录、菜单才需配置
+          // 图标只有目录、菜单才需配置
           return ![1, 2].includes(values.type);
         },
       },
@@ -227,7 +227,7 @@ export const formSchamas: VbenFormProps = {
       dependencies: {
         triggerFields: ['openType'],
         disabled: (values) => {
-          // 组件地址只有目录、菜单才需配置
+          // 内外链地址只有目录、菜单才需配置
           return ![2, 3].includes(values.openType);
         },
       },
@@ -273,7 +273,7 @@ export const formSchamas: VbenFormProps = {
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
-          // 组件地址只有目录、菜单才需配置
+          // 是否显示只有目录、菜单才需配置
           return ![1, 2].includes(values.type);
         },
       },
@@ -308,7 +308,7 @@ export const formSchamas: VbenFormProps = {
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
-          // 组件地址只有目录、菜单才需配置
+          // 是否缓存只有目录、菜单才需配置
           return ![1, 2].includes(values.type);
         },
       },
