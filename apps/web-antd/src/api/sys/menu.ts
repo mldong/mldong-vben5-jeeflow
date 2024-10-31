@@ -42,3 +42,14 @@ export async function sysMenuRemove(data: any) {
 export async function sysMenuDetail(data: any) {
   return requestClient.post('/sys/menu/detail', data);
 }
+/**
+ * 同步前端路由
+ * @param data
+ */
+export const menuSyncRoute = (data: any): Promise<any> => {
+  return requestClient.post<any>('/sys/menu/syncRoute', data, {
+    headers: {
+      appCode: (import.meta.env.VITE_APP_CODE || 'platform').toString(),
+    },
+  });
+};

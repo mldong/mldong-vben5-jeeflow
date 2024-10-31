@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, h } from 'vue';
 
 import { IconifyIcon as VbenIcon } from '@vben/icons';
 import { capitalizeFirstLetter, kebabToCamelCase } from '@vben/utils';
@@ -18,6 +18,8 @@ const iconComp = computed(() => {
       kebabToCamelCase(props.icon.replace('ant-design:', '')),
     );
     return (icons as any)[icon];
+  } else if (props.icon.startsWith('http')) {
+    return () => h('img', { src: props.icon, class: 'm-icon__' });
   }
   return '';
 });
