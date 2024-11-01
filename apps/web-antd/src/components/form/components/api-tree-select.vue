@@ -125,6 +125,7 @@ watch(
     v-model:value="mValue"
     :field-names="fieldNames"
     :tree-data="getTreeData"
+    :tree-node-filter-prop="labelField"
     class="w-full"
     @dropdown-visible-change="handleFetch"
   >
