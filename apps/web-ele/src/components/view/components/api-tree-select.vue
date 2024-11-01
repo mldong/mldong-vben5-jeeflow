@@ -50,6 +50,10 @@ const props = defineProps({
     type: String,
     default: 'name',
   },
+  multiple: {
+    type: Boolean,
+    default: false,
+  },
 });
 const currentData = ref({});
 const cValue = computed(() => {
@@ -65,17 +69,19 @@ onMounted(() => {
           );
         }
       : (props.api as (...arg: any) => Promise<any>);
+  const searchType = props.multiple ? 'IN' : 'EQ';
+
   const params =
     props.requestMethod === 'get'
       ? {
           params: {
             ...props.params,
-            [`m_EQ_${props.valueField}`]: props.value,
+            [`m_${searchType}_${props.valueField}`]: props.value,
           },
         }
       : {
           ...props.params,
-          [`m_EQ_${props.valueField}`]: props.value,
+          [`m_${searchType}_${props.valueField}`]: props.value,
         };
   api(params).then((res) => {
     if (res.length > 0) {

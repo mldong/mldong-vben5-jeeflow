@@ -75,7 +75,7 @@ onMounted(() => {
       ? {
           params: {
             ...props.params,
-            [`m_EQ_${props.valueField}`]: props.value,
+            [`m_${searchType}_${props.valueField}`]: props.value,
           },
         }
       : {
