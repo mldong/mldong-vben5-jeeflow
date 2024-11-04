@@ -21,7 +21,7 @@ const props = defineProps({
     default: false,
   },
 });
-const emits = defineEmits(['update:modelValue', 'update:error']);
+const emits = defineEmits(['update:modelValue', 'update:refresh']);
 
 const mRefresh = useVModel(props, 'refresh', emits, {
   defaultValue: props.refresh,
