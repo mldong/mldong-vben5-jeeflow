@@ -12,6 +12,7 @@ import { useAuthStore } from '#/store';
 defineOptions({ name: 'Login' });
 const authStore = useAuthStore();
 const captchaFlag = ref(true);
+const refreshCaptcha = ref(false);
 getCaptchaOpenFlag().then((res: any) => {
   // 判断是否启用图验证码
   captchaFlag.value = res.flag;
@@ -60,6 +61,10 @@ const formSchema = computed((): VbenFormSchema[] => {
             api: captcha,
             uuidField: 'uuid',
             base64Field: 'base64',
+            refresh: refreshCaptcha,
+            'onUpdate:refresh': () => {
+              refreshCaptcha.value = false;
+            },
           },
           formItemClass: 'col-span-4',
         },
@@ -91,6 +96,11 @@ const formSchema = computed((): VbenFormSchema[] => {
         },
       ];
 });
+const handleSubmit = (data: any) => {
+  authStore.authLogin(data).catch(() => {
+    refreshCaptcha.value = true;
+  });
+};
 </script>
 
 <template>
@@ -103,6 +113,6 @@ const formSchema = computed((): VbenFormSchema[] => {
     :show-register="false"
     :show-remember-me="false"
     :show-third-party-login="false"
-    @submit="authStore.authLogin"
+    @submit="handleSubmit"
   />
 </template>
