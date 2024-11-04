@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { onMounted, type PropType, ref } from 'vue';
+import { onMounted, type PropType, ref, watch } from 'vue';
+
+import { useVModel } from '@vueuse/core';
 
 const props = defineProps({
   api: {
@@ -14,8 +16,18 @@ const props = defineProps({
     type: String,
     default: 'base64',
   },
+  refresh: {
+    type: Boolean,
+    default: false,
+  },
 });
-const emits = defineEmits(['update:modelValue']);
+const emits = defineEmits(['update:modelValue', 'update:error']);
+
+const mRefresh = useVModel(props, 'refresh', emits, {
+  defaultValue: props.refresh,
+  passive: true,
+});
+
 const uuid = ref();
 const base64 = ref();
 const fetch = () => {
@@ -23,11 +35,20 @@ const fetch = () => {
     uuid.value = res[props.uuidField];
     base64.value = res[props.base64Field];
     emits('update:modelValue', uuid.value);
+    mRefresh.value = false;
   });
 };
 onMounted(() => {
   fetch();
 });
+watch(
+  () => mRefresh.value,
+  (val) => {
+    if (val) {
+      fetch();
+    }
+  },
+);
 </script>
 <template>
   <img :src="base64" @click="fetch" />
