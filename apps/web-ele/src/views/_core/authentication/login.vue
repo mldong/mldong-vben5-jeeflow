@@ -18,11 +18,21 @@ getCaptchaOpenFlag().then((res: any) => {
   // 判断是否启用图验证码
   captchaFlag.value = res.flag;
 });
+const defaultUserName = ['development', 'mock'].includes(import.meta.env.MODE)
+  ? 'admin'
+  : '';
+const defaultPassword = ['development', 'mock'].includes(import.meta.env.MODE)
+  ? '123456'
+  : '';
+const defaultCode = ['development', 'mock'].includes(import.meta.env.MODE)
+  ? '8888'
+  : '';
 const formSchema = computed((): VbenFormSchema[] => {
   return captchaFlag.value
     ? [
         {
           component: 'VbenInput',
+          defaultValue: defaultUserName,
           componentProps: {
             placeholder: $t('authentication.usernameTip'),
           },
@@ -35,6 +45,7 @@ const formSchema = computed((): VbenFormSchema[] => {
         },
         {
           component: 'VbenInputPassword',
+          defaultValue: defaultPassword,
           componentProps: {
             placeholder: $t('authentication.password'),
           },
@@ -47,6 +58,7 @@ const formSchema = computed((): VbenFormSchema[] => {
         },
         {
           component: 'VbenInput',
+          defaultValue: defaultCode,
           componentProps: {
             placeholder: '请输入图片验证码',
           },
@@ -73,6 +85,7 @@ const formSchema = computed((): VbenFormSchema[] => {
     : [
         {
           component: 'VbenInput',
+          defaultValue: defaultUserName,
           componentProps: {
             placeholder: $t('authentication.usernameTip'),
           },
@@ -85,6 +98,7 @@ const formSchema = computed((): VbenFormSchema[] => {
         },
         {
           component: 'VbenInputPassword',
+          defaultValue: defaultPassword,
           componentProps: {
             placeholder: $t('authentication.password'),
           },
