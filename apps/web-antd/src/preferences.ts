@@ -14,5 +14,6 @@ export const overridesPreferences = defineOverridesPreferences({
   },
   theme: {
     mode: 'light',
+    semiDarkSidebar: true,
   },
 });
