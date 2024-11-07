@@ -52,8 +52,8 @@ export async function getAccessCodesApi() {
 /**
  * 图片验证码
  */
-export async function captcha() {
-  return requestClient.post('/sys/captcha');
+export async function captcha(data: any) {
+  return requestClient.post('/sys/captcha', data);
 }
 /**
  * 获取登录图片验证码是否启用标识

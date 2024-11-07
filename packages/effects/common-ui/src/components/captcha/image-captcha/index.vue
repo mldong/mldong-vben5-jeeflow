@@ -5,7 +5,7 @@ import { useVModel } from '@vueuse/core';
 
 const props = defineProps({
   api: {
-    type: Function as PropType<() => Promise<unknown>>,
+    type: Function as PropType<(params: any) => Promise<unknown>>,
     default: null,
   },
   uuidField: {
@@ -20,6 +20,12 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  params: {
+    type: Object,
+    default: () => {
+      return {};
+    },
+  },
 });
 const emits = defineEmits(['update:modelValue', 'update:refresh']);
 
@@ -31,7 +37,7 @@ const mRefresh = useVModel(props, 'refresh', emits, {
 const uuid = ref();
 const base64 = ref();
 const fetch = () => {
-  props.api?.().then((res: any) => {
+  props.api?.(props.params).then((res: any) => {
     uuid.value = res[props.uuidField];
     base64.value = res[props.base64Field];
     emits('update:modelValue', uuid.value);

@@ -102,6 +102,9 @@ function createRequestClient(baseURL: string) {
       // 这里可以根据业务进行定制,你可以拿到 error 内的信息进行定制化处理，根据不同的 code 做不同的提示，而不是直接使用 message.error 提示 msg
       if (_error?.data?.code === 0) {
         message.error(msg);
+      } else if (_error?.data.code === 99_990_403) {
+        message.error('登录已过期，请重新登录');
+        doReAuthenticate();
       } else {
         message.error(_error?.data?.msg);
       }

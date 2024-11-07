@@ -12,7 +12,7 @@ import {
 } from '@vben/request';
 import { useAccessStore } from '@vben/stores';
 
-import { ElMessage } from 'element-plus';
+import { ElMessage as message } from 'element-plus';
 
 import { useAuthStore } from '#/store';
 
@@ -98,9 +98,12 @@ function createRequestClient(baseURL: string) {
     errorMessageResponseInterceptor((msg: string, _error) => {
       // 这里可以根据业务进行定制,你可以拿到 error 内的信息进行定制化处理，根据不同的 code 做不同的提示，而不是直接使用 message.error 提示 msg
       if (_error?.data?.code === 0) {
-        ElMessage.error(msg);
+        message.error(msg);
+      } else if (_error?.data.code === 99_990_403) {
+        message.error('登录已过期，请重新登录');
+        doReAuthenticate();
       } else {
-        ElMessage.error(_error?.data?.msg);
+        message.error(_error?.data?.msg);
       }
     }),
   );
