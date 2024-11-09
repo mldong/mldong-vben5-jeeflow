@@ -14,9 +14,9 @@ mldong-vben5基于vben5的快速开发框架前端工程
 
 ## 演示地址(apifox云mock版)
 
-- [antd-vben5](https://www.mldong.com/)
-- [ele-vben5](https://www.mldong.com/)
-- [naive-vben5](https://www.mldong.com/)
+- [antd-vben5](https://www.mldong.com/?nav=onlinedemo-2)
+- [ele-vben5](https://www.mldong.com/?nav=onlinedemo-3)
+- [naive-vben5](https://www.mldong.com/?nav=onlinedemo-4)
 
 测试账号: admin/123456
 
