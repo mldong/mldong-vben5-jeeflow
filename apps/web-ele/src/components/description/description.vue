@@ -20,13 +20,13 @@ defineProps({
       return 12;
     },
   },
-  labelStyle: {
-    type: Object,
-    default() {
-      return {
-        width: '120px',
-      };
-    },
+  labelClassName: {
+    type: String,
+    default: 'w-[120px]',
+  },
+  className: {
+    type: String,
+    default: 'w-[40%]',
   },
   schema: {
     type: Array as PropType<DescItem[]>,
@@ -39,11 +39,15 @@ defineProps({
   <Descriptions
     :border="border"
     :column="column"
-    :label-style="labelStyle"
     :title="title ? title : undefined"
   >
     <template v-for="item in schema" :key="item.field">
-      <DescriptionsItem :label="item.label" :span="item.span">
+      <DescriptionsItem
+        :class-name="className"
+        :label="item.label"
+        :label-class-name="labelClassName"
+        :span="item.span"
+      >
         <component
           :is="(componentMap as Map<String, any>).get(item.component)"
           v-if="(componentMap as Map<String, any>).has(item.component)"
