@@ -25,6 +25,14 @@ defineProps({
       };
     },
   },
+  contentStyle: {
+    type: Object,
+    default() {
+      return {
+        width: '0px',
+      };
+    },
+  },
   schema: {
     type: Array as PropType<DescItem[]>,
     default: () => [],
@@ -36,6 +44,7 @@ defineProps({
   <Descriptions
     :bordered="bordered"
     :column="column"
+    :content-style="contentStyle"
     :label-style="labelStyle"
     :title="title ? title : undefined"
   >
