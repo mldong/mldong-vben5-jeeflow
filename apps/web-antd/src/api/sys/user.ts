@@ -77,3 +77,24 @@ export async function locked(data: any) {
 export async function unLocked(data: any) {
   return requestClient.post('/sys/user/unLocked', data);
 }
+/**
+ * 修改头像-个人
+ * @param data 参数
+ */
+export async function updateAvatar(data: any) {
+  return requestClient.post('/sys/user/updateAvatar', data);
+}
+/**
+ * 更新用户信息-个人
+ * @param data 参数
+ */
+export async function updateInfo(data: any) {
+  return requestClient.post('/sys/user/updateInfo', data);
+}
+/**
+ * 更新用户密码-个人
+ * @param data 参数
+ */
+export async function updatePwd(data: any) {
+  return requestClient.post('/sys/user/updatePwd', data);
+}

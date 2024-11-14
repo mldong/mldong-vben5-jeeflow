@@ -2,11 +2,17 @@
 import type { NotificationItem } from '@vben/layouts';
 
 import { computed, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 
 import { AuthenticationLoginExpiredModal } from '@vben/common-ui';
 import { VBEN_DOC_URL, VBEN_GITHUB_URL } from '@vben/constants';
 import { useTabs, useWatermark } from '@vben/hooks';
-import { BookOpenText, CircleHelp, SvgGiteeIcon } from '@vben/icons';
+import {
+  BookOpenText,
+  CircleHelp,
+  SvgGiteeIcon,
+  UserOutlined,
+} from '@vben/icons';
 import {
   BasicLayout,
   LockScreen,
@@ -64,7 +70,7 @@ const { destroyWatermark, updateWatermark } = useWatermark();
 const showDot = computed(() =>
   notifications.value.some((item) => !item.isRead),
 );
-
+const router = useRouter();
 const menus = computed(() => [
   {
     handler: () => {
@@ -74,6 +80,15 @@ const menus = computed(() => [
     },
     icon: BookOpenText,
     text: $t('ui.widgets.document'),
+  },
+  {
+    handler: () => {
+      router.push({
+        name: 'sys:personal',
+      });
+    },
+    icon: UserOutlined,
+    text: '个人中心',
   },
   {
     handler: () => {
