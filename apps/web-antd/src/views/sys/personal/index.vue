@@ -10,6 +10,7 @@ import { Card, Space, TabPane, Tabs, Tag } from 'ant-design-vue';
 
 import { Description } from '#/components/description';
 
+import OnlineDevice from './online-device.vue';
 import UpdateAvatar from './update-avatar.vue';
 import UpdateInfo from './update-info.vue';
 import UpdatePassword from './update-password.vue';
@@ -117,6 +118,9 @@ const schema: DescItem[] = [
           </TabPane>
           <TabPane key="2" tab="修改密码">
             <UpdatePassword />
+          </TabPane>
+          <TabPane key="3" tab="在线设备">
+            <OnlineDevice />
           </TabPane>
         </Tabs>
       </Card>

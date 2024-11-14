@@ -98,3 +98,17 @@ export async function updateInfo(data: any) {
 export async function updatePwd(data: any) {
   return requestClient.post('/sys/user/updatePwd', data);
 }
+/**
+ * 我的在线设备
+ * @param data 参数
+ */
+export async function onlineDevice(data: any) {
+  return requestClient.post('/sys/user/onlineDevice', data);
+}
+/**
+ * 踢用户下线
+ * @param data 参数
+ */
+export async function kickoutByTokenValue(data: any) {
+  return requestClient.post('/sys/user/kickoutByTokenValue', data);
+}
