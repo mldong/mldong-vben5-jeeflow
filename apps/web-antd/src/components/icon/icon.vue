@@ -11,6 +11,10 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  size: {
+    type: [String, Number],
+    default: '16px',
+  },
 });
 const iconComp = computed(() => {
   if (props.icon.startsWith('ant-design:')) {
@@ -23,11 +27,18 @@ const iconComp = computed(() => {
   }
   return '';
 });
+const styles = computed(() => {
+  return {
+    fontSize: props.size.toString().endsWith('px')
+      ? props.size
+      : `${props.size}px`,
+  };
+});
 </script>
 
 <template>
-  <component :is="iconComp" v-if="iconComp" />
-  <VbenIcon v-else :icon="props.icon" class="m-icon__" />
+  <component :is="iconComp" v-if="iconComp" :style="styles" />
+  <VbenIcon v-else :icon="props.icon" :style="styles" class="m-icon__" />
 </template>
 <style lang="less" scoped>
 .m-icon__ {

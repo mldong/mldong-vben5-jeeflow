@@ -10,6 +10,10 @@ import { componentMap } from '#/components/view/component-map';
 defineProps({
   title: { type: String, default: '' },
   bordered: { type: Boolean, default: true },
+  size: {
+    type: String as PropType<'default' | 'middle' | 'small'>,
+    default: undefined,
+  },
   column: {
     type: [Number, Object],
     default: () => {
@@ -46,6 +50,7 @@ defineProps({
     :column="column"
     :content-style="contentStyle"
     :label-style="labelStyle"
+    :size="size"
     :title="title ? title : undefined"
   >
     <template v-for="item in schema" :key="item.field">
@@ -53,6 +58,15 @@ defineProps({
         <component
           :is="(componentMap as Map<String, any>).get(item.component)"
           v-if="(componentMap as Map<String, any>).has(item.component)"
+          :value="data?.[item.field]"
+          v-bind="{ ...item.componentProps }"
+        />
+        <component
+          :is="item.render(data?.[item.field], data)"
+          v-else-if="
+            !(componentMap as Map<String, any>).has(item.component) &&
+            item.render
+          "
           :value="data?.[item.field]"
           v-bind="{ ...item.componentProps }"
         />
