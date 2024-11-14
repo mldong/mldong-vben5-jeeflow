@@ -10,9 +10,9 @@ import { Card, Space, TabPane, Tabs, Tag } from 'ant-design-vue';
 
 import { Description } from '#/components/description';
 
+import UpdateAvatar from './update-avatar.vue';
 import UpdateInfo from './update-info.vue';
 import UpdatePassword from './update-password.vue';
-import UploadAvatar from './upload-avatar.vue';
 
 const userStore = useUserStore();
 const schema: DescItem[] = [
@@ -99,7 +99,7 @@ const schema: DescItem[] = [
     <div class="grid grid-cols-3 gap-4">
       <Card class="col-span-1">
         <div class="flex justify-center">
-          <UploadAvatar :avatar="userStore.userInfo?.avatar" />
+          <UpdateAvatar :avatar="userStore.userInfo?.avatar" />
         </div>
         <div class="flex justify-center p-[8px]">
           {{ userStore.userInfo?.realName }}
