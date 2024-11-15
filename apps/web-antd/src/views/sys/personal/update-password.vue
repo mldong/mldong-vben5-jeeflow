@@ -121,6 +121,11 @@ const handleSubmit = () => {
     }
   });
 };
+defineExpose({
+  getFormApi() {
+    return formApi;
+  },
+});
 </script>
 <template>
   <BasicForm />

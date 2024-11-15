@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DescItem } from '#/components/description';
 
-import { h } from 'vue';
+import { h, ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
 import { useUserStore } from '@vben/stores';
@@ -15,6 +15,7 @@ import UpdateAvatar from './update-avatar.vue';
 import UpdateInfo from './update-info.vue';
 import UpdatePassword from './update-password.vue';
 
+const updatePasswordRef = ref();
 const userStore = useUserStore();
 const schema: DescItem[] = [
   {
@@ -94,6 +95,12 @@ const schema: DescItem[] = [
     span: 12,
   },
 ];
+const handleChange = (key: any) => {
+  if (key === '2') {
+    // 重置校验
+    updatePasswordRef.value?.getFormApi()?.resetValidate();
+  }
+};
 </script>
 <template>
   <Page>
@@ -112,12 +119,12 @@ const schema: DescItem[] = [
         />
       </Card>
       <Card class="col-span-2">
-        <Tabs>
+        <Tabs @change="handleChange">
           <TabPane key="1" tab="基本设置">
             <UpdateInfo />
           </TabPane>
           <TabPane key="2" tab="修改密码">
-            <UpdatePassword />
+            <UpdatePassword ref="updatePasswordRef" />
           </TabPane>
           <TabPane key="3" tab="在线设备">
             <OnlineDevice />
