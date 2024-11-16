@@ -33,6 +33,18 @@ const gridOptions: VxeGridProps<any> = {
       // 自定义列-图标
       icon: 'vxe-icon-menu',
     },
+    refresh: {
+      queryMethod: () => {
+        // eslint-disable-next-line no-use-before-define
+        gridApi.reload().then(() => {
+          if (isExpand.value) {
+            isExpand.value = false;
+            // eslint-disable-next-line no-use-before-define
+            handleExpandAndCollapse();
+          }
+        });
+      },
+    },
   },
   border: false,
   height: 'auto',
