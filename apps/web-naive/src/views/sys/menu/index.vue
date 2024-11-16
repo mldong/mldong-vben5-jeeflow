@@ -36,13 +36,7 @@ const gridOptions: VxeGridProps<any> = {
     refresh: {
       queryMethod: () => {
         // eslint-disable-next-line no-use-before-define
-        gridApi.reload().then(() => {
-          if (isExpand.value) {
-            isExpand.value = false;
-            // eslint-disable-next-line no-use-before-define
-            handleExpandAndCollapse();
-          }
-        });
+        reload();
       },
     },
   },
@@ -84,13 +78,27 @@ const [Grid, gridApi] = useVbenVxeGrid({
   gridOptions,
   gridEvents,
 });
-
+/**
+ * 自定义刷新方法
+ */
+const reload = () => {
+  gridApi.reload().then(() => {
+    if (isExpand.value) {
+      isExpand.value = false;
+      // eslint-disable-next-line no-use-before-define
+      handleExpandAndCollapse();
+    }
+  });
+};
 // 打开新增表单
 const handleAdd = (record: any) => {
   menuFormRef.value.setData({
     record,
     isUpdate: false,
-    gridApi,
+    gridApi: {
+      ...gridApi,
+      reload,
+    },
   });
   menuFormRef.value.open();
 };
@@ -99,7 +107,10 @@ const handleEdit = (record: any) => {
   menuFormRef.value.setData({
     record,
     isUpdate: true,
-    gridApi,
+    gridApi: {
+      ...gridApi,
+      reload,
+    },
   });
   menuFormRef.value.open();
 };
@@ -118,7 +129,7 @@ const handleDelete = (row: any) => {
   }
   sysMenuRemove({ ids }).then(() => {
     message.success('删除成功');
-    gridApi.reload();
+    reload();
   });
 };
 /**
