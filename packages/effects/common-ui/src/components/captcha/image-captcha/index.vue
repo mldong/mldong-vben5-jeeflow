@@ -26,6 +26,10 @@ const props = defineProps({
       return {};
     },
   },
+  immediate: {
+    type: Boolean,
+    default: true,
+  },
 });
 const emits = defineEmits(['update:modelValue', 'update:refresh']);
 
@@ -45,7 +49,9 @@ const fetch = () => {
   });
 };
 onMounted(() => {
-  fetch();
+  if (props.immediate) {
+    fetch();
+  }
 });
 watch(
   () => mRefresh.value,
@@ -57,6 +63,8 @@ watch(
 );
 </script>
 <template>
-  <img :src="base64" @click="fetch" />
+  <div class="m-captcha">
+    <img :src="base64" @click="fetch" />
+  </div>
 </template>
 <style lang="less" scoped></style>

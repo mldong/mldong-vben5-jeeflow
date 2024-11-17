@@ -16,6 +16,7 @@ const refreshCaptcha = ref(false);
 getCaptchaOpenFlag().then((res: any) => {
   // 判断是否启用图验证码
   captchaFlag.value = res.flag;
+  refreshCaptcha.value = captchaFlag.value;
 });
 const defaultUserName = ['development', 'mock'].includes(import.meta.env.MODE)
   ? 'admin'
@@ -73,6 +74,7 @@ const formSchema = computed((): VbenFormSchema[] => {
             api: captcha,
             uuidField: 'uuid',
             base64Field: 'base64',
+            immediate: false,
             refresh: refreshCaptcha,
             'onUpdate:refresh': () => {
               refreshCaptcha.value = false;
