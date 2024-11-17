@@ -2,7 +2,6 @@
 import { h, ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
-import { $t } from '@vben/locales';
 import { useAccessStore } from '@vben/stores';
 import { cloneDeep } from '@vben/utils';
 
@@ -16,6 +15,7 @@ import {
 import { menuSyncRoute } from '#/api/sys/menu';
 import Icon from '#/components/icon/icon.vue';
 import { TableAction } from '#/components/table-action';
+import { $t } from '#/locales';
 import { omit } from '#/util/tool';
 
 import ViewRouteConfig from './view-route-config.vue';

@@ -7,6 +7,7 @@ import { NButton as Button, NTree as Tree, useMessage } from 'naive-ui';
 
 import { sysMenuTree } from '#/api/sys/menu';
 import { roleMenuIds, saveRoleMenu } from '#/api/sys/rbac';
+import { $t } from '#/locales';
 import { getAllNodeIds } from '#/util/tool';
 
 const message = useMessage();
@@ -100,6 +101,9 @@ const handleExpandAndCollapse = () => {
   isExpand.value = !isExpand.value;
   currentExpandedKeys.value = isExpand.value ? allNodeIds.value : [];
 };
+const renderLabel = ({ option }: any) => {
+  return $t(option.name);
+};
 defineExpose(DrawerApi);
 </script>
 <template>
@@ -115,6 +119,7 @@ defineExpose(DrawerApi);
         :expanded-keys="currentExpandedKeys"
         :on-update:checked-keys="handleCheck"
         :on-update:expanded-keys="handleExpand"
+        :render-label="renderLabel"
         checkable
         expand-on-click
         key-field="id"

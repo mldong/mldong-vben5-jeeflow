@@ -11,6 +11,7 @@ import {
 
 import { sysMenuTree } from '#/api/sys/menu';
 import { roleMenuIds, saveRoleMenu } from '#/api/sys/rbac';
+import { $t } from '#/locales';
 import { getAllNodeIds, getLeafNodeIds } from '#/util/tool';
 
 const record = ref();
@@ -118,7 +119,7 @@ defineExpose(DrawerApi);
         :data="treeData"
         :default-expand-all="isExpand"
         :props="{
-          label: 'name',
+          label: (data) => $t(data.name),
           children: 'children',
         }"
         node-key="id"

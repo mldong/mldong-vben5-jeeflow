@@ -7,6 +7,7 @@ import { Button, message, Tree } from 'ant-design-vue';
 
 import { sysMenuTree } from '#/api/sys/menu';
 import { roleMenuIds, saveRoleMenu } from '#/api/sys/rbac';
+import { $t } from '#/locales';
 import { getAllNodeIds, getLeafNodeIds } from '#/util/tool';
 
 const record = ref();
@@ -125,7 +126,9 @@ defineExpose(DrawerApi);
         checkable
         @check="handleCheck"
         @expand="handleExpand"
-      />
+      >
+        <template #title="{ name }">{{ $t(name) }}</template>
+      </Tree>
     </Drawer>
   </div>
 </template>

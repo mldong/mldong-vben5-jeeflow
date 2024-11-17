@@ -4,9 +4,8 @@ import type { VbenFormProps } from '#/adapter/form';
 
 import { h } from 'vue';
 
-import { $t } from '@vben/locales';
-
 import { Icon } from '#/components/icon';
+import { $t } from '#/locales';
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
