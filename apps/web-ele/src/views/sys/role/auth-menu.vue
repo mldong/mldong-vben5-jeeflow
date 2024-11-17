@@ -48,21 +48,23 @@ const handleFetchSuccess = () => {
 const [Drawer, DrawerApi] = useVbenDrawer({
   onOpenChange(isOpen) {
     record.value = isOpen ? DrawerApi.getData()?.record : {};
-    DrawerApi.setState({
-      loading: true,
-    });
-    sysMenuTree({})
-      .then((res) => {
-        treeData.value = res;
-        leafKeys.value = getLeafNodeIds(res);
-        allNodeIds.value = getAllNodeIds(res);
-        handleFetchSuccess();
-      })
-      .finally(() => {
-        DrawerApi.setState({
-          loading: false,
-        });
+    if (isOpen) {
+      DrawerApi.setState({
+        loading: true,
       });
+      sysMenuTree({})
+        .then((res) => {
+          treeData.value = res;
+          leafKeys.value = getLeafNodeIds(res);
+          allNodeIds.value = getAllNodeIds(res);
+          handleFetchSuccess();
+        })
+        .finally(() => {
+          DrawerApi.setState({
+            loading: false,
+          });
+        });
+    }
   },
   onConfirm() {
     const roleMenus = submitCheckedKeys.value.map((item: any) => {
