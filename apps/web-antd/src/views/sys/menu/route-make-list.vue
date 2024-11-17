@@ -37,7 +37,7 @@ const transformRoute = (asyncRoutes: any) => {
   if (!asyncRoutes) return undefined;
   // 排序
   asyncRoutes.sort((a: any, b: any) => {
-    return (a.meta.orderNo || 0) - (b.meta.orderNo || 0);
+    return (a.meta.order || 0) - (b.meta.order || 0);
   });
   asyncRoutes.forEach((element: any) => {
     let children = transformRoute(element.children);
@@ -49,7 +49,7 @@ const transformRoute = (asyncRoutes: any) => {
     res.push({
       code: element.name,
       name: element.meta.title,
-      sort: element.meta.orderNo || 999,
+      sort: element.meta.order || 999,
       path: element.path,
       type:
         ['BasicLayout'].includes(componentName) ||
