@@ -99,7 +99,7 @@ export const useAuthStore = defineStore('auth', () => {
     let userInfo: null | UserInfo = null;
     userInfo = await getUserInfoApi();
     userStore.setUserInfo(userInfo);
-    accessStore.setPlayer(userInfo.ext.isPlayer || false);
+    accessStore.setPlayer(userInfo.ext?.isPlayer || false);
     return userInfo;
   }
 
