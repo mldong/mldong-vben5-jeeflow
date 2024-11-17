@@ -4,6 +4,8 @@ import type { VbenFormProps } from '#/adapter/form';
 
 import { h } from 'vue';
 
+import { $t } from '@vben/locales';
+
 import { Icon } from '#/components/icon';
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
@@ -34,10 +36,10 @@ export const gridSchemas: VxeGridProps<any> = {
                       paddingLeft: '6px',
                     },
                   },
-                  row.name,
+                  $t(row.name),
                 ),
               ])
-            : h('span', {}, row.name);
+            : h('span', {}, $t(row.name));
         },
       },
     },
