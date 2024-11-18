@@ -45,7 +45,7 @@ const [Drawer, DrawerApi] = useVbenDrawer({
         loading: true,
       });
       sysMenuTree({
-        roleId: record.value.id,
+        filterByUser: 1,
       })
         .then((res) => {
           treeData.value = res;
