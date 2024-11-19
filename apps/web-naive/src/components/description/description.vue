@@ -60,6 +60,15 @@ defineProps({
           :value="data?.[item.field]"
           v-bind="{ ...item.componentProps }"
         />
+        <component
+          :is="item.render(data?.[item.field], data)"
+          v-else-if="
+            !(componentMap as Map<String, any>).has(item.component) &&
+            item.render
+          "
+          :value="data?.[item.field]"
+          v-bind="{ ...item.componentProps }"
+        />
         <template v-else>{{ data?.[item.field] }}</template>
       </DescriptionsItem>
     </template>
