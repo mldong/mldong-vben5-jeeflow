@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import type { NotificationItem } from '@vben/layouts';
 
-import { computed, ref, watch } from 'vue';
+import { computed, h, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 
 import { AuthenticationLoginExpiredModal } from '@vben/common-ui';
 import { VBEN_DOC_URL, VBEN_GITHUB_URL } from '@vben/constants';
@@ -20,6 +21,7 @@ import { openWindow } from '@vben/utils';
 import { ElMessage } from 'element-plus';
 
 import { unPlayUser } from '#/api/sys/user';
+import { Icon } from '#/components/icon';
 import { $t } from '#/locales';
 import { useAuthStore } from '#/store';
 import LoginForm from '#/views/_core/authentication/login.vue';
@@ -60,6 +62,7 @@ const notifications = ref<NotificationItem[]>([
 const userStore = useUserStore();
 const authStore = useAuthStore();
 const accessStore = useAccessStore();
+const router = useRouter();
 const { destroyWatermark, updateWatermark } = useWatermark();
 const showDot = computed(() =>
   notifications.value.some((item) => !item.isRead),
@@ -74,6 +77,19 @@ const menus = computed(() => [
     },
     icon: BookOpenText,
     text: $t('ui.widgets.document'),
+  },
+  {
+    handler: () => {
+      router.push({
+        name: 'sys:personal',
+      });
+    },
+    icon: () => {
+      return h(Icon, {
+        icon: 'ant-design:user-outlined',
+      });
+    },
+    text: '个人中心',
   },
   {
     handler: () => {
