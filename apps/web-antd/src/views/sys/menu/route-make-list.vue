@@ -67,6 +67,7 @@ const transformRoute = (asyncRoutes: any) => {
       openType: 1,
       ext: {
         ...omit(element.meta, ['title']),
+        redirect: element.redirect,
       },
       children,
     });
