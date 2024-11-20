@@ -19,6 +19,7 @@ const routes: RouteRecordRaw[] = [
       icon: VBEN_LOGO_URL,
       order: 9999,
       title: $t('demos.vben.title'),
+      component: 'BasicLayout',
     },
     name: 'VbenProject',
     path: '/vben-admin',
@@ -30,6 +31,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'lucide:copyright',
           title: $t('demos.vben.about'),
+          component: '/_core/about/index',
         },
       },
       {
@@ -50,6 +52,7 @@ const routes: RouteRecordRaw[] = [
           icon: 'svg:gitee',
           link: VBEN_GITHUB_URL,
           title: '源码',
+          component: 'IFrameView',
         },
       },
       {
@@ -61,6 +64,7 @@ const routes: RouteRecordRaw[] = [
           icon: 'logos:naiveui',
           link: VBEN_NAIVE_PREVIEW_URL,
           title: $t('demos.vben.naive-ui'),
+          component: 'IFrameView',
         },
       },
       {
@@ -72,6 +76,7 @@ const routes: RouteRecordRaw[] = [
           icon: 'logos:element',
           link: VBEN_ELE_PREVIEW_URL,
           title: $t('demos.vben.element-plus'),
+          component: 'IFrameView',
         },
       },
     ],

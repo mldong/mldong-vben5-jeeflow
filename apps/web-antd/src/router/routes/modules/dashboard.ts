@@ -10,6 +10,7 @@ const routes: RouteRecordRaw[] = [
       icon: 'lucide:layout-dashboard',
       order: -1,
       title: $t('page.dashboard.title'),
+      component: 'BasicLayout',
     },
     name: 'Dashboard',
     path: '/',
@@ -22,6 +23,7 @@ const routes: RouteRecordRaw[] = [
           affixTab: true,
           icon: 'lucide:area-chart',
           title: $t('page.dashboard.analytics'),
+          component: '/dashboard/analytics/index',
         },
       },
       {
@@ -31,6 +33,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'carbon:workspace',
           title: $t('page.dashboard.workspace'),
+          component: '/dashboard/workspace/index',
         },
       },
     ],
