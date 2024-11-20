@@ -51,6 +51,7 @@ const transformRoute = (asyncRoutes: any) => {
       name: element.meta.title,
       sort: element.meta.order || 999,
       path: element.path,
+      component: componentName,
       type:
         ['BasicLayout'].includes(componentName) ||
         ['Dashboard', 'VbenProject'].includes(element.name)
