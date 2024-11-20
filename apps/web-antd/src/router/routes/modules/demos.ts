@@ -11,6 +11,7 @@ const routes: RouteRecordRaw[] = [
       keepAlive: true,
       order: 1000,
       title: $t('demos.title'),
+      component: 'BasicLayout',
     },
     name: 'Demos',
     path: '/demos',
@@ -18,6 +19,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           title: $t('demos.antd'),
+          component: '/demos/antd/index',
         },
         name: 'AntDesignDemos',
         path: '/demos/ant-design',
