@@ -146,5 +146,59 @@ export const formSchamas: VbenFormProps = {
       formItemClass: 'col-span-12',
       detailSpan: 12,
     },
+    {
+      fieldName: 'attachment',
+      label: '附件',
+      component: 'Upload',
+      help: 'text',
+      componentProps: {
+        listType: 'text',
+      },
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+      dependencies: {
+        triggerFields: ['id'],
+        if: () => {
+          // 测试上传组件，仅在演示、开发、mock环境下显示
+          return ['demo', 'development', 'mock'].includes(import.meta.env.MODE);
+        },
+      },
+    },
+    {
+      fieldName: 'attachment',
+      label: '附件',
+      component: 'Upload',
+      help: 'picture',
+      componentProps: {
+        listType: 'picture',
+      },
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+      dependencies: {
+        triggerFields: ['id'],
+        if: () => {
+          // 测试上传组件，仅在演示、开发、mock环境下显示
+          return ['demo', 'development', 'mock'].includes(import.meta.env.MODE);
+        },
+      },
+    },
+    {
+      fieldName: 'attachment',
+      label: '附件',
+      help: 'picture-card',
+      component: 'Upload',
+      componentProps: {
+        listType: 'picture-card',
+      },
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+      dependencies: {
+        triggerFields: ['id'],
+        if: () => {
+          // 测试上传组件，仅在演示、开发、mock环境下显示
+          return ['demo', 'development', 'mock'].includes(import.meta.env.MODE);
+        },
+      },
+    },
   ],
 };
