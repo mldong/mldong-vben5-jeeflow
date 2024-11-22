@@ -147,7 +147,7 @@ export const formSchamas: VbenFormProps = {
       detailSpan: 12,
     },
     {
-      fieldName: 'attachment',
+      fieldName: 'attachment1',
       label: '附件',
       component: 'Upload',
       help: 'text',
@@ -165,7 +165,7 @@ export const formSchamas: VbenFormProps = {
       },
     },
     {
-      fieldName: 'attachment',
+      fieldName: 'attachment2',
       label: '附件',
       component: 'Upload',
       help: 'picture',
@@ -183,7 +183,7 @@ export const formSchamas: VbenFormProps = {
       },
     },
     {
-      fieldName: 'attachment',
+      fieldName: 'attachment3',
       label: '附件',
       help: 'picture-card',
       component: 'Upload',
