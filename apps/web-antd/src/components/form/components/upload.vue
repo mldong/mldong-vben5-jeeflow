@@ -129,16 +129,21 @@ onMounted(() => {
     :max-count="maxCount"
     @change="handleChange"
   >
-    <Icon
-      v-if="listType === 'picture-card'"
-      :size="24"
-      icon="ant-design:plus-outlined"
-    />
-    <Button v-else>
-      上传文件
-      <template #icon>
-        <Icon icon="ant-design:cloud-upload-outlined" />
-      </template>
-    </Button>
+    <template #default>
+      <Icon
+        v-if="listType === 'picture-card'"
+        :size="24"
+        icon="ant-design:plus-outlined"
+      />
+      <Button v-else>
+        上传文件
+        <template #icon>
+          <Icon icon="ant-design:cloud-upload-outlined" />
+        </template>
+      </Button>
+    </template>
+    <template v-for="item in Object.keys($slots)" #[item]="data">
+      <slot :name="item" v-bind="data || {}"></slot>
+    </template>
   </Upload>
 </template>

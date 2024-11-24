@@ -54,10 +54,17 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  // 分割符
+  split: {
+    type: String,
+    default: '/',
+  },
 });
-const currentData = ref({});
+const currentData = ref([]);
 const cValue = computed(() => {
-  return (currentData.value as any)[props.labelField] || props.value;
+  return currentData.value
+    .map((item) => item[props.labelField])
+    .join(props.split);
 });
 onMounted(() => {
   const api: (...arg: any) => Promise<any> =
@@ -84,7 +91,7 @@ onMounted(() => {
         };
   api(params).then((res) => {
     if (res.length > 0) {
-      currentData.value = res[0];
+      currentData.value = res;
     }
   });
 });
