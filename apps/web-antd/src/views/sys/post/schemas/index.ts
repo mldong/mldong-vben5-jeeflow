@@ -200,5 +200,24 @@ export const formSchamas: VbenFormProps = {
         },
       },
     },
+    {
+      fieldName: 'cascader',
+      label: '级联',
+      component: 'ApiCascader',
+      componentProps: {
+        api: '/sys/dept/tree',
+        labelField: 'name',
+        valueField: 'id',
+      },
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+      dependencies: {
+        triggerFields: ['id'],
+        if: () => {
+          // 测试上传组件，仅在演示、开发、mock环境下显示
+          return ['demo', 'development', 'mock'].includes(import.meta.env.MODE);
+        },
+      },
+    },
   ],
 };
