@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, type PropType, ref, watch } from 'vue';
+import { computed, onMounted, type PropType, ref, useAttrs, watch } from 'vue';
 
 import { useAccessStore } from '@vben/stores';
 
@@ -13,6 +13,7 @@ import {
 
 import { getFileInfoByIds } from '#/api/sys/file-info';
 import { Icon } from '#/components/icon';
+import { omit } from '#/util/tool';
 
 defineOptions({
   name: 'Upload',
@@ -49,10 +50,23 @@ const props = defineProps({
     type: Number,
     default: undefined,
   },
+  uploadName: {
+    // 文件上传字段名,name被字段名覆写了，要换成uploadName
+    type: String,
+    default: undefined,
+  },
 });
 const emits = defineEmits(['update:modelValue']);
 const accessStore = useAccessStore();
 const fileList = ref<UploadFile[]>([]);
+const attrs = useAttrs();
+const bindProps = computed(() => {
+  return {
+    ...omit(attrs, ['onChange', 'onInput', 'onBlur', 'name']),
+    ...props,
+    name: props.uploadName || 'file',
+  };
+});
 const _getFileInfoByIds = (val: string | string[] | undefined) => {
   if (!val) return;
   getFileInfoByIds({
@@ -107,6 +121,7 @@ onMounted(() => {
 <template>
   <Upload
     v-model:file-list="fileList"
+    v-bind="bindProps"
     :action="action"
     :disabled="disabled"
     :headers="mHeaders"
