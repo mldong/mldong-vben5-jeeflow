@@ -1,0 +1,42 @@
+import type { RouteRecordRaw } from 'vue-router';
+
+import { BasicLayout } from '#/layouts';
+
+const routes: RouteRecordRaw[] = [
+  {
+    component: BasicLayout,
+    meta: {
+      icon: 'ant-design:cloud-outlined',
+      keepAlive: true,
+      order: 1010,
+      title: '在线开发',
+      perms: ['admin', 'dev:manager'],
+      component: 'BasicLayout',
+    },
+    name: 'dev:manager',
+    path: '/dev/manager',
+    children: [
+      {
+        meta: {
+          icon: 'ant-design:group-outlined',
+          title: '模型分组',
+          order: 10,
+          perms: ['admin', 'dev:schemaGroup'], // 拥有权限码才能访问
+          component: '/dev/schema-group/index',
+          btns: {
+            'dev:schemaGroup:page': '分页查询模型分组',
+            'dev:schemaGroup:detail': '查看模型分组详情',
+            'dev:schemaGroup:save': '添加模型分组',
+            'dev:schemaGroup:update': '修改模型分组',
+            'dev:schemaGroup:remove': '删除模型分组',
+          },
+        },
+        name: 'dev:schemaGroup',
+        path: '/dev/schema-group/index',
+        component: () => import('#/views/dev/schema-group/index.vue'),
+      },
+    ],
+  },
+];
+
+export default routes;
