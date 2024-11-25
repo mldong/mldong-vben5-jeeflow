@@ -35,6 +35,25 @@ const routes: RouteRecordRaw[] = [
         path: '/dev/schema-group/index',
         component: () => import('#/views/dev/schema-group/index.vue'),
       },
+      {
+        meta: {
+          icon: 'ant-design:database-outlined',
+          title: '数据模型',
+          order: 20,
+          perms: ['admin', 'dev:schema'], // 拥有权限码才能访问
+          component: '/dev/schema/index',
+          btns: {
+            'dev:schema:page': '分页查询数据模型',
+            'dev:schema:detail': '查看数据模型详情',
+            'dev:schema:save': '添加数据模型',
+            'dev:schema:update': '修改数据模型',
+            'dev:schema:remove': '删除数据模型',
+          },
+        },
+        name: 'dev:schema',
+        path: '/dev/schema/index',
+        component: () => import('#/views/dev/schema/index.vue'),
+      },
     ],
   },
 ];
