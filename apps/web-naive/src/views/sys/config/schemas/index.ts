@@ -62,7 +62,7 @@ export const searchFormSchemas: VbenFormProps = {
       fieldName: 'm_IN_groupCode',
       label: '所属分组',
       componentProps: {
-        placeholder: '请选择',
+        placeholder: '请选择所属分组',
         allowClear: true,
         code: 'sys_config_group_code',
         renderType: 'Select',
@@ -74,7 +74,7 @@ export const searchFormSchemas: VbenFormProps = {
       fieldName: 'm_LIKE_name',
       label: '配置名称',
       componentProps: {
-        placeholder: '请输入岗位名称',
+        placeholder: '请输入配置名称',
         allowClear: true,
       },
     },
