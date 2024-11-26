@@ -356,23 +356,22 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'ext.async',
       label: '异步元数据',
-      component: 'ApiRadioGroup',
+      component: 'RadioGroup',
       defaultValue: true,
       help: '当为异步时，进入页面会通过接口重新获取元数据\n当为同步时，只使用代码生成的本地元数据',
       componentProps: {
-        isBtn: true,
-        api: () => {
-          return Promise.resolve([
-            {
-              label: '异步',
-              value: true,
-            },
-            {
-              label: '同步',
-              value: false,
-            },
-          ]);
-        },
+        optionType: 'button',
+        buttonStyle: 'solid',
+        options: [
+          {
+            label: '异步',
+            value: true,
+          },
+          {
+            label: '同步',
+            value: false,
+          },
+        ],
       },
       formItemClass: 'col-span-3',
       detailSpan: 3,
@@ -380,22 +379,21 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'ext.hideMenu',
       label: '隐藏菜单',
-      component: 'ApiRadioGroup',
+      component: 'RadioGroup',
       defaultValue: false,
       componentProps: {
-        isBtn: true,
-        api: () => {
-          return Promise.resolve([
-            {
-              label: '隐藏',
-              value: true,
-            },
-            {
-              label: '显示',
-              value: false,
-            },
-          ]);
-        },
+        optionType: 'button',
+        buttonStyle: 'solid',
+        options: [
+          {
+            label: '隐藏',
+            value: true,
+          },
+          {
+            label: '显示',
+            value: false,
+          },
+        ],
       },
       formItemClass: 'col-span-3',
       detailSpan: 3,
@@ -403,22 +401,21 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'ext.ignoreSync',
       label: '忽略同步',
-      component: 'ApiRadioGroup',
+      component: 'RadioGroup',
       defaultValue: true,
       componentProps: {
-        isBtn: true,
-        api: () => {
-          return Promise.resolve([
-            {
-              label: '是',
-              value: true,
-            },
-            {
-              label: '否',
-              value: false,
-            },
-          ]);
-        },
+        optionType: 'button',
+        buttonStyle: 'solid',
+        options: [
+          {
+            label: '是',
+            value: true,
+          },
+          {
+            label: '否',
+            value: false,
+          },
+        ],
       },
       formItemClass: 'col-span-3',
       detailSpan: 3,
@@ -426,25 +423,95 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'ext.isCreateRoute',
       label: '是否生成路由',
-      component: 'ApiRadioGroup',
+      component: 'RadioGroup',
       defaultValue: true,
       componentProps: {
-        isBtn: true,
-        api: () => {
-          return Promise.resolve([
-            {
-              label: '是',
-              value: true,
-            },
-            {
-              label: '否',
-              value: false,
-            },
-          ]);
-        },
+        optionType: 'button',
+        buttonStyle: 'solid',
+        options: [
+          {
+            label: '是',
+            value: true,
+          },
+          {
+            label: '否',
+            value: false,
+          },
+        ],
       },
       formItemClass: 'col-span-3',
       detailSpan: 3,
+    },
+    {
+      fieldName: 'ext.defaultAuthTypeList',
+      label: '默认功能权限',
+      help: '模板可根据该配置生成对应功能，同时生成对应的路由权限按钮',
+      component: 'Select',
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+      defaultValue: [
+        'list',
+        'save',
+        'remove',
+        'update',
+        'detail',
+        'export',
+        'advSearch',
+        'importTo',
+        'downloadImportTemplate',
+      ],
+      labelWidth: 120,
+      componentProps: {
+        mode: 'tags',
+        class: 'w-full',
+        options: [
+          {
+            label: '列表',
+            value: 'list',
+          },
+          {
+            label: '新增',
+            value: 'save',
+          },
+          {
+            label: '删除',
+            value: 'remove',
+          },
+          {
+            label: '编辑',
+            value: 'update',
+          },
+          {
+            label: '详情',
+            value: 'detail',
+          },
+          {
+            label: '导出',
+            value: 'export',
+          },
+          {
+            label: '高级搜索',
+            value: 'advSearch',
+          },
+          {
+            label: '导入',
+            value: 'importTo',
+          },
+          {
+            label: '下载模板',
+            value: 'downloadImportTemplate',
+          },
+        ],
+      },
+    },
+    {
+      fieldName: 'ext.customAuthTypeList',
+      label: '自定义权限',
+      help: '和默认功能权限一起，生成对应的路由权限按钮',
+      labelWidth: 120,
+      component: 'CustomAuthTypeList',
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
     },
   ],
 };

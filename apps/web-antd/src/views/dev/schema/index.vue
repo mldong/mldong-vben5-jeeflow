@@ -82,6 +82,17 @@ const handleAdd = () => {
         hideMenu: false,
         ignoreSync: true,
         isCreateRoute: true,
+        defaultAuthTypeList: [
+          'list',
+          'save',
+          'remove',
+          'update',
+          'detail',
+          'export',
+          'advSearch',
+          'importTo',
+          'downloadImportTemplate',
+        ],
       },
     },
   });
