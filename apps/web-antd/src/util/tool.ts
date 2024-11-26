@@ -238,3 +238,9 @@ export const toKebabCase = (str: string) => {
     })
     .toLowerCase(); // 确保整个字符串都是小写
 };
+
+export function getFileNameWithoutExtension(path: string) {
+  // 使用正则表达式匹配最后一个 / 后面的所有字符，但不包括最后一个点（.）之后的内容
+  const match = path.match(/[^/]+(?=\.[^./]+$|$)/);
+  return match ? match[0].replace(/\.[^/.]+$/, '') : null;
+}
