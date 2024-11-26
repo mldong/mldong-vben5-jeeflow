@@ -182,6 +182,7 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'isTree',
       label: '是否树',
+      defaultValue: 0,
       component: 'ApiDict',
       componentProps: {
         code: 'yes_no',

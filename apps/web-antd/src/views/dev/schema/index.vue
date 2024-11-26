@@ -76,6 +76,14 @@ const handleAdd = () => {
   schemaFormRef.value.setData({
     isUpdate: false,
     gridApi,
+    record: {
+      ext: {
+        async: true,
+        hideMenu: false,
+        ignoreSync: true,
+        isCreateRoute: true,
+      },
+    },
   });
   schemaFormRef.value.open();
 };
