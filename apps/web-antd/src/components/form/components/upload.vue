@@ -55,6 +55,11 @@ const props = defineProps({
     type: String,
     default: undefined,
   },
+  separator: {
+    // 文件id分隔符
+    type: String,
+    default: ',',
+  },
 });
 const emits = defineEmits(['update:modelValue']);
 const accessStore = useAccessStore();
@@ -103,10 +108,17 @@ const handleChange = (info: UploadChangeParam) => {
       .map((item) => {
         return item.uid;
       })
-      .join(',');
+      .join(props.separator);
   } else if (info.file.status === 'error') {
     message.error(`${info.file.name} file upload failed.`);
   }
+};
+const handleRemove = (file: any) => {
+  mValue.value = fileList.value
+    .filter((item: any) => item.uid !== file.uid)
+    .map((item: any) => item.uid)
+    .join(props.separator);
+  return true;
 };
 watch(
   () => props.value,
@@ -128,6 +140,7 @@ onMounted(() => {
     :list-type="listType"
     :max-count="maxCount"
     @change="handleChange"
+    @remove="handleRemove"
   >
     <template #default>
       <Icon
