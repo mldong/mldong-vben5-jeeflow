@@ -35,7 +35,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[60%]" title="参数配置详情">
+    <Modal class="w-[60%]" title="数据模型详情">
       <div class="desc-wrap">
         <div
           v-for="schema in schemaDescItems"

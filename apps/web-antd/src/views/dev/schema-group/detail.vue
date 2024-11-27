@@ -29,7 +29,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[40%]" title="参数配置详情">
+    <Modal class="w-[40%]" title="模型分组详情">
       <div class="desc-wrap">
         <div
           v-for="schema in schemaGroup"
