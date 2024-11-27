@@ -13,6 +13,10 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  view: {
+    type: Boolean,
+    default: false,
+  },
 });
 const emits = defineEmits(['update:value']);
 const dataSource = computed({
@@ -48,7 +52,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
     border: true,
     rowConfig: {
       useKey: true,
-      drag: true,
+      drag: props.view !== true,
     },
     columnConfig: {
       useKey: true,
@@ -58,8 +62,9 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
         field: 'label',
         title: '权限名',
         align: 'left',
-        dragSort: true,
+        dragSort: props.view !== true,
         editRender: {
+          enabled: props.view !== true,
           name: 'Input',
           props: {
             size: 'middle',
@@ -73,6 +78,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
         title: '权限码(sys:role:xx)',
         align: 'left',
         editRender: {
+          enabled: props.view !== true,
           name: 'Input',
           props: {
             size: 'middle',
@@ -85,6 +91,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
         width: 100,
         title: '操作',
         align: 'center',
+        visible: props.view !== true,
         slots: {
           default: (params: any) => {
             return h(
@@ -151,7 +158,7 @@ watch(
 </script>
 <template>
   <BasicTable class="w-full">
-    <template #empty>
+    <template v-if="view !== true" #empty>
       <Button
         class="mt-2 w-full"
         size="middle"
@@ -161,7 +168,7 @@ watch(
         <Icon icon="ant-design:plus-outlined" />
       </Button>
     </template>
-    <template #bottom>
+    <template v-if="view !== true" #bottom>
       <Button
         v-if="dataSource.length > 0"
         class="mt-2 w-full"
