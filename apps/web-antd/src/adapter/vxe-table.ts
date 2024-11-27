@@ -1,10 +1,12 @@
 import { h } from 'vue';
 
+import { globalShareState } from '@vben/common-ui';
 import { setupVbenVxeTable, useVbenVxeGrid } from '@vben/plugins/vxe-table';
 
 import { Button, Image } from 'ant-design-vue';
 
 import { componentMap } from '#/components/view/component-map';
+import { omit } from '#/util/tool';
 
 import { useVbenForm } from './form';
 
@@ -73,6 +75,30 @@ setupVbenVxeTable({
     });
     // 这里可以自行扩展 vxe-table 的全局配置，比如自定义格式化
     // vxeUI.formats.add
+    // 增加编辑组件
+    const modelPropNameMap: any = {
+      Checkbox: 'checked',
+      Radio: 'checked',
+      Switch: 'checked',
+      // Upload: 'fileList',
+    };
+    const components = globalShareState.getComponents();
+    Object.keys(components).forEach((key: any) => {
+      const comp = components[key];
+      const modelPropName = modelPropNameMap[key] || 'value';
+      vxeUI.renderer.add(key, {
+        renderTableEdit(renderOpts, params) {
+          const { row, column } = params;
+          return h(comp, {
+            ...omit(renderOpts.props, ['onChange']),
+            [modelPropName]: row[column.field],
+            [`onUpdate:${modelPropName}`]: (value: any) => {
+              renderOpts.props.onChange?.(value, params);
+            },
+          });
+        },
+      });
+    });
   },
   useVbenForm,
 });
