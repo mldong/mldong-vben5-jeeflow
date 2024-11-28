@@ -35,3 +35,12 @@ export async function devSchemaRemove(data: any) {
 export async function devSchemaDetail(data: any) {
   return requestClient.post('/dev/schema/detail', data);
 }
+/**
+ * 根表名称获取元数据
+ * @param data 参数
+ */
+export async function devSchemaGetByTableName(data: any) {
+  return requestClient.get('/dev/schema/getByTableName', {
+    params: data,
+  });
+}
