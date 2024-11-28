@@ -1,21 +1,35 @@
 <script setup lang="ts">
-import type { SelectValue } from 'ant-design-vue/es/select';
-
-import type { PropType } from 'vue';
-
-import ApiSelect from './api-select.vue';
+import { computed } from 'vue';
 
 const props = defineProps({
-  options: {
-    // 值
-    type: [Array] as PropType<SelectValue[]>,
+  value: {
+    type: [String, Boolean, Number, Array],
     default: undefined,
   },
+  options: {
+    type: Array,
+    default: () => [],
+  },
+  join: {
+    // 连接符
+    type: String,
+    default: ',',
+  },
 });
-const apiFun = () => {
-  return Promise.resolve(props.options || []);
-};
+const cValue = computed(() => {
+  return Array.isArray(props.value)
+    ? props.options
+        .filter((item: any) => (props.value as Array<any>).includes(item.value))
+        .map((item: any) => item.label)
+        .join(props.join)
+    : (
+        props.options.find(
+          (item: any) => item.value?.toString() === props.value?.toString(),
+        ) as any
+      )?.label;
+});
 </script>
 <template>
-  <ApiSelect :api="apiFun" />
+  <div>{{ cValue }}</div>
 </template>
+<style lang="less" scoped></style>
