@@ -513,5 +513,22 @@ export const formSchamas: VbenFormProps = {
       formItemClass: 'col-span-12',
       detailSpan: 12,
     },
+    {
+      fieldName: 'ext.customApiList',
+      label: '自定义接口',
+      help: '在原有的crud接口基础上追加接口',
+      labelWidth: 120,
+      component: 'CustomApiList',
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+    },
+    {
+      fieldName: 'ext.actions',
+      label: '操作按钮配置',
+      labelWidth: 120,
+      component: 'TableActionList',
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+    },
   ],
 };

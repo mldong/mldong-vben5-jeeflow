@@ -14,6 +14,7 @@ const props = defineProps({
     default: () => [],
   },
   view: {
+    // 是否为查看模式
     type: Boolean,
     default: false,
   },
