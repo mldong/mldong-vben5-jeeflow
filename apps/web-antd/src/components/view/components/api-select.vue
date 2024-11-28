@@ -17,7 +17,7 @@ const props = defineProps({
   },
   value: {
     // 值
-    type: [String, Number, Array],
+    type: [Boolean, String, Number, Array],
     default: undefined,
   },
   split: {
