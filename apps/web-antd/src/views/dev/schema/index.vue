@@ -16,12 +16,14 @@ import { TableAction } from '#/components/table-action';
 import DetailForm from './detail.vue';
 import SchemaForm from './form.vue';
 import ImportTable from './import-table.vue';
+import SchemaFieldWrap from './schema-field-wrap.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
 const hasTopTableDropDownActions = ref(false);
 const schemaFormRef = ref();
 const detailFormRef = ref();
 const importTableRef = ref();
+const schemaFieldWrapRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
   collapsed: true,
@@ -132,6 +134,12 @@ const handleDelete = (row: any) => {
 const handleImport = () => {
   importTableRef.value.open();
 };
+const handleSchemaField = (record: any) => {
+  schemaFieldWrapRef.value.setState({
+    record,
+  });
+  schemaFieldWrapRef.value.open();
+};
 </script>
 
 <template>
@@ -188,14 +196,21 @@ const handleImport = () => {
               onClick: handleDetail.bind(null, row),
             },
             {
+              label: '模型字段',
+              type: 'link',
+              size: 'small',
+              auth: ['admin', 'dev:schemaField:page'],
+              onClick: handleSchemaField.bind(null, row),
+            },
+          ]"
+          :drop-down-actions="[
+            {
               label: '编辑',
               type: 'link',
               size: 'small',
               auth: ['admin', 'dev:schema:update'],
               onClick: handleEdit.bind(null, row),
             },
-          ]"
-          :drop-down-actions="[
             {
               label: '删除',
               icon: 'ant-design:delete-outlined',
@@ -212,5 +227,6 @@ const handleImport = () => {
     <SchemaForm ref="schemaFormRef" />
     <DetailForm ref="detailFormRef" />
     <ImportTable ref="importTableRef" />
+    <SchemaFieldWrap ref="schemaFieldWrapRef" />
   </Page>
 </template>
