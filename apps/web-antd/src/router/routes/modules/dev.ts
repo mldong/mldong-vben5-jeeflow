@@ -48,6 +48,8 @@ const routes: RouteRecordRaw[] = [
             'dev:schema:save': '添加数据模型',
             'dev:schema:update': '修改数据模型',
             'dev:schema:remove': '删除数据模型',
+            'dev:schema:importTable': '导入数据库表',
+            'dev:schema:getByTableName': '查看元数据',
           },
         },
         name: 'dev:schema',

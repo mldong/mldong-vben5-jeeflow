@@ -15,11 +15,13 @@ import { TableAction } from '#/components/table-action';
 
 import DetailForm from './detail.vue';
 import SchemaForm from './form.vue';
+import ImportTable from './import-table.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
 const hasTopTableDropDownActions = ref(false);
 const schemaFormRef = ref();
 const detailFormRef = ref();
+const importTableRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
   collapsed: true,
@@ -127,6 +129,9 @@ const handleDelete = (row: any) => {
     gridApi.reload();
   });
 };
+const handleImport = () => {
+  importTableRef.value.open();
+};
 </script>
 
 <template>
@@ -141,6 +146,13 @@ const handleDelete = (row: any) => {
               icon: 'ant-design:plus-outlined',
               auth: ['admin', 'dev:schema:save'],
               onClick: handleAdd.bind(null),
+            },
+            {
+              label: '导入',
+              type: 'primary',
+              icon: 'ant-design:import-outlined',
+              auth: ['admin', 'dev:schema:importTable'],
+              onClick: handleImport.bind(null),
             },
           ]"
           :drop-down-actions="[
@@ -199,5 +211,6 @@ const handleDelete = (row: any) => {
     </Grid>
     <SchemaForm ref="schemaFormRef" />
     <DetailForm ref="detailFormRef" />
+    <ImportTable ref="importTableRef" />
   </Page>
 </template>

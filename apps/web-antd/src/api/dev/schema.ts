@@ -44,3 +44,17 @@ export async function devSchemaGetByTableName(data: any) {
     params: data,
   });
 }
+/**
+ * 导入表
+ * @param data 参数
+ */
+export async function devSchemaImportTable(data: any) {
+  return requestClient.post('/dev/schema/importTable', data);
+}
+/**
+ * 获取数据库树
+ * @param data 参数
+ */
+export async function devSchemaDbTable(data: any) {
+  return requestClient.post('/dev/schema/dbTable', data);
+}
