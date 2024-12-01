@@ -59,7 +59,7 @@ const transformRoute = (asyncRoutes: any) => {
           : 2,
       ignoreSync: element.meta.ignoreSync,
       icon: element.meta?.icon || '',
-      isShow: element?.meta?.hideInMenu === true ? 1 : 0,
+      isShow: element?.meta?.hideInMenu === true ? 0 : 1,
       isLink: element?.meta?.link ? 1 : 0,
       isCache: element?.meta?.keepAlive === false ? 0 : 1,
       isSync: element?.meta?.ignoreSync === true ? 0 : 1,
