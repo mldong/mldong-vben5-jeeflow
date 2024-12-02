@@ -19,6 +19,7 @@ import { TableAction } from '#/components/table-action';
 import DetailForm from './detail.vue';
 import SchemaFieldForm from './form.vue';
 import { gridSchemas } from './schemas';
+import UpdateKeys from './update-keys.vue';
 
 const props = defineProps({
   schemaId: {
@@ -29,6 +30,8 @@ const props = defineProps({
 const hasTopTableDropDownActions = ref(false);
 const schemaFieldFormRef = ref();
 const detailFormRef = ref();
+const updateKeysRef = ref();
+
 const gridOptions: VxeGridProps<any> = {
   ...gridSchemas,
   toolbarConfig: {
@@ -44,7 +47,9 @@ const gridOptions: VxeGridProps<any> = {
   border: false,
   height: 'auto',
   keepSource: true,
-  pagerConfig: {},
+  pagerConfig: {
+    pageSize: 10,
+  },
   proxyConfig: {
     ajax: {
       query: async ({ page }, formValues) => {
@@ -122,6 +127,14 @@ const handleDelete = (row: any) => {
     gridApi.reload();
   });
 };
+const handleOpenUpdateKeys = () => {
+  updateKeysRef.value.setData({
+    record: {
+      schemaId: props.schemaId,
+    },
+  });
+  updateKeysRef.value.open();
+};
 </script>
 
 <template>
@@ -136,6 +149,17 @@ const handleDelete = (row: any) => {
               icon: 'ant-design:plus-outlined',
               auth: ['admin', 'dev:schemaField:save'],
               onClick: handleAdd.bind(null),
+            },
+            {
+              label: '调整搜索/列表排序',
+              icon: 'ant-design:ordered-list-outlined',
+              type: 'default',
+              auth: [
+                'admin',
+                'dev:schema:updateSearchFormKeys',
+                'dev:schema:updateListKeys',
+              ],
+              onClick: handleOpenUpdateKeys.bind(null),
             },
           ]"
           :drop-down-actions="[
@@ -194,5 +218,6 @@ const handleDelete = (row: any) => {
     </Grid>
     <SchemaFieldForm ref="schemaFieldFormRef" />
     <DetailForm ref="detailFormRef" />
+    <UpdateKeys ref="updateKeysRef" />
   </Page>
 </template>

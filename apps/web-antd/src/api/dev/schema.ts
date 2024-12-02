@@ -58,3 +58,17 @@ export async function devSchemaImportTable(data: any) {
 export async function devSchemaDbTable(data: any) {
   return requestClient.post('/dev/schema/dbTable', data);
 }
+/**
+ * 修改数据模型列表字段
+ * @param data 参数
+ */
+export async function updateListKeys(data: any) {
+  return requestClient.post('/dev/schema/updateListKeys', data);
+}
+/**
+ * 修改数据模型搜索表单字段
+ * @param data 参数
+ */
+export async function updateSearchFormKeys(data: any) {
+  return requestClient.post('/dev/schema/updateSearchFormKeys', data);
+}

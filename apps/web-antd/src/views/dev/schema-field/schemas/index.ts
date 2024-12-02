@@ -2,8 +2,16 @@ import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
 
-import { componentData, componentPropsData } from '../data';
+import { computed } from 'vue';
 
+import { useAccess } from '@vben/access';
+
+import { componentData, componentPropsData } from '../data';
+// 判断是否有拖拽权限
+const canRowDrag = computed(() => {
+  const { hasAccessByCodes } = useAccess();
+  return hasAccessByCodes(['admin', 'dev:schemaField:updateSort']);
+});
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -15,11 +23,16 @@ export const gridSchemas: VxeGridProps<any> = {
   },
   rowConfig: {
     useKey: true,
-    drag: true,
+    drag: canRowDrag.value,
   },
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'fieldName', title: '字段名称', align: 'left', dragSort: true },
+    {
+      field: 'fieldName',
+      title: '字段名称',
+      align: 'left',
+      dragSort: canRowDrag.value,
+    },
     { field: 'remark', title: '字段注释' },
     {
       field: 'component',
