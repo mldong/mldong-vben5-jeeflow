@@ -11,6 +11,7 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import {
   devSchemaFieldPage,
   devSchemaFieldRemove,
+  updateSort,
 } from '#/api/dev/schema-field';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
@@ -19,6 +20,12 @@ import DetailForm from './detail.vue';
 import SchemaFieldForm from './form.vue';
 import { gridSchemas } from './schemas';
 
+const props = defineProps({
+  schemaId: {
+    type: [String, Number],
+    default: undefined,
+  },
+});
 const hasTopTableDropDownActions = ref(false);
 const schemaFieldFormRef = ref();
 const detailFormRef = ref();
@@ -45,6 +52,7 @@ const gridOptions: VxeGridProps<any> = {
           pageNum: page.currentPage,
           pageSize: page.pageSize,
           ...formValues,
+          m_EQ_schemaId: props.schemaId,
         });
       },
     },
@@ -60,6 +68,16 @@ const gridEvents: VxeGridListeners<any> = {
     // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
+  },
+  rowDragend(e: any) {
+    updateSort({
+      dragRowId: e.oldRow.id,
+      hoverRowId: e.newRow.id,
+      schemaId: props.schemaId,
+    }).then(() => {
+      // eslint-disable-next-line no-use-before-define
+      gridApi.reload();
+    });
   },
 };
 const [Grid, gridApi] = useVbenVxeGrid({

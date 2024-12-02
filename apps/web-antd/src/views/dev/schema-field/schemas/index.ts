@@ -13,9 +13,13 @@ export const gridSchemas: VxeGridProps<any> = {
     // custom: true, // 自定义列
     zoom: true, // 最大化最小化
   },
+  rowConfig: {
+    useKey: true,
+    drag: true,
+  },
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'fieldName', title: '字段名称', align: 'left' },
+    { field: 'fieldName', title: '字段名称', align: 'left', dragSort: true },
     { field: 'remark', title: '字段注释' },
     {
       field: 'component',

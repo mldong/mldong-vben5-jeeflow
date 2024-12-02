@@ -135,7 +135,7 @@ const handleImport = () => {
   importTableRef.value.open();
 };
 const handleSchemaField = (record: any) => {
-  schemaFieldWrapRef.value.setState({
+  schemaFieldWrapRef.value.setData({
     record,
   });
   schemaFieldWrapRef.value.open();
@@ -207,6 +207,7 @@ const handleSchemaField = (record: any) => {
             {
               label: '编辑',
               type: 'link',
+              icon: 'ant-design:edit-outlined',
               size: 'small',
               auth: ['admin', 'dev:schema:update'],
               onClick: handleEdit.bind(null, row),

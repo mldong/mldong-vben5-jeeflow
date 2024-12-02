@@ -35,3 +35,10 @@ export async function devSchemaFieldRemove(data: any) {
 export async function devSchemaFieldDetail(data: any) {
   return requestClient.post('/dev/schemaField/detail', data);
 }
+/**
+ * 更新模型字段排序
+ * @param data 参数
+ */
+export async function updateSort(data: any) {
+  return requestClient.post('/dev/schemaField/updateSort', data);
+}
