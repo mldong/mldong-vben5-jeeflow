@@ -41,8 +41,8 @@ export default {
       fieldName: 'ext.mode',
       label: '模式',
       component: 'Select',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
       componentProps: {
         class: 'w-full',
         options: [
@@ -60,6 +60,22 @@ export default {
           },
         ],
       },
+    },
+    {
+      fieldName: 'ext.immediate',
+      labelWidth: 110,
+      hideLabel: true,
+      component: 'Checkbox',
+      renderComponentContent() {
+        return {
+          default: () => {
+            return '是否立即请求接口，否则将在第一次点击时候触发请求';
+          },
+        };
+      },
+      defaultValue: true,
+      formItemClass: 'col-span-6',
+      detailSpan: 6,
     },
     {
       fieldName: 'ext.numberToString',
