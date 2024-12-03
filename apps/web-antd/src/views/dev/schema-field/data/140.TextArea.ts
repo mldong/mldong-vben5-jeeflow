@@ -1,6 +1,6 @@
 export default {
   label: '多行文本',
-  value: 'TextArea',
+  value: 'Textarea',
   props: [
     {
       fieldName: 'ext.showCount',
