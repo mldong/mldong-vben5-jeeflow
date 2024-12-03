@@ -112,7 +112,7 @@ export default {
     {
       fieldName: 'ext.params',
       label: '请求参数',
-      component: 'MSelectOptions',
+      component: 'RequestParams',
     },
   ],
 };

@@ -8,6 +8,9 @@ import { Button } from 'ant-design-vue';
 
 import { Icon } from '#/components/icon';
 
+defineOptions({
+  inheritAttrs: false,
+});
 const props = defineProps({
   value: {
     type: Array,
