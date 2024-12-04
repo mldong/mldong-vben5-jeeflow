@@ -16,6 +16,7 @@ import { TableAction } from '#/components/table-action';
 import DetailForm from './detail.vue';
 import SchemaForm from './form.vue';
 import ImportTable from './import-table.vue';
+import Preview from './preview.vue';
 import SchemaFieldWrap from './schema-field-wrap.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
@@ -24,6 +25,7 @@ const schemaFormRef = ref();
 const detailFormRef = ref();
 const importTableRef = ref();
 const schemaFieldWrapRef = ref();
+const PreviewRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
   collapsed: true,
@@ -140,6 +142,12 @@ const handleSchemaField = (record: any) => {
   });
   schemaFieldWrapRef.value.open();
 };
+const handlePreview = (record: any) => {
+  PreviewRef.value.setData({
+    record,
+  });
+  PreviewRef.value.open();
+};
 </script>
 
 <template>
@@ -205,6 +213,14 @@ const handleSchemaField = (record: any) => {
           ]"
           :drop-down-actions="[
             {
+              label: '预览',
+              type: 'link',
+              icon: 'ant-design:eye-outlined',
+              size: 'small',
+              auth: ['admin', 'dev:schema:detail'],
+              onClick: handlePreview.bind(null, row),
+            },
+            {
               label: '编辑',
               type: 'link',
               icon: 'ant-design:edit-outlined',
@@ -229,5 +245,6 @@ const handleSchemaField = (record: any) => {
     <DetailForm ref="detailFormRef" />
     <ImportTable ref="importTableRef" />
     <SchemaFieldWrap ref="schemaFieldWrapRef" />
+    <Preview ref="PreviewRef" />
   </Page>
 </template>
