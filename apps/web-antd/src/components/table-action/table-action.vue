@@ -164,15 +164,29 @@ const handleMenuClick = (e: any) => {
                 <template v-if="action.popConfirm.icon" #icon>
                   <Icon :icon="action.popConfirm.icon" />
                 </template>
-                <div>
+                <div
+                  :class="
+                    action.disabled === true
+                      ? 'cursor-not-allowed text-gray-300'
+                      : ''
+                  "
+                >
                   <Icon v-if="action.icon" :icon="action.icon" />
                   <span class="ml-1">{{ action.text }}</span>
                 </div>
               </Popconfirm>
             </template>
             <template v-else>
-              <Icon v-if="action.icon" :icon="action.icon" />
-              {{ action.label }}
+              <div
+                :class="
+                  action.disabled === true
+                    ? 'cursor-not-allowed text-gray-300'
+                    : ''
+                "
+              >
+                <Icon v-if="action.icon" :icon="action.icon" />
+                {{ action.label }}
+              </div>
             </template>
           </MenuItem>
         </Menu>
