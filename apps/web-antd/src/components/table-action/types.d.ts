@@ -8,6 +8,7 @@ export interface PopConfirm {
   confirm: Fn;
   cancel?: Fn;
   icon?: string;
+  disabled?: boolean;
 }
 export interface ActionItem extends ButtonProps {
   onClick?: Fn;
