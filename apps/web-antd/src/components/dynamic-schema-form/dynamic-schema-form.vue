@@ -3,6 +3,8 @@ import { computed, markRaw, onMounted, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
 
+import { Spin } from 'ant-design-vue';
+
 import { Description } from '#/components/description';
 import { useSchemaStore } from '#/store/schema';
 import { schemaToDetailForm } from '#/util/tool';
@@ -64,21 +66,28 @@ defineExpose({
     return formApi.value;
   },
 });
+const spinning = computed(() => {
+  return Object.keys(schema.value).length === 0;
+});
 </script>
 <template>
-  <div v-if="view" class="desc-wrap">
-    <div v-for="item in schemaDescItems" :key="item.field" class="desc-card">
-      <Description
-        :data="{}"
-        :label-style="{
-          width: '120px',
-        }"
-        :schema="item.children"
-        :title="schemaDescItems.length === 1 ? undefined : item.label"
-      />
+  <Spin :spinning="spinning">
+    <div v-if="view" class="desc-wrap">
+      <div v-for="item in schemaDescItems" :key="item.field" class="desc-card">
+        <Description
+          :data="{}"
+          :label-style="{
+            width: '120px',
+          }"
+          :schema="item.children"
+          :title="schemaDescItems.length === 1 ? undefined : item.label"
+        />
+      </div>
     </div>
-  </div>
-  <component :is="BasicForm" v-else />
+    <Spin v-else :spinning="spinning">
+      <component :is="BasicForm" />
+    </Spin>
+  </Spin>
 </template>
 <style scoped lang="less">
 @import '#/assets/styles/common-form.less';
