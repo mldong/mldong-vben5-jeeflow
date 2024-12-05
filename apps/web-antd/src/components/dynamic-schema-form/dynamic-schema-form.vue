@@ -18,7 +18,7 @@ const props = defineProps({
   },
 });
 const BasicForm = ref();
-
+const formApi = ref();
 const schemaStore = useSchemaStore();
 const schema = computed(() => {
   return schemaStore.getSchema(props.tableName);
@@ -28,11 +28,12 @@ const schemaDescItems = computed(() => {
 });
 const render = () => {
   schemaStore.requestData(props.tableName).then(() => {
-    const [Form] = useVbenForm({
+    const [Form, api] = useVbenForm({
       showDefaultActions: false,
       ...schema.value,
     });
     BasicForm.value = markRaw(Form);
+    formApi.value = api;
   });
 };
 onMounted(() => {
@@ -58,6 +59,11 @@ watch(
     deep: true,
   },
 );
+defineExpose({
+  getFormApi() {
+    return formApi.value;
+  },
+});
 </script>
 <template>
   <div v-if="view" class="desc-wrap">
