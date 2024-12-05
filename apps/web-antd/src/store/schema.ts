@@ -75,7 +75,7 @@ export const useSchemaStore = defineStore({
               .map((item: any) => {
                 const componentProps = toComponentProps(item);
                 const res: any = {
-                  fieldName: item.fieldName,
+                  fieldName: item.fieldCamelName,
                   label: item.remark,
                   component: item.component,
                   componentProps,
@@ -90,13 +90,13 @@ export const useSchemaStore = defineStore({
                 };
                 // 处理隐藏域
                 if (
-                  item.fieldName === 'id' ||
+                  item.fieldCamelName === 'id' ||
                   (item.component === 'Input' &&
                     componentProps.type === 'hidden')
                 ) {
                   res.dependencies = {
                     show: false,
-                    triggerFields: [item.fieldName],
+                    triggerFields: [item.fieldCamelName],
                   };
                 }
                 // 处理必填校验
