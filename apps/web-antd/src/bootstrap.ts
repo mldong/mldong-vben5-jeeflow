@@ -8,6 +8,8 @@ import '@vben/styles/antd';
 
 import { useTitle } from '@vueuse/core';
 
+import { initVbenForm } from '#/adapter/form';
+import { initVxeTable } from '#/adapter/vxe-table';
 import { $t, setupI18n } from '#/locales';
 
 import { initComponentAdapter } from './adapter/component';
@@ -17,7 +19,8 @@ import { router } from './router';
 async function bootstrap(namespace: string) {
   // 初始化组件适配器
   await initComponentAdapter();
-
+  initVbenForm();
+  initVxeTable();
   const app = createApp(App);
 
   // 国际化 i18n 配置
