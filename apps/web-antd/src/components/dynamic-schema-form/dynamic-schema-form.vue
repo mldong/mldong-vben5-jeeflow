@@ -14,6 +14,10 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  data: {
+    type: Object,
+    default: () => ({}),
+  },
   view: {
     type: Boolean,
     default: false,
@@ -26,7 +30,7 @@ const schema = computed(() => {
   return schemaStore.getSchema(props.tableName);
 });
 const schemaDescItems = computed(() => {
-  return schemaToDetailForm(schema.value, {});
+  return schemaToDetailForm(schema.value, props.data);
 });
 const render = () => {
   schemaStore.requestData(props.tableName).then(() => {
@@ -75,7 +79,7 @@ const spinning = computed(() => {
     <div v-if="view" class="desc-wrap">
       <div v-for="item in schemaDescItems" :key="item.field" class="desc-card">
         <Description
-          :data="{}"
+          :data="data"
           :label-style="{
             width: '120px',
           }"
