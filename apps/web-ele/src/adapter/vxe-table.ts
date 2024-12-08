@@ -5,6 +5,7 @@ import { setupVbenVxeTable, useVbenVxeGrid } from '@vben/plugins/vxe-table';
 import { ElButton, ElImage } from 'element-plus';
 
 import { componentMap } from '#/components/view/component-map';
+import { get } from '#/util/tool';
 
 import { useVbenForm } from './form';
 
@@ -67,7 +68,7 @@ setupVbenVxeTable({
           const { row, column } = params;
           return h(comp, {
             ...renderOpts.props,
-            value: row[column.field],
+            value: get(row, column.field),
           });
         },
       });

@@ -6,7 +6,7 @@ import { setupVbenVxeTable, useVbenVxeGrid } from '@vben/plugins/vxe-table';
 import { Button, Image } from 'ant-design-vue';
 
 import { componentMap } from '#/components/view/component-map';
-import { omit } from '#/util/tool';
+import { get, omit } from '#/util/tool';
 
 import { useVbenForm } from './form';
 
@@ -69,7 +69,7 @@ function initVxeTable() {
             const { row, column } = params;
             return h(comp, {
               ...renderOpts.props,
-              value: row[column.field],
+              value: get(row, column.field),
             });
           },
         });
