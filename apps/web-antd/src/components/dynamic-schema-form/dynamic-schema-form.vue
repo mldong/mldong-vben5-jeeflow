@@ -22,6 +22,11 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  addFieldPrefix: {
+    // 追加字段前辍
+    type: String,
+    default: '',
+  },
 });
 const BasicForm = ref();
 const formApi = ref();
@@ -42,6 +47,18 @@ const render = () => {
     formApi.value = api;
   });
 };
+const cData = computed(() => {
+  const newData: any = {};
+  Object.keys(props.data || {}).forEach((key: string) => {
+    // 如果key不以addFieldPrefix为前辍，则自动追加
+    if (key.startsWith(props.addFieldPrefix)) {
+      newData[key] = props.data[key];
+    } else {
+      newData[props.addFieldPrefix + key] = props.data[key];
+    }
+  });
+  return newData;
+});
 onMounted(() => {
   render();
 });
@@ -79,7 +96,7 @@ const spinning = computed(() => {
     <div v-if="view" class="desc-wrap">
       <div v-for="item in schemaDescItems" :key="item.field" class="desc-card">
         <Description
-          :data="data"
+          :data="cData"
           :label-style="{
             width: '120px',
           }"
