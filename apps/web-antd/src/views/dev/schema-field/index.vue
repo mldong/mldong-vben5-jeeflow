@@ -95,6 +95,9 @@ const handleAdd = () => {
   schemaFieldFormRef.value.setData({
     isUpdate: false,
     gridApi,
+    record: {
+      schemaId: props.schemaId,
+    },
   });
   schemaFieldFormRef.value.open();
 };
