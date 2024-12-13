@@ -13,6 +13,7 @@ setupVbenForm<ComponentType>({
     modelPropNameMap: {
       Upload: 'fileList',
       IconPicker: 'value',
+      CheckboxGroup: 'model-value',
     },
   },
   defineRules: {
