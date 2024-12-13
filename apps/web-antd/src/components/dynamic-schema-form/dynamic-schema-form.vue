@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, markRaw, onMounted, ref, watch } from 'vue';
+import { computed, markRaw, onMounted, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
 
@@ -28,8 +28,6 @@ const props = defineProps({
     default: '',
   },
 });
-const BasicForm = ref();
-const formApi = ref();
 const schemaStore = useSchemaStore();
 const schema = computed(() => {
   return schemaStore.getSchema(props.tableName);
@@ -37,16 +35,17 @@ const schema = computed(() => {
 const schemaDescItems = computed(() => {
   return schemaToDetailForm(schema.value, props.data);
 });
-const render = () => {
-  schemaStore.requestData(props.tableName).then(() => {
-    const [Form, api] = useVbenForm({
-      showDefaultActions: false,
-      ...schema.value,
-    });
-    BasicForm.value = markRaw(Form);
-    formApi.value = api;
+
+const formObj = computed(() => {
+  const [Form, api] = useVbenForm({
+    showDefaultActions: false,
+    ...schema.value,
   });
-};
+  return {
+    form: Form,
+    api,
+  };
+});
 const cData = computed(() => {
   const newData: any = {};
   Object.keys(props.data || {}).forEach((key: string) => {
@@ -59,32 +58,21 @@ const cData = computed(() => {
   });
   return newData;
 });
-onMounted(() => {
-  render();
-});
 watch(
   () => props.tableName,
   () => {
-    render();
-  },
-  {
-    immediate: true,
-    deep: true,
+    schemaStore.requestData(props.tableName);
   },
 );
-watch(
-  () => schema.value,
-  () => {
-    render();
-  },
-  {
-    immediate: true,
-    deep: true,
-  },
-);
+onMounted(() => {
+  schemaStore.requestData(props.tableName);
+});
 defineExpose({
+  getForm() {
+    return markRaw(formObj.value?.form);
+  },
   getFormApi() {
-    return formApi.value;
+    return formObj.value?.api;
   },
 });
 const spinning = computed(() => {
@@ -106,7 +94,7 @@ const spinning = computed(() => {
       </div>
     </div>
     <Spin v-else :spinning="spinning">
-      <component :is="BasicForm" />
+      <component :is="markRaw(formObj?.form)" />
     </Spin>
   </Spin>
 </template>
