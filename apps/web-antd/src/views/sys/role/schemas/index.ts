@@ -132,6 +132,21 @@ export const formSchamas: VbenFormProps = {
       detailSpan: 12,
     },
     {
+      fieldName: 'enabled',
+      label: '是否启用',
+      component: 'ApiDict',
+      defaultValue: 1,
+      componentProps: {
+        placeholder: '请选择是否启用',
+        code: 'yes_no',
+        isBtn: true,
+        renderType: 'RadioGroup',
+      },
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+      rules: 'selectRequired',
+    },
+    {
       fieldName: 'remark',
       label: '备注',
       component: 'Textarea',
