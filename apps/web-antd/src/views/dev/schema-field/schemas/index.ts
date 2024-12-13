@@ -89,6 +89,26 @@ export const formSchamas: VbenFormProps = {
       },
     },
     {
+      fieldName: 'id',
+      label: '数据模型字段ID',
+      component: 'Input',
+      ifDetail: false,
+      dependencies: {
+        show: false,
+        triggerFields: ['id'],
+      },
+    },
+    {
+      fieldName: 'schemaId',
+      label: '数据模型ID',
+      component: 'Input',
+      ifDetail: false,
+      dependencies: {
+        show: false,
+        triggerFields: ['schemaId'],
+      },
+    },
+    {
       fieldName: 'fieldName',
       label: '字段名称',
       component: 'Input',
