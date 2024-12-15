@@ -2,9 +2,6 @@
 import { computed, h } from 'vue';
 
 import { IconifyIcon as VbenIcon } from '@vben/icons';
-import { capitalizeFirstLetter, kebabToCamelCase } from '@vben/utils';
-
-import * as icons from '@ant-design/icons-vue';
 
 const props = defineProps({
   icon: {
@@ -17,12 +14,7 @@ const props = defineProps({
   },
 });
 const iconComp = computed(() => {
-  if (props.icon.startsWith('ant-design:')) {
-    const icon = capitalizeFirstLetter(
-      kebabToCamelCase(props.icon.replace('ant-design:', '')),
-    );
-    return (icons as any)[icon];
-  } else if (props.icon.startsWith('http')) {
+  if (props.icon.startsWith('http')) {
     return () => h('img', { src: props.icon, class: 'm-icon__' });
   }
   return '';
