@@ -44,7 +44,8 @@ function defineApplicationConfig(userConfigPromise?: DefineApplicationOptions) {
       nitroMockOptions: {},
       print: !isBuild,
       printInfoMap: {
-        'Vben Admin Docs': 'https://doc.vben.pro',
+        'mldong Admin Docs':
+          'https://doc.mldong.com/mldong/front-pro/pro-explain.html',
       },
       pwa: true,
       pwaOptions: getDefaultPwaOptions(appTitle),

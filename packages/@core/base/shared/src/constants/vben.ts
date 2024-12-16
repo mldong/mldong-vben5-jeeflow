@@ -6,7 +6,8 @@ export const VBEN_GITHUB_URL = 'https://gitee.com/mldong/mldong-vben5';
 /**
  * @zh_CN 文档地址
  */
-export const VBEN_DOC_URL = 'https://doc.vben.pro';
+export const VBEN_DOC_URL =
+  'https://doc.mldong.com/mldong/front-pro/pro-explain.html';
 
 /**
  * @zh_CN Vben Logo
@@ -17,7 +18,7 @@ export const VBEN_LOGO_URL =
 /**
  * @zh_CN Vben Admin 首页地址
  */
-export const VBEN_PREVIEW_URL = 'https://www.vben.pro';
+export const VBEN_PREVIEW_URL = 'https://wwww.mldong.com/';
 
 export const VBEN_ELE_PREVIEW_URL = 'https://ele-vben5.mldong.com/';
 

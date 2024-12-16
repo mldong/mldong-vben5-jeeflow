@@ -28,7 +28,7 @@ mldong-vben5基于vben5的快速开发框架前端工程
 
 ## 文档
 
-[文档地址](https://doc.vben.pro/)
+[文档地址](https://doc.mldong.com/mldong/front-pro/pro-explain.html/)
 
 ## 安装使用
 
@@ -101,7 +101,7 @@ pnpm build:naive
 
 - [配套后端-java版](https://gitee.com/mldong/mldong)
 - [配套后端-python版](https://gitee.com/mldong666/mldong-python)
-- [vben5文档](https://doc.vben.pro/)
+- [vben5文档](https://doc.mldong.com/mldong/front-pro/pro-explain.html/)
 
 ## 学习视频
 
