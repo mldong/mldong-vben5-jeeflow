@@ -20,6 +20,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'ant-design:user-outlined',
           title: '用户管理',
+          order: 10,
           perms: ['admin', 'sys:user'], // 拥有权限码才能访问
           component: '/sys/user/index',
           btns: {
@@ -42,6 +43,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'ant-design:team-outlined',
           title: '角色管理',
+          order: 20,
           perms: ['admin', 'sys:role'], // 拥有权限码才能访问
           component: '/sys/role/index',
           btns: {
@@ -66,6 +68,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'ant-design:menu-outlined',
           title: '菜单管理',
+          order: 30,
           perms: ['admin', 'sys:menu'], // 拥有权限码才能访问
           component: '/sys/menu/index',
           btns: {
@@ -87,6 +90,7 @@ const routes: RouteRecordRaw[] = [
         component: () => import('#/views/sys/menu/route-make-list.vue'),
         meta: {
           title: '前端路由',
+          order: 40,
           icon: 'ant-design:ordered-list-outlined',
           perms: ['admin', 'sys:routelist'],
           component: '/sys/menu/route-make-list',
@@ -102,6 +106,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'ant-design:deployment-unit-outlined',
           title: '部门管理',
+          order: 50,
           perms: ['admin', 'sys:dept'], // 拥有权限码才能访问
           component: '/sys/dept/index',
           btns: {
@@ -121,6 +126,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'ant-design:share-alt-outlined',
           title: '岗位管理',
+          order: 60,
           perms: ['admin', 'sys:post'], // 拥有权限码才能访问
           component: '/sys/post/index',
           btns: {
@@ -139,6 +145,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'ant-design:database-outlined',
           title: '数据字典',
+          order: 70,
           perms: ['admin', 'sys:dict'], // 拥有权限码才能访问
           component: '/sys/dict/index',
           btns: {
@@ -164,6 +171,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'ant-design:file-text-outlined',
           title: '参数配置',
+          order: 80,
           perms: ['admin', 'sys:config'], // 拥有权限码才能访问
           component: '/sys/config/index',
           btns: {
