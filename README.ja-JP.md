@@ -28,7 +28,7 @@ mldong-vben5基于vben5的快速开发框架前端工程
 
 ## 文档
 
-[文档地址](https://doc.mldong.com/mldong/front-pro/pro-explain.html/)
+[文档地址](https://doc.mldong.com/mldong/front-pro/pro-explain.html)
 
 ## 安装使用
 
