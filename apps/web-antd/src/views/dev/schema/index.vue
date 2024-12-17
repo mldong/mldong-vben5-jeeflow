@@ -17,6 +17,7 @@ import DetailForm from './detail.vue';
 import SchemaForm from './form.vue';
 import ImportTable from './import-table.vue';
 import Preview from './preview.vue';
+import SchemaDesigner from './schema-designer.vue';
 import SchemaFieldWrap from './schema-field-wrap.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
@@ -26,6 +27,7 @@ const detailFormRef = ref();
 const importTableRef = ref();
 const schemaFieldWrapRef = ref();
 const PreviewRef = ref();
+const SchemaDesignerRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
   collapsed: true,
@@ -148,6 +150,12 @@ const handlePreview = (record: any) => {
   });
   PreviewRef.value.open();
 };
+const handleDesigner = (record: any) => {
+  SchemaDesignerRef.value.setData({
+    record,
+  });
+  SchemaDesignerRef.value.open();
+};
 </script>
 
 <template>
@@ -210,6 +218,13 @@ const handlePreview = (record: any) => {
               auth: ['admin', 'dev:schemaField:page'],
               onClick: handleSchemaField.bind(null, row),
             },
+            {
+              label: '设计',
+              type: 'link',
+              size: 'small',
+              auth: ['admin', 'dev:schema:updateDesigner'],
+              onClick: handleDesigner.bind(null, row),
+            },
           ]"
           :drop-down-actions="[
             {
@@ -246,5 +261,6 @@ const handlePreview = (record: any) => {
     <ImportTable ref="importTableRef" />
     <SchemaFieldWrap ref="schemaFieldWrapRef" />
     <Preview ref="PreviewRef" />
+    <SchemaDesigner ref="SchemaDesignerRef" />
   </Page>
 </template>

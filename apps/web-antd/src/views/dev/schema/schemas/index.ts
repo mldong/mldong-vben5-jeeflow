@@ -45,7 +45,7 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     { field: 'updateTime', title: '更新时间', width: 160 },
     {
-      width: 160,
+      width: 180,
       title: '操作',
       align: 'center',
       slots: { default: 'ACTION' },

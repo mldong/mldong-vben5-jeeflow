@@ -47,7 +47,11 @@
     "ant-design-vue": "catalog:",
     "dayjs": "catalog:",
     "pinia": "catalog:",
+    "sortablejs": "^1.15.6",
     "vue": "catalog:",
     "vue-router": "catalog:"
+  },
+  "devDependencies": {
+    "@types/sortablejs": "^1.15.8"
   }
 }
