@@ -3,6 +3,7 @@ import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
+import { devSchemaDetail } from '#/api/dev/schema';
 import { FormDesigner } from '#/components/form-designer';
 
 const record = ref({});
@@ -11,7 +12,13 @@ const [Modal, ModalApi] = useVbenModal({
   footer: false,
   fullscreenButton: false,
   onOpenChange(isOpen) {
-    record.value = isOpen ? ModalApi.getData()?.record : {};
+    if (isOpen) {
+      devSchemaDetail({
+        id: ModalApi.getData()?.record?.id,
+      }).then((res) => {
+        record.value = res;
+      });
+    }
   },
 });
 defineExpose(ModalApi);
@@ -19,7 +26,7 @@ defineExpose(ModalApi);
 <template>
   <div>
     <Modal title="表单设计">
-      <FormDesigner :record="record" />
+      <FormDesigner v-model:record="record" />
     </Modal>
   </div>
 </template>
