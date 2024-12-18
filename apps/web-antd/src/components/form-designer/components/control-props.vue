@@ -1,3 +1,11 @@
+<script setup lang="ts">
+const props = defineProps({
+  value: {
+    type: Object,
+    default: () => ({}),
+  },
+});
+</script>
 <template>
-  <div>控件属性</div>
+  <pre>{{ props.value }}</pre>
 </template>

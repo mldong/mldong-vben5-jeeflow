@@ -82,6 +82,9 @@ const handleDragEnd = (e: any) => {
     columns: dataSource,
   });
 };
+const handleDragItemClick = function (this: any) {
+  currentIndex.value = Number(this.dataset.index);
+};
 const bindSortable = () => {
   const dom = formDesignerRef.value.querySelector('.m-drag-wrap');
   if (dom) {
@@ -111,10 +114,22 @@ const bindSortable = () => {
       }
       // 绑定index
       item.dataset.index = index;
-      item.addEventListener('click', () => {
-        // 获取index
-        currentIndex.value = Number(item.dataset.index);
-      });
+      item.removeEventListener('click', handleDragItemClick);
+      item.addEventListener('click', handleDragItemClick);
+    });
+    tabActiveKey.value = 'controlProps';
+    dom.querySelectorAll('.m-drag-row-remove').forEach((itemm: any) => {
+      itemm.classList.remove('m-drag-row-remove-selected');
+    });
+    // 激活选中样式
+    dom.querySelectorAll('.m-drag-row').forEach((item: any, index: number) => {
+      item.classList.remove('m-drag-row-selected');
+      if (index === currentIndex.value) {
+        item.classList.add('m-drag-row-selected');
+        item.querySelectorAll('.m-drag-row-remove').forEach((itemm: any) => {
+          itemm.classList.add('m-drag-row-remove-selected');
+        });
+      }
     });
     domRef.value = dom;
   } else {
@@ -144,34 +159,6 @@ watch(
   },
   {
     deep: true,
-  },
-);
-watch(
-  () => currentIndex.value,
-  (n: number) => {
-    if (n > -1) {
-      nextTick(() => {
-        const dom = domRef.value;
-        tabActiveKey.value = 'controlProps';
-        dom.querySelectorAll('.m-drag-row-remove').forEach((itemm: any) => {
-          itemm.classList.remove('m-drag-row-remove-selected');
-        });
-        // 激活选中样式
-        dom
-          .querySelectorAll('.m-drag-row')
-          .forEach((item: any, index: number) => {
-            item.classList.remove('m-drag-row-selected');
-            if (index === n) {
-              item.classList.add('m-drag-row-selected');
-              item
-                .querySelectorAll('.m-drag-row-remove')
-                .forEach((itemm: any) => {
-                  itemm.classList.add('m-drag-row-remove-selected');
-                });
-            }
-          });
-      });
-    }
   },
 );
 watch(
@@ -259,11 +246,11 @@ const handleAdd = (item: any) => {
   :deep(.ant-collapse-content-box) {
     padding: 2px;
   }
-  :deep(.sortable-chosen) {
+  .sortable-chosen {
     border-top: 6px solid #1890ff;
   }
-  :deep(.m-drag-row) {
-    border-top: 6px solid #ffee33;
+  .m-drag-row {
+    border-top: 6px solid white;
     padding-top: 6px;
     position: relative;
     .m-drag-row-remove {
@@ -282,7 +269,7 @@ const handleAdd = (item: any) => {
       display: flex;
     }
   }
-  :deep(.m-drag-row-selected) {
+  .m-drag-row-selected {
     border-top: 6px solid #1890ff;
   }
 }
