@@ -57,8 +57,9 @@ const currentRow = computed({
   set(_val: any) {},
 });
 // 删除事件处理
-const handleRemove = (rowIndex: number) => {
+const handleRemove = function (this: any) {
   const dataSource = props.record.columns;
+  const rowIndex = Number(this.dataset.index);
   const res = dataSource.filter(
     (_item: any, index: number) => index !== rowIndex,
   );
@@ -66,6 +67,7 @@ const handleRemove = (rowIndex: number) => {
     ...props.record,
     columns: res,
   });
+  currentIndex.value = res.length - 1;
 };
 
 // 拖拽结束事件处理
@@ -81,9 +83,31 @@ const handleDragEnd = (e: any) => {
     ...props.record,
     columns: dataSource,
   });
+  currentIndex.value = e.newIndex;
 };
-const handleDragItemClick = function (this: any) {
-  currentIndex.value = Number(this.dataset.index);
+const initOpDom = (dom: any, currentIndex: number) => {
+  dom.querySelectorAll('.m-drag-row').forEach((item: any, index: number) => {
+    // 不存在删除节点，则创建
+    if (!item.querySelector('.m-drag-row-remove')) {
+      const div = document.createElement('div');
+      div.className = 'm-drag-row-remove';
+      div.innerHTML = '删除';
+      div.dataset.index = `${index}`;
+      div.addEventListener('click', handleRemove);
+      item.append(div);
+    }
+    if (currentIndex === index) {
+      item.style = 'border-top: 6px solid #1890ff;';
+      item
+        .querySelector('.m-drag-row-remove')
+        ?.classList.add('m-drag-row-remove-selected');
+    } else {
+      item.style = '';
+      item
+        .querySelector('.m-drag-row-remove')
+        ?.classList.remove('m-drag-row-remove-selected');
+    }
+  });
 };
 const bindSortable = () => {
   const dom = formDesignerRef.value.querySelector('.m-drag-wrap');
@@ -93,45 +117,17 @@ const bindSortable = () => {
     }
     sortableRef.value = new Sortable(dom, {
       handle: '.m-drag-row',
-      ghostClass: 'sortable-ghost', // drop placeholder的css类名
-      chosenClass: 'sortable-chosen', // 被选中项的css 类名
-      dragClass: 'sortable-drag', // 正在被拖拽中的css类名
+      onChoose(e: any) {
+        currentIndex.value = e.oldIndex;
+        tabActiveKey.value = 'controlProps';
+        initOpDom(dom, currentIndex.value);
+      },
       onEnd(e: any) {
         handleDragEnd(e);
       },
     });
-    dom.querySelectorAll('.m-drag-row').forEach((item: any, index: number) => {
-      // 创建一个dom元素
-      if (!item.querySelector('.m-drag-row-remove')) {
-        const div = document.createElement('div');
-        div.className = 'm-drag-row-remove';
-        div.innerHTML = '删除';
-        div.addEventListener('click', () => {
-          handleRemove(index);
-        });
-        // m-drag-row-remove-selected
-        item.append(div);
-      }
-      // 绑定index
-      item.dataset.index = index;
-      item.removeEventListener('click', handleDragItemClick);
-      item.addEventListener('click', handleDragItemClick);
-    });
-    tabActiveKey.value = 'controlProps';
-    dom.querySelectorAll('.m-drag-row-remove').forEach((itemm: any) => {
-      itemm.classList.remove('m-drag-row-remove-selected');
-    });
-    // 激活选中样式
-    dom.querySelectorAll('.m-drag-row').forEach((item: any, index: number) => {
-      item.classList.remove('m-drag-row-selected');
-      if (index === currentIndex.value) {
-        item.classList.add('m-drag-row-selected');
-        item.querySelectorAll('.m-drag-row-remove').forEach((itemm: any) => {
-          itemm.classList.add('m-drag-row-remove-selected');
-        });
-      }
-    });
     domRef.value = dom;
+    initOpDom(dom, currentIndex.value);
   } else {
     setTimeout(() => {
       bindSortable();
@@ -154,27 +150,6 @@ watch(
     if (Object.keys(n || {}).length > 0) {
       nextTick(() => {
         bindSortable();
-      });
-    }
-  },
-  {
-    deep: true,
-  },
-);
-watch(
-  () => currentRow.value,
-  () => {
-    if (Object.keys(currentRow.value || {}).length > 0) {
-      const dataSource = props.record.columns;
-      dataSource.forEach((item: any) => {
-        if (item.fieldCamelName === currentRow.value.fieldCamelName) {
-          item = currentRow.value;
-        }
-      });
-      emits('update:record', {
-        ...props.record,
-        ...currentRow.value,
-        columns: dataSource,
       });
     }
   },
@@ -246,13 +221,11 @@ const handleAdd = (item: any) => {
   :deep(.ant-collapse-content-box) {
     padding: 2px;
   }
-  .sortable-chosen {
-    border-top: 6px solid #1890ff;
-  }
   .m-drag-row {
     border-top: 6px solid white;
     padding-top: 6px;
     position: relative;
+
     .m-drag-row-remove {
       width: 64px;
       height: 24px;
