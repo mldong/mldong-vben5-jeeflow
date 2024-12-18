@@ -26,16 +26,21 @@ const formSchamas: VbenFormProps = {
       fieldName: 'roleIdList',
       label: '选择角色',
       component: 'ApiSelect',
-      componentProps: {
-        placeholder: '请选择角色',
-        allowClear: true,
-        api: '/sys/role/select',
-        mode: 'multiple',
-        params: {
-          includeType: 1,
-          pageNum: 1,
-          pageSize: 1000,
-        },
+      componentProps: () => {
+        return {
+          placeholder: '请选择角色',
+          allowClear: true,
+          api: '/sys/role/select',
+          mode: 'multiple',
+          params: {
+            includeType: 1,
+            pageNum: 1,
+            pageSize: 1000,
+            includeIds: record.value.roleIds
+              ? record.value.roleIds.split(',')
+              : [],
+          },
+        };
       },
       formItemClass: 'col-span-12',
     },
