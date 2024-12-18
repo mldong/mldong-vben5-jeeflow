@@ -104,7 +104,10 @@ export const schemaToDetailForm = (
               label: nextItem?.label,
               span: nextItem?.detailSpan || 12,
               component: nextItem?.component,
-              componentProps: nextItem?.componentProps,
+              componentProps:
+                typeof nextItem?.componentProps === 'function'
+                  ? nextItem.componentProps(values, {} as any)
+                  : nextItem?.componentProps,
             } as DescItem);
           }
         }
@@ -133,7 +136,10 @@ export const schemaToDetailForm = (
             label: item.label,
             span: item.detailSpan || 12,
             component: item.component,
-            componentProps: item.componentProps,
+            componentProps:
+              typeof item?.componentProps === 'function'
+                ? item.componentProps(values, {} as any)
+                : item.componentProps,
           } as DescItem;
         }),
     } as DescItem,
