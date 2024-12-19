@@ -35,23 +35,14 @@ export default {
       component: 'InputNumber',
       formItemClass: 'col-span-6',
       detailSpan: 6,
+      componentProps: {
+        class: 'w-full',
+      },
     },
     {
       fieldName: 'ext.multiple',
-      component: 'Select',
-      componentProps: {
-        class: 'w-full',
-        options: [
-          {
-            label: '是',
-            value: true,
-          },
-          {
-            label: '否',
-            value: false,
-          },
-        ],
-      },
+      component: 'Switch',
+      componentProps: {},
       defaultValue: false,
       label: '是否多选',
       formItemClass: 'col-span-6',

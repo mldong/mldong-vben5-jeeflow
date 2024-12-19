@@ -219,7 +219,7 @@ const handleDesigner = (record: any) => {
               onClick: handleSchemaField.bind(null, row),
             },
             {
-              label: '设计',
+              label: '表单设计',
               type: 'link',
               size: 'small',
               auth: ['admin', 'dev:schema:updateDesigner'],

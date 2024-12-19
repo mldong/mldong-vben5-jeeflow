@@ -10,6 +10,7 @@ export default {
       detailSpan: 6,
       componentProps: {
         placeholder: '请输入最大值',
+        class: 'w-full',
       },
     },
     {
@@ -20,6 +21,7 @@ export default {
       detailSpan: 6,
       componentProps: {
         placeholder: '请输入最小值',
+        class: 'w-full',
       },
     },
     {
@@ -30,6 +32,7 @@ export default {
       detailSpan: 6,
       componentProps: {
         placeholder: '请输入步数',
+        class: 'w-full',
       },
     },
     {
@@ -40,6 +43,7 @@ export default {
       detailSpan: 6,
       componentProps: {
         placeholder: '请输入数值精度',
+        class: 'w-full',
       },
     },
   ],

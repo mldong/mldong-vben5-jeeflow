@@ -12,7 +12,7 @@ const [BasicForm] = useVbenForm({
   showDefaultActions: false,
   layout: 'vertical',
   commonConfig: {
-    formItemClass: 'p-0',
+    formItemClass: 'p-2',
   },
   schema: [
     {

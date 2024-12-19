@@ -3,16 +3,25 @@ import { computed, markRaw, nextTick, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
 
-import { Card, Collapse, CollapsePanel, TabPane, Tabs } from 'ant-design-vue';
+import {
+  Card,
+  Collapse,
+  CollapsePanel,
+  message,
+  TabPane,
+  Tabs,
+} from 'ant-design-vue';
 import Sortable from 'sortablejs';
 
 import { Icon } from '#/components/icon';
 import { schemaToFormOptions } from '#/store/schema';
 import { componentData } from '#/views/dev/schema-field/data';
 
+import { TableAction } from '../table-action';
 import ComponentProps from './components/component-props.vue';
 import ControlProps from './components/control-props.vue';
 import FormProps from './components/form-props.vue';
+import PreviewForm from './components/preview-form.vue';
 
 const props = defineProps({
   record: {
@@ -27,6 +36,7 @@ const currentIndex = ref(-1);
 const tabActiveKey = ref('formProps');
 const activeKey = ref('base');
 const domRef = ref();
+const PreviewFormRef = ref();
 const schema = computed({
   get() {
     const res = schemaToFormOptions(props.record);
@@ -47,15 +57,7 @@ const mRecord = computed({
     emits('update:record', val);
   },
 });
-const currentRow = computed({
-  get() {
-    if (props.record?.columns) {
-      return props.record.columns[currentIndex.value];
-    }
-    return {};
-  },
-  set(_val: any) {},
-});
+
 // 删除事件处理
 const handleRemove = function (this: any) {
   const dataSource = props.record.columns;
@@ -67,7 +69,9 @@ const handleRemove = function (this: any) {
     ...props.record,
     columns: res,
   });
-  currentIndex.value = res.length - 1;
+  if (currentIndex.value > 0) {
+    currentIndex.value = currentIndex.value - 1;
+  }
 };
 
 // 拖拽结束事件处理
@@ -85,6 +89,7 @@ const handleDragEnd = (e: any) => {
   });
   currentIndex.value = e.newIndex;
 };
+// 初始化操作节点样式和事件
 const initOpDom = (dom: any, currentIndex: number) => {
   dom.querySelectorAll('.m-drag-row').forEach((item: any, index: number) => {
     // 不存在删除节点，则创建
@@ -109,7 +114,8 @@ const initOpDom = (dom: any, currentIndex: number) => {
     }
   });
 };
-const bindSortable = () => {
+// 初始化拖拽
+const initSortable = () => {
   const dom = formDesignerRef.value.querySelector('.m-drag-wrap');
   if (dom) {
     if (sortableRef.value) {
@@ -119,7 +125,9 @@ const bindSortable = () => {
       handle: '.m-drag-row',
       onChoose(e: any) {
         currentIndex.value = e.oldIndex;
-        tabActiveKey.value = 'controlProps';
+        if (tabActiveKey.value === 'formProps') {
+          tabActiveKey.value = 'controlProps';
+        }
         initOpDom(dom, currentIndex.value);
       },
       onEnd(e: any) {
@@ -130,7 +138,7 @@ const bindSortable = () => {
     initOpDom(dom, currentIndex.value);
   } else {
     setTimeout(() => {
-      bindSortable();
+      initSortable();
     }, 100);
   }
 };
@@ -149,7 +157,7 @@ watch(
   (n) => {
     if (Object.keys(n || {}).length > 0) {
       nextTick(() => {
-        bindSortable();
+        initSortable();
       });
     }
   },
@@ -158,24 +166,36 @@ watch(
   },
 );
 const handleAdd = (item: any) => {
+  const columns = props.record?.columns || [];
+  const indexToInsertAfter =
+    currentIndex.value === -1 ? columns.length - 1 : currentIndex.value;
+  columns.splice(indexToInsertAfter + 1, 0, {
+    fieldName: `${item.value}_${props.record.columns.length}`,
+    remark: `${item.label}_${props.record.columns.length}`,
+    component: item.value,
+    ext: {},
+  });
+
   const res = {
     ...props.record,
-    columns: [
-      ...props.record.columns,
-      {
-        fieldCamelName: `${item.value}_${props.record.columns.length}`,
-        remark: `${item.label}_${props.record.columns.length}`,
-        component: item.value,
-        ext: {},
-      },
-    ],
+    columns,
   };
   emits('update:record', res);
+  currentIndex.value = indexToInsertAfter + 1;
+};
+const handlePreview = () => {
+  PreviewFormRef.value.setData({
+    record: mRecord.value,
+  });
+  PreviewFormRef.value.open();
+};
+const handleSave = () => {
+  message.success('程序员很懒，没有做保存功能');
 };
 </script>
 <template>
   <div ref="formDesignerRef" class="m-form-designer flex w-full">
-    <div class="w-[270px]">
+    <div class="w-[300px]">
       <Collapse v-model:active-key="activeKey">
         <CollapsePanel key="base" header="基础控件">
           <div class="grid grid-cols-2 gap-1">
@@ -197,23 +217,45 @@ const handleAdd = (item: any) => {
       </Collapse>
     </div>
     <div class="flex-1 pl-2 pr-2">
-      <Card title="拖拽区域">
+      <Card title="设计区域">
+        <template #extra>
+          <TableAction
+            :actions="[
+              {
+                type: 'primary',
+                label: '预览',
+                icon: 'ant-design:eye-outlined',
+                onClick: handlePreview.bind(null),
+              },
+              {
+                type: 'primary',
+                label: '保存',
+                icon: 'ant-design:save-outlined',
+                onClick: handleSave.bind(null),
+              },
+            ]"
+          />
+        </template>
         <component :is="markRaw(formObj?.form)" />
       </Card>
     </div>
-    <div class="w-[280px]">
+    <div class="w-[300px]">
       <Tabs v-model:active-key="tabActiveKey">
         <TabPane key="formProps" tab="表单属性">
           <FormProps v-model:value="mRecord" />
         </TabPane>
         <TabPane key="controlProps" tab="控件属性">
-          <ControlProps v-model:value="currentRow" />
+          <ControlProps v-model:value="mRecord" :current-index="currentIndex" />
         </TabPane>
         <TabPane key="componentProps" tab="组件属性">
-          <ComponentProps v-model:value="currentRow" />
+          <ComponentProps
+            v-model:value="mRecord"
+            :current-index="currentIndex"
+          />
         </TabPane>
       </Tabs>
     </div>
+    <PreviewForm ref="PreviewFormRef" />
   </div>
 </template>
 <style lang="less">

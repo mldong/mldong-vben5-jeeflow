@@ -227,7 +227,15 @@ export const toPascalCase = (str: any) => {
   // 将处理后的单词拼接成一个新的字符串
   return pascalCaseWords.join('');
 };
-
+/**
+ * 下划线转小驼峰
+ * @param str
+ */
+export const toCamelCase = (str: any) => {
+  return str.replaceAll(/(_\w)/g, (m: any) => {
+    return m[1].toUpperCase();
+  });
+};
 /**
  * 转-kebab
  */

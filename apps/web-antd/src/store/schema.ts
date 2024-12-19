@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 
 import { devSchemaGetByTableName } from '#/api/dev/schema';
+import { toCamelCase } from '#/util/tool';
 
 const toComponentProps = (column: any) => {
   const componentProps = {} as any;
@@ -69,16 +70,19 @@ export const schemaToFormOptions = (schema: any) => {
       .filter((item: any) => item.ext.addHide !== true)
       .map((item: any) => {
         const componentProps = toComponentProps(item);
+        if (item.ext.span && Number(item.ext.span) > 12) {
+          item.ext.span = 12;
+        }
         const res: any = {
-          fieldName: item.fieldCamelName,
+          fieldName: item.fieldCamelName || toCamelCase(item.fieldName),
           label: item.remark,
           component: item.component,
           componentProps,
           help: item.ext.help || undefined,
           formItemClass: item.ext.span
-            ? `col-span-${Number(item.ext.span) / 2}`
+            ? `col-span-${Number(item.ext.span)}`
             : 'col-span-12',
-          detailSpan: item.ext.span ? Number(item.ext.span) / 2 : 12,
+          detailSpan: item.ext.span ? Number(item.ext.span) : 12,
           ifDetail() {
             return !item.ext?.viewHide;
           },
@@ -107,27 +111,41 @@ export const schemaToFormOptions = (schema: any) => {
             res.defaultValue = JSON.parse(item.defaultValue);
           }
         }
-        if (res.component === 'Divider') {
-          // 分割线
-          return {
-            ...res,
-            formItemClass: 'col-span-12',
-            hideLabel: true,
-            renderComponentContent: () => {
-              return {
-                default: () => {
-                  return item.remark;
-                },
-              };
-            },
-          };
-        } else if (res.component === 'CustomComponent') {
-          // 如果为自定义组件，则读取配置
-          res.component = item.ext.CustomComponent_componentName;
-          res.componentProps = {
-            ...res.componentProps,
-            ...JSON.parse(item.ext.CustomComponent_params || '{}'),
-          };
+        switch (res.component) {
+          case 'CustomComponent': {
+            // 如果为自定义组件，则读取配置
+            res.component = item.ext.CustomComponent_componentName;
+            res.componentProps = {
+              ...res.componentProps,
+              ...JSON.parse(item.ext.CustomComponent_params || '{}'),
+            };
+
+            break;
+          }
+          case 'Divider': {
+            // 分割线
+            return {
+              ...res,
+              formItemClass: 'col-span-12',
+              hideLabel: true,
+              renderComponentContent: () => {
+                return {
+                  default: () => {
+                    return item.remark;
+                  },
+                };
+              },
+            };
+          }
+          case 'InputNumber': {
+            res.componentProps = {
+              ...res.componentProps,
+              class: 'w-full',
+            };
+
+            break;
+          }
+          // No default
         }
         return res;
       }),

@@ -6,7 +6,7 @@ import { useVbenForm } from '@vben/common-ui';
 import { Spin } from 'ant-design-vue';
 
 import { Description } from '#/components/description';
-import { useSchemaStore } from '#/store/schema';
+import { schemaToFormOptions, useSchemaStore } from '#/store/schema';
 import { schemaToDetailForm } from '#/util/tool';
 
 const props = defineProps({
@@ -27,10 +27,21 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  schemaData: {
+    // 后端的schema数据
+    type: Object,
+    default: () => ({}),
+  },
 });
 const schemaStore = useSchemaStore();
 const schema = computed(() => {
-  return schemaStore.getSchema(props.tableName);
+  if (props.tableName) {
+    return schemaStore.getSchema(props.tableName);
+  }
+  if (Object.keys(props.schemaData).length > 0) {
+    return schemaToFormOptions(props.schemaData);
+  }
+  return {};
 });
 const schemaDescItems = computed(() => {
   return schemaToDetailForm(schema.value, props.data);

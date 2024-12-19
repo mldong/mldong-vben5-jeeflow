@@ -44,6 +44,7 @@ export default {
       componentProps: {
         placeholder: '请输入最大长度',
         min: 1,
+        class: 'w-full',
       },
     },
     {
