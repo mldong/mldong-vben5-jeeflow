@@ -2,11 +2,9 @@
 import { computed, onMounted, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
+import { cloneDeep } from '@vben/utils';
 
-import {
-  componentData,
-  componentPropsData,
-} from '#/views/dev/schema-field/data';
+import { componentData } from '#/views/dev/schema-field/data';
 
 const props = defineProps({
   value: {
@@ -92,43 +90,54 @@ const formSchema = [
       },
     },
   },
-  ...componentPropsData
-    .filter((item) => {
-      return item.fieldName !== 'componentConfig';
-    })
-    .map((item) => {
-      return {
-        ...item,
-        formItemClass: 'col-span-12',
-      };
-    }),
 ];
-const [BasicForm, formApi] = useVbenForm({
-  showDefaultActions: false,
-  layout: 'vertical',
-  commonConfig: {
-    formItemClass: 'p-2',
-  },
-  schema: formSchema,
+const componentMapData: any = {};
+componentData.forEach((item) => {
+  const cloneProps = cloneDeep(item.props);
+  cloneProps.forEach((item: any) => {
+    item.formItemClass = 'col-span-12';
+  });
+  const [Form, Api] = useVbenForm({
+    showDefaultActions: false,
+    layout: 'vertical',
+    commonConfig: {
+      formItemClass: 'p-2',
+    },
+    schema: [...formSchema, ...cloneProps],
+  });
+  componentMapData[item.value] = {
+    form: Form,
+    formApi: Api,
+  };
 });
 onMounted(() => {
   if (props.currentIndex >= 0) {
-    formApi.resetForm();
-    formApi.setValues(currentRow.value);
+    const formApi = componentMapData[currentRow.value.component].formApi;
+    if (formApi) {
+      formApi.resetForm();
+      formApi.setValues(currentRow.value);
+    }
   }
 });
 watch(
   () => props.currentIndex,
   () => {
     if (props.currentIndex >= 0) {
-      formApi.resetForm();
-      formApi.setValues(currentRow.value);
+      const formApi = componentMapData[currentRow.value.component].formApi;
+      if (formApi) {
+        formApi.resetForm();
+        formApi.setValues(currentRow.value);
+      }
     }
   },
 );
 </script>
 <template>
-  <BasicForm v-if="props.currentIndex >= 0" />
+  <div v-if="currentIndex >= 0">
+    <template v-for="(item, key) in componentMapData" :key="key">
+      <component :is="item.form" v-if="currentRow.component === key" />
+    </template>
+  </div>
   <div v-else class="flex h-full items-center justify-center">
     <div class="text-center">
       <div class="text-16 mb-4">请选择左侧表单</div>
