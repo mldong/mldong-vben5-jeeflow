@@ -1,6 +1,7 @@
 export default {
   label: '字典',
   value: 'ApiDict',
+  icon: 'ant-design:disconnect-outlined',
   props: [
     {
       fieldName: 'ext.code',

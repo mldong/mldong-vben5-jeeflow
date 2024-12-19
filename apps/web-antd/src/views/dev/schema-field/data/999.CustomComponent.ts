@@ -1,6 +1,7 @@
 export default {
   label: '自定义组件',
   value: 'CustomComponent',
+  icon: 'ant-design:customer-service-outlined',
   props: [
     {
       fieldName: 'ext.componentName',

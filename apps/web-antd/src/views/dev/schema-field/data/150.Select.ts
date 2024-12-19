@@ -1,6 +1,7 @@
 export default {
   label: '下拉选择',
   value: 'Select',
+  icon: 'ant-design:select-outlined',
   props: [
     {
       fieldName: 'ext.dataType',

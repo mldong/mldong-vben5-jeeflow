@@ -3,7 +3,9 @@ import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
-import { devSchemaDetail } from '#/api/dev/schema';
+import { message } from 'ant-design-vue';
+
+import { devSchemaDetail, updateDesigner } from '#/api/dev/schema';
 import { FormDesigner } from '#/components/form-designer';
 
 const record = ref({});
@@ -21,12 +23,18 @@ const [Modal, ModalApi] = useVbenModal({
     }
   },
 });
+const handleSave = (data: any) => {
+  updateDesigner(data).then((res: any) => {
+    message.success('保存成功');
+    record.value = res;
+  });
+};
 defineExpose(ModalApi);
 </script>
 <template>
   <div>
     <Modal title="表单设计">
-      <FormDesigner v-model:record="record" />
+      <FormDesigner v-model:record="record" @save="handleSave" />
     </Modal>
   </div>
 </template>

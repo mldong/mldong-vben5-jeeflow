@@ -1,6 +1,7 @@
 export default {
   label: '分割线',
   value: 'Divider',
+  icon: 'ant-design:line-outlined',
   props: [
     {
       fieldName: 'ext.dashed',

@@ -3,14 +3,7 @@ import { computed, markRaw, nextTick, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
 
-import {
-  Card,
-  Collapse,
-  CollapsePanel,
-  message,
-  TabPane,
-  Tabs,
-} from 'ant-design-vue';
+import { Card, Collapse, CollapsePanel, TabPane, Tabs } from 'ant-design-vue';
 import Sortable from 'sortablejs';
 
 import { Icon } from '#/components/icon';
@@ -29,7 +22,7 @@ const props = defineProps({
     default: () => ({}),
   },
 });
-const emits = defineEmits(['update:record']);
+const emits = defineEmits(['update:record', 'save']);
 const formDesignerRef = ref();
 const sortableRef = ref();
 const currentIndex = ref(-1);
@@ -173,6 +166,7 @@ const handleAdd = (item: any) => {
     fieldName: `${item.value}_${props.record.columns.length}`,
     remark: `${item.label}_${props.record.columns.length}`,
     component: item.value,
+    schemaId: props.record.id,
     ext: {},
   });
 
@@ -190,7 +184,7 @@ const handlePreview = () => {
   PreviewFormRef.value.open();
 };
 const handleSave = () => {
-  message.success('程序员很懒，没有做保存功能');
+  emits('save', mRecord.value);
 };
 </script>
 <template>
@@ -208,7 +202,7 @@ const handleSave = () => {
               <div
                 class="flex cursor-pointer items-center justify-start divide-gray-400 border-2 border-solid pb-[4px] pl-2 pr-2 pt-[4px]"
               >
-                <Icon icon="ant-design:appstore-outlined" />
+                <Icon :icon="item.icon || 'ant-design:appstore-outlined'" />
                 <span class="ml-2">{{ item.label }}</span>
               </div>
             </div>

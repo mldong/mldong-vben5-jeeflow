@@ -1,6 +1,7 @@
 export default {
   label: '远程级联选择',
   value: 'ApiCascader',
+  icon: 'ant-design:code-sandbox-outlined',
   props: [
     {
       fieldName: 'ext.api',

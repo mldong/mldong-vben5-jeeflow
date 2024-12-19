@@ -1,6 +1,7 @@
 export default {
   label: '远程下拉',
   value: 'ApiSelect',
+  icon: 'ant-design:read-outlined',
   props: [
     {
       fieldName: 'ext.api',

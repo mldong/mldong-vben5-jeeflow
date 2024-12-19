@@ -1,6 +1,7 @@
 export default {
   label: '附件上传',
   value: 'Upload',
+  icon: 'ant-design:upload-outlined',
   props: [
     {
       fieldName: 'ext.action',
