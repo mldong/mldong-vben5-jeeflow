@@ -50,6 +50,7 @@ const routes: RouteRecordRaw[] = [
             'dev:schema:remove': '删除数据模型',
             'dev:schema:importTable': '导入数据库表',
             'dev:schema:getByTableName': '查看元数据',
+            'dev:schema:updateDesigner': '更新表单设计',
             'dev:schemaField:page': '分页查询模型字段',
             'dev:schemaField:detail': '查看模型字段详情',
             'dev:schemaField:save': '添加模型字段',
