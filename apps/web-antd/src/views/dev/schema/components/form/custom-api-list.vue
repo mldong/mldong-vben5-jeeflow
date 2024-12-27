@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed, h, ref, watch } from 'vue';
+import { computed, h, watch } from 'vue';
 
 import { useVbenVxeGrid } from '@vben/plugins/vxe-table';
-import { cloneDeep } from '@vben/utils';
 
 import { Button } from 'ant-design-vue';
 
-import { Icon } from '#/components/icon';
+import { TableAction } from '#/components/table-action';
 
 defineOptions({
   inheritAttrs: false,
@@ -31,29 +30,19 @@ const dataSource = computed({
     emits('update:value', value || []);
   },
 });
-const currentRow = ref<any>({});
-const currentIndex = ref(-1);
-const handleChange = (value: any, params: any) => {
-  currentRow.value = {
-    ...params.row,
-    [params.column.field]: value,
-  };
-  currentIndex.value = params.rowIndex;
-};
-const handleBlur = () => {
-  const oldData = cloneDeep(dataSource.value);
-  oldData[currentIndex.value] = currentRow.value;
-  dataSource.value = oldData;
-};
 const handleRemove = (params: any) => {
-  dataSource.value = dataSource.value.filter(
-    (_item: any, index: number) => index !== params.rowIndex,
-  );
+  // eslint-disable-next-line no-use-before-define
+  gridApi.grid.remove(params.row);
 };
 const [BasicTable, gridApi] = useVbenVxeGrid({
   gridOptions: {
     size: 'mini',
     border: true,
+    toolbarConfig: {
+      slots: {
+        buttons: 'toolbar-buttons',
+      },
+    },
     rowConfig: {
       useKey: true,
       drag: props.view !== true,
@@ -72,8 +61,6 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
           name: 'Input',
           props: {
             size: 'middle',
-            onChange: handleChange,
-            onBlur: handleBlur,
           },
         },
       },
@@ -86,8 +73,6 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
           name: 'Input',
           props: {
             size: 'middle',
-            onChange: handleChange,
-            onBlur: handleBlur,
           },
         },
       },
@@ -101,8 +86,6 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
           props: {
             class: 'w-full',
             size: 'middle',
-            onChange: handleChange,
-            onBlur: handleBlur,
             options: [
               {
                 label: 'post',
@@ -146,31 +129,24 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
     },
     editConfig: {
       trigger: 'click',
-      mode: 'cell',
+      mode: 'row',
     },
     data: dataSource.value,
   },
-  gridEvents: {
-    rowDragend(params: any) {
-      // 交换位置
-      // 1. 先从数组中移除旧行位置的元素
-      const [removed] = dataSource.value.splice(params._index.oldIndex, 1);
-      // 2. 然后将移除的元素插入到新行位置
-      dataSource.value.splice(params._index.newIndex, 0, removed);
-      dataSource.value = [...dataSource.value];
-    },
-  },
+  gridEvents: {},
 });
 
-const handleAdd = () => {
-  dataSource.value = [
-    ...dataSource.value,
-    {
-      name: 'xxx',
-      url: '/xxx',
-      method: 'post',
-    },
-  ];
+const handleAdd = async () => {
+  const record = {
+    name: 'xxx',
+    url: '/xxx',
+    method: 'post',
+  };
+  const { row: newRow } = await gridApi.grid.insertAt(record, -1);
+  gridApi.grid.setEditRow(newRow);
+};
+const handleSave = () => {
+  dataSource.value = gridApi.grid.getTableData().fullData;
 };
 watch(
   () => dataSource.value,
@@ -188,26 +164,26 @@ watch(
 </script>
 <template>
   <BasicTable class="w-full">
-    <template v-if="view !== true" #empty>
-      <Button
-        class="mt-2 w-full"
-        size="middle"
-        type="primary"
-        @click="handleAdd"
-      >
-        <Icon icon="ant-design:plus-outlined" />
-      </Button>
+    <template #toolbar-buttons>
+      <TableAction
+        :actions="[
+          {
+            label: '新增',
+            size: 'small',
+            icon: 'ant-design:plus-outlined',
+            onClick: handleAdd,
+            ifShow: view !== true,
+          },
+          {
+            label: '保存',
+            icon: 'ant-design:save-outlined',
+            size: 'small',
+            onClick: handleSave,
+            ifShow: view !== true,
+          },
+        ]"
+      />
     </template>
-    <template v-if="view !== true" #bottom>
-      <Button
-        v-if="dataSource.length > 0"
-        class="mt-2 w-full"
-        size="middle"
-        type="primary"
-        @click="handleAdd"
-      >
-        <Icon icon="ant-design:plus-outlined" />
-      </Button>
-    </template>
+    <template #toolbar-tools></template>
   </BasicTable>
 </template>

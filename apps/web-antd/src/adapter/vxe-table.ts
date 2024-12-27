@@ -6,9 +6,60 @@ import { setupVbenVxeTable, useVbenVxeGrid } from '@vben/plugins/vxe-table';
 import { Button, Image } from 'ant-design-vue';
 
 import { componentMap } from '#/components/view/component-map';
-import { get, omit } from '#/util/tool';
+import { get } from '#/util/tool';
 
 import { useVbenForm } from './form';
+/**
+ * 检查触发源是否属于目标节点
+ */
+function getEventTargetNode(
+  evnt: any,
+  container: HTMLElement,
+  className: string,
+) {
+  let targetElem;
+  let target = evnt.target;
+  while (target && target.nodeType && target !== document) {
+    if (
+      className &&
+      target.className &&
+      target.className.split &&
+      target.className.split(' ').includes(className)
+    ) {
+      targetElem = target;
+    } else if (target === container) {
+      return {
+        flag: className ? !!targetElem : true,
+        container,
+        targetElem,
+      };
+    }
+    target = target.parentNode;
+  }
+  return { flag: false };
+}
+
+/**
+ * 事件兼容性处理
+ */
+function handleClearEvent(params: any) {
+  const { $event } = params;
+  const bodyElem = document.body;
+  if (
+    // 下拉框
+    getEventTargetNode($event, bodyElem, 'ant-select-dropdown').flag ||
+    // 级联
+    getEventTargetNode($event, bodyElem, 'ant-cascader-menus').flag ||
+    // 日期
+    getEventTargetNode($event, bodyElem, 'ant-picker-dropdown').flag ||
+    getEventTargetNode($event, bodyElem, 'ant-calendar-picker-container')
+      .flag ||
+    // 时间选择
+    getEventTargetNode($event, bodyElem, 'ant-time-picker-panel').flag
+  ) {
+    return false;
+  }
+}
 
 function initVxeTable() {
   setupVbenVxeTable({
@@ -40,7 +91,9 @@ function initVxeTable() {
           size: 'small',
         },
       });
-
+      vxeUI.interceptor.add('event.clearFilter', handleClearEvent);
+      vxeUI.interceptor.add('event.clearEdit', handleClearEvent);
+      vxeUI.interceptor.add('event.clearAreas', handleClearEvent);
       // 表格配置项可以用 cellRender: { name: 'CellImage' },
       vxeUI.renderer.add('CellImage', {
         renderTableDefault(_renderOpts, params) {
@@ -89,12 +142,13 @@ function initVxeTable() {
         const modelPropName = modelPropNameMap[key] || 'value';
         vxeUI.renderer.add(key, {
           renderTableEdit(renderOpts, params) {
-            const { row, column } = params;
+            const { row, column, $table } = params;
             return h(comp, {
-              ...omit(renderOpts.props, ['onChange']),
+              ...renderOpts.props,
               [modelPropName]: row[column.field],
               [`onUpdate:${modelPropName}`]: (value: any) => {
-                renderOpts.props.onChange?.(value, params);
+                params.row[params.column.field] = value;
+                $table.updateStatus(params);
               },
             });
           },
