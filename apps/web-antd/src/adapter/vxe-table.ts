@@ -8,7 +8,7 @@ import { Button, Image } from 'ant-design-vue';
 import { componentMap } from '#/components/view/component-map';
 import { get } from '#/util/tool';
 
-import { useVbenForm } from './form';
+import { modelPropNameMap, useVbenForm } from './form';
 /**
  * 检查触发源是否属于目标节点
  */
@@ -130,12 +130,6 @@ function initVxeTable() {
       // 这里可以自行扩展 vxe-table 的全局配置，比如自定义格式化
       // vxeUI.formats.add
       // 增加编辑组件
-      const modelPropNameMap: any = {
-        Checkbox: 'checked',
-        Radio: 'checked',
-        Switch: 'checked',
-        // Upload: 'fileList',
-      };
       const components = globalShareState.getComponents();
       Object.keys(components).forEach((key: any) => {
         const comp = components[key];
@@ -151,6 +145,19 @@ function initVxeTable() {
                 $table.updateStatus(params);
               },
             });
+          },
+          // 可编辑显示模板
+          renderTableCell(renderOpts, params) {
+            const { props } = renderOpts;
+            const comp = (componentMap as any).get(renderOpts.name as any);
+            const { column, row } = params;
+            const value = get(row, column.field);
+            return comp
+              ? h(comp, {
+                  ...props,
+                  value,
+                })
+              : value;
           },
         });
       });

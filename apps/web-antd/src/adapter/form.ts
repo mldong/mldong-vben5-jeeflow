@@ -8,6 +8,12 @@ import type { ComponentType } from './component';
 import { setupVbenForm, useVbenForm as useForm, z } from '@vben/common-ui';
 import { $t } from '@vben/locales';
 
+const modelPropNameMap: any = {
+  Checkbox: 'checked',
+  Radio: 'checked',
+  Switch: 'checked',
+  // Upload: 'fileList',
+};
 function initVbenForm() {
   setupVbenForm<ComponentType>({
     config: {
@@ -15,12 +21,7 @@ function initVbenForm() {
       baseModelPropName: 'value',
 
       // 一些组件是 v-model:checked 或者 v-model:fileList
-      modelPropNameMap: {
-        Checkbox: 'checked',
-        Radio: 'checked',
-        Switch: 'checked',
-        // Upload: 'fileList',
-      },
+      modelPropNameMap,
     },
     defineRules: {
       // 输入项目必填国际化适配
@@ -43,7 +44,7 @@ function initVbenForm() {
 
 const useVbenForm = useForm<ComponentType>;
 
-export { initVbenForm, useVbenForm, z };
+export { initVbenForm, modelPropNameMap, useVbenForm, z };
 
 export type VbenFormSchema = FormSchema<ComponentType>;
 export type { VbenFormProps };
