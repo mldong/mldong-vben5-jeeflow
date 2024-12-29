@@ -5,7 +5,6 @@ import { useVbenVxeGrid } from '@vben/plugins/vxe-table';
 
 import { Button } from 'ant-design-vue';
 
-import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
 
 defineOptions({
@@ -93,26 +92,6 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
         field: 'position',
         title: '位置',
         align: 'left',
-        slots: {
-          default({ row }: any) {
-            switch (row.position) {
-              case 'action': {
-                return '行操作';
-              }
-              case 'actionMore': {
-                return '行操作更多';
-              }
-              case 'leftUp': {
-                return '左上角更多';
-              }
-              case 'leftUpMore': {
-                return 'leftUpMore';
-              }
-              // No default
-            }
-            return row.position;
-          },
-        },
         editRender: {
           enabled: props.view !== true,
           name: 'Select',
@@ -145,14 +124,6 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
         title: '图标',
         width: 80,
         align: 'center',
-        slots: {
-          default({ row }: any) {
-            if (row.icon) {
-              return h(Icon, { icon: row.icon });
-            }
-            return row.icon;
-          },
-        },
         editRender: {
           enabled: props.view !== true,
           name: 'IconPicker',
