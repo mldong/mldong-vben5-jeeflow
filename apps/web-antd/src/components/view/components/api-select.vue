@@ -90,11 +90,21 @@ const cValue = computed(() => {
   }
   const arr: Array<any> = getIncludeIds();
   const cacheKey = getCacheKey();
-  const dictData = dictStore.getSelectData(cacheKey, {
-    ...props.params,
-    includeType: 2,
-    includeIds: getIncludeIds(),
-  });
+  const params =
+    props.requestMethod === 'get'
+      ? {
+          params: {
+            ...props.params,
+            includeType: 2,
+            includeIds: getIncludeIds(),
+          },
+        }
+      : {
+          ...props.params,
+          includeType: 2,
+          includeIds: getIncludeIds(),
+        };
+  const dictData = dictStore.getSelectData(cacheKey, params);
   const res: Array<any> = [];
   arr.forEach((item) => {
     for (let i = 0; i < dictData.length; i++) {
