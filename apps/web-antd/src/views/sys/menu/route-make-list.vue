@@ -149,7 +149,7 @@ const gridOptions: VxeGridProps = {
   },
 };
 const [Grid] = useVbenVxeGrid({ gridEvents, gridOptions });
-const loading = ref(false);
+const loading = ref<boolean>(false);
 const handleUpdateRoute = () => {
   loading.value = true;
   menuSyncRoute(treeData)
@@ -193,6 +193,7 @@ const handleOpenViewRouteConfig = () => {
               type: 'primary',
               icon: 'ant-design:sync-outlined',
               auth: ['admin', 'sys:menu:syncRoute'],
+              loading: loading as any,
               onClick: handleUpdateRoute.bind(null),
             },
             {
