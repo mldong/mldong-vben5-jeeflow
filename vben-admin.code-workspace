@@ -21,6 +21,10 @@
       "path": "docs",
     },
     {
+      "name": "generate",
+      "path": "generate",
+    },
+    {
       "name": "@vben/commitlint-config",
       "path": "internal/lint-configs/commitlint-config",
     },

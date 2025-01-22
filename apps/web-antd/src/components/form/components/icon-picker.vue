@@ -18,18 +18,15 @@ const mValue = useVModel(props, 'value', emits, {
   defaultValue: props.value,
   passive: true,
 });
+const MInput = Input as any;
 </script>
 <template>
-  <Input
-    v-model:value="mValue"
-    allow-clear
+  <IconPicker
+    v-model="mValue"
+    :input-component="MInput"
     class="w-full"
-    placeholder="点击这里选择图标"
-  >
-    <template #addonAfter>
-      <IconPicker v-model="mValue" class="w-full" />
-    </template>
-  </Input>
+    icon-slot="addonAfter"
+  />
 </template>
 <style lang="less" scoped>
 .m-icon-wrap {

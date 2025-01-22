@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
+
 import { h, ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
@@ -7,11 +9,7 @@ import { cloneDeep } from '@vben/utils';
 
 import { message, Tag } from 'ant-design-vue';
 
-import {
-  useVbenVxeGrid,
-  type VxeGridListeners,
-  type VxeGridProps,
-} from '#/adapter/vxe-table';
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { menuSyncRoute } from '#/api/sys/menu';
 import Icon from '#/components/icon/icon.vue';
 import { TableAction } from '#/components/table-action';
@@ -149,7 +147,7 @@ const gridOptions: VxeGridProps = {
   },
 };
 const [Grid] = useVbenVxeGrid({ gridEvents, gridOptions });
-const loading = ref(false);
+const loading = ref<boolean>(false);
 const handleUpdateRoute = () => {
   loading.value = true;
   menuSyncRoute(treeData)
@@ -193,6 +191,7 @@ const handleOpenViewRouteConfig = () => {
               type: 'primary',
               icon: 'ant-design:sync-outlined',
               auth: ['admin', 'sys:menu:syncRoute'],
+              loading: loading as any,
               onClick: handleUpdateRoute.bind(null),
             },
             {

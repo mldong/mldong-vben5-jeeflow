@@ -101,6 +101,7 @@ pnpm build:naive
 
 - [配套后端-java版](https://gitee.com/mldong/mldong)
 - [配套后端-python版](https://gitee.com/mldong666/mldong-python)
+- [配套后端-nodejs版](https://gitee.com/mldong/mldong-koa)
 - [vben5文档](https://doc.mldong.com/mldong/front-pro/pro-explain.html/)
 
 ## 学习视频

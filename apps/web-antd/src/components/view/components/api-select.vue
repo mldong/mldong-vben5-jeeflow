@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, type PropType, watch } from 'vue';
+import type { PropType } from 'vue';
+
+import { computed, onMounted, watch } from 'vue';
 
 import { requestClient } from '#/api/request';
 import { useDictStore } from '#/store/dict';
@@ -90,11 +92,21 @@ const cValue = computed(() => {
   }
   const arr: Array<any> = getIncludeIds();
   const cacheKey = getCacheKey();
-  const dictData = dictStore.getSelectData(cacheKey, {
-    ...props.params,
-    includeType: 2,
-    includeIds: getIncludeIds(),
-  });
+  const params =
+    props.requestMethod === 'get'
+      ? {
+          params: {
+            ...props.params,
+            includeType: 2,
+            includeIds: getIncludeIds(),
+          },
+        }
+      : {
+          ...props.params,
+          includeType: 2,
+          includeIds: getIncludeIds(),
+        };
+  const dictData = dictStore.getSelectData(cacheKey, params);
   const res: Array<any> = [];
   arr.forEach((item) => {
     for (let i = 0; i < dictData.length; i++) {
