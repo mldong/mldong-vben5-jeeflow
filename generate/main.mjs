@@ -108,6 +108,7 @@ const getMetaData = (tableName) => {
             d.kebabCaseName = tableName
               .replace(`${d.moduleName}_`, '')
               .replaceAll('_', '-');
+            d.config = config;
           }
           resolve(d);
         } else {

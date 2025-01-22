@@ -1,6 +1,6 @@
 {
   "apiUrl": "https://flow.mldong.com/api/dev/schema/getByTableName",
-  "theme": "default",
+  "theme": "antd",
   "appId": "admin",
   "appSecret": "123456",
   "templates": [
@@ -8,7 +8,7 @@
       "name": "接口模板",
       "selected": true,
       "templateFile": "api.art",
-      "targetPath": "apps/web-antd/src/api/<{moduleName}>",
+      "targetPath": "apps/web-<{config.theme}>/src/api/<{moduleName}>",
       "targetFileName": "<{kebabCaseName}>.ts"
     },
     {
