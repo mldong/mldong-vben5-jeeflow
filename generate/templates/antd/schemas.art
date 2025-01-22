@@ -1,7 +1,12 @@
 /* eslint-disable prettier/prettier */
-import type { VxeGridProps } from '@vben/plugins/vxe-table';
+import type { VxeGridProps } from '@vben/plugins/vxe-table';<%
+const hasApiProperty = columns.some(column => 
+  column.componentProps && 'api' in column.componentProps
+);%>
 
 import type { VbenFormProps } from '#/adapter/form';
+<{if hasApiProperty}>
+import { requestClient } from '#/api/request';<{/if}>
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -11,8 +16,8 @@ export const gridSchemas: VxeGridProps<any> = {
     // custom: true, // 自定义列
     zoom: true, // 最大化最小化
   },
-  columns: [
-    { type: 'checkbox', width: 60 },<{each columns.filter(item=>item.ext.listHide!=1)}>
+  columns: [<{if !isTree}>
+    { type: 'checkbox', width: 60 },<{/if}><{each columns.filter(item=>item.ext.listHide!=1)}>
     {
       field: '<{$value.fieldCamelName}>',
       title: '<{$value.remark}>',
@@ -21,7 +26,9 @@ export const gridSchemas: VxeGridProps<any> = {
         props: {<{each $value.componentProps val,index}>
           <{index}>: <{stringify(val)}>,<{/each}>
         },
-      },
+      },<{if isTree && $index==0}>
+      treeNode: true,
+      align: 'left',<{/if}>
     },<{/each}>
     {
       width: 160,
@@ -41,8 +48,8 @@ export const searchFormSchemas: VbenFormProps = {
       label: '<{$value.remark}>',
       componentProps: {<{each $value.searchComponentProps val,index}><{if index=='api'}>
         cacheKey: "<{val.replaceAll('/',':').replace(':','')}>",
-        api: (params) => {
-          return requestClient.post(<{val}>, params);
+        api: (params: any) => {
+          return requestClient.post('<{val}>', params);
         },<{else}>
         <{index}>: <{stringify(val)}>,<{/if}><{/each}>
       },
@@ -68,8 +75,8 @@ export const formSchamas: VbenFormProps = {
       defaultValue: <{stringify(handleDefault($value.defaultValue,$value))}>,<{/if}>
       componentProps: {<{each $value.componentProps val,index}><{if index=='api'}>
         cacheKey: "<{val.replaceAll('/',':').replace(':','')}>",
-        api: (params) => {
-          return requestClient.post(<{val}>, params);
+        api: (params: any) => {
+          return requestClient.post('<{val}>', params);
         },<{else}>
         <{index}>: <{stringify(val)}>,<{/if}><{/each}>
       } as any,<{if $value.ext.span}>

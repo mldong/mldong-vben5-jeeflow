@@ -5,7 +5,7 @@ import { requestClient } from '#/api/request';
  * @param data
  */
 export async function <{moduleName}><{className}>Page(data: any) {
-  return requestClient.post<any>('/<{moduleName}>/<{tableCamelName}>/page', data);
+  return requestClient.post<any>('/<{moduleName}>/<{tableCamelName}>/<{isTree==1?'list':'page'}>', data);
 }
 /**
  * 添加<{remark}>
