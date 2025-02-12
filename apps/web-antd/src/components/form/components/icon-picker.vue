@@ -22,7 +22,8 @@ const MInput = Input as any;
 </script>
 <template>
   <IconPicker
-    v-model="mValue"
+    v-model:value="mValue"
+    model-value-prop="value"
     :input-component="MInput"
     class="w-full"
     icon-slot="addonAfter"
