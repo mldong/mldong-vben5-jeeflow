@@ -156,7 +156,7 @@ const handleMenuClick = (e: any) => {
               <template v-if="action.icon" #icon>
                 <Icon :icon="action.icon" />
               </template>
-              {{ action.label }}22
+              {{ action.label }}
             </Button>
           </Tooltip>
         </Popconfirm>
