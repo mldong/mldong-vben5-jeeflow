@@ -1,14 +1,23 @@
 <script setup lang="ts">
 import type { ButtonType } from 'ant-design-vue/es/button';
 
+import type { PropType } from 'vue';
+
 import type { ActionItem, PopConfirm } from './types';
 
-import { computed, type PropType, toRaw } from 'vue';
+import { computed, toRaw } from 'vue';
 
 import { useAccess } from '@vben/access';
 import { isBoolean, isFunction } from '@vben/utils';
 
-import { Button, Dropdown, Menu, Popconfirm, Space } from 'ant-design-vue';
+import {
+  Button,
+  Dropdown,
+  Menu,
+  Popconfirm,
+  Space,
+  Tooltip,
+} from 'ant-design-vue';
 
 import { Icon } from '#/components/icon';
 
@@ -136,19 +145,36 @@ const handleMenuClick = (e: any) => {
           <template v-if="action.popConfirm.icon" #icon>
             <Icon :icon="action.popConfirm.icon" />
           </template>
-          <Button v-bind="getButtonProps(action)">
+          <Tooltip
+            v-bind="
+              typeof action.tooltip === 'string'
+                ? { title: action.tooltip }
+                : { ...action.tooltip }
+            "
+          >
+            <Button v-bind="getButtonProps(action)">
+              <template v-if="action.icon" #icon>
+                <Icon :icon="action.icon" />
+              </template>
+              {{ action.label }}22
+            </Button>
+          </Tooltip>
+        </Popconfirm>
+        <Tooltip
+          v-else
+          v-bind="
+            typeof action.tooltip === 'string'
+              ? { title: action.tooltip }
+              : { ...action.tooltip }
+          "
+        >
+          <Button v-bind="getButtonProps(action)" @click="action.onClick">
             <template v-if="action.icon" #icon>
               <Icon :icon="action.icon" />
             </template>
             {{ action.label }}
           </Button>
-        </Popconfirm>
-        <Button v-else v-bind="getButtonProps(action)" @click="action.onClick">
-          <template v-if="action.icon" #icon>
-            <Icon :icon="action.icon" />
-          </template>
-          {{ action.label }}
-        </Button>
+        </Tooltip>
       </template>
     </Space>
 
