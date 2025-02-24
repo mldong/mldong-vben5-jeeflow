@@ -211,7 +211,7 @@ const handleDelete = (row: any) => {
               auth: ['admin', 'sys:user:resetPassword'],
               popConfirm: {
                 title: `是否重置该用户密码？`,
-                confirm: handleResetPassword.bind(null),
+                confirm: handleResetPassword.bind(null, false),
               },
             },
             {
