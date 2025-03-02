@@ -13,11 +13,11 @@ defineOptions({ name: 'Login' });
 
 const authStore = useAuthStore();
 const captchaFlag = ref(true);
-const refreshCaptcha = ref(false);
+const imageCaptchaRef = ref();
 getCaptchaOpenFlag().then((res: any) => {
   // 判断是否启用图验证码
   captchaFlag.value = res.flag;
-  refreshCaptcha.value = captchaFlag.value;
+  imageCaptchaRef.value?.refresh();
 });
 const defaultUserName = ['development', 'mock'].includes(import.meta.env.MODE)
   ? 'admin'
@@ -76,9 +76,8 @@ const formSchema = computed((): VbenFormSchema[] => {
             uuidField: 'uuid',
             base64Field: 'base64',
             immediate: false,
-            refresh: refreshCaptcha,
-            'onUpdate:refresh': () => {
-              refreshCaptcha.value = false;
+            onRegister(obj: any) {
+              imageCaptchaRef.value = obj;
             },
           },
           formItemClass: 'col-span-4',
@@ -115,7 +114,7 @@ const formSchema = computed((): VbenFormSchema[] => {
 });
 const handleSubmit = (data: any) => {
   authStore.authLogin(data).catch(() => {
-    refreshCaptcha.value = true;
+    imageCaptchaRef.value?.refresh();
   });
 };
 </script>

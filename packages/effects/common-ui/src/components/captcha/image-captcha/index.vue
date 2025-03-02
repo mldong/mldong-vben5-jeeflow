@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { onMounted, type PropType, ref, watch } from 'vue';
+import type { PropType } from 'vue';
+
+import { onMounted, ref, watch } from 'vue';
 
 import { useVModel } from '@vueuse/core';
 
@@ -31,7 +33,7 @@ const props = defineProps({
     default: true,
   },
 });
-const emits = defineEmits(['update:modelValue', 'update:refresh']);
+const emits = defineEmits(['update:modelValue', 'update:refresh', 'register']);
 
 const mRefresh = useVModel(props, 'refresh', emits, {
   defaultValue: props.refresh,
@@ -52,6 +54,9 @@ onMounted(() => {
   if (props.immediate) {
     fetch();
   }
+  emits('register', {
+    refresh: fetch,
+  });
 });
 watch(
   () => mRefresh.value,
