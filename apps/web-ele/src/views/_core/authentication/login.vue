@@ -17,7 +17,9 @@ const imageCaptchaRef = ref();
 getCaptchaOpenFlag().then((res: any) => {
   // 判断是否启用图验证码
   captchaFlag.value = res.flag;
-  imageCaptchaRef.value?.refresh();
+  if (captchaFlag.value) {
+    imageCaptchaRef.value?.refresh();
+  }
 });
 const defaultUserName = ['development', 'mock'].includes(import.meta.env.MODE)
   ? 'admin'
@@ -114,7 +116,9 @@ const formSchema = computed((): VbenFormSchema[] => {
 });
 const handleSubmit = (data: any) => {
   authStore.authLogin(data).catch(() => {
-    imageCaptchaRef.value?.refresh();
+    if (captchaFlag.value) {
+      imageCaptchaRef.value?.refresh();
+    }
   });
 };
 </script>
