@@ -1,10 +1,12 @@
 <script lang="ts" setup>
+import type { DescItem } from '#/components/description';
+
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
 import { devSchemaFieldDetail } from '#/api/dev/schema-field';
-import { type DescItem, Description } from '#/components/description';
+import { Description } from '#/components/description';
 import { schemaToDetailForm } from '#/util/tool';
 
 import { formSchamas } from './schemas';
@@ -19,6 +21,12 @@ const [Modal, ModalApi] = useVbenModal({
       devSchemaFieldDetail({
         id: record.value?.id,
       }).then((data) => {
+        // Object.keys(data?.ext || {}).forEach((key) => {
+        //   // 处理ext.属性
+        //   if (data.ext[key] !== undefined) {
+        //     data[`ext.${key}`] = data.ext[key];
+        //   }
+        // });
         record.value = data;
         schemaField.value = schemaToDetailForm(formSchamas, data);
       });
