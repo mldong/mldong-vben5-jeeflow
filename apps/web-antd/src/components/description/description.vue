@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import type { DescItem } from './types';
-
 import type { PropType } from 'vue';
+
+import type { DescItem } from './types';
 
 import { Descriptions, DescriptionsItem } from 'ant-design-vue';
 
 import { componentMap } from '#/components/view/component-map';
+import { get } from '#/util/tool';
 
 defineProps({
   title: { type: String, default: '' },
@@ -58,19 +59,19 @@ defineProps({
         <component
           :is="(componentMap as Map<String, any>).get(item.component)"
           v-if="(componentMap as Map<String, any>).has(item.component)"
-          :value="data?.[item.field]"
+          :value="get(data, item.field)"
           v-bind="{ ...item.componentProps }"
         />
         <component
-          :is="item.render(data?.[item.field], data)"
+          :is="item.render(get(data, item.field), data)"
           v-else-if="
             !(componentMap as Map<String, any>).has(item.component) &&
             item.render
           "
-          :value="data?.[item.field]"
+          :value="get(data, item.field)"
           v-bind="{ ...item.componentProps }"
         />
-        <template v-else>{{ data?.[item.field] }}</template>
+        <template v-else>{{ get(data, item.field) }}</template>
       </DescriptionsItem>
     </template>
   </Descriptions>

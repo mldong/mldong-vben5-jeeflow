@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import type { DescItem } from '#/components/description';
+
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
@@ -6,7 +8,7 @@ import { useVbenModal } from '@vben/common-ui';
 import { TabPane, Tabs } from 'ant-design-vue';
 
 import { devSchemaDetail, devSchemaGetByTableName } from '#/api/dev/schema';
-import { type DescItem, Description } from '#/components/description';
+import { Description } from '#/components/description';
 import { schemaToDetailForm } from '#/util/tool';
 
 import { formSchamas } from './schemas';

@@ -29,7 +29,7 @@ export const get = (object: any, path: string) => {
     object === null ||
     typeof path !== 'string'
   ) {
-    return object;
+    return undefined;
   }
 
   // 将路径字符串转换为数组
@@ -44,7 +44,7 @@ export const get = (object: any, path: string) => {
       current === null ||
       !(element in current)
     ) {
-      return object;
+      return undefined;
     }
     // 更新 current 到下一层级
     current = current[element];

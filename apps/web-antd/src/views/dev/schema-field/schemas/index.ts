@@ -190,7 +190,7 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.memorandum',
-      label: '默认值',
+      label: '备忘录',
       component: 'Textarea',
       help: '方便配置人员对特殊情况做备忘',
       componentProps: {
