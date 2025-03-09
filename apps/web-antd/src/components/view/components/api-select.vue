@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, type PropType, watch } from 'vue';
+import type { PropType } from 'vue';
+
+import { computed, onMounted, watch } from 'vue';
 
 import { requestClient } from '#/api/request';
 import { useDictStore } from '#/store/dict';
@@ -63,6 +65,9 @@ const dictStore = useDictStore();
  * 获取包含的id
  */
 const getIncludeIds = () => {
+  if (props.value === true) {
+    return [];
+  }
   if (!props.value && props.value !== 0) {
     return [];
   }

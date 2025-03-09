@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, type PropType, ref } from 'vue';
+import type { PropType } from 'vue';
+
+import { computed, onMounted, ref } from 'vue';
 
 import { requestClient } from '#/api/request';
 

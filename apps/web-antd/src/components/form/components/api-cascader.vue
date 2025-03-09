@@ -2,14 +2,9 @@
 import type { CascaderOptionType } from 'ant-design-vue/es/cascader';
 import type { FieldNames } from 'ant-design-vue/es/vc-cascader';
 
-import {
-  computed,
-  type PropType,
-  ref,
-  useAttrs,
-  watch,
-  watchEffect,
-} from 'vue';
+import type { PropType } from 'vue';
+
+import { computed, ref, useAttrs, watch, watchEffect } from 'vue';
 
 import { isFunction } from '@vben/utils';
 
