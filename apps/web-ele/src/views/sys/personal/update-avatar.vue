@@ -28,6 +28,10 @@ const headers = {
   Authorization: `Bearer ${accessStore.accessToken}`,
 };
 const handleChange = (info: any) => {
+  if (info.code === 99_999_999) {
+    message.error(info.msg);
+    return;
+  }
   // 上传成功
   updateAvatar({
     avatar: info.data.url,

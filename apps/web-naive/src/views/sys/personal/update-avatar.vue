@@ -27,6 +27,10 @@ const headers = {
   Authorization: `Bearer ${accessStore.accessToken}`,
 };
 const handleChange = ({ event }: any) => {
+  if ((event?.target as XMLHttpRequest).response.code === 99_999_999) {
+    message.error((event?.target as XMLHttpRequest).response.msg);
+    return;
+  }
   // 上传成功
   updateAvatar({
     avatar: (event?.target as XMLHttpRequest).response.data.url,
