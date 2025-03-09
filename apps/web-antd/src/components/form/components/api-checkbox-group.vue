@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { CheckboxValueType } from 'ant-design-vue/es/checkbox/interface';
 
-import { computed, type PropType, ref, watch, watchEffect } from 'vue';
+import type { PropType } from 'vue';
+
+import { computed, ref, watch, watchEffect } from 'vue';
 
 import { isFunction } from '@vben/utils';
 

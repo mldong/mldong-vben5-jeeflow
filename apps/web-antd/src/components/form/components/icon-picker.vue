@@ -25,6 +25,7 @@ const MInput = Input as any;
     v-model:value="mValue"
     model-value-prop="value"
     :input-component="MInput"
+    :auto-fetch-api="false"
     class="w-full"
     icon-slot="addonAfter"
   />

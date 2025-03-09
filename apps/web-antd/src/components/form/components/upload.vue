@@ -1,15 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted, type PropType, ref, useAttrs, watch } from 'vue';
+import type { UploadChangeParam, UploadFile } from 'ant-design-vue';
+
+import type { PropType } from 'vue';
+
+import { computed, onMounted, ref, useAttrs, watch } from 'vue';
 
 import { useAccessStore } from '@vben/stores';
 
-import { Button } from 'ant-design-vue';
-import {
-  message,
-  Upload,
-  type UploadChangeParam,
-  type UploadFile,
-} from 'ant-design-vue';
+import { Button, message, Upload } from 'ant-design-vue';
 
 import { getFileInfoByIds } from '#/api/sys/file-info';
 import { Icon } from '#/components/icon';

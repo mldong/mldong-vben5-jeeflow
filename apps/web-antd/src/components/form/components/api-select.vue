@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { SelectValue } from 'ant-design-vue/es/select';
 
-import { computed, type PropType, ref, watch, watchEffect } from 'vue';
+import type { PropType } from 'vue';
+
+import { computed, ref, watch, watchEffect } from 'vue';
 
 import { isFunction } from '@vben/utils';
 

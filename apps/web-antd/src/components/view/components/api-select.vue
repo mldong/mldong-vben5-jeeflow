@@ -65,6 +65,9 @@ const dictStore = useDictStore();
  * 获取包含的id
  */
 const getIncludeIds = () => {
+  if (props.value === true) {
+    return [];
+  }
   if (!props.value && props.value !== 0) {
     return [];
   }
