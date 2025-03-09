@@ -1,14 +1,11 @@
 <script setup lang="ts">
+import type { UploadChangeParam } from 'ant-design-vue';
+
 import { computed } from 'vue';
 
 import { useAccessStore, useUserStore } from '@vben/stores';
 
-import {
-  Avatar,
-  message,
-  Upload,
-  type UploadChangeParam,
-} from 'ant-design-vue';
+import { Avatar, message, Upload } from 'ant-design-vue';
 
 import { updateAvatar } from '#/api/sys/user';
 import { Icon } from '#/components/icon';
@@ -32,7 +29,12 @@ const handleChange = (info: UploadChangeParam) => {
   // if (info.file.status !== 'uploading') {
   //   console.warn(info.file, info.fileList);
   // }
+
   if (info.file.status === 'done') {
+    if (info.file.response.code === 99_999_999) {
+      message.error(info.file.response.msg);
+      return;
+    }
     // 上传成功
     updateAvatar({
       avatar: info.file.response.data.url,
