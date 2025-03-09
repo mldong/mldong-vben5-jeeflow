@@ -1,11 +1,13 @@
 <script lang="ts" setup>
+import type { VbenFormProps } from '#/adapter/form';
+
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
 import { useMessage } from 'naive-ui';
 
-import { useVbenForm, type VbenFormProps } from '#/adapter/form';
+import { useVbenForm } from '#/adapter/form';
 import { grantRole } from '#/api/sys/user';
 
 const message = useMessage();
@@ -32,7 +34,7 @@ const formSchamas: VbenFormProps = {
         placeholder: '请选择角色',
         allowClear: true,
         api: '/sys/role/select',
-        mode: 'multiple',
+        multiple: true,
         params: {
           includeType: 1,
           pageNum: 1,
