@@ -121,7 +121,9 @@ const handleRemove = (file: any) => {
 watch(
   () => props.value,
   (val) => {
-    _getFileInfoByIds(val);
+    if (!(val || '').includes('vc-upload')) {
+      _getFileInfoByIds(val);
+    }
   },
 );
 onMounted(() => {
