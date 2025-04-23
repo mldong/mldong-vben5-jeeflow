@@ -8,6 +8,13 @@ export async function sysDeptList(data: any) {
   return requestClient.post<any>('/sys/dept/list', data);
 }
 /**
+ * 获取部门树
+ * @param data
+ */
+export async function sysDeptTree(data: any) {
+  return requestClient.post<any>('/sys/dept/tree', data);
+}
+/**
  * 添加部门
  * @param data 参数
  */

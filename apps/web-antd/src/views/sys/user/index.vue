@@ -2,14 +2,14 @@
 import type { VbenFormProps } from '#/adapter/form';
 import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
-import { ref } from 'vue';
+import { reactive, ref } from 'vue';
 
 import { useAccess } from '@vben/access';
-import { Page } from '@vben/common-ui';
+import { ColPage } from '@vben/common-ui';
 import { useTabs } from '@vben/hooks';
 import { useAccessStore, useUserStore } from '@vben/stores';
 
-import { Button, message } from 'ant-design-vue';
+import { Button, message, Tooltip } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import {
@@ -23,6 +23,7 @@ import {
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
 
+import DeptTree from './dept-tree.vue';
 import DetailForm from './detail.vue';
 import UserForm from './form.vue';
 import GrantRole from './grant-role.vue';
@@ -36,9 +37,17 @@ const hasTopTableDropDownActions = ref(false);
 const userFormRef = ref();
 const detailFormRef = ref();
 const grantRoleRef = ref();
+const deptIdList = ref([]);
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
   collapsed: true,
+  async handleReset() {
+    deptIdList.value = [];
+    await gridApi.formApi.resetForm();
+    const formValues = await gridApi.formApi.getValues();
+    gridApi.formApi.setLatestSubmissionValues(formValues);
+    gridApi.reload(formValues);
+  },
 };
 
 const gridOptions: VxeGridProps<any> = {
@@ -63,6 +72,7 @@ const gridOptions: VxeGridProps<any> = {
         return await sysUserPage({
           pageNum: page.currentPage,
           pageSize: page.pageSize,
+          m_t_IN_deptId: deptIdList.value,
           ...formValues,
         });
       },
@@ -71,12 +81,10 @@ const gridOptions: VxeGridProps<any> = {
 };
 const gridEvents: VxeGridListeners<any> = {
   checkboxChange() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
   checkboxAll() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
@@ -187,10 +195,42 @@ const handleDelete = (row: any) => {
     gridApi.reload();
   });
 };
+const onCheck = () => {
+  gridApi.reload();
+};
+const colPageProps = reactive({
+  leftCollapsedWidth: 5,
+  leftCollapsible: true,
+  leftMaxWidth: 50,
+  leftMinWidth: 20,
+  leftWidth: 30,
+  resizable: true,
+  rightWidth: 70,
+  splitHandle: true,
+  splitLine: true,
+});
 </script>
 
 <template>
-  <Page auto-content-height>
+  <ColPage auto-content-height v-bind="colPageProps">
+    <template #left="{ isCollapsed, expand }">
+      <div v-if="isCollapsed" @click="expand">
+        <Tooltip title="点击展开左侧">
+          <Button shape="circle" type="primary">
+            <template #icon>
+              <Icon class="text-2xl" icon="ant-design:arrow-right" />
+            </template>
+          </Button>
+        </Tooltip>
+      </div>
+      <div
+        v-else
+        :style="{ minWidth: '200px' }"
+        class="border-border bg-card mr-2 h-full rounded-[var(--radius)] border p-2"
+      >
+        <DeptTree v-model:value="deptIdList" @check="onCheck" />
+      </div>
+    </template>
     <Grid>
       <template #toolbar-buttons>
         <TableAction
@@ -326,5 +366,5 @@ const handleDelete = (row: any) => {
     <UserForm ref="userFormRef" />
     <DetailForm ref="detailFormRef" />
     <GrantRole ref="grantRoleRef" />
-  </Page>
+  </ColPage>
 </template>
