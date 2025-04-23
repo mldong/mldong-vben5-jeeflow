@@ -26,29 +26,29 @@ export const gridSchemas: VxeGridProps<any> = {
       },
     },
     { field: 'realName', title: '姓名' },
-    { field: 'nickName', title: '昵称' },
-    {
-      field: 'sex',
-      title: '性别',
-      cellRender: {
-        name: 'ApiDict',
-        props: {
-          code: 'sex',
-        },
-      },
-    },
-    {
-      field: 'isLocked',
-      title: '是否锁定',
-      cellRender: {
-        name: 'ApiDict',
-        props: {
-          code: 'yes_no',
-        },
-      },
-    },
+    // { field: 'nickName', title: '昵称' },
+    // {
+    //   field: 'sex',
+    //   title: '性别',
+    //   cellRender: {
+    //     name: 'ApiDict',
+    //     props: {
+    //       code: 'sex',
+    //     },
+    //   },
+    // },
+    // {
+    //   field: 'isLocked',
+    //   title: '是否锁定',
+    //   cellRender: {
+    //     name: 'ApiDict',
+    //     props: {
+    //       code: 'yes_no',
+    //     },
+    //   },
+    // },
     { field: 'mobilePhone', title: '手机号码' },
-    { field: 'tel', title: '联系电话' },
+    // { field: 'tel', title: '联系电话' },
     {
       width: 160,
       title: '操作',

@@ -248,4 +248,7 @@ const handleMenuClick = (e: any) => {
     -moz-osx-font-smoothing: grayscale;
   }
 }
+.ant-popconfirm .ant-popconfirm-buttons .ant-btn {
+  margin-inline-start: 4px !important;
+}
 </style>
