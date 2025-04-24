@@ -15,16 +15,16 @@ export const gridSchemas: VxeGridProps<any> = {
   columns: [
     { type: 'checkbox', width: 60 },
     { field: 'userName', title: '用户名' },
-    {
-      field: 'roleIds',
-      title: '所属角色',
-      cellRender: {
-        name: 'ApiSelect',
-        props: {
-          api: '/sys/role/select',
-        },
-      },
-    },
+    // {
+    //   field: 'roleIds',
+    //   title: '所属角色',
+    //   cellRender: {
+    //     name: 'ApiSelect',
+    //     props: {
+    //       api: '/sys/role/select',
+    //     },
+    //   },
+    // },
     { field: 'realName', title: '姓名' },
     // { field: 'nickName', title: '昵称' },
     // {
@@ -37,16 +37,16 @@ export const gridSchemas: VxeGridProps<any> = {
     //     },
     //   },
     // },
-    // {
-    //   field: 'isLocked',
-    //   title: '是否锁定',
-    //   cellRender: {
-    //     name: 'ApiDict',
-    //     props: {
-    //       code: 'yes_no',
-    //     },
-    //   },
-    // },
+    {
+      field: 'isLocked',
+      title: '是否锁定',
+      cellRender: {
+        name: 'ApiDict',
+        props: {
+          code: 'yes_no',
+        },
+      },
+    },
     { field: 'mobilePhone', title: '手机号码' },
     // { field: 'tel', title: '联系电话' },
     {
@@ -86,6 +86,16 @@ export const searchFormSchemas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入手机号码',
         allowClear: true,
+      },
+    },
+    {
+      component: 'ApiDict',
+      fieldName: 'm_EQ_isLocked',
+      label: '是否锁定',
+      componentProps: {
+        placeholder: '请选择是否锁定',
+        allowClear: true,
+        code: 'yes_no',
       },
     },
   ],
@@ -293,6 +303,25 @@ export const formSchamas: VbenFormProps = {
       formItemClass: 'col-span-6',
       rules: 'selectRequired',
       detailSpan: 6,
+    },
+    {
+      fieldName: 'roleIds',
+      label: '所属角色',
+      component: 'ApiSelect',
+      componentProps: {
+        placeholder: '请选择所属角色',
+        allowClear: true,
+        api: '/sys/role/select',
+      },
+      formItemClass: 'col-span-12',
+      rules: 'selectRequired',
+      detailSpan: 12,
+      dependencies: {
+        if() {
+          return false;
+        },
+        triggerFields: ['id'],
+      },
     },
     {
       fieldName: 'tel',
