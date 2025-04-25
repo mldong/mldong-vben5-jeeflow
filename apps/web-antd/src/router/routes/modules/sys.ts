@@ -186,6 +186,26 @@ const routes: RouteRecordRaw[] = [
         path: '/sys/config/index',
         component: () => import('#/views/sys/config/index.vue'),
       },
+      {
+        meta: {
+          icon: 'ant-design:field-time-outlined',
+          title: '定时任务',
+          order: 90,
+          perms: ['admin', 'sys:timer'], // 拥有权限码才能访问
+          component: '/sys/timer/index',
+          btns: {
+            'sys:timer:page': '分页查询定时任务',
+            'sys:timer:detail': '查看定时任务详情',
+            'sys:timer:update': '修改定时任务',
+            'sys:timer:stop': '停止定时任务',
+            'sys:timer:start': '启动定时任务',
+            'sys:timer:reset': '重置定时任务',
+          },
+        },
+        name: 'sys:timer',
+        path: '/sys/timer/index',
+        component: () => import('#/views/sys/timer/index.vue'),
+      },
     ],
   },
 ];
