@@ -200,6 +200,7 @@ const routes: RouteRecordRaw[] = [
             'sys:timer:stop': '停止定时任务',
             'sys:timer:start': '启动定时任务',
             'sys:timer:reset': '重置定时任务',
+            'sys:timer:executeImmediate': '立即执行',
           },
         },
         name: 'sys:timer',

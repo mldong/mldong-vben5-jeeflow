@@ -56,3 +56,10 @@ export async function sysTimerStart(data: any) {
 export async function sysTimerReset(data: any) {
   return requestClient.post('/sys/timer/reset', data);
 }
+/**
+ * 立即执行任务
+ * @param data 参数
+ */
+export async function sysTimerExecute(data: any) {
+  return requestClient.post('/sys/timer/executeImmediate', data);
+}
