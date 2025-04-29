@@ -10,6 +10,7 @@ import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import {
+  sysTimerExecute,
   sysTimerPage,
   sysTimerReset,
   sysTimerStart,
@@ -74,14 +75,6 @@ const [Grid, gridApi] = useVbenVxeGrid({
   gridEvents,
 });
 
-// 打开新增表单
-const handleAdd = () => {
-  timerFormRef.value.setData({
-    isUpdate: false,
-    gridApi,
-  });
-  timerFormRef.value.open();
-};
 // 打开编辑表单
 const handleEdit = (record: any) => {
   timerFormRef.value.setData({
@@ -123,6 +116,12 @@ const handleStop = (row: any) => {
     gridApi.reload();
   });
 };
+const handleExecute = (row: any) => {
+  sysTimerExecute({ id: row.id }).then(() => {
+    message.success('执行成功');
+    // gridApi.reload();
+  });
+};
 </script>
 
 <template>
@@ -130,15 +129,7 @@ const handleStop = (row: any) => {
     <Grid>
       <template #toolbar-buttons>
         <TableAction
-          :actions="[
-            {
-              label: '新增',
-              type: 'primary',
-              icon: 'ant-design:plus-outlined',
-              auth: ['admin=========', 'sys:timer:save========'],
-              onClick: handleAdd.bind(null),
-            },
-          ]"
+          :actions="[]"
           :drop-down-actions="[
             {
               label: '重置',
@@ -180,6 +171,15 @@ const handleStop = (row: any) => {
             },
           ]"
           :drop-down-actions="[
+            {
+              label: '执行',
+              icon: 'ant-design:function-outlined',
+              auth: ['admin', 'sys:timer:executeImmediate'],
+              popConfirm: {
+                title: '确定立即执行定时任务吗？',
+                confirm: handleExecute.bind(null, row),
+              },
+            },
             {
               label: '启动',
               icon: 'ant-design:play-circle-outlined',
