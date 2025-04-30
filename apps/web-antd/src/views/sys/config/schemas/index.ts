@@ -58,18 +58,6 @@ export const gridSchemas: VxeGridProps<any> = {
 export const searchFormSchemas: VbenFormProps = {
   schema: [
     {
-      component: 'ApiDict',
-      fieldName: 'm_IN_groupCode',
-      label: '所属分组',
-      componentProps: {
-        placeholder: '请选择所属分组',
-        allowClear: true,
-        code: 'sys_config_group_code',
-        renderType: 'Select',
-        mode: 'multiple',
-      },
-    },
-    {
       component: 'Input',
       fieldName: 'm_LIKE_name',
       label: '配置名称',
