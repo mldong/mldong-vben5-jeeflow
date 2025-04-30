@@ -2,14 +2,15 @@
 import type { VbenFormProps } from '#/adapter/form';
 import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
-import { ref } from 'vue';
+import { onMounted, reactive, ref } from 'vue';
 
-import { Page } from '@vben/common-ui';
+import { ColPage } from '@vben/common-ui';
 
-import { Button, message } from 'ant-design-vue';
+import { Button, List, ListItem, message, Tooltip } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { sysConfigPage, sysConfigRemove } from '#/api/sys/config';
+import { getByDictType } from '#/api/sys/dict';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
 
@@ -48,6 +49,7 @@ const gridOptions: VxeGridProps<any> = {
           pageNum: page.currentPage,
           pageSize: page.pageSize,
           ...formValues,
+          m_IN_groupCode: selectedGroupKey.value,
         });
       },
     },
@@ -55,12 +57,10 @@ const gridOptions: VxeGridProps<any> = {
 };
 const gridEvents: VxeGridListeners<any> = {
   checkboxChange() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
   checkboxAll() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
@@ -108,10 +108,79 @@ const handleDelete = (row: any) => {
     gridApi.reload();
   });
 };
+const groupList = ref<Array<any>>([]);
+const colPageProps = reactive({
+  leftCollapsedWidth: 5,
+  leftCollapsible: true,
+  leftMaxWidth: 50,
+  leftMinWidth: 20,
+  leftWidth: 30,
+  resizable: true,
+  rightWidth: 70,
+  splitHandle: true,
+  splitLine: true,
+});
+const selectedGroupKey = ref<string[]>([]);
+const handleGroupClick = (item: any) => {
+  const index = selectedGroupKey.value.indexOf(item.value);
+  if (index === -1) {
+    // selectedGroupKey.value = [item.value]; // 单选模式
+    selectedGroupKey.value = [...selectedGroupKey.value, item.value]; // 多选模式
+  } else {
+    selectedGroupKey.value.splice(index, 1); // 取消选中
+  }
+  gridApi.reload();
+};
+const colPageRef = ref();
+onMounted(() => {
+  getByDictType({ dictType: 'sys_config_group_code' }).then((res) => {
+    if (res.length === 0) {
+      // 等于0时，默认折叠
+      colPageRef.value?.collapseLeft();
+    }
+    groupList.value = res;
+  });
+});
 </script>
 
 <template>
-  <Page auto-content-height>
+  <ColPage auto-content-height v-bind="colPageProps" ref="colPageRef">
+    <template #left="{ isCollapsed, expand }">
+      <div v-if="isCollapsed" @click="expand">
+        <Tooltip title="点击展开左侧">
+          <Button shape="circle" type="primary">
+            <template #icon>
+              <Icon class="text-2xl" icon="ant-design:arrow-right" />
+            </template>
+          </Button>
+        </Tooltip>
+      </div>
+      <div
+        v-else
+        :style="{ minWidth: '200px' }"
+        class="border-border bg-card mr-2 h-full rounded-[var(--radius)] border p-2"
+      >
+        <List class="h-full" size="small" bordered :data-source="groupList">
+          <template #renderItem="{ item }">
+            <ListItem
+              :key="item.value"
+              :class="{
+                'bg-blue-100 text-blue-600': selectedGroupKey.includes(
+                  item.value,
+                ),
+              }"
+              @click="handleGroupClick(item)"
+              class="cursor-pointer"
+            >
+              {{ item.label }}
+            </ListItem>
+          </template>
+          <template #header>
+            <div class="text-lg">配置分组</div>
+          </template>
+        </List>
+      </div>
+    </template>
     <Grid>
       <template #toolbar-buttons>
         <TableAction
@@ -180,5 +249,5 @@ const handleDelete = (row: any) => {
     </Grid>
     <ConfigForm ref="configFormRef" />
     <DetailForm ref="detailFormRef" />
-  </Page>
+  </ColPage>
 </template>

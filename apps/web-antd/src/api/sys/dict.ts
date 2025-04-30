@@ -49,3 +49,10 @@ export async function enumDictList(data: any) {
 export async function customDictList(data: any) {
   return requestClient.post('/sys/dict/customDictList', data);
 }
+/**
+ * 根据字典类型获取字典数据
+ * @param data 参数
+ */
+export async function getByDictType(data: any) {
+  return requestClient.post('/sys/dict/getByDictType', data);
+}
