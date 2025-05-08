@@ -1,27 +1,16 @@
 #!/bin/bash
 
+# 执行 node 脚本
+node publish-pre.js
 # 获取当前目录下的 package.json 路径
 PKG_JSON_PATH="./package.json"
 
 # 备份原始的 package.json 内容
 cp $PKG_JSON_PATH ${PKG_JSON_PATH}.bak
-
-# 定义要发布的包名
-PUBLISH_NAME="mldong-vben-utils"
-
+# 使用新的 package.json 文件名
+mv ${PKG_JSON_PATH}.new $PKG_JSON_PATH
 echo "开始发布流程..."
 
-# 使用 awk 替换 name 字段
-awk -v new_name="$PUBLISH_NAME" '
-/name":/ {
-    sub(/"name":.*/, "\"name\": \"" new_name "\",")
-    print
-    next
-}
-{print}
-' $PKG_JSON_PATH > tmp.$$.json && mv tmp.$$.json $PKG_JSON_PATH
-
-echo "已将包名更改为: $PUBLISH_NAME"
 
 # 执行 npm publish
 npm publish --no-git-checks
