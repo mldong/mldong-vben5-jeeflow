@@ -55,8 +55,7 @@ const toComponentProps = (column: any) => {
 interface SchemaState {
   cache: any; // 元数据缓存
 }
-export const useSchemaStore = defineStore({
-  id: 'app-schema',
+export const useSchemaStore = defineStore('app-schema', {
   state: (): SchemaState => ({
     cache: {},
   }),
