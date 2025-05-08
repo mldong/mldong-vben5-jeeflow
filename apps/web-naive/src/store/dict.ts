@@ -9,8 +9,7 @@ interface DictState {
   cache: any; // 字典数据缓存
   selectDataCache: any; // 下拉数据缓存
 }
-export const useDictStore = defineStore({
-  id: 'app-dict',
+export const useDictStore = defineStore('app-dict', {
   state: (): DictState => ({
     cache: {},
     selectDataCache: {},
