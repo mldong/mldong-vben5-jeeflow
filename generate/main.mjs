@@ -1,12 +1,4 @@
 import fs from 'node:fs';
-
-import yargs from 'yargs';
-import { hideBin } from 'yargs/helpers';
-
-/* eslint-disable no-console */
-// 引入yargs模块
-// 引入config模块
-import config from 'config';
 /**
  *  ● 引入path依赖库
     ● 引入fs依赖库
@@ -17,7 +9,13 @@ import config from 'config';
 import path from 'node:path';
 
 import artTemplate from 'art-template';
+/* eslint-disable no-console */
+// 引入yargs模块
+// 引入config模块
+import config from 'config';
 import request from 'request';
+import yargs from 'yargs';
+import { hideBin } from 'yargs/helpers';
 
 /**
  * 定义命令行参数tableName，别名为t，描述为表名称，必填
@@ -286,7 +284,7 @@ const appendComponentProps = (data) => {
  */
 const getTemplateByFileName = (templateFile) => {
   const template = templates.find((item) => item.templateFile === templateFile);
-  if (template !== null) {
+  if (template !== null && template !== undefined) {
     const templateFile = template.templateFile;
     // 读取模板内容前要判断文件是否存在
     if (fs.existsSync(path.join(genDir, 'templates', theme, templateFile))) {
@@ -345,10 +343,10 @@ const createCustomComponent = (data) => {
     const isCreateView =
       (column.ext.listHide !== true && column.ext.viewHide !== 1) ||
       (column.ext.listHide !== true && column.ext.viewHide !== 1);
-    if (isCreateForm) {
+    if (isCreateForm && customFormComponent) {
       _createCustomComponent(customFormComponent, column, data);
     }
-    if (isCreateView) {
+    if (isCreateView && customViewComponent) {
       _createCustomComponent(customViewComponent, column, data);
     }
   });

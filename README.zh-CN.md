@@ -97,6 +97,51 @@ pnpm build:ele
 pnpm build:naive
 ```
 
+## 关于代码生成
+
+### 运行说明
+
+#### 进入代码生成目录
+
+`cd generate`
+
+#### 查看帮助
+
+```shell
+node main.cjs --help
+```
+
+```
+项：
+      --version    显示版本号                                                    [布尔]
+  -t, --tableName  表名称                                                [字符串] [必需]
+  -c, --cover      是否覆盖                                            [数字] [默认值: 0]
+  -d, --data       是否仅生成元数据                                        [数字] [默认值: 0]
+  -h, --help       显示帮助信息                                                   [布尔]
+```
+
+#### 代码生成配置文件
+
+`config/default.json`
+
+#### 指定某个元数据生成代码
+
+```shell
+node main.cjs -t biz_demo
+```
+
+#### 指定某个元数据生成代码－覆盖式
+
+```shell
+node main.cjs -t biz_demo -c 1
+```
+
+#### 指定某个元数据生成代码－仅覆盖元数据文件
+
+```shell
+node main.cjs -t biz_demo -d 1
+```
+
 ## 相关项目
 
 - [配套后端-java版](https://gitee.com/mldong/mldong)
