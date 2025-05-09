@@ -13,7 +13,7 @@ echo "开始发布流程..."
 
 
 # 执行 npm publish
-npm publish --no-git-checks
+pnpm publish --no-git-checks --registry=https://registry.npmjs.org/
 
 # 检查发布是否成功
 if [ $? -eq 0 ]; then
