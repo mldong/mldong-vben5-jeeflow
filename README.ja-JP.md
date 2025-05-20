@@ -108,7 +108,7 @@ pnpm build:naive
 #### 查看帮助
 
 ```shell
-node main.cjs --help
+node main.mjs --help
 ```
 
 ```
