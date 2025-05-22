@@ -56,3 +56,10 @@ export async function customDictList(data: any) {
 export async function getByDictType(data: any) {
   return requestClient.post('/sys/dict/getByDictType', data);
 }
+/**
+ * 清空字典缓存
+ * @param data 参数
+ */
+export async function clearCache(data: any) {
+  return requestClient.post('/sys/dict/clearCache', data);
+}

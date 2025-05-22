@@ -9,7 +9,7 @@ import { Page } from '@vben/common-ui';
 import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
-import { sysDictPage, sysDictRemove } from '#/api/sys/dict';
+import { clearCache, sysDictPage, sysDictRemove } from '#/api/sys/dict';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
 
@@ -59,12 +59,10 @@ const gridOptions: VxeGridProps<any> = {
 };
 const gridEvents: VxeGridListeners<any> = {
   checkboxChange() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
   checkboxAll() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
@@ -126,6 +124,11 @@ const handleDelete = (row: any) => {
     gridApi.reload();
   });
 };
+const handleClearCache = () => {
+  clearCache({}).then(() => {
+    message.success('清空字典缓存成功');
+  });
+};
 </script>
 
 <template>
@@ -154,6 +157,16 @@ const handleDelete = (row: any) => {
               icon: 'ant-design:unordered-list-outlined',
               auth: ['admin', 'sys:dict:customDictList'],
               onClick: handleEnumDict.bind(null, 'custom'),
+            },
+            {
+              label: '清空字典缓存',
+              type: 'primary',
+              icon: 'ant-design:clear-outlined',
+              auth: ['admin', 'sys:dict:clearCache'],
+              popConfirm: {
+                title: '确定清空字典缓存吗？',
+                confirm: handleClearCache.bind(null),
+              },
             },
           ]"
           :drop-down-actions="[
