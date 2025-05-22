@@ -161,6 +161,7 @@ const routes: RouteRecordRaw[] = [
             'sys:dictItem:remove': '删除字典项',
             'sys:dict:enumDictList': '枚举字典列表',
             'sys:dict:customDictList': '自定义字典列表',
+            'sys:dict:clearCache': '清空字典缓存',
           },
         },
         name: 'sys:dict',
