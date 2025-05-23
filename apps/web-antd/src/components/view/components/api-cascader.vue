@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PropType } from 'vue';
 
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
 import { requestClient } from '#/api/request';
 
@@ -64,7 +64,8 @@ const cValue = computed(() => {
     .map((item) => item[props.labelField])
     .join(props.split);
 });
-onMounted(() => {
+
+const getData = () => {
   const api: (...arg: any) => Promise<any> =
     typeof props.api === 'string'
       ? (params: any) => {
@@ -89,9 +90,32 @@ onMounted(() => {
         };
   api(params).then((res) => {
     if (res.length > 0) {
-      currentData.value = res;
+      // currentData.value = res;
+      const flattenTree = (tree: any) => {
+        // eslint-disable-next-line unicorn/no-array-reduce
+        return tree.reduce((acc: any, node: any) => {
+          acc.push(node);
+          if (node.children && node.children.length > 0) {
+            // eslint-disable-next-line unicorn/prefer-spread
+            acc = acc.concat(flattenTree(node.children));
+          }
+          return acc;
+        }, []);
+      };
+      currentData.value = flattenTree(res);
     }
   });
+};
+
+watch(
+  () => props.value,
+  () => {
+    getData();
+  },
+);
+
+onMounted(() => {
+  getData();
 });
 </script>
 <template>

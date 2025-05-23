@@ -59,6 +59,18 @@ const props = defineProps({
     type: String,
     default: 'post',
   },
+  resultField: {
+    type: String,
+    default: '',
+  },
+  labelField: {
+    type: String,
+    default: 'label',
+  },
+  valueField: {
+    type: String,
+    default: 'value',
+  },
 });
 const dictStore = useDictStore();
 /**
@@ -112,14 +124,27 @@ const cValue = computed(() => {
   const dictData = dictStore.getSelectData(cacheKey, params);
   const res: Array<any> = [];
   arr.forEach((item) => {
-    for (let i = 0; i < dictData.length; i++) {
-      if (dictData[i].value?.toString() === item?.toString()) {
-        res.push(dictData[i].label);
-        break;
+    if (Array.isArray(dictData) && dictData.length > 0) {
+      for (let i = 0; i < dictData.length; i++) {
+        if (dictData[i].value?.toString() === item?.toString()) {
+          res.push(dictData[i].label);
+          break;
+        }
+        if (i === dictData.length - 1) {
+          res.push(item);
+        }
       }
-      if (i === dictData.length - 1) {
-        res.push(item);
-      }
+    }
+
+    if (props.resultField && Array.isArray(dictData[props.resultField])) {
+      dictData[props.resultField].forEach((single: any) => {
+        if (
+          (single.value || single[props.valueField])?.toString() ===
+          item?.toString()
+        ) {
+          res.push(single.label || single[props.labelField]);
+        }
+      });
     }
   });
 
