@@ -130,6 +130,7 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-12',
       detailSpan: 12,
+      rules: 'selectRequired',
     },
     {
       fieldName: 'enabled',
