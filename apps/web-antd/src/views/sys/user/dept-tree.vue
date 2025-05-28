@@ -111,13 +111,14 @@ watch(treeData, (newTreeData) => {
     :show-line="true"
     @expand="onExpand"
     @check="onCheck"
+    @select="onCheck"
     :expanded-keys="expandedKeys"
     :checked-keys="checkedKeys"
     :auto-expand-parent="autoExpandParent"
     :field-names="{ title: 'name', key: 'id' }"
   >
     <template #title="{ name: title }">
-      <span v-if="title.indexOf(searchValue) > -1">
+      <span v-if="title.includes(searchValue)">
         {{ title.substring(0, title.indexOf(searchValue)) }}
         <span style="color: #f50">{{ searchValue }}</span>
         {{ title.substring(title.indexOf(searchValue) + searchValue.length) }}
