@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PropType } from 'vue';
 
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import { requestClient } from '#/api/request';
 
@@ -96,8 +96,7 @@ const getData = () => {
         return tree.reduce((acc: any, node: any) => {
           acc.push(node);
           if (node.children && node.children.length > 0) {
-            // eslint-disable-next-line unicorn/prefer-spread
-            acc = acc.concat(flattenTree(node.children));
+            acc = [...acc, ...flattenTree(node.children)];
           }
           return acc;
         }, []);
@@ -109,14 +108,21 @@ const getData = () => {
 
 watch(
   () => props.value,
-  () => {
-    getData();
+  (newVal) => {
+    if (newVal !== undefined && newVal !== null) {
+      getData();
+    } else {
+      currentData.value = [];
+    }
+  },
+  {
+    immediate: true,
   },
 );
 
-onMounted(() => {
-  getData();
-});
+// onMounted(() => {
+//   getData();
+// });
 </script>
 <template>
   <div>{{ cValue }}</div>

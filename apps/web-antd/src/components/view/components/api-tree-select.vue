@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PropType } from 'vue';
 
-import { computed, onMounted, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import { requestClient } from '#/api/request';
 
@@ -68,7 +68,8 @@ const cValue = computed(() => {
     .map((item) => item[props.labelField])
     .join(props.split);
 });
-onMounted(() => {
+
+const getData = () => {
   const api: (...arg: any) => Promise<any> =
     typeof props.api === 'string'
       ? (params: any) => {
@@ -96,7 +97,21 @@ onMounted(() => {
       currentData.value = res;
     }
   });
-});
+};
+
+watch(
+  () => props.value,
+  (newVal) => {
+    if (newVal !== undefined && newVal !== null) {
+      getData();
+    } else {
+      currentData.value = [];
+    }
+  },
+  {
+    immediate: true,
+  },
+);
 </script>
 <template>
   <div>{{ cValue }}</div>
