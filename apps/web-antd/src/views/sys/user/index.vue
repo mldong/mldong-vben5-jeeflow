@@ -226,7 +226,7 @@ const colPageProps = reactive({
       <div
         v-else
         :style="{ minWidth: '200px' }"
-        class="border-border bg-card mr-2 h-full rounded-[var(--radius)] border p-2"
+        class="border-border bg-card mr-2 h-full overflow-auto rounded-[var(--radius)] border p-2"
       >
         <DeptTree v-model:value="deptIdList" @check="onCheck" />
       </div>
