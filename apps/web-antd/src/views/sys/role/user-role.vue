@@ -1,16 +1,14 @@
 <script lang="ts" setup>
+import type { VbenFormProps } from '#/adapter/form';
+import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
+
 import { ref } from 'vue';
 
 import { useVbenDrawer } from '@vben/common-ui';
 
 import { Button, message } from 'ant-design-vue';
 
-import { type VbenFormProps } from '#/adapter/form';
-import {
-  useVbenVxeGrid,
-  type VxeGridListeners,
-  type VxeGridProps,
-} from '#/adapter/vxe-table';
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { removeUserRole, userListByRoleId } from '#/api/sys/rbac';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
@@ -102,12 +100,10 @@ const gridOptions: VxeGridProps<any> = {
 };
 const gridEvents: VxeGridListeners<any> = {
   checkboxChange() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
   checkboxAll() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
@@ -155,7 +151,7 @@ defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[60%]" title="成员管理">
+    <Drawer class="w-[60%]" :title="`【${record.name}】成员管理`">
       <Grid>
         <template #toolbar-buttons>
           <TableAction
