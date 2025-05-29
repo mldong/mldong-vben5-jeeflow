@@ -113,7 +113,7 @@ defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[60%]" :title="`【${record.name}】授权菜单`">
+    <Drawer class="w-[60%]" :title="`【${record?.name}】授权菜单`">
       <Button type="primary" @click="handleExpandAndCollapse">
         {{ isExpand ? '折叠' : '展开' }}
       </Button>
