@@ -71,6 +71,19 @@ const onCheck = (mCheckedKeys: any) => {
   emits('update:value', mCheckedKeys);
   emits('check', mCheckedKeys);
 };
+
+const onSelect = (mSelectedKeys: any, e: any) => {
+  if (e.selected) {
+    onCheck(mSelectedKeys);
+  } else {
+    const id = e.node.key;
+    const index = checkedKeys.value.indexOf(id);
+    if (index !== -1) {
+      checkedKeys.value.splice(index, 1);
+      onCheck(checkedKeys.value);
+    }
+  }
+};
 watch(
   () => props.value,
   (value) => {
@@ -111,7 +124,7 @@ watch(treeData, (newTreeData) => {
     :show-line="true"
     @expand="onExpand"
     @check="onCheck"
-    @select="onCheck"
+    @select="onSelect"
     :expanded-keys="expandedKeys"
     :checked-keys="checkedKeys"
     :auto-expand-parent="autoExpandParent"
