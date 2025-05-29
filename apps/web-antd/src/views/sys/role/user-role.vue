@@ -151,7 +151,7 @@ defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[60%]" :title="`【${record.name}】成员管理`">
+    <Drawer class="w-[60%]" :title="`【${record?.name}】成员管理`">
       <Grid>
         <template #toolbar-buttons>
           <TableAction
