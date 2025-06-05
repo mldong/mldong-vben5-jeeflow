@@ -14,7 +14,7 @@ const modelPropNameMap: any = {
   Switch: 'checked',
   // Upload: 'fileList',
 };
-function initVbenForm() {
+async function initSetupVbenForm() {
   setupVbenForm<ComponentType>({
     config: {
       // ant design vue组件库默认都是 v-model:value
@@ -44,7 +44,7 @@ function initVbenForm() {
 
 const useVbenForm = useForm<ComponentType>;
 
-export { initVbenForm, modelPropNameMap, useVbenForm, z };
+export { initSetupVbenForm, modelPropNameMap, useVbenForm, z };
 
 export type VbenFormSchema = FormSchema<ComponentType>;
 export type { VbenFormProps };

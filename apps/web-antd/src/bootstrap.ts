@@ -9,11 +9,12 @@ import '@vben/styles/antd';
 
 import { useTitle } from '@vueuse/core';
 
-import { initVbenForm } from '#/adapter/form';
+// import { initVbenForm } from '#/adapter/form';
 import { initVxeTable } from '#/adapter/vxe-table';
 import { $t, setupI18n } from '#/locales';
 
 import { initComponentAdapter } from './adapter/component';
+import { initSetupVbenForm } from './adapter/form';
 import App from './app.vue';
 import { router } from './router';
 
@@ -23,7 +24,9 @@ import '#/util/load-icon';
 async function bootstrap(namespace: string) {
   // 初始化组件适配器
   await initComponentAdapter();
-  initVbenForm();
+  // 初始化表单组件
+  await initSetupVbenForm();
+  // initVbenForm();
   initVxeTable();
 
   // // 设置弹窗的默认配置
