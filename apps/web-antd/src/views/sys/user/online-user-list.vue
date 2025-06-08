@@ -4,6 +4,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
 import { h, onMounted, ref } from 'vue';
 
+import { useAccess } from '@vben/access';
 import { Page } from '@vben/common-ui';
 
 import { message, Tag } from 'ant-design-vue';
@@ -18,6 +19,8 @@ import { TableAction } from '#/components/table-action';
 import { getRelativeTime } from '#/util/tool';
 
 import OnlineUserDetail from './online-user-detail.vue';
+
+const { hasAccessByCodes } = useAccess();
 
 const dataSource = ref([]);
 const onlineUserDetailRef = ref();
@@ -54,9 +57,9 @@ const formOptions: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'keywords',
-      label: '账户ID',
+      label: '关键字',
       componentProps: {
-        placeholder: '请输入账户ID',
+        placeholder: '请输入账户ID、用户名、姓名',
         allowClear: true,
       },
     },
@@ -67,7 +70,7 @@ const gridOptions: VxeGridProps<any> = {
     { field: 'id', title: '账户ID' },
     {
       field: 'userName',
-      title: '账户信息',
+      title: '账户信息（用户名/姓名）',
       slots: {
         default: ({ row }) => {
           return `${row.userName}（${row.realName}）`;
@@ -116,20 +119,22 @@ const gridOptions: VxeGridProps<any> = {
     },
     {
       field: 'tokenList',
-      title: '登录数量',
+      title: '登录设备',
       slots: {
         default: ({ row }) =>
           h(
             Tag,
             {
               color: 'blue',
+              class: 'cursor-pointer',
+              onClick: handleDetail.bind(null, row),
             },
-            () => `${row.tokenList.length}个客户端`,
+            () => `${row.tokenList ? row.tokenList.length : 0}个客户端`,
           ),
       },
     },
     {
-      width: 200,
+      width: 160,
       title: '操作',
       align: 'center',
       slots: { default: 'ACTION' },
@@ -193,11 +198,13 @@ const requestData = () => {
   });
 };
 const handleDetail = (record: any) => {
-  onlineUserDetailRef.value.setData({
-    record,
-    gridApi,
-  });
-  onlineUserDetailRef.value.open();
+  if (hasAccessByCodes(['admin', 'btn:onlineUser:detail'])) {
+    onlineUserDetailRef.value.setData({
+      record,
+      gridApi,
+    });
+    onlineUserDetailRef.value.open();
+  }
 };
 const handleDelete = (record: any, type: string) => {
   const ids = [];
@@ -223,13 +230,6 @@ onMounted(() => {
       <template #ACTION="{ row }">
         <TableAction
           :actions="[
-            {
-              label: '详情',
-              type: 'link',
-              size: 'small',
-              auth: ['admin', 'btn:onlineUser:detail'],
-              onClick: handleDetail.bind(null, row),
-            },
             {
               label: '踢下线',
               size: 'small',
