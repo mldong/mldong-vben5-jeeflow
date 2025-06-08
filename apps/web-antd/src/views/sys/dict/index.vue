@@ -161,6 +161,7 @@ const handleClearCache = () => {
             {
               label: '清空字典缓存',
               type: 'primary',
+              danger: true,
               icon: 'ant-design:clear-outlined',
               auth: ['admin', 'sys:dict:clearCache'],
               popConfirm: {
