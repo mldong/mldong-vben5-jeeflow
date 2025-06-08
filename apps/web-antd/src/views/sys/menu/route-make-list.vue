@@ -190,7 +190,7 @@ const handleOpenViewRouteConfig = () => {
               label: '同步路由清单',
               type: 'primary',
               icon: 'ant-design:sync-outlined',
-              auth: ['admin', 'sys:menu:syncRoute'],
+              auth: ['admin'],
               loading: loading as any,
               onClick: handleUpdateRoute.bind(null),
             },
