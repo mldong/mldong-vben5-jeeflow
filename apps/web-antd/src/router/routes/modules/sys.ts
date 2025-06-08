@@ -111,7 +111,7 @@ const routes: RouteRecordRaw[] = [
           title: '前端路由',
           order: 40,
           icon: 'ant-design:ordered-list-outlined',
-          perms: ['admin'],
+          perms: ['admin', 'sys:routelist'],
           component: '/sys/menu/route-make-list',
           btns: {
             'sys:menu:syncRoute': '同步前端路由',
