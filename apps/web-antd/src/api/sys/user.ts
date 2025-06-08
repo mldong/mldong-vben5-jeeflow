@@ -112,3 +112,32 @@ export async function onlineDevice(data: any) {
 export async function kickoutByTokenValue(data: any) {
   return requestClient.post('/sys/user/kickoutByTokenValue', data);
 }
+/**
+ * 在线用户
+ * @param data 参数
+ */
+export async function onlineUserList(data: any) {
+  return requestClient.post('/sys/user/onlineUserList', data);
+}
+
+/**
+ * 踢用户下线
+ * @param data 参数
+ */
+export async function logoutByLoginId(data: any) {
+  return requestClient.post('/sys/user/logoutByLoginId ', data);
+}
+/**
+ * 踢用户下线
+ * @param data 参数
+ */
+export async function kickoutByLoginId(data: any) {
+  return requestClient.post('/sys/user/kickoutByLoginId ', data);
+}
+/**
+ * 踢用户下线
+ * @param data 参数
+ */
+export async function logoutByTokenValue(data: any) {
+  return requestClient.post('/sys/user/logoutByTokenValue ', data);
+}

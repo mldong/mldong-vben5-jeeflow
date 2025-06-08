@@ -41,6 +41,25 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
+          icon: 'ant-design:cloud-server-outlined',
+          title: '在线用户',
+          order: 15,
+          perms: ['admin', 'sys:user:onlineUserList'], // 拥有权限码才能访问
+          component: '/sys/user/online-user-list',
+          btns: {
+            'btn:onlineUser:detail': '在线用户详情',
+            'sys:user:logoutByLoginId': '强制注销用户',
+            'sys:user:kickoutByLoginId': '将用户踢下线',
+            'sys:user:logoutByTokenValue': '强制注销Token凭证',
+            'sys:user:kickoutByTokenValue': '将Token凭证踢下线',
+          },
+        },
+        name: 'sys:onlineUserList',
+        path: '/sys/user/online-user-list',
+        component: () => import('#/views/sys/user/online-user-list.vue'),
+      },
+      {
+        meta: {
           icon: 'ant-design:team-outlined',
           title: '角色管理',
           order: 20,
@@ -92,7 +111,7 @@ const routes: RouteRecordRaw[] = [
           title: '前端路由',
           order: 40,
           icon: 'ant-design:ordered-list-outlined',
-          perms: ['admin', 'sys:routelist'],
+          perms: ['admin'],
           component: '/sys/menu/route-make-list',
           btns: {
             'sys:menu:syncRoute': '同步前端路由',
