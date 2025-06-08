@@ -54,7 +54,7 @@ const routes: RouteRecordRaw[] = [
             'sys:user:kickoutByTokenValue': '将Token凭证踢下线',
           },
         },
-        name: 'sys:onlineUserList',
+        name: 'sys:user:onlineUserList',
         path: '/sys/user/online-user-list',
         component: () => import('#/views/sys/user/online-user-list.vue'),
       },
