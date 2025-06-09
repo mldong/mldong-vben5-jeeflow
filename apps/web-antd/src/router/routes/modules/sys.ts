@@ -30,6 +30,7 @@ const routes: RouteRecordRaw[] = [
             'sys:user:update': '修改用户',
             'sys:user:remove': '删除用户',
             'sys:playUser': '扮演用户',
+            'sys:user:resetPassword': '重置密码',
             'sys:user:grantRole': '授权角色',
             'sys:user:locked': '锁定用户',
             'sys:user:unLocked': '取消锁定',
