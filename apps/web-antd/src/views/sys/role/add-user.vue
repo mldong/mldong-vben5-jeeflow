@@ -1,17 +1,23 @@
 <script lang="ts" setup>
+import type { VbenFormProps } from '#/adapter/form';
+import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
+
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
-import { type VbenFormProps } from '#/adapter/form';
-import {
-  useVbenVxeGrid,
-  type VxeGridListeners,
-  type VxeGridProps,
-} from '#/adapter/vxe-table';
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { saveUserRole, userListExcludeRoleId } from '#/api/sys/rbac';
+
+import DeptTree from '../user/dept-tree.vue';
+
+const deptIdList = ref([]);
+
+const onCheck = () => {
+  gridApi.reload();
+};
 
 const record = ref();
 const hasTopTableDropDownActions = ref(false);
@@ -76,12 +82,14 @@ const gridOptions: VxeGridProps<any> = {
   pagerConfig: {},
   proxyConfig: {
     ajax: {
-      query: async ({ page }, formValues) => {
-        return await userListExcludeRoleId({
-          pageNum: page.currentPage,
-          pageSize: page.pageSize,
-          ...formValues,
-          roleId: record.value.id,
+      query: async ({ page }) => {
+        return await gridApi.formApi.getValues().then(async (values) => {
+          return await userListExcludeRoleId({
+            pageNum: page.currentPage,
+            pageSize: page.pageSize,
+            m_t_IN_deptId: deptIdList.value,
+            ...values,
+          });
         });
       },
     },
@@ -89,12 +97,10 @@ const gridOptions: VxeGridProps<any> = {
 };
 const gridEvents: VxeGridListeners<any> = {
   checkboxChange() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
   checkboxAll() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
@@ -131,10 +137,22 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[60%]" title="添加用户">
-      <Grid>
-        <template #toolbar-tools></template>
-      </Grid>
+    <Modal class="w-[80%]" title="添加用户">
+      <div class="flex gap-[10px]">
+        <div class="w-[350px] overflow-x-auto">
+          <div
+            :style="{ minWidth: '200px' }"
+            class="border-border bg-card mr-2 h-[500px] overflow-auto rounded-[var(--radius)] border p-2"
+          >
+            <DeptTree v-model:value="deptIdList" @check="onCheck" />
+          </div>
+        </div>
+        <div class="flex-1">
+          <Grid>
+            <template #toolbar-tools></template>
+          </Grid>
+        </div>
+      </div>
     </Modal>
   </div>
 </template>
