@@ -68,12 +68,14 @@ const gridOptions: VxeGridProps<any> = {
   pagerConfig: {},
   proxyConfig: {
     ajax: {
-      query: async ({ page }, formValues) => {
-        return await sysUserPage({
-          pageNum: page.currentPage,
-          pageSize: page.pageSize,
-          m_t_IN_deptId: deptIdList.value,
-          ...formValues,
+      query: async ({ page }) => {
+        return await gridApi.formApi.getValues().then(async (values) => {
+          return await sysUserPage({
+            pageNum: page.currentPage,
+            pageSize: page.pageSize,
+            m_t_IN_deptId: deptIdList.value,
+            ...values,
+          });
         });
       },
     },
