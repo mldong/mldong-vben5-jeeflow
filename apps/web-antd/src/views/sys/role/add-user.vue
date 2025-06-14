@@ -88,6 +88,7 @@ const gridOptions: VxeGridProps<any> = {
             pageNum: page.currentPage,
             pageSize: page.pageSize,
             m_t_IN_deptId: deptIdList.value,
+            roleId: record.value.id,
             ...values,
           });
         });
