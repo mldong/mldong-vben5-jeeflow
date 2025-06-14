@@ -71,7 +71,17 @@ export const schemaToDetailForm = (
   values: any,
 ): DescItem[] => {
   const group: Array<DescItem> = [];
-  const formSchemas = formOptions.schema;
+  const formSchemas = formOptions.schema?.filter((item) => {
+    if (item.component === 'Divider') {
+      return ifDetail({
+        schema: item,
+        values,
+        model: values,
+        field: item.fieldName,
+      });
+    }
+    return true;
+  });
   if (!Array.isArray(formSchemas)) return group;
   for (let i = 0; i < formSchemas.length; i++) {
     const item = formSchemas[i];
