@@ -8,6 +8,7 @@ import type { ActionItem, PopConfirm } from './types';
 import { computed, toRaw } from 'vue';
 
 import { useAccess } from '@vben/access';
+import { confirm } from '@vben/common-ui';
 import { isBoolean, isFunction } from '@vben/utils';
 
 import {
@@ -56,7 +57,13 @@ function isIfShow(action: ActionItem): boolean {
   }
   return isIfShow;
 }
-
+const handleVbenConfirm = async (action: ActionItem) => {
+  if (action.confirm) {
+    action.onClick = () => {
+      confirm(action.confirm as any);
+    };
+  }
+};
 const getActions = computed(() => {
   return (toRaw(props.actions) || [])
     .filter((action) => {
@@ -68,6 +75,7 @@ const getActions = computed(() => {
     })
     .map((action) => {
       const { popConfirm } = action;
+      handleVbenConfirm(action);
       return {
         // getPopupContainer: document.body,
         type: 'link' as ButtonType,
@@ -90,6 +98,7 @@ const getDropdownList = computed((): any[] => {
     })
     .map((action, index) => {
       const { label, popConfirm } = action;
+      handleVbenConfirm(action);
       return {
         ...action,
         ...popConfirm,
@@ -125,7 +134,7 @@ const getButtonProps = (action: ActionItem) => {
 const handleMenuClick = (e: any) => {
   const action = getDropdownList.value[e.key];
   if (action.onClick && isFunction(action.onClick)) {
-    action.onClick();
+    action.onClick(action);
   }
 };
 </script>

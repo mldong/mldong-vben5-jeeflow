@@ -42,3 +42,18 @@ export async function sysDeptRemove(data: any) {
 export async function sysDeptDetail(data: any) {
   return requestClient.post('/sys/dept/detail', data);
 }
+/**
+ * 重排序
+ * @param data 参数
+ */
+export async function autoSort(data: any) {
+  return requestClient.post('/sys/dept/autoSort', data);
+}
+
+/**
+ * 批量更新排序
+ * @param data 参数
+ */
+export async function updateSort(data: any) {
+  return requestClient.post('/sys/dept/updateSort', data);
+}
