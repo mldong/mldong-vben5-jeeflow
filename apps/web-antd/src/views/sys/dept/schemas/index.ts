@@ -15,7 +15,7 @@ export const gridSchemas: VxeGridProps<any> = {
     { field: 'code', title: '唯一编码' },
     { field: 'sort', title: '排序' },
     {
-      width: 160,
+      width: 220,
       title: '操作',
       align: 'center',
       slots: { default: 'ACTION' },

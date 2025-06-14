@@ -46,8 +46,8 @@ export async function sysDeptDetail(data: any) {
  * 重排序
  * @param data 参数
  */
-export async function reSort(data: any) {
-  return requestClient.post('/sys/dept/reSort', data);
+export async function autoSort(data: any) {
+  return requestClient.post('/sys/dept/autoSort', data);
 }
 
 /**

@@ -136,7 +136,7 @@ const routes: RouteRecordRaw[] = [
             'sys:dept:save': '添加部门',
             'sys:dept:update': '修改部门',
             'sys:dept:remove': '删除部门',
-            'sys:dept:reSort': '重排序',
+            'sys:dept:autoSort': '自动排序',
             'sys:dept:updateSort': '更新排序',
           },
         },

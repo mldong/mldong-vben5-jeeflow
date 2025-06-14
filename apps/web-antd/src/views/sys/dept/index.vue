@@ -1,3 +1,4 @@
+<!-- eslint-disable unicorn/prefer-ternary -->
 <script lang="ts" setup>
 import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
@@ -8,7 +9,12 @@ import { Page } from '@vben/common-ui';
 import { message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
-import { reSort, sysDeptList, sysDeptRemove } from '#/api/sys/dept';
+import {
+  autoSort,
+  sysDeptList,
+  sysDeptRemove,
+  updateSort,
+} from '#/api/sys/dept';
 import { TableAction } from '#/components/table-action';
 import { getChildIds } from '#/util/tool';
 
@@ -44,6 +50,53 @@ const gridOptions: VxeGridProps<any> = {
   keepSource: true,
   pagerConfig: {
     enabled: false,
+  },
+  rowConfig: {
+    drag: true,
+  },
+  rowDragConfig: {
+    isPeerDrag: true,
+    dragEndMethod: (params) => {
+      const oldSort = params.oldRow.sort;
+      const newSort = params.newRow.sort;
+      gridApi.grid.setRow([params.newRow], {
+        sort: oldSort,
+      });
+      gridApi.grid.setRow([params.oldRow], {
+        sort: newSort,
+      });
+      return new Promise((resolve) => {
+        gridApi.setState({
+          gridOptions: {
+            loading: true,
+          },
+        });
+        updateSort([
+          {
+            id: params.newRow.id,
+            sort: oldSort,
+          },
+          {
+            id: params.oldRow.id,
+            sort: newSort,
+          },
+        ])
+          .then(() => {
+            message.success('更新排序成功');
+            resolve(true);
+          })
+          .catch(() => {
+            resolve(false);
+          })
+          .finally(() => {
+            gridApi.setState({
+              gridOptions: {
+                loading: false,
+              },
+            });
+          });
+      });
+    },
   },
   treeConfig: {
     transform: true,
@@ -82,7 +135,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
   gridOptions,
   gridEvents,
 });
-// 重新设置展开行keys
+// 重新设置展开行keys-临时保存，非真实设置
 const resetExpandRowKeys = () => {
   expandRowKeys.value = gridApi.grid
     .getTreeExpandRecords()
@@ -92,6 +145,7 @@ const resetExpandRowKeys = () => {
  * 自定义刷新方法
  */
 const reload = () => {
+  resetExpandRowKeys();
   gridApi.reload().then(() => {
     if (expandRowKeys.value.length > 0) {
       const records = originalData.value.filter((item) =>
@@ -158,10 +212,11 @@ const handleExpandAndCollapse = () => {
     isExpand.value = true;
   }
 };
+// 自动调整排序
 const handleReSort = (): any => {
   resetExpandRowKeys();
   return new Promise<boolean>((resolve, reject) => {
-    reSort({})
+    autoSort({})
       .then(() => {
         message.success('重排序成功');
         resolve(true);
@@ -169,6 +224,47 @@ const handleReSort = (): any => {
       })
       .catch(reject);
   });
+};
+const handleDisabled = (
+  row: any,
+  seq: string,
+  type: 'down' | 'up',
+): boolean => {
+  if (!seq) return false;
+
+  // 分割 seq 获取层级信息（如 "1.2.3" => ["1", "2", "3"]）
+  const seqParts = seq.split('.');
+
+  if (seqParts.length === 1) {
+    // 顶级节点（如 "1", "2"）
+    const totalTopLevel = originalData.value.filter(
+      (item) => item.parentId === '0',
+    ).length;
+    const currentIndex = Number(seqParts[0]);
+
+    if (type === 'up') {
+      return currentIndex === 1; // 第一个顶级节点不能上移
+    } else {
+      return currentIndex === totalTopLevel; // 最后一个顶级节点不能下移
+    }
+  } else {
+    // 子级节点（如 "1.1", "1.2.1"）
+    const parentId = row.parentId;
+    const siblings = originalData.value
+      .filter((item) => item.parentId === parentId)
+      .sort((a, b) => a.sort - b.sort); // 按 sort 排序
+
+    const seqLastPart = Number(seqParts[seqParts.length - 1]);
+
+    if (type === 'up') {
+      return seqLastPart === 1; // 同级第一个不能上移
+    } else {
+      return seqLastPart === siblings.length; // 同级最后一个不能下移
+    }
+  }
+};
+const handleMoveRowTo = (row: any, offset: number) => {
+  gridApi.grid.moveRowTo(row, offset);
 };
 </script>
 
@@ -198,7 +294,7 @@ const handleReSort = (): any => {
               danger: true,
               type: 'dashed',
               icon: 'ant-design:sort-ascending-outlined',
-              auth: ['admin', 'sys:dept:reSort'],
+              auth: ['admin', 'sys:dept:autoSort'],
               confirm: {
                 icon: 'warning',
                 title: '自动调整排序规则',
@@ -238,7 +334,7 @@ const handleReSort = (): any => {
         />
       </template>
       <template #toolbar-tools></template>
-      <template #ACTION="{ row }">
+      <template #ACTION="{ row, seq }">
         <TableAction
           :actions="[
             {
@@ -252,8 +348,25 @@ const handleReSort = (): any => {
               label: '编辑',
               type: 'link',
               size: 'small',
+
               auth: ['admin', 'sys:dept:update'],
               onClick: handleEdit.bind(null, row),
+            },
+            {
+              label: '上移',
+              type: 'link',
+              size: 'small',
+              auth: ['admin', 'sys:dept:updateSort'],
+              disabled: handleDisabled(row, seq, 'up'),
+              onClick: handleMoveRowTo.bind(null, row, -1),
+            },
+            {
+              label: '下移',
+              type: 'link',
+              size: 'small',
+              auth: ['admin', 'sys:dept:updateSort'],
+              disabled: handleDisabled(row, seq, 'down'),
+              onClick: handleMoveRowTo.bind(null, row, 1),
             },
           ]"
           :drop-down-actions="[
