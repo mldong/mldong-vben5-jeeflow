@@ -1,3 +1,5 @@
+import type { AlertProps } from '@vben/common-ui';
+
 import { ButtonProps } from 'ant-design-vue/es/button/buttonTypes';
 import { TooltipProps } from 'ant-design-vue/es/tooltip/Tooltip';
 
@@ -23,4 +25,6 @@ export interface ActionItem extends ButtonProps {
   // 业务控制是否显示
   ifShow?: ((action: ActionItem) => boolean) | boolean;
   tooltip?: string | TooltipProps;
+  // vben内置confirm
+  confirm?: AlertProps;
 }

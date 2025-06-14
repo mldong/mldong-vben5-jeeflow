@@ -15,16 +15,6 @@ export const gridSchemas: VxeGridProps<any> = {
     { field: 'code', title: '唯一编码' },
     { field: 'sort', title: '排序' },
     {
-      field: 'enabled',
-      title: '是否启用',
-      cellRender: {
-        name: 'ApiDict',
-        props: {
-          code: 'yes_no',
-        },
-      },
-    },
-    {
       width: 160,
       title: '操作',
       align: 'center',

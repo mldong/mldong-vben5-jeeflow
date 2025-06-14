@@ -1,14 +1,14 @@
 <script lang="ts" setup>
 import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
-import { ref } from 'vue';
+import { h, ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
-import { sysDeptList, sysDeptRemove } from '#/api/sys/dept';
+import { reSort, sysDeptList, sysDeptRemove } from '#/api/sys/dept';
 import { TableAction } from '#/components/table-action';
 import { getChildIds } from '#/util/tool';
 
@@ -33,7 +33,6 @@ const gridOptions: VxeGridProps<any> = {
     },
     refresh: {
       queryMethod: () => {
-        // eslint-disable-next-line no-use-before-define
         reload();
       },
     },
@@ -62,12 +61,10 @@ const gridOptions: VxeGridProps<any> = {
 };
 const gridEvents: VxeGridListeners<any> = {
   checkboxChange() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
   checkboxAll() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
@@ -83,7 +80,7 @@ const reload = () => {
   gridApi.reload().then(() => {
     if (isExpand.value) {
       isExpand.value = false;
-      // eslint-disable-next-line no-use-before-define
+
       handleExpandAndCollapse();
     }
   });
@@ -142,6 +139,17 @@ const handleExpandAndCollapse = () => {
     isExpand.value = true;
   }
 };
+const handleReSort = (): any => {
+  return new Promise<boolean>((resolve, reject) => {
+    reSort({})
+      .then(() => {
+        message.success('重排序成功');
+        resolve(true);
+        reload();
+      })
+      .catch(reject);
+  });
+};
 </script>
 
 <template>
@@ -164,6 +172,47 @@ const handleExpandAndCollapse = () => {
                 ? 'ant-design:menu-fold-outlined'
                 : 'ant-design:menu-unfold-outlined',
               onClick: handleExpandAndCollapse.bind(null),
+            },
+            {
+              label: '自动调整排序',
+              danger: true,
+              type: 'dashed',
+              icon: 'ant-design:sort-ascending-outlined',
+              auth: ['admin', 'sys:dept:reSort'],
+              confirm: {
+                icon: 'warning',
+                title: '自动调整排序规则',
+                content: h(
+                  'div',
+                  {
+                    class: 'text-center space-y-3 px-4 py-3', // 增加间距和内边距
+                  },
+                  [
+                    h(
+                      'div',
+                      { class: 'text-gray-600 text-left' }, // 左对齐规则列表
+                      [
+                        h('ol', { class: 'list-decimal pl-5 space-y-2' }, [
+                          h('li', '层级越深，排序值越大'),
+                          h('li', '同级节点之间间隔至少 1000'),
+                          h('li', '不同层级之间间隔为 10000'),
+                        ]),
+                      ],
+                    ),
+                    h(
+                      'div',
+                      { class: 'text-red-500 font-medium' },
+                      '确定要执行自动调整排序吗？',
+                    ), // 强调确认问题
+                  ],
+                ),
+                beforeClose({ isConfirm }) {
+                  if (isConfirm) {
+                    // 这里可以执行一些异步操作。如果最终返回了false，将阻止关闭弹窗
+                    return handleReSort();
+                  }
+                },
+              },
             },
           ]"
         />

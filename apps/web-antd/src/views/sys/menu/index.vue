@@ -33,7 +33,6 @@ const gridOptions: VxeGridProps<any> = {
     },
     refresh: {
       queryMethod: () => {
-        // eslint-disable-next-line no-use-before-define
         reload();
       },
     },
@@ -62,12 +61,10 @@ const gridOptions: VxeGridProps<any> = {
 };
 const gridEvents: VxeGridListeners<any> = {
   checkboxChange() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
   checkboxAll() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
@@ -83,7 +80,7 @@ const reload = () => {
   gridApi.reload().then(() => {
     if (isExpand.value) {
       isExpand.value = false;
-      // eslint-disable-next-line no-use-before-define
+
       handleExpandAndCollapse();
     }
   });
