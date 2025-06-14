@@ -38,6 +38,7 @@ const [Modal, modalApi] = useVbenModal({
   onConfirm() {
     formApi.validate().then(async (e: any) => {
       if (e.valid) {
+        gridApi.value?.resetExpandRowKeys();
         const values = await formApi.getValues();
         modalApi.setState({ loading: true, confirmLoading: true });
         const submitApi = record.value?.id ? sysDeptUpdate : sysDeptSave;

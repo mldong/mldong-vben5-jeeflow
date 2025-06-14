@@ -20,6 +20,8 @@ const hasTopTableDropDownActions = ref(false);
 const deptFormRef = ref();
 const detailFormRef = ref();
 const isExpand = ref(false);
+const originalData = ref<any[]>([]);
+const expandRowKeys = ref<string[]>([]);
 const gridOptions: VxeGridProps<any> = {
   ...gridSchemas,
   toolbarConfig: {
@@ -51,7 +53,8 @@ const gridOptions: VxeGridProps<any> = {
   proxyConfig: {
     ajax: {
       query: async () => {
-        return await sysDeptList({});
+        originalData.value = await sysDeptList({});
+        return originalData.value;
       },
     },
     response: {
@@ -68,20 +71,33 @@ const gridEvents: VxeGridListeners<any> = {
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
+  toggleTreeExpand() {
+    if (gridApi.grid.getTreeExpandRecords().length === 0) {
+      // 已全部折叠，则设置成可展开
+      isExpand.value = false;
+    }
+  },
 };
 const [Grid, gridApi] = useVbenVxeGrid({
   gridOptions,
   gridEvents,
 });
+// 重新设置展开行keys
+const resetExpandRowKeys = () => {
+  expandRowKeys.value = gridApi.grid
+    .getTreeExpandRecords()
+    ?.map((item) => item.id);
+};
 /**
  * 自定义刷新方法
  */
 const reload = () => {
   gridApi.reload().then(() => {
-    if (isExpand.value) {
-      isExpand.value = false;
-
-      handleExpandAndCollapse();
+    if (expandRowKeys.value.length > 0) {
+      const records = originalData.value.filter((item) =>
+        expandRowKeys.value.includes(item.id),
+      );
+      gridApi.grid.setTreeExpand(records, true);
     }
   });
 };
@@ -93,6 +109,7 @@ const handleAdd = (record: any) => {
     gridApi: {
       ...gridApi,
       reload,
+      resetExpandRowKeys,
     },
   });
   deptFormRef.value.open();
@@ -105,6 +122,7 @@ const handleEdit = (record: any) => {
     gridApi: {
       ...gridApi,
       reload,
+      resetExpandRowKeys,
     },
   });
   deptFormRef.value.open();
@@ -118,6 +136,7 @@ const handleDetail = (record: any) => {
 };
 // 删除
 const handleDelete = (row: any) => {
+  resetExpandRowKeys();
   const ids = [];
   if (row) {
     ids.push(...getChildIds(row));
@@ -140,6 +159,7 @@ const handleExpandAndCollapse = () => {
   }
 };
 const handleReSort = (): any => {
+  resetExpandRowKeys();
   return new Promise<boolean>((resolve, reject) => {
     reSort({})
       .then(() => {
