@@ -81,7 +81,7 @@ const routes: RouteRecordRaw[] = [
     ],
   },
   {
-    name: 'VbenAbout',
+    name: 'VbenAbout2',
     path: '/vben-admin/about',
     component: () => import('#/views/_core/about/index.vue'),
     meta: {
