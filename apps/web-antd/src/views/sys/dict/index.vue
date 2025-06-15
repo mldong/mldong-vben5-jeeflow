@@ -206,7 +206,7 @@ const handleClearCache = () => {
               label: '字典项',
               type: 'link',
               size: 'small',
-              auth: ['admin', 'sys:dictDict:page'],
+              auth: ['admin', 'sys:dictItem:page'],
               onClick: handleDictItem.bind(null, row),
             },
           ]"
