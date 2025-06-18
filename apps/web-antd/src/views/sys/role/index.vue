@@ -13,6 +13,7 @@ import { sysRolePage, sysRoleRemove } from '#/api/sys/role';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
 
+import AuthData from './auth-data.vue';
 import AuthMenu from './auth-menu.vue';
 import DetailForm from './detail.vue';
 import RoleForm from './form.vue';
@@ -23,6 +24,7 @@ const hasTopTableDropDownActions = ref(false);
 const roleFormRef = ref();
 const detailFormRef = ref();
 const authMenuRef = ref();
+const authDataRef = ref();
 const userRoleRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
@@ -124,6 +126,13 @@ const handleUserRole = (record: any) => {
   });
   userRoleRef.value.open();
 };
+// 授权数据
+const handleAuthData = (record: any) => {
+  authDataRef.value.setData({
+    record,
+  });
+  authDataRef.value.open();
+};
 </script>
 
 <template>
@@ -189,6 +198,14 @@ const handleUserRole = (record: any) => {
           ]"
           :drop-down-actions="[
             {
+              label: '数据权限',
+              icon: 'ant-design:database-outlined',
+              type: 'link',
+              size: 'small',
+              auth: ['admin', 'sys:role:grantDataScope'],
+              onClick: handleAuthData.bind(null, row),
+            },
+            {
               label: '编辑',
               icon: 'ant-design:edit-outlined',
               type: 'link',
@@ -213,5 +230,6 @@ const handleUserRole = (record: any) => {
     <DetailForm ref="detailFormRef" />
     <AuthMenu ref="authMenuRef" />
     <UserRole ref="userRoleRef" />
+    <AuthData ref="authDataRef" />
   </Page>
 </template>
