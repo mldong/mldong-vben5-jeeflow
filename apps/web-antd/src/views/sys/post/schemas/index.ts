@@ -135,6 +135,7 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'col-span-12',
       detailSpan: 12,
+      rules: 'required',
     },
     {
       fieldName: 'remark',

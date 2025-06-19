@@ -34,6 +34,7 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
+    { field: 'sort', title: '排序' },
     { field: 'remark', title: '备注' },
     {
       width: 250,
@@ -131,6 +132,18 @@ export const formSchamas: VbenFormProps = {
       formItemClass: 'col-span-12',
       detailSpan: 12,
       rules: 'selectRequired',
+    },
+    {
+      fieldName: 'sort',
+      label: '排序',
+      component: 'InputNumber',
+      componentProps: {
+        placeholder: '请输入排序',
+        allowClear: true,
+      },
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+      rules: 'required',
     },
     {
       fieldName: 'enabled',

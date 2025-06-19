@@ -116,6 +116,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
 
 const [Drawer, DrawerApi] = useVbenDrawer({
   footer: false,
+  destroyOnClose: true,
   onOpenChange(isOpen) {
     record.value = isOpen ? DrawerApi.getData()?.record : {};
   },

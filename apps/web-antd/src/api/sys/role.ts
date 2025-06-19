@@ -29,9 +29,16 @@ export async function sysRoleRemove(data: any) {
   return requestClient.post('/sys/role/remove', data);
 }
 /**
- * 角色
+ * 角色详情
  * @param data 参数
  */
 export async function sysRoleDetail(data: any) {
   return requestClient.post('/sys/role/detail', data);
+}
+/**
+ * 给角色授权数据权限
+ * @param data 参数
+ */
+export async function grantDataScope(data: any) {
+  return requestClient.post('/sys/role/grantDataScope', data);
 }

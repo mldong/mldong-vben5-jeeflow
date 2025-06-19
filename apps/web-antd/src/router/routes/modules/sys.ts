@@ -78,6 +78,7 @@ const routes: RouteRecordRaw[] = [
             'sys:rbac:userListExcludeRoleId':
               '成员管理（获取用户列表-排除指定角色）',
             'sys:rbac:removeUserRole': '成员管理（删除用户角色关系）',
+            'sys:role:grantDataScope': '给角色授权数据权限',
           },
         },
         name: 'sys:role',
