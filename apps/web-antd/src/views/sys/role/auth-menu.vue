@@ -132,7 +132,9 @@ defineExpose(DrawerApi);
         @check="handleCheck"
         @expand="handleExpand"
       >
-        <template #title="{ name }">{{ $t(name) }}</template>
+        <template #title="{ name, code }">
+          {{ $t(name) }}&nbsp;&nbsp;|&nbsp;&nbsp;{{ code }}
+        </template>
       </Tree>
     </Drawer>
   </div>
