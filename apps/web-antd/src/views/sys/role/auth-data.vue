@@ -8,6 +8,7 @@ import { message } from 'ant-design-vue';
 import { grantDataScope } from '#/api/sys/role';
 
 const record = ref();
+const isSave = ref(false);
 const [AuthDataForm, formApi] = useVbenForm({
   showDefaultActions: false,
   wrapperClass: 'grid-cols-12', // 24栅格,
@@ -113,6 +114,7 @@ const [Drawer, DrawerApi] = useVbenDrawer({
   onOpenChange(isOpen) {
     record.value = isOpen ? DrawerApi.getData()?.record : {};
     if (isOpen) {
+      isSave.value = false;
       formApi.setValues({
         id: record.value.id,
         name: record.value.name,
@@ -120,6 +122,10 @@ const [Drawer, DrawerApi] = useVbenDrawer({
         dataScope: record.value.dataScope,
         deptIdList: record.value.deptIdList || [],
       });
+    } else {
+      if (isSave.value) {
+        DrawerApi.getData()?.gridApi?.reload();
+      }
     }
   },
   async onConfirm() {
@@ -138,6 +144,7 @@ const [Drawer, DrawerApi] = useVbenDrawer({
     grantDataScope(values)
       .then(() => {
         message.success('保存成功');
+        isSave.value = true;
       })
       .finally(() => {
         DrawerApi.setState({
