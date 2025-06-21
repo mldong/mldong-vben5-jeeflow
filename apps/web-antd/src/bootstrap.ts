@@ -18,7 +18,7 @@ import { initSetupVbenForm } from './adapter/form';
 import App from './app.vue';
 import { router } from './router';
 
-if (import.meta.env.VITE_APP_ICON_OFFLINE === 'true') {
+if ((import.meta as any).env.VITE_APP_ICON_OFFLINE === 'true') {
   // 加载图标
   await import('#/util/load-icon');
 }
