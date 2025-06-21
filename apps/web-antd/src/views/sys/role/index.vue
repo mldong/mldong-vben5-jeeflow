@@ -130,6 +130,7 @@ const handleUserRole = (record: any) => {
 const handleAuthData = (record: any) => {
   authDataRef.value.setData({
     record,
+    gridApi,
   });
   authDataRef.value.open();
 };
