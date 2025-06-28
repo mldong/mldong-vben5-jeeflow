@@ -151,9 +151,10 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'attachment1',
       label: '附件',
       component: 'Upload',
-      help: 'text',
+      help: '分片上传',
       componentProps: {
         listType: 'text',
+        multipart: true,
       },
       formItemClass: 'col-span-12',
       detailSpan: 12,
