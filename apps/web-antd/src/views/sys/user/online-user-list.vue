@@ -103,7 +103,7 @@ const gridOptions: VxeGridProps<any> = {
       slots: {
         default: ({ row }) => {
           return h('div', { class: 'text-center' }, [
-            h('span', `${row.loginTime} - `),
+            h('span', `${row.expireTime} - `),
             h(
               'span',
               {
@@ -111,7 +111,7 @@ const gridOptions: VxeGridProps<any> = {
                   color: 'green',
                 },
               },
-              getRelativeTime(row.loginTime),
+              getRelativeTime(row.expireTime),
             ),
           ]);
         },
