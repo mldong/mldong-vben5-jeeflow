@@ -31,17 +31,9 @@ interface AccessState {
    */
   isLockScreen: boolean;
   /**
-   * 是否锁屏状态
-   */
-  isLockScreen: boolean;
-  /**
    * 是否扮演用户
    */
   isPlayer: boolean;
-  /**
-   * 锁屏密码
-   */
-  lockScreenPassword?: string;
   /**
    * 锁屏密码
    */
