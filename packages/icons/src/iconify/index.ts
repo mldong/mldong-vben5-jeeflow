@@ -13,3 +13,4 @@ export const MdiGoogle = createIconifyIcon('mdi:google');
 export const MdiQqchat = createIconifyIcon('mdi:qqchat');
 
 export const UserOutlined = createIconifyIcon('ant-design:user-outlined');
+export const RiDingding = createIconifyIcon('ri:dingding-fill');
