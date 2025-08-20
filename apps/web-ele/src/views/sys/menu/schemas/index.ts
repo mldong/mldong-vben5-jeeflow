@@ -107,6 +107,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请选择所属上级',
         allowClear: true,
         api: '/sys/menu/tree',
+        // 任意节点可选
+        checkStrictly: true,
         labelField: 'name',
         valueField: 'id',
       },
