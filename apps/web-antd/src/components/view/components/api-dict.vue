@@ -9,6 +9,9 @@ import { Space, Tag } from 'ant-design-vue';
 
 import { useDictStore } from '#/store/dict';
 
+defineOptions({
+  inheritAttrs: false,
+});
 const props = defineProps({
   value: {
     type: [String, Number, Array],
