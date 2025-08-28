@@ -1,43 +1,49 @@
-<template>
-  <ApiComponent 
-  :api="createApiFunction(api, requestMethod)" 
-  v-model="value" 
-  model-prop-name="value" 
-  loadingSlot='suffixIcon'
-  visibleEvent='onDropdownVisibleChange'
-  class="w-full"
-  :component="Select" />
-</template>
 <script setup lang="ts">
-  import type { SelectValue } from 'ant-design-vue/es/select';
-  import { ApiComponent } from '@vben/common-ui';
-  import { Select } from 'ant-design-vue'
-  import { createApiFunction } from '#/util/tool';
-  import { computed } from 'vue';
-  const props = defineProps<{
-    value?: SelectValue
-    api: ((arg?: any) => Promise<any[] | Record<string, any>>) | string
-    // 请求方式
-    requestMethod?: 'get' | 'post'
-  }>()
+import type { SelectValue } from 'ant-design-vue/es/select';
 
-  const emit = defineEmits<{
-    (e: 'update:value', value: SelectValue | undefined): void
-  }>()
+import { computed } from 'vue';
 
-  const value = computed({
-    get() {
-      return props.value
-    },
-    set(val) {
-      emit('update:value', val)
-    }
-  })
+import { ApiComponent } from '@vben/common-ui';
 
-  defineExpose({
-    getValue() {
-      return value.value
-    }
-  })
+import { Select } from 'ant-design-vue';
+
+import { createApiFunction } from '#/util/tool';
+
+const props = defineProps<{
+  api: ((arg?: any) => Promise<any[] | Record<string, any>>) | string;
+  // 请求方式
+  requestMethod?: 'get' | 'post';
+  value?: SelectValue;
+}>();
+
+const emit = defineEmits<{
+  (e: 'update:value', value: SelectValue | undefined): void;
+}>();
+
+const value = computed({
+  get() {
+    return props.value;
+  },
+  set(val) {
+    emit('update:value', val);
+  },
+});
+
+defineExpose({
+  getValue() {
+    return value.value;
+  },
+});
 </script>
+<template>
+  <ApiComponent
+    :api="createApiFunction(api, requestMethod)"
+    v-model="value"
+    model-prop-name="value"
+    loading-slot="suffixIcon"
+    visible-event="onDropdownVisibleChange"
+    class="w-full"
+    :component="Select"
+  />
+</template>
 <style lang="scss" scoped></style>

@@ -43,7 +43,7 @@ const DictComponent = computed(() => {
   }
   return ApiSelect;
 });
-const fetch = () => {
+const fetch: any = () => {
   return requestClient.post('/sys/dict/getByDictType', {
     dictType: props.code,
     ...props.params,
