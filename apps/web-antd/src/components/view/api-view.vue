@@ -6,16 +6,12 @@
   const props = withDefaults(
     defineProps<{
       value?: string | undefined | number | null | Array<string | number>
-      options?: Array<any>
-      valueField?: string
-      labelField?: string
-      childrenField?: string
-      multiple?: boolean
-    }>(),
-    {
-      valueField: 'id',
-      labelField: 'name',
-      childrenField: 'children'
+      options?: Array<any>,
+      separator?: string,
+      displaySeparator?: string
+    }>(),{
+      separator: ',',
+      displaySeparator: ', '
     }
   )
 
@@ -46,12 +42,8 @@
       return props.value
     }
     let values = props.value
-    if (typeof values === 'string' && values.includes(',')) {
-      values = values.split(',')
-    }
-    // 处理multiple模式下字符串值需要分割的情况
-    if (props.multiple && typeof values === 'string') {
-      values = values.split(',')
+    if (typeof values === 'string' && values.includes(props.separator)) {
+      values = values.split(props.separator)
     }
     // 处理数组值（多选情况）
     if (Array.isArray(values)) {
@@ -59,7 +51,7 @@
         const option = findOption(val, props.options!)
         return option ? option.label : val
       })
-      return labels.join(', ')
+      return labels.join(props.displaySeparator)
     }
 
     // 处理单个值
