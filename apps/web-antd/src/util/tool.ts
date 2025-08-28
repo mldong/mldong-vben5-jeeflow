@@ -1,4 +1,5 @@
 import type { VbenFormProps } from '#/adapter/form';
+import { requestClient } from '#/api/request';
 import type { DescItem } from '#/components/description';
 
 import { isFunction } from '@vben/utils';
@@ -306,3 +307,19 @@ export const getRelativeTime = (dateString: string): string => {
   }
   return `${diffSeconds}秒${suffix}`;
 };
+
+  export const createApiFunction = (
+    api: ((arg?: any) => Promise<any[] | Record<string, any>>) | string,
+    requestMethod = 'post'
+  ) => {
+    if (typeof api === 'string') {
+      return (params: any) => {
+        if (requestMethod === 'get') {
+          return requestClient.get(api, { params });
+        } else {
+          return requestClient.post(api, params);
+        }
+      };
+    }
+    return api;
+  };
