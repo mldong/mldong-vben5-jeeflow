@@ -46,6 +46,9 @@
       return props.value
     }
     let values = props.value
+    if (typeof values === 'string' && values.includes(',')) {
+      values = values.split(',')
+    }
     // 处理multiple模式下字符串值需要分割的情况
     if (props.multiple && typeof values === 'string') {
       values = values.split(',')

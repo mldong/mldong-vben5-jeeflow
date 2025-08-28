@@ -1,7 +1,6 @@
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
-import { sysDeptTree } from '#/api/sys/dept';
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -12,16 +11,6 @@ export const gridSchemas: VxeGridProps<any> = {
     zoom: true, // 最大化最小化
   },
   columns: [
-    {
-      field: 'parentId',
-      title: '父级部门',
-      cellRender: {
-        name: 'ApiTreeSelect',
-        props: {
-          api: sysDeptTree,
-        },
-      },
-    },
     { field: 'name', title: '部门名称', treeNode: true, align: 'left' },
     { field: 'code', title: '唯一编码' },
     { field: 'sort', title: '排序' },

@@ -9,7 +9,7 @@
       ...params,
       __value__: value,
       includeType: 2,
-      includeIds: $attrs.mode=='multiple' ? (typeof value === 'string' ? value.split(',') : value) : [value]
+      includeIds: ($attrs.mode=='multiple' || (typeof value === 'string' && value?.includes(','))) ? (typeof value === 'string' ? value.split(',') : value) : [value]
     }"
     :component="ApiView"
     :label-field="labelField"
