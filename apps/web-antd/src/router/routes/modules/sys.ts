@@ -112,7 +112,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           title: '前端路由',
           order: 40,
-          icon: 'ant-design:ordered-list-outlined',
+          icon: 'ant-design:branches-outlined',
           perms: ['admin', 'sys:routelist'],
           component: '/sys/menu/route-make-list',
           btns: {
@@ -147,7 +147,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          icon: 'ant-design:share-alt-outlined',
+          icon: 'ant-design:project-outlined',
           title: '岗位管理',
           order: 60,
           perms: ['admin', 'sys:post'], // 拥有权限码才能访问
@@ -193,7 +193,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          icon: 'ant-design:file-text-outlined',
+          icon: 'ant-design:file-protect-outlined',
           title: '参数配置',
           order: 80,
           perms: ['admin', 'sys:config'], // 拥有权限码才能访问
