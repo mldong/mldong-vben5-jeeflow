@@ -52,7 +52,7 @@ onMounted(() => {
     contentIsMarkdown: false,
     toolbarExcludeKeys: ['ai'],
     textSelectionBubbleMenu: {
-      enable: true,
+      enable: false,
       items: ['Bold', 'Italic', 'Underline', 'Strike', 'code', 'comment'],
     },
     attachment: {
@@ -105,5 +105,16 @@ defineExpose({
 <style lang="less">
 aie-footer {
   display: none !important;
+}
+.aie-container {
+  .tippy-box {
+    // 对包含特定元素的 .tippy-content 应用 padding: 0
+    .tippy-content:has(.aie-popover),
+    .tippy-content:has(aie-bubble-text),
+    .tippy-content:has(.aie-dropdown-container),
+    .tippy-content:has(aie-bubble-image) {
+      padding: 0;
+    }
+  }
 }
 </style>
