@@ -1,3 +1,4 @@
+export { default as AiEditor } from './components/ai-editor.vue';
 export { default as ApiCheckboxGroup } from './components/api-checkbox-group.vue';
 export { default as ApiDict } from './components/api-dict.vue';
 export { default as ApiRadioGroup } from './components/api-radio-group.vue';
