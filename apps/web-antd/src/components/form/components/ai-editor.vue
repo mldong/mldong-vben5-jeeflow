@@ -24,6 +24,10 @@ const props = defineProps({
     type: [String, Number],
     default: '500px',
   },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
   editorConfig: {
     type: Object,
     default: () => {
@@ -36,14 +40,45 @@ const content = computed({
   get() {
     return props.value;
   },
-  set(val: boolean) {
+  set(val: string) {
     emits('update:value', val);
   },
 });
 const divRef = ref();
 let aiEditor: AiEditor | null = null;
 const accessStore = useAccessStore();
-
+const defaultUploadConfig: any = {
+  allowBase64: false,
+  uploadUrl: `${import.meta.env.VITE_GLOB_API_URL}/sys/fileInfo/upload`,
+  uploadFormName: 'file', // 上传时的文件表单名称
+  uploadHeaders: () => {
+    const mHeaders = {
+      Authorization: `Bearer ${accessStore.accessToken}`,
+    };
+    return mHeaders;
+  },
+  uploaderEvent: {
+    onSuccess: (file: any, response: any) => {
+      // 监听附件上传成功
+      // 注意：
+      // 1、如果此方法返回 false，则附件不会被插入到编辑器
+      // 2、可以在这里返回一个新的 json 给编辑器
+      return {
+        errorCode: response.code,
+        data: {
+          // 附件配置
+          href: response.data.fullUrl,
+          // 附件配置
+          fileName: file.name,
+          // 图片配置
+          alt: file.name,
+          // 图片和视频配置
+          src: response.data.fullUrl,
+        },
+      };
+    },
+  },
+};
 onMounted(() => {
   aiEditor = new AiEditor({
     element: divRef.value as Element,
@@ -51,34 +86,19 @@ onMounted(() => {
     content: content.value,
     contentIsMarkdown: false,
     toolbarExcludeKeys: ['ai'],
+    editable: props.disabled !== true,
     textSelectionBubbleMenu: {
       enable: false,
       items: ['Bold', 'Italic', 'Underline', 'Strike', 'code', 'comment'],
     },
-    attachment: {
-      uploadUrl: `${import.meta.env.VITE_GLOB_API_URL}/sys/fileInfo/upload`,
-      uploadFormName: 'file', // 上传时的文件表单名称
-      uploadHeaders: () => {
-        const mHeaders = {
-          Authorization: `Bearer ${accessStore.accessToken}`,
-        };
-        return mHeaders;
-      },
-      uploaderEvent: {
-        onSuccess: (file, response) => {
-          // 监听附件上传成功
-          // 注意：
-          // 1、如果此方法返回 false，则附件不会被插入到编辑器
-          // 2、可以在这里返回一个新的 json 给编辑器
-          return {
-            errorCode: response.code,
-            data: {
-              href: response.data.fullUrl,
-              fileName: file.name,
-            },
-          };
-        },
-      },
+    attachment: defaultUploadConfig,
+    image: defaultUploadConfig,
+    video: defaultUploadConfig,
+    onChange: (editor) => {
+      content.value =
+        editor.options.contentIsMarkdown === false
+          ? editor.getHtml()
+          : editor.getMarkdown();
     },
     ...props.editorConfig,
   });
@@ -89,7 +109,21 @@ onUnmounted(() => {
 watch(
   () => content.value,
   (newValue) => {
-    aiEditor?.setMarkdownContent(newValue);
+    if (aiEditor?.options.contentIsMarkdown === false) {
+      aiEditor?.setContent(newValue);
+    } else {
+      aiEditor?.setMarkdownContent(newValue);
+    }
+  },
+);
+watch(
+  () => props.disabled,
+  () => {
+    if (props.disabled === true) {
+      aiEditor?.setEditable(false);
+    } else {
+      aiEditor?.setEditable(true);
+    }
   },
 );
 defineExpose({
