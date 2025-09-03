@@ -46,6 +46,8 @@ const content = computed({
 });
 const divRef = ref();
 let aiEditor: AiEditor | null = null;
+// 添加标志位，用于区分更新来源
+let isUpdatingFromOnChange = false;
 const accessStore = useAccessStore();
 const defaultUploadConfig: any = {
   allowBase64: false,
@@ -95,10 +97,15 @@ onMounted(() => {
     image: defaultUploadConfig,
     video: defaultUploadConfig,
     onChange: (editor) => {
+      isUpdatingFromOnChange = true;
       content.value =
         editor.options.contentIsMarkdown === false
           ? editor.getHtml()
           : editor.getMarkdown();
+          // 下一个tick重置标志位
+      setTimeout(() => {
+        isUpdatingFromOnChange = false;
+      }, 0);
     },
     ...props.editorConfig,
   });
@@ -109,6 +116,10 @@ onUnmounted(() => {
 watch(
   () => content.value,
   (newValue) => {
+    // 如果是从onChange触发的更新，则跳过
+    if (isUpdatingFromOnChange || !aiEditor) {
+      return;
+    }
     if (aiEditor?.options.contentIsMarkdown === false) {
       aiEditor?.setContent(newValue);
     } else {
