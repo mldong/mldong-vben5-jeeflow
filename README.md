@@ -127,19 +127,19 @@ node main.mjs --help
 #### 指定某个元数据生成代码
 
 ```shell
-node main.cjs -t biz_demo
+node main.mjs -t biz_demo
 ```
 
 #### 指定某个元数据生成代码－覆盖式
 
 ```shell
-node main.cjs -t biz_demo -c 1
+node main.mjs -t biz_demo -c 1
 ```
 
 #### 指定某个元数据生成代码－仅覆盖元数据文件
 
 ```shell
-node main.cjs -t biz_demo -d 1
+node main.mjs -t biz_demo -d 1
 ```
 
 ## 相关项目
