@@ -184,24 +184,24 @@ export const formSchamas: VbenFormProps = {
     //     },
     //   },
     // },
-    // {
-    //   fieldName: 'attachment3',
-    //   label: '附件',
-    //   help: 'picture-card',
-    //   component: 'Upload',
-    //   componentProps: {
-    //     listType: 'picture-card',
-    //   },
-    //   formItemClass: 'col-span-12',
-    //   detailSpan: 12,
-    //   dependencies: {
-    //     triggerFields: ['id'],
-    //     if: () => {
-    //       // 测试上传组件，仅在演示、开发、mock环境下显示
-    //       return ['demo', 'development', 'mock'].includes(import.meta.env.MODE);
-    //     },
-    //   },
-    // },
+    {
+      fieldName: 'attachment3',
+      label: '附件',
+      help: 'picture-card',
+      component: 'Upload',
+      componentProps: {
+        listType: 'picture-card',
+      },
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+      dependencies: {
+        triggerFields: ['id'],
+        if: () => {
+          // 测试上传组件，仅在演示、开发、mock环境下显示
+          return ['demo', 'development', 'mock'].includes(import.meta.env.MODE);
+        },
+      },
+    },
     // {
     //   fieldName: 'cascader',
     //   label: '级联',

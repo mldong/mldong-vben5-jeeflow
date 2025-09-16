@@ -1,6 +1,7 @@
 import { initPreferences } from '@vben/preferences';
 import { unmountGlobalLoading } from '@vben/utils';
 
+import { startBadgeUpdate } from './badge';
 import { overridesPreferences } from './preferences';
 
 /**
@@ -23,7 +24,8 @@ async function initApplication() {
   // vue应用主要逻辑及视图
   const { bootstrap } = await import('./bootstrap');
   await bootstrap(namespace);
-
+  // 启动应用角标更新
+  startBadgeUpdate();
   // 移除并销毁loading
   unmountGlobalLoading();
 }
