@@ -39,9 +39,13 @@ export async function devSchemaDetail(data: any) {
  * 根表名称获取元数据
  * @param data 参数
  */
-export async function devSchemaGetByTableName(data: any) {
+export async function devSchemaGetByTableName(
+  data: any,
+  responseReturn?: 'body' | 'data' | 'raw' | undefined,
+) {
   return requestClient.get('/dev/schema/getByTableName', {
     params: data,
+    responseReturn,
   });
 }
 /**
