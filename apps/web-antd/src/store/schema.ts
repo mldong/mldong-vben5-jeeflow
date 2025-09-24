@@ -192,12 +192,19 @@ export const useSchemaStore = defineStore('app-schema', {
           return;
         }
         this.cache[code] = {};
-        devSchemaGetByTableName({
-          tableName: code,
-        })
+        devSchemaGetByTableName(
+          {
+            tableName: code,
+          },
+          'body',
+        )
           .then((res) => {
-            this.cache[code] = res;
-            resolve(res);
+            if (res?.code !== 0) {
+              reject(res?.msg);
+              return;
+            }
+            this.cache[code] = res?.data;
+            resolve(res?.data);
           })
           .catch((error) => {
             reject(error);
