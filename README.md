@@ -145,7 +145,8 @@ node main.mjs -t biz_demo -d 1
 ## 相关项目
 
 - [配套后端-java版](https://gitee.com/mldong/mldong)
-- [配套后端-python版](https://gitee.com/mldong666/mldong-python)
+- [配套后端-flask版](https://gitee.com/mldong666/mldong-python)
+- [配套后端-fastapi版](https://gitee.com/mldong/mldong-fastapi)
 - [配套后端-nodejs版](https://gitee.com/mldong/mldong-koa)
 - [配套后端-GoLang版](https://gitee.com/mldong/mldong-goframe)
 - [vben5文档](https://doc.mldong.com/mldong/front-pro/pro-explain.html/)
