@@ -55,7 +55,15 @@ defineProps({
     :title="title ? title : undefined"
   >
     <template v-for="item in schema" :key="item.field">
-      <DescriptionsItem :label="item.label" :span="item.span">
+      <DescriptionsItem
+        :label="item.label"
+        :span="item.span"
+        :content-style="contentStyle"
+        :label-style="{
+          ...labelStyle,
+          ...item.labelStyle,
+        }"
+      >
         <component
           :is="(componentMap as Map<String, any>).get(item.component)"
           v-if="(componentMap as Map<String, any>).has(item.component)"

@@ -1,10 +1,12 @@
 <script lang="ts" setup>
+import type { DescItem } from '#/components/description';
+
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
 import { sysUserDetail } from '#/api/sys/user';
-import { type DescItem, Description } from '#/components/description';
+import { Description } from '#/components/description';
 import { schemaToDetailForm } from '#/util/tool';
 
 import { formSchamas } from './schemas';
@@ -40,6 +42,7 @@ defineExpose(ModalApi);
             :data="record"
             :schema="schema.children"
             :title="schema.label"
+            :label-style="schema.labelStyle"
           />
         </div>
       </div>
