@@ -24,7 +24,7 @@ const props = withDefaults(
     keywords: undefined,
     params: {} as any,
     requestMethod: 'post',
-    showSearch: true,
+    showSearch: false,
     searchKeys: undefined,
     value: undefined,
   },
