@@ -122,6 +122,7 @@ export const schemaToDetailForm = (
               label: nextItem?.label,
               span: nextItem?.detailSpan || 12,
               component: nextItem?.component,
+              render: nextItem?.render,
               labelStyle,
               componentProps:
                 typeof nextItem?.componentProps === 'function'
@@ -162,6 +163,7 @@ export const schemaToDetailForm = (
             span: item.detailSpan || 12,
             labelStyle,
             component: item.component,
+            render: item.render,
             componentProps:
               typeof item?.componentProps === 'function'
                 ? item.componentProps(values, {} as any)
