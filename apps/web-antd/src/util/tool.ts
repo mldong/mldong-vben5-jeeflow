@@ -1,8 +1,9 @@
 import type { VbenFormProps } from '#/adapter/form';
-import { requestClient } from '#/api/request';
 import type { DescItem } from '#/components/description';
 
 import { isFunction } from '@vben/utils';
+
+import { requestClient } from '#/api/request';
 
 export const omit = (obj: any, keysToOmit: string[]) => {
   // 如果 obj 不是对象或者 keysToOmit 不是数组，则直接返回 obj
@@ -110,11 +111,18 @@ export const schemaToDetailForm = (
               field: item.fieldName,
             })
           ) {
+            let labelStyle: any = {};
+            if (nextItem?.hideLabel === true) {
+              labelStyle.display = 'none';
+            } else {
+              labelStyle = {};
+            }
             group[group.length - 1]?.children?.push({
               field: nextItem?.fieldName,
               label: nextItem?.label,
               span: nextItem?.detailSpan || 12,
               component: nextItem?.component,
+              labelStyle,
               componentProps:
                 typeof nextItem?.componentProps === 'function'
                   ? nextItem.componentProps(values, {} as any)
@@ -142,10 +150,17 @@ export const schemaToDetailForm = (
           });
         })
         .map((item) => {
+          let labelStyle: any = {};
+          if (item.hideLabel === true) {
+            labelStyle.display = 'none';
+          } else {
+            labelStyle = {};
+          }
           return {
             field: item.fieldName,
             label: item.label,
             span: item.detailSpan || 12,
+            labelStyle,
             component: item.component,
             componentProps:
               typeof item?.componentProps === 'function'
@@ -308,18 +323,16 @@ export const getRelativeTime = (dateString: string): string => {
   return `${diffSeconds}秒${suffix}`;
 };
 
-  export const createApiFunction = (
-    api: ((arg?: any) => Promise<any[] | Record<string, any>>) | string,
-    requestMethod = 'post'
-  ) => {
-    if (typeof api === 'string') {
-      return (params: any) => {
-        if (requestMethod === 'get') {
-          return requestClient.get(api, { params });
-        } else {
-          return requestClient.post(api, params);
-        }
-      };
-    }
-    return api;
-  };
+export const createApiFunction = (
+  api: ((arg?: any) => Promise<any[] | Record<string, any>>) | string,
+  requestMethod = 'post',
+) => {
+  if (typeof api === 'string') {
+    return (params: any) => {
+      return requestMethod === 'get'
+        ? requestClient.get(api, { params })
+        : requestClient.post(api, params);
+    };
+  }
+  return api;
+};
