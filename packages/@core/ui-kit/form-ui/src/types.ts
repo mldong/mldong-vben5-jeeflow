@@ -264,6 +264,8 @@ export interface FormSchema<
   ifDetail?: boolean | FormItemDependenciesCondition;
   /** 表单项 */
   label?: CustomRenderType;
+  // 渲染详情
+  render?: (val: any, data: any) => any;
   // 自定义组件内部渲染
   renderComponentContent?: RenderComponentContentType;
   /** 字段规则 */
