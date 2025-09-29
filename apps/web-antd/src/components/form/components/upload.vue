@@ -89,6 +89,11 @@ const props = defineProps({
     type: String,
     default: 'default',
   },
+  data: {
+    // 上传时附带的额外参数
+    type: Object,
+    default: () => ({}),
+  },
 });
 const emits = defineEmits(['update:modelValue']);
 const accessStore = useAccessStore();
@@ -115,6 +120,7 @@ const initializeChunk = async (file: File) => {
       originalFilename: file.name,
       objectType: props.objectType,
       size: file.size.toString(),
+      ...props.data,
     };
     const response = await initiateMultipartUpload(initData);
     if (!response) throw new Error('初始化切片失败');
@@ -345,6 +351,10 @@ onMounted(() => {
     :list-type="listType"
     :max-count="maxCount"
     :before-upload="beforeUpload"
+    :data="{
+      objectType: props.objectType,
+      ...data,
+    }"
     @change="handleChange"
     @remove="handleRemove"
   >
@@ -361,8 +371,8 @@ onMounted(() => {
         </template>
       </Button>
     </template>
-    <template v-for="item in Object.keys($slots)" #[item]="data">
-      <slot :name="item" v-bind="data || {}"></slot>
+    <template v-for="item in Object.keys($slots)" #[item]="scopedData">
+      <slot :name="item" v-bind="scopedData || {}"></slot>
     </template>
   </Upload>
   <!-- 分片上传进度展示 -->
