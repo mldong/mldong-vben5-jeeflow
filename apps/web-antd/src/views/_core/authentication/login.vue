@@ -8,6 +8,7 @@ import { $t } from '@vben/locales';
 
 import { captcha, getCaptchaOpenFlag } from '#/api/core';
 import { useAuthStore } from '#/store';
+import { sm3Password } from '#/util/crypto-tool';
 
 defineOptions({ name: 'Login' });
 const authStore = useAuthStore();
@@ -114,6 +115,12 @@ const formSchema = computed((): VbenFormSchema[] => {
       ];
 });
 const handleSubmit = (data: any) => {
+  if (import.meta.env.VITE_APP_PASSWORD_SM3 === 'true') {
+    data.password = sm3Password(
+      data.password,
+      import.meta.env.VITE_APP_PASSWORD_SM3_KEY,
+    );
+  }
   authStore.authLogin(data).catch(() => {
     if (captchaFlag.value) {
       imageCaptchaRef.value?.refresh();

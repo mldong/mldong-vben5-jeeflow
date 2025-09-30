@@ -117,6 +117,9 @@ catalogs:
     '@types/qs':
       specifier: ^6.14.0
       version: 6.14.0
+    '@types/sm-crypto':
+      specifier: ^0.3.4
+      version: 0.3.4
     '@types/sortablejs':
       specifier: ^1.15.8
       version: 1.15.8
@@ -402,6 +405,9 @@ catalogs:
     secure-ls:
       specifier: ^2.0.0
       version: 2.0.0
+    sm-crypto:
+      specifier: ^0.3.13
+      version: 0.3.13
     sortablejs:
       specifier: ^1.15.6
       version: 1.15.6
@@ -662,6 +668,9 @@ importers:
       '@iconify/json':
         specifier: ^2.2.282
         version: 2.2.336
+      '@types/sm-crypto':
+        specifier: 'catalog:'
+        version: 0.3.4
       '@vben/access':
         specifier: workspace:*
         version: link:../../packages/effects/access
@@ -719,6 +728,9 @@ importers:
       pinia:
         specifier: ^3.0.3
         version: 3.0.3(typescript@5.8.3)(vue@3.5.17(typescript@5.8.3))
+      sm-crypto:
+        specifier: 'catalog:'
+        version: 0.3.13
       sortablejs:
         specifier: ^1.15.6
         version: 1.15.6
@@ -4779,6 +4791,9 @@ packages:
   '@types/babel__traverse@7.20.7':
     resolution: {integrity: sha512-dkO5fhS7+/oos4ciWxyEyjWe48zmG6wbCheo/G2ZnHx4fs3EU6YC6UM8rk56gAjNJ9P3MTH2jo5jb92/K6wbng==}
 
+  '@types/bigi@1.4.5':
+    resolution: {integrity: sha512-fb5MUzazrD2GRnwlStm91HVu3cZbvolX9kJruqpUBdc24eHBWrLLfyt8XN1/C5JpI0stP/MbaFQp+cJh5WOFfw==}
+
   '@types/bintrees@1.0.6':
     resolution: {integrity: sha512-pZWT4Bz+tWwxlDspSjdoIza4PE5lbGI4Xvs3FZV/2v5m5SDA8LwNpU8AXxlndmARO7OaQ1Vf3zFenOsNMzaRkQ==}
 
@@ -4889,6 +4904,9 @@ packages:
 
   '@types/resolve@1.20.2':
     resolution: {integrity: sha512-60BCwRFOZCQhDncwQdxxeOEEkbc5dIMccYLwbxsS4TUNeVECQ/pBJ0j09mrHOl/JJvpRPGwO9SvE4nR2Nb/a4Q==}
+
+  '@types/sm-crypto@0.3.4':
+    resolution: {integrity: sha512-tp+KWAawUkwUWSpA3sHymerfy9P0utSyfdh7D60FJ4Aj1rhBZ2Q/nDvARUmmfQeIZZD1FKg9oAcDqecCux0npw==}
 
   '@types/sortablejs@1.15.8':
     resolution: {integrity: sha512-b79830lW+RZfwaztgs1aVPgbasJ8e7AXtZYHTELNXZPsERt4ymJdjV4OccDbHQAvHrCcFpbF78jkm0R6h/pZVg==}
@@ -10641,6 +10659,9 @@ packages:
     resolution: {integrity: sha512-bSiSngZ/jWeX93BqeIAbImyTbEihizcwNjFoRUIY/T1wWQsfsm2Vw1agPKylXvQTU7iASGdHhyqRlqQzfz+Htg==}
     engines: {node: '>=18'}
 
+  sm-crypto@0.3.13:
+    resolution: {integrity: sha512-ztNF+pZq6viCPMA1A6KKu3bgpkmYti5avykRHbcFIdSipFdkVmfUw2CnpM2kBJyppIalqvczLNM3wR8OQ0pT5w==}
+
   smart-buffer@4.2.0:
     resolution: {integrity: sha512-94hK0Hh8rPqQl2xXc3HsaBoOXKV20MToPkcXvwbISWLEs+64sBq5kFgn2kJDHb1Pry9yrP0dxrCI9RRci7RXKg==}
     engines: {node: '>= 6.0.0', npm: '>= 3.0.0'}
@@ -15323,6 +15344,8 @@ snapshots:
       '@babel/types': 7.28.1
     optional: true
 
+  '@types/bigi@1.4.5': {}
+
   '@types/bintrees@1.0.6': {}
 
   '@types/chai@5.2.2':
@@ -15433,6 +15456,10 @@ snapshots:
       '@types/node': 22.15.17
 
   '@types/resolve@1.20.2': {}
+
+  '@types/sm-crypto@0.3.4':
+    dependencies:
+      '@types/bigi': 1.4.5
 
   '@types/sortablejs@1.15.8': {}
 
@@ -22060,6 +22087,10 @@ snapshots:
     dependencies:
       ansi-styles: 6.2.1
       is-fullwidth-code-point: 5.0.0
+
+  sm-crypto@0.3.13:
+    dependencies:
+      jsbn: 1.1.0
 
   smart-buffer@4.2.0: {}
 

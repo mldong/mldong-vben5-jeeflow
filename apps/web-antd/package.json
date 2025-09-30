@@ -29,6 +29,7 @@
   "dependencies": {
     "@ant-design/icons-vue": "^7.0.1",
     "@iconify/json": "^2.2.282",
+    "@types/sm-crypto": "catalog:",
     "@vben/access": "workspace:*",
     "@vben/common-ui": "workspace:*",
     "@vben/constants": "workspace:*",
@@ -48,6 +49,7 @@
     "ant-design-vue": "catalog:",
     "dayjs": "catalog:",
     "pinia": "catalog:",
+    "sm-crypto": "catalog:",
     "sortablejs": "^1.15.6",
     "vue": "catalog:",
     "vue-router": "catalog:"
