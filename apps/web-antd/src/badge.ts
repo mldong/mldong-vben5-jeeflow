@@ -56,7 +56,9 @@ export async function updateBadges() {
       watch(
         () => accessStore.$state.accessMenus,
         () => {
-          updateBadges();
+          if (accessStore.$state.accessMenus.length > 0) {
+            updateBadges();
+          }
         },
       );
     }
