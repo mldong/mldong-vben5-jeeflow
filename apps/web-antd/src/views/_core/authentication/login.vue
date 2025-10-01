@@ -22,10 +22,14 @@ getCaptchaOpenFlag().then((res: any) => {
   }
 });
 const sm2PublicKey = ref('');
+const sm2Mode = ref<0 | 1>(1);
 if (import.meta.env.VITE_APP_SM2_ENCRYPT === 'true') {
   getSm2PublicKey().then((res: any) => {
     if (res?.code === 0) {
-      sm2PublicKey.value = res.data?.publicKey || res.data;
+      sm2PublicKey.value = res.data.publicKey;
+      if (res.data.mode === 0) {
+        sm2Mode.value = 0;
+      }
     }
   });
 }
@@ -125,7 +129,11 @@ const formSchema = computed((): VbenFormSchema[] => {
 });
 const handleSubmit = (data: any) => {
   if (sm2PublicKey.value) {
-    data.password = sm2Encrypt(data.password, sm2PublicKey.value);
+    data.password = sm2Encrypt(
+      data.password,
+      sm2PublicKey.value,
+      sm2Mode.value,
+    );
   }
   authStore.authLogin(data).catch(() => {
     if (captchaFlag.value) {
