@@ -6,9 +6,9 @@ import { computed, markRaw, ref } from 'vue';
 import { AuthenticationLogin, ImageCaptcha, z } from '@vben/common-ui';
 import { $t } from '@vben/locales';
 
-import { captcha, getCaptchaOpenFlag } from '#/api/core';
+import { captcha, getCaptchaOpenFlag, getSm2PublicKey } from '#/api/core';
 import { useAuthStore } from '#/store';
-import { sm3Password } from '#/util/crypto-tool';
+import { sm2Encrypt } from '#/util/crypto-tool';
 
 defineOptions({ name: 'Login' });
 const authStore = useAuthStore();
@@ -21,6 +21,15 @@ getCaptchaOpenFlag().then((res: any) => {
     imageCaptchaRef.value?.refresh();
   }
 });
+const sm2PublicKey = ref('');
+if (import.meta.env.VITE_APP_SM2_ENCRYPT === 'true') {
+  getSm2PublicKey().then((res: any) => {
+    if (res?.code === 0) {
+      sm2PublicKey.value = res.data?.publicKey || res.data;
+    }
+  });
+}
+
 const defaultUserName = ['development', 'mock'].includes(import.meta.env.MODE)
   ? 'admin'
   : '';
@@ -115,11 +124,8 @@ const formSchema = computed((): VbenFormSchema[] => {
       ];
 });
 const handleSubmit = (data: any) => {
-  if (import.meta.env.VITE_APP_PASSWORD_SM3 === 'true') {
-    data.password = sm3Password(
-      data.password,
-      import.meta.env.VITE_APP_PASSWORD_SM3_KEY,
-    );
+  if (sm2PublicKey.value) {
+    data.password = sm2Encrypt(data.password, sm2PublicKey.value);
   }
   authStore.authLogin(data).catch(() => {
     if (captchaFlag.value) {

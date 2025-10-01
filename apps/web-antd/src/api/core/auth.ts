@@ -57,3 +57,14 @@ export async function captcha(data: any) {
 export async function getCaptchaOpenFlag() {
   return requestClient.post('/sys/getCaptchaOpenFlag');
 }
+
+/**
+ * 获取sm2公钥
+ */
+export async function getSm2PublicKey() {
+  return requestClient.post(
+    '/sys/getSm2PublicKey',
+    {},
+    { responseReturn: 'body' },
+  );
+}
