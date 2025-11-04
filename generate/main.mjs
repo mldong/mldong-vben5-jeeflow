@@ -7,6 +7,7 @@ import fs from 'node:fs';
     ● 定义一个函数，入参为json文件名称，出参为数据目录对应文件的内容，并将内容转成json对象
  */
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import artTemplate from 'art-template';
 /* eslint-disable no-console */
@@ -45,7 +46,19 @@ const argv = yargs(hideBin(process.argv))
   .alias('help', 'h').argv;
 // 获取tableName和cover参数
 const { cover, tableName } = argv;
-const genDir = path.resolve(import.meta.dirname);
+// 创建一个兼容函数
+function getDirname(importMetaUrl) {
+  // 如果运行环境支持 import.meta.dirname，则直接使用
+  if (import.meta.dirname !== undefined) {
+    return import.meta.dirname;
+  }
+  // 否则，使用 fileURLToPath + dirname 回退
+  return path.dirname(fileURLToPath(importMetaUrl));
+}
+
+// 使用方式
+const genDir = getDirname(import.meta.url);
+
 const rootDir = path.resolve(genDir, '../');
 
 // 控制台打印tableName和cover
