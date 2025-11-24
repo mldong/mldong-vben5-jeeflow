@@ -9,7 +9,7 @@ import { computed, toRaw } from 'vue';
 
 import { useAccess } from '@vben/access';
 import { confirm } from '@vben/common-ui';
-import { isBoolean, isFunction } from '@vben/utils';
+import { cloneDeep, isBoolean, isFunction } from '@vben/utils';
 
 import {
   Button,
@@ -39,6 +39,11 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
+  useVbenConfirm: {
+    // 兼容 vben 弹窗
+    type: Boolean,
+    default: true,
+  },
 });
 
 const MenuItem = Menu.Item;
@@ -62,6 +67,29 @@ const handleVbenConfirm = async (action: ActionItem) => {
     action.onClick = () => {
       confirm(action.confirm as any);
     };
+  }
+  const popConfirm: any = cloneDeep(action.popConfirm);
+  if (
+    !action.confirm &&
+    props.useVbenConfirm &&
+    popConfirm &&
+    popConfirm?.title
+  ) {
+    action.onClick = () => {
+      confirm({
+        icon: 'warning',
+        content: popConfirm?.title || '',
+        confirmText: popConfirm?.okText,
+        cancelText: popConfirm?.cancelText,
+        beforeClose: ({ isConfirm }) => {
+          if (isConfirm) {
+            popConfirm?.confirm?.();
+          }
+          return true;
+        },
+      });
+    };
+    delete action.popConfirm;
   }
 };
 const getActions = computed(() => {
