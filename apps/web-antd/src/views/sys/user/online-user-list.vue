@@ -50,9 +50,17 @@ const handlePage = (params: any) => {
 };
 const formOptions: VbenFormProps = {
   collapsed: true,
+  wrapperClass: 'grid-cols-12', // 12栅格,
   commonConfig: {
     labelWidth: 60,
+    formItemClass: 'col-span-4',
   },
+  resetButtonOptions: {
+    show: true,
+  },
+  actionLayout: 'inline',
+  actionPosition: 'left',
+  showCollapseButton: false,
   schema: [
     {
       component: 'Input',
@@ -156,7 +164,7 @@ const gridOptions: VxeGridProps<any> = {
     },
     tools: [
       {
-        code: 'refresh',
+        code: 'my-refresh',
         icon: 'vxe-icon-repeat',
         circle: true,
         title: '刷新',
@@ -181,7 +189,7 @@ const gridOptions: VxeGridProps<any> = {
 };
 const gridEvents: VxeGridListeners<any> = {
   toolbarToolClick: (event) => {
-    if (event.code === 'refresh') {
+    if (event.code === 'my-refresh') {
       requestData();
     }
   },
