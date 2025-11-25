@@ -298,6 +298,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请选择所属岗位',
         allowClear: true,
+        cache: true,
         api: '/sys/post/select',
       },
       formItemClass: 'col-span-6',
@@ -311,6 +312,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请选择所属角色',
         allowClear: true,
+        cache: true,
         api: '/sys/role/select',
       },
       formItemClass: 'col-span-12',

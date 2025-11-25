@@ -7,6 +7,7 @@ import { initStores } from '@vben/stores';
 import '@vben/styles';
 import '@vben/styles/antd';
 
+import { VueQueryPlugin } from '@tanstack/vue-query';
 import { useTitle } from '@vueuse/core';
 
 // import { initVbenForm } from '#/adapter/form';
@@ -67,6 +68,8 @@ async function bootstrap(namespace: string) {
   // 配置Motion插件
   const { MotionPlugin } = await import('@vben/plugins/motion');
   app.use(MotionPlugin);
+  // 配置VueQuery
+  app.use(VueQueryPlugin);
 
   // 动态更新标题
   watchEffect(() => {
