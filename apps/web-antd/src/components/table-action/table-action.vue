@@ -161,7 +161,11 @@ const getButtonProps = (action: ActionItem) => {
 };
 const handleMenuClick = (e: any) => {
   const action = getDropdownList.value[e.key];
-  if (action.onClick && isFunction(action.onClick)) {
+  if (
+    action.onClick &&
+    isFunction(action.onClick) &&
+    action.disabled !== true
+  ) {
     action.onClick(action);
   }
 };
