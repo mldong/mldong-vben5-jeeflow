@@ -176,7 +176,7 @@ const handleMenuClick = (e: any) => {
     >
       <template v-for="(action, index) in getActions" :key="index">
         <Popconfirm
-          v-if="action.popConfirm"
+          v-if="action.popConfirm && action.disabled !== true"
           v-bind="getPopConfirmProps(action.popConfirm)"
         >
           <template v-if="action.popConfirm.icon" #icon>
@@ -230,7 +230,7 @@ const handleMenuClick = (e: any) => {
             v-for="(action, index) in getDropdownList"
             :key="index"
           >
-            <template v-if="action.popConfirm">
+            <template v-if="action.popConfirm && action.disabled !== true">
               <Popconfirm v-bind="getPopConfirmProps(action.popConfirm)">
                 <template v-if="action.popConfirm.icon" #icon>
                   <Icon :icon="action.popConfirm.icon" />
