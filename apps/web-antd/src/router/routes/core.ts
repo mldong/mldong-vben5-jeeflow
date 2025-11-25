@@ -92,6 +92,15 @@ const coreRoutes: RouteRecordRaw[] = [
       },
     ],
   },
+  {
+    name: 'RedirectCallback',
+    path: '/auth/callback',
+    component: () =>
+      import('#/views/_core/authentication/redirect-callback.vue'),
+    meta: {
+      title: $t('page.auth.redirectCallback'),
+    },
+  },
 ];
 
 export { coreRoutes, fallbackNotFoundRoute };
