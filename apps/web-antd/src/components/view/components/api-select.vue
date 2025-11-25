@@ -31,7 +31,7 @@ const emit = defineEmits<{
 const withCacheApi = computed(() => {
   return withCache(props.api, {
     expireTime: props.cacheExpireTime,
-    requestMethod: props.requestMethod,
+    requestMethod: props.requestMethod || 'post',
   }) as any;
 });
 
@@ -46,6 +46,7 @@ const value = computed({
 </script>
 
 <template>
+  {{ props.requestMethod }}
   <ApiComponent
     v-if="value"
     v-model="value"
