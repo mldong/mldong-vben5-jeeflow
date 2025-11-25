@@ -161,11 +161,7 @@ const getButtonProps = (action: ActionItem) => {
 };
 const handleMenuClick = (e: any) => {
   const action = getDropdownList.value[e.key];
-  if (
-    action.onClick &&
-    isFunction(action.onClick) &&
-    action.disabled !== true
-  ) {
+  if (action.onClick && isFunction(action.onClick)) {
     action.onClick(action);
   }
 };
@@ -229,32 +225,24 @@ const handleMenuClick = (e: any) => {
       </slot>
       <template #overlay>
         <Menu @click="handleMenuClick">
-          <MenuItem v-for="(action, index) in getDropdownList" :key="index">
+          <MenuItem
+            :disabled="action.disabled"
+            v-for="(action, index) in getDropdownList"
+            :key="index"
+          >
             <template v-if="action.popConfirm">
               <Popconfirm v-bind="getPopConfirmProps(action.popConfirm)">
                 <template v-if="action.popConfirm.icon" #icon>
                   <Icon :icon="action.popConfirm.icon" />
                 </template>
-                <div
-                  :class="
-                    action.disabled === true
-                      ? 'cursor-not-allowed text-gray-300'
-                      : ''
-                  "
-                >
+                <div>
                   <Icon v-if="action.icon" :icon="action.icon" />
                   <span class="ml-1">{{ action.text }}</span>
                 </div>
               </Popconfirm>
             </template>
             <template v-else>
-              <div
-                :class="
-                  action.disabled === true
-                    ? 'cursor-not-allowed text-gray-300'
-                    : ''
-                "
-              >
+              <div>
                 <Icon v-if="action.icon" :icon="action.icon" />
                 {{ action.label }}
               </div>
