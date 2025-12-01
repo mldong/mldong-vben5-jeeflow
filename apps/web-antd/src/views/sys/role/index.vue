@@ -109,7 +109,11 @@ const handleDelete = (row: any) => {
   }
   sysRoleRemove({ ids }).then(() => {
     message.success('删除成功');
-    gridApi.reload();
+    if (gridApi.grid.getTableData()?.fullData?.length === ids.length) {
+      gridApi.reload();
+    } else {
+      gridApi.query();
+    }
   });
 };
 // 授权菜单

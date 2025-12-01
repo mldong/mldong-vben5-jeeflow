@@ -105,7 +105,11 @@ const handleDelete = (row: any) => {
   }
   sysConfigRemove({ ids }).then(() => {
     message.success('删除成功');
-    gridApi.reload();
+    if (gridApi.grid.getTableData()?.fullData?.length === ids.length) {
+      gridApi.reload();
+    } else {
+      gridApi.query();
+    }
   });
 };
 const groupList = ref<Array<any>>([]);

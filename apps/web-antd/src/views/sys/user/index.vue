@@ -139,7 +139,7 @@ const handleResetPassword = (row: any) => {
   }
   resetPassword({ ids }).then(() => {
     message.success('重置密码成功');
-    gridApi.reload();
+    gridApi.query();
   });
 };
 // 扮演用户
@@ -167,7 +167,7 @@ const handleLocked = (record: any) => {
     ids,
   }).then(() => {
     message.success('锁定用户成功');
-    gridApi.reload();
+    gridApi.query();
   });
 };
 // 取消锁定用户
@@ -180,7 +180,7 @@ const handleUnLocked = (record: any) => {
     ids,
   }).then(() => {
     message.success('取消锁定用户成功');
-    gridApi.reload();
+    gridApi.query();
   });
 };
 
@@ -194,7 +194,11 @@ const handleDelete = (row: any) => {
   }
   sysUserRemove({ ids }).then(() => {
     message.success('删除成功');
-    gridApi.reload();
+    if (gridApi.grid.getTableData()?.fullData?.length === ids.length) {
+      gridApi.reload();
+    } else {
+      gridApi.query();
+    }
   });
 };
 const onCheck = () => {
