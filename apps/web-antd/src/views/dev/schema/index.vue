@@ -61,12 +61,10 @@ const gridOptions: VxeGridProps<any> = {
 };
 const gridEvents: VxeGridListeners<any> = {
   checkboxChange() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
   checkboxAll() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
@@ -130,7 +128,11 @@ const handleDelete = (row: any) => {
   }
   devSchemaRemove({ ids }).then(() => {
     message.success('删除成功');
-    gridApi.reload();
+    if (gridApi.grid.getTableData()?.fullData?.length === ids.length) {
+      gridApi.reload();
+    } else {
+      gridApi.query();
+    }
   });
 };
 const handleImport = () => {
