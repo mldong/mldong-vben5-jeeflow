@@ -22,6 +22,7 @@ import {
 } from '#/api/sys/user';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
+import { gridRefreshRemove } from '#/util/tool';
 
 import DeptTree from './dept-tree.vue';
 import DetailForm from './detail.vue';
@@ -194,11 +195,7 @@ const handleDelete = (row: any) => {
   }
   sysUserRemove({ ids }).then(() => {
     message.success('删除成功');
-    if (gridApi.grid.getTableData()?.fullData?.length === ids.length) {
-      gridApi.reload();
-    } else {
-      gridApi.query();
-    }
+    gridRefreshRemove(gridApi, ids);
   });
 };
 const onCheck = () => {

@@ -330,3 +330,26 @@ export const createApiFunction = (
   }
   return api;
 };
+
+/**
+ * 刷新表格数据-删除后刷新
+ * @param gridApi
+ * @param ids
+ */
+export const gridRefreshRemove = (gridApi: any, ids: any[]) => {
+  if (gridApi.grid.getTableData()?.fullData?.length === ids.length) {
+    const { pager }: any = gridApi.grid.getProxyInfo();
+    if (pager.currentPage > 1) {
+      pager.currentPage = pager.currentPage - 1;
+      gridApi.query();
+    } else {
+      if (pager.total > ids.length) {
+        gridApi.query();
+      } else {
+        gridApi.reload();
+      }
+    }
+  } else {
+    gridApi.query();
+  }
+};

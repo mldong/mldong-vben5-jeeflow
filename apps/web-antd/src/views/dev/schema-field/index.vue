@@ -15,6 +15,7 @@ import {
 } from '#/api/dev/schema-field';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
+import { gridRefreshRemove } from '#/util/tool';
 
 import DetailForm from './detail.vue';
 import SchemaFieldForm from './form.vue';
@@ -124,11 +125,7 @@ const handleDelete = (row: any) => {
   }
   devSchemaFieldRemove({ ids }).then(() => {
     message.success('删除成功');
-    if (gridApi.grid.getTableData()?.fullData?.length === ids.length) {
-      gridApi.reload();
-    } else {
-      gridApi.query();
-    }
+    gridRefreshRemove(gridApi, ids);
   });
 };
 const handleOpenUpdateKeys = () => {
