@@ -19,10 +19,11 @@ import { initSetupVbenForm } from './adapter/form';
 import App from './app.vue';
 import { router } from './router';
 
-if ((import.meta as any).env.VITE_APP_ICON_OFFLINE === 'true') {
-  // 加载图标
-  await import('#/util/load-icon');
-}
+(async () => {
+  if ((import.meta as any).env.VITE_APP_ICON_OFFLINE === 'true') {
+    await import('#/util/load-icon');
+  }
+})();
 
 async function bootstrap(namespace: string) {
   // 初始化组件适配器
