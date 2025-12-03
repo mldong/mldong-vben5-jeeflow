@@ -68,7 +68,7 @@ watch(
 );
 </script>
 <template>
-  <div class="m-captcha">
+  <div class="m-captcha h-[48px] w-[130px]">
     <img :src="base64" @click="fetch" />
   </div>
 </template>
