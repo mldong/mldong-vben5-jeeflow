@@ -85,6 +85,21 @@ export const formSchamas: VbenFormProps = {
       },
     },
     {
+      fieldName: 'baseinfo',
+      component: 'Divider',
+      label: '基本信息',
+      formItemClass: 'col-span-12',
+      componentProps: {},
+      hideLabel: true,
+      renderComponentContent: () => {
+        return {
+          default: () => {
+            return '基本信息';
+          },
+        };
+      },
+    },
+    {
       fieldName: 'type',
       label: '菜单类型',
       component: 'ApiDict',
@@ -311,6 +326,300 @@ export const formSchamas: VbenFormProps = {
         disabled: (values) => {
           // 是否缓存只有目录、菜单才需配置
           return ![1, 2].includes(values.type);
+        },
+      },
+    },
+    {
+      fieldName: 'extinfo',
+      component: 'Divider',
+      label: '扩展信息',
+      formItemClass: 'col-span-12',
+      componentProps: {},
+      hideLabel: true,
+      renderComponentContent: () => {
+        return {
+          default: () => {
+            return '扩展信息';
+          },
+        };
+      },
+    },
+    {
+      fieldName: 'ext.activePath',
+      label: '激活路径',
+      help: '用于配置当前激活的菜单，有时候页面没有显示在菜单内，需要激活父级菜单时使用。',
+      component: 'Input',
+      componentProps: {
+        placeholder: '请输入激活路径',
+        allowClear: true,
+      },
+      formItemClass: 'col-span-6',
+      detailSpan: 6,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 图标只有菜单才需配置
+          return ![2].includes(values.type);
+        },
+      },
+    },
+    {
+      fieldName: 'ext.activeIcon',
+      label: '激活图标',
+      help: '用于配置页面的激活图标，会在菜单中显示。',
+      component: 'IconPicker',
+      componentProps: {
+        placeholder: '请选择激活图标',
+        allowClear: true,
+      },
+      formItemClass: 'col-span-6',
+      detailSpan: 6,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 图标只有菜单才需配置
+          return ![2].includes(values.type);
+        },
+      },
+    },
+    {
+      fieldName: 'ext.hideInTab',
+      label: '标签栏中隐藏',
+      component: 'RadioGroup',
+      help: '用于配置页面是否在标签页中隐藏，隐藏后页面不会在标签页中显示。',
+      componentProps: {
+        buttonStyle: 'solid',
+        optionType: 'button',
+        options: [
+          {
+            label: '是',
+            value: true,
+          },
+          {
+            label: '否',
+            value: false,
+          },
+        ],
+      },
+      formItemClass: 'col-span-3',
+      detailSpan: 3,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 只有目录、菜单才需配置
+          return ![1, 2].includes(values.type);
+        },
+      },
+    },
+    {
+      fieldName: 'ext.hideInBreadcrumb',
+      label: '面包屑中隐藏',
+      component: 'RadioGroup',
+      help: '用于配置页面是否在面包屑中隐藏，隐藏后页面不会在面包屑中显示。',
+      componentProps: {
+        buttonStyle: 'solid',
+        optionType: 'button',
+        options: [
+          {
+            label: '是',
+            value: true,
+          },
+          {
+            label: '否',
+            value: false,
+          },
+        ],
+      },
+      formItemClass: 'col-span-3',
+      detailSpan: 3,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 只有目录、菜单才需配置
+          return ![1, 2].includes(values.type);
+        },
+      },
+    },
+    {
+      fieldName: 'ext.hideChildrenInMenu',
+      label: '隐藏子菜单',
+      component: 'RadioGroup',
+      help: '用于配置页面的子页面是否在菜单中隐藏，隐藏后子页面不会在菜单中显示。',
+      componentProps: {
+        buttonStyle: 'solid',
+        optionType: 'button',
+        options: [
+          {
+            label: '是',
+            value: true,
+          },
+          {
+            label: '否',
+            value: false,
+          },
+        ],
+      },
+      formItemClass: 'col-span-3',
+      detailSpan: 3,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 只有目录、菜单才需配置
+          return ![1, 2].includes(values.type);
+        },
+      },
+    },
+    {
+      fieldName: 'ext.affixTab',
+      label: '固定在标签',
+      component: 'RadioGroup',
+      help: '用于配置页面是否固定标签页，固定后页面不可关闭。',
+      componentProps: {
+        buttonStyle: 'solid',
+        optionType: 'button',
+        options: [
+          {
+            label: '是',
+            value: true,
+          },
+          {
+            label: '否',
+            value: false,
+          },
+        ],
+      },
+      formItemClass: 'col-span-3',
+      detailSpan: 3,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 只有菜单才需配置
+          return ![2].includes(values.type);
+        },
+      },
+    },
+    {
+      fieldName: 'ext.ignoreAccess',
+      label: '忽略权限',
+      component: 'RadioGroup',
+      help: '用于配置页面是否忽略权限，直接可以访问。',
+      componentProps: {
+        buttonStyle: 'solid',
+        optionType: 'button',
+        options: [
+          {
+            label: '是',
+            value: true,
+          },
+          {
+            label: '否',
+            value: false,
+          },
+        ],
+      },
+      formItemClass: 'col-span-3',
+      detailSpan: 3,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 只有菜单才需配置
+          return ![2].includes(values.type);
+        },
+      },
+    },
+    {
+      fieldName: 'ext.openInNewWindow',
+      label: '新窗口打开',
+      component: 'RadioGroup',
+      help: '设置为 true 时，会在新窗口打开页面。',
+      componentProps: {
+        buttonStyle: 'solid',
+        optionType: 'button',
+        options: [
+          {
+            label: '是',
+            value: true,
+          },
+          {
+            label: '否',
+            value: false,
+          },
+        ],
+      },
+      formItemClass: 'col-span-3',
+      detailSpan: 3,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 只有菜单才需配置
+          return ![2].includes(values.type);
+        },
+      },
+    },
+    {
+      fieldName: 'ext.maxNumOfOpenTab',
+      label: '标签页数',
+      component: 'InputNumber',
+      help: '用于配置标签页最大打开数量，设置后会在打开新标签页时自动关闭最早打开的标签页(仅在打开同名标签页时生效)',
+      componentProps: {
+        placeholder: '请输入标签页数',
+        allowClear: true,
+      },
+      formItemClass: 'col-span-6',
+      detailSpan: 6,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 只有菜单才需配置
+          return ![2].includes(values.type);
+        },
+      },
+    },
+    {
+      fieldName: 'ext.noBasicLayout',
+      label: '新窗口打开',
+      component: 'RadioGroup',
+      help: '设置为 true 用于配置当前路由不使用基础布局，仅在顶级时生效。默认情况下，所有的路由都会被包裹在基础布局中（包含顶部以及侧边等导航部件）',
+      componentProps: {
+        buttonStyle: 'solid',
+        optionType: 'button',
+        options: [
+          {
+            label: '是',
+            value: true,
+          },
+          {
+            label: '否',
+            value: false,
+          },
+        ],
+      },
+      formItemClass: 'col-span-3',
+      detailSpan: 3,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 只有目录、菜单才需配置
+          return ![1, 2].includes(values.type);
+        },
+      },
+    },
+    {
+      fieldName: 'ext.query',
+      label: '菜单参数',
+      component: 'Input',
+      help: '用于配置页面的菜单参数，会在菜单中传递给页面。',
+      componentProps: {
+        placeholder: '请输入菜单参数',
+        allowClear: true,
+      },
+      formItemClass: 'col-span-9',
+      detailSpan: 9,
+      dependencies: {
+        triggerFields: ['type'],
+        disabled: (values) => {
+          // 只有菜单才需配置
+          return ![2].includes(values.type);
         },
       },
     },
