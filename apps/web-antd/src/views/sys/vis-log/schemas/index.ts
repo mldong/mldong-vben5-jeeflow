@@ -58,17 +58,17 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    {
-      field: 'location',
-      title: '地址',
-      minWidth: 80,
-      cellRender: {
-        name: 'Input',
-        props: {
-          placeholder: "请输入地址",
-        },
-      },
-    },
+    // {
+    //   field: 'location',
+    //   title: '地址',
+    //   minWidth: 80,
+    //   cellRender: {
+    //     name: 'Input',
+    //     props: {
+    //       placeholder: "请输入地址",
+    //     },
+    //   },
+    // },
     {
       field: 'browser',
       title: '浏览器',
@@ -83,7 +83,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'os',
       title: '操作系统',
-      width: 80,
+      width: 120,
       cellRender: {
         name: 'Input',
         props: {
