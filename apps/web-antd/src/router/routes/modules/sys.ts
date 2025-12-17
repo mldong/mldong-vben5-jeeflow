@@ -233,7 +233,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          icon: 'ant-design:warning-outlined',
+          icon: 'ant-design:alert-outlined',
           title: '日志管理',
           order: 100,
           perms: ['admin', 'sys:log:manage'], // 拥有权限码才能访问
@@ -258,7 +258,7 @@ const routes: RouteRecordRaw[] = [
           },
           {
             meta: {
-              icon: 'ant-design:alert-outlined',
+              icon: 'ant-design:warning-outlined',
               title: '操作日志',
               order: 20,
               perms: ['admin', 'sys:opLog'], // 拥有权限码才能访问

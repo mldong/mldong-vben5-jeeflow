@@ -33,6 +33,7 @@ defineExpose(ModalApi);
           class="desc-card"
         >
           <Description
+            :label-style="{ width: '130px' }"
             :data="record"
             :schema="schema.children"
             :title="schemaGroup.length === 1 ? undefined : schema.label"
