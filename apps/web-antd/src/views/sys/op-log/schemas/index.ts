@@ -28,7 +28,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'account',
       title: '操作账号',
-      width: 80,
+      minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {

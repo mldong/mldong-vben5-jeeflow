@@ -20,7 +20,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'name',
       title: '名称',
-      minWidth: 80,
+      width: 80,
       slots: {
         default: 'vis_log_name'
       }
@@ -28,7 +28,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'account',
       title: '访问账号',
-      width: 80,
+      minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
