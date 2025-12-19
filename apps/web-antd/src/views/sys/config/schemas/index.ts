@@ -157,7 +157,7 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'content',
       label: '参数值',
-      component: 'Input',
+      component: 'Textarea',
       componentProps: {
         placeholder: '请输入参数值',
         allowClear: true,

@@ -77,6 +77,12 @@ const handleAdd = () => {
   configFormRef.value.setData({
     isUpdate: false,
     gridApi,
+    record: {
+      groupCode:
+        selectedGroupKey.value?.length === 1
+          ? selectedGroupKey.value[0]
+          : 'default',
+    },
   });
   configFormRef.value.open();
 };
