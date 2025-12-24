@@ -85,6 +85,7 @@ const gridOptions: VxeGridProps = {
     {
       field: 'name',
       title: '路由标题',
+      minWidth: 80,
       treeNode: true,
       align: 'left',
       slots: {
@@ -115,21 +116,24 @@ const gridOptions: VxeGridProps = {
     {
       field: 'type',
       title: '菜单类型',
+      width: 80,
       slots: {
         default: 'type',
       },
     },
-    { field: 'code', title: '路由名称(权限标识)' },
-    { field: 'path', title: '路由/接口地址' },
+    { field: 'code', title: '路由名称(权限标识)', minWidth: 80 },
+    { field: 'path', title: '路由/接口地址', minWidth: 80 },
 
     {
       title: '是否同步',
+      width: 80,
       field: 'ignoreSync',
       slots: { default: 'ignoreSync' },
     },
     {
       title: '可访问权限定义',
       field: 'perms',
+      minWidth: 80,
       slots: { default: 'perms' },
     },
   ],

@@ -75,10 +75,11 @@ const formOptions: VbenFormProps = {
 };
 const gridOptions: VxeGridProps<any> = {
   columns: [
-    { field: 'id', title: '账户ID' },
+    { field: 'id', title: '账户ID', minWidth: 80 },
     {
       field: 'userName',
       title: '账户信息（用户名/姓名）',
+      minWidth: 80,
       slots: {
         default: ({ row }) => {
           return `${row.userName}（${row.realName}）`;
@@ -88,6 +89,7 @@ const gridOptions: VxeGridProps<any> = {
     {
       field: 'loginTime',
       title: '会话创建于',
+      minWidth: 80,
       slots: {
         default: ({ row }) => {
           return h('div', { class: 'text-center' }, [
@@ -108,6 +110,7 @@ const gridOptions: VxeGridProps<any> = {
     {
       field: 'expireTime',
       title: '会话失效于',
+      minWidth: 80,
       slots: {
         default: ({ row }) => {
           return h('div', { class: 'text-center' }, [
@@ -128,6 +131,7 @@ const gridOptions: VxeGridProps<any> = {
     {
       field: 'tokenList',
       title: '登录设备',
+      minWidth: 80,
       slots: {
         default: ({ row }) =>
           h(

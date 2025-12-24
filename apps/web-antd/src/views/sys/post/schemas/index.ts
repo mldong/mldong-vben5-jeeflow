@@ -12,12 +12,13 @@ export const gridSchemas: VxeGridProps<any> = {
   },
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'name', title: '岗位名称' },
-    { field: 'code', title: '唯一编码' },
-    { field: 'sort', title: '排序' },
+    { field: 'name', title: '岗位名称', minWidth: 80 },
+    { field: 'code', title: '唯一编码', minWidth: 80 },
+    { field: 'sort', title: '排序', width: 80 },
     {
       field: 'enabled',
       title: '是否启用',
+      width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
@@ -25,7 +26,7 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'remark', title: '备注' },
+    { field: 'remark', title: '备注', minWidth: 80 },
     {
       width: 160,
       title: '操作',

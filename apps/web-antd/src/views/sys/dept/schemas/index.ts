@@ -11,9 +11,15 @@ export const gridSchemas: VxeGridProps<any> = {
     zoom: true, // 最大化最小化
   },
   columns: [
-    { field: 'name', title: '部门名称', treeNode: true, align: 'left' },
-    { field: 'code', title: '唯一编码' },
-    { field: 'sort', title: '排序' },
+    {
+      field: 'name',
+      title: '部门名称',
+      treeNode: true,
+      align: 'left',
+      minWidth: 80,
+    },
+    { field: 'code', title: '唯一编码', minWidth: 80 },
+    { field: 'sort', title: '排序', width: 80 },
     {
       width: 220,
       title: '操作',

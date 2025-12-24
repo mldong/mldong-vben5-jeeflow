@@ -2,9 +2,10 @@
 import type { VbenFormProps } from '#/adapter/form';
 import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
-import { onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 
 import { ColPage } from '@vben/common-ui';
+import { useIsMobile } from '@vben/hooks';
 
 import { Button, List, ListItem, message, Tooltip } from 'ant-design-vue';
 
@@ -18,6 +19,8 @@ import { gridRefreshRemove } from '#/util/tool';
 import DetailForm from './detail.vue';
 import ConfigForm from './form.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
+
+const { isMobile } = useIsMobile();
 
 const hasTopTableDropDownActions = ref(false);
 const configFormRef = ref();
@@ -117,13 +120,13 @@ const handleDelete = (row: any) => {
 };
 const groupList = ref<Array<any>>([]);
 const colPageProps = reactive({
-  leftCollapsedWidth: 5,
+  leftCollapsedWidth: computed(() => (isMobile.value ? 0 : 5)),
   leftCollapsible: true,
   leftMaxWidth: 50,
   leftMinWidth: 20,
-  leftWidth: 30,
+  leftWidth: computed(() => (isMobile.value ? 0 : 30)),
   resizable: true,
-  rightWidth: 70,
+  rightWidth: computed(() => (isMobile.value ? 100 : 70)),
   splitHandle: true,
   splitLine: true,
 });

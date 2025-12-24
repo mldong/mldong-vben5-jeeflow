@@ -35,10 +35,11 @@ const handlePage = (params: any) => {
 };
 const gridOptions: VxeGridProps<any> = {
   columns: [
-    { field: 'tokenValue', title: 'Token凭证' },
+    { field: 'tokenValue', title: 'Token凭证', minWidth: 80 },
     {
       field: 'loginTime',
       title: '登录于',
+      minWidth: 80,
       slots: {
         default: ({ row }) => {
           return h('div', { class: 'text-center' }, [
@@ -56,10 +57,11 @@ const gridOptions: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'loginIp', title: '登录IP' },
-    { field: 'loginBrowser', title: '浏览器' },
+    { field: 'loginIp', title: '登录IP', minWidth: 80 },
+    { field: 'loginBrowser', title: '浏览器', minWidth: 80 },
     {
       field: 'expireTime',
+      minWidth: 80,
       title: '凭证失效于',
       slots: {
         default: ({ row }) => {

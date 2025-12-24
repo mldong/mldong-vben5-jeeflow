@@ -12,12 +12,13 @@ export const gridSchemas: VxeGridProps<any> = {
   },
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'actionClass', title: '类名' },
-    { field: 'cron', title: '默认表达式' },
-    { field: 'redisCron', title: '当前表达式' },
+    { field: 'actionClass', title: '类名', minWidth: 80 },
+    { field: 'cron', title: '默认表达式', minWidth: 80 },
+    { field: 'redisCron', title: '当前表达式', minWidth: 80 },
     {
       field: 'state',
       title: '状态',
+      width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
@@ -25,7 +26,7 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'remark', title: '备注' },
+    { field: 'remark', title: '备注', minWidth: 80 },
     {
       width: 160,
       title: '操作',

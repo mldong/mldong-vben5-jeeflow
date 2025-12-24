@@ -20,6 +20,7 @@ export const gridSchemas: VxeGridProps<any> = {
       field: 'name',
       title: '菜单名称',
       treeNode: true,
+      minWidth: 80,
       align: 'left',
       slots: {
         default: ({ row }) => {
@@ -45,10 +46,12 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'code',
       title: '唯一编码',
+      minWidth: 80,
     },
     {
       field: 'type',
       title: '菜单类型',
+      width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
@@ -56,7 +59,7 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'path', title: '路由/接口地址' },
+    { field: 'path', title: '路由/接口地址', minWidth: 80 },
     {
       width: 160,
       title: '操作',

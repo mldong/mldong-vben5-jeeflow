@@ -2,11 +2,11 @@
 import type { VbenFormProps } from '#/adapter/form';
 import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
-import { reactive, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 
 import { useAccess } from '@vben/access';
 import { ColPage } from '@vben/common-ui';
-import { useTabs } from '@vben/hooks';
+import { useIsMobile, useTabs } from '@vben/hooks';
 import { useAccessStore, useUserStore } from '@vben/stores';
 
 import { Button, message, Tooltip } from 'ant-design-vue';
@@ -32,7 +32,7 @@ import { gridSchemas, searchFormSchemas } from './schemas';
 
 const { hasAccessByCodes } = useAccess();
 const userStore = useUserStore();
-
+const { isMobile } = useIsMobile();
 const accessStore = useAccessStore();
 const hasTopTableDropDownActions = ref(false);
 const userFormRef = ref();
@@ -202,13 +202,13 @@ const onCheck = () => {
   gridApi.reload();
 };
 const colPageProps = reactive({
-  leftCollapsedWidth: 5,
+  leftCollapsedWidth: computed(() => (isMobile.value ? 0 : 5)),
   leftCollapsible: true,
   leftMaxWidth: 50,
   leftMinWidth: 20,
-  leftWidth: 30,
+  leftWidth: computed(() => (isMobile.value ? 0 : 30)),
   resizable: true,
-  rightWidth: 70,
+  rightWidth: computed(() => (isMobile.value ? 100 : 70)),
   splitHandle: true,
   splitLine: true,
 });

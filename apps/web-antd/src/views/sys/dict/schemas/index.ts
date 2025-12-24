@@ -15,6 +15,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'groupCode',
       title: '所属分组',
+      minWidth: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
@@ -22,12 +23,13 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'name', title: '字典名称' },
-    { field: 'code', title: '唯一编码' },
-    { field: 'sort', title: '排序' },
+    { field: 'name', title: '字典名称', minWidth: 80 },
+    { field: 'code', title: '唯一编码', minWidth: 80 },
+    { field: 'sort', title: '排序', width: 80 },
     {
       field: 'dataType',
       title: '数据类型',
+      width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
@@ -38,6 +40,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'enabled',
       title: '是否启用',
+      width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {

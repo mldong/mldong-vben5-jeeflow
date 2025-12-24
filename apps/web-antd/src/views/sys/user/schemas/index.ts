@@ -2,7 +2,17 @@ import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
 
+import { useIsMobile } from '@vben/hooks';
+
 import { z } from '#/adapter/form';
+
+const { isMobile } = useIsMobile();
+const pcColumns = isMobile.value
+  ? []
+  : [
+      { field: 'deptName', title: '所属部门', minWidth: 80 },
+      { field: 'postName', title: '所属岗位', minWidth: 80 },
+    ];
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -14,7 +24,8 @@ export const gridSchemas: VxeGridProps<any> = {
   },
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'userName', title: '用户名' },
+    ...pcColumns,
+    { field: 'userName', title: '用户名', minWidth: 80 },
     // {
     //   field: 'roleIds',
     //   title: '所属角色',
@@ -25,7 +36,8 @@ export const gridSchemas: VxeGridProps<any> = {
     //     },
     //   },
     // },
-    { field: 'realName', title: '姓名' },
+    { field: 'realName', title: '姓名', minWidth: 80 },
+
     // { field: 'nickName', title: '昵称' },
     // {
     //   field: 'sex',
@@ -40,6 +52,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'isLocked',
       title: '是否锁定',
+      width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
@@ -47,7 +60,7 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'mobilePhone', title: '手机号码' },
+    { field: 'mobilePhone', title: '手机号码', width: 120 },
     // { field: 'tel', title: '联系电话' },
     {
       width: 160,
