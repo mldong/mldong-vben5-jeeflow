@@ -1,23 +1,30 @@
 <script lang="ts" setup>
-import type { DescItem } from '#/components/description';
-
 import { ref } from 'vue';
 
-import { useVbenModal } from '@vben/common-ui';
+import { useVbenForm, useVbenModal } from '@vben/common-ui';
 
-import { Description } from '#/components/description';
-import { schemaToDetailForm } from '#/util/tool';
+import { sysOpLogDetail } from '#/api/sys/op-log';
+import { vbenFormToDetailForm } from '#/util/tool';
 
 import { formSchamas } from './schemas';
 
 const record = ref();
-const schemaGroup = ref<DescItem[]>([]);
+const [OpLogDetail, formApi] = useVbenForm({
+  showDefaultActions: false,
+  ...vbenFormToDetailForm(formSchamas),
+});
 const [Modal, ModalApi] = useVbenModal({
   footer: false,
   onOpenChange(isOpen) {
     record.value = isOpen ? ModalApi.getData()?.record : {};
     if (isOpen) {
-      schemaGroup.value = schemaToDetailForm(formSchamas, record.value);
+      formApi.setValues(record.value);
+      sysOpLogDetail({
+        id: record.value?.id,
+      }).then((data) => {
+        record.value = data;
+        formApi.setValues(data);
+      });
     }
   },
 });
@@ -25,24 +32,11 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[60%]" title="系统操作日志详情">
-      <div class="desc-wrap">
-        <div
-          v-for="schema in schemaGroup"
-          :key="schema.field"
-          class="desc-card"
-        >
-          <Description
-            :label-style="{ width: '130px' }"
-            :data="record"
-            :schema="schema.children"
-            :title="schemaGroup.length === 1 ? undefined : schema.label"
-          />
-        </div>
-      </div>
+    <Modal class="w-[60%]" title="操作日志详情">
+      <OpLogDetail />
     </Modal>
   </div>
 </template>
 <style scoped lang="less">
-@import '#/assets/styles/common-detail.less';
+@import '#/assets/styles/common-form.less';
 </style>

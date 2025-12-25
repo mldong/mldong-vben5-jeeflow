@@ -15,7 +15,7 @@ const props = withDefaults(
     options: () => [],
   },
 );
-
+defineEmits(['update:value']);
 // 递归查找选项（支持树形结构）
 const findOption = (
   value: number | string,
