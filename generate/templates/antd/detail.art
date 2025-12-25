@@ -19,7 +19,7 @@ const [Modal, ModalApi] = useVbenModal({
     record.value = isOpen ? ModalApi.getData()?.record : {};
     if (isOpen) {
       formApi.setValues(record.value);
-     <{moduleName}><{className}>Detail({
+      <{moduleName}><{className}>Detail({
         id: record.value?.id,
       }).then((data) => {
         record.value = data;
