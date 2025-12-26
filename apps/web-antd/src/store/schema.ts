@@ -61,7 +61,7 @@ export const schemaToFormOptions = (schema: any) => {
     wrapperClass: 'md:grid-cols-12 sm:grid-cols-1 m-drag-wrap', // 24栅格,
     layout: schema?.ext?.layout || 'horizontal',
     commonConfig: {
-      formItemClass: 'md:col-span-12 sm:col-span-1 pb-0 pt-0 m-drag-row',
+      formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0 m-drag-row',
       labelWidth: schema?.ext?.labelWidth
         ? Number.parseInt(schema?.ext.labelWidth)
         : undefined,

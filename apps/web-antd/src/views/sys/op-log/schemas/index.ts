@@ -194,7 +194,7 @@ export const searchFormSchemas: VbenFormProps = {
 export const formSchamas: VbenFormProps = {
   wrapperClass: 'md:grid-cols-12 sm:grid-cols-1', // 24栅格,
   commonConfig: {
-    formItemClass: 'md:col-span-12 sm:col-span-1 pb-0 pt-0',
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0',
   },
   schema: [
     {
