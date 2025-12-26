@@ -12,8 +12,8 @@ export const gridSchemas: VxeGridProps<any> = {
   },
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'name', title: '分组名称', align: 'left' },
-    { field: 'code', title: '唯一编码' },
+    { field: 'name', title: '分组名称', align: 'left', minWidth: 80 },
+    { field: 'code', title: '唯一编码', minWidth: 80 },
     {
       field: 'icon',
       title: '图标',
@@ -22,10 +22,10 @@ export const gridSchemas: VxeGridProps<any> = {
         name: 'IconPicker',
       },
     },
-    { field: 'sort', title: '排序' },
-    { field: 'remark', title: '备注' },
-    { field: 'createTime', title: '创建时间' },
-    { field: 'updateTime', title: '更新时间' },
+    { field: 'sort', title: '排序', width: 60 },
+    { field: 'remark', title: '备注', minWidth: 80 },
+    { field: 'createTime', title: '创建时间', width: 140 },
+    { field: 'updateTime', title: '更新时间', width: 140 },
     {
       width: 160,
       title: '操作',
@@ -60,9 +60,9 @@ export const searchFormSchemas: VbenFormProps = {
 };
 // 表单参数定义
 export const formSchamas: VbenFormProps = {
-  wrapperClass: 'grid-cols-12', // 24栅格,
+  wrapperClass: 'md:grid-cols-12 sm:grid-cols-1', // 24栅格,
   commonConfig: {
-    formItemClass: 'col-span-12',
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-0 pt-0',
   },
   schema: [
     {
@@ -83,9 +83,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入分组名称',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
-      detailSpan: 12,
     },
     {
       fieldName: 'code',
@@ -95,9 +94,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入唯一编码',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
-      detailSpan: 12,
     },
     {
       fieldName: 'icon',
@@ -106,8 +104,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请选择图标',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'sort',
@@ -117,8 +114,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入排序',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'remark',
@@ -127,8 +123,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入备注',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
   ],
 };

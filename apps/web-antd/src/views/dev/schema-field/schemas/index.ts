@@ -30,13 +30,15 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'fieldName',
       title: '字段名称',
+      minWidth: 80,
       align: 'left',
       dragSort: canRowDrag.value,
     },
-    { field: 'remark', title: '字段注释' },
+    { field: 'remark', title: '字段注释', minWidth: 80 },
     {
       field: 'component',
       title: '组件名称',
+      minWidth: 80,
       slots: {
         default({ row }: any) {
           if (row.component === 'CustomComponent') {
@@ -49,6 +51,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'nullable',
       title: '允许为空',
+      width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
@@ -56,7 +59,7 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'updateTime', title: '更新时间' },
+    { field: 'updateTime', title: '更新时间', width: 140 },
     {
       width: 160,
       title: '操作',
@@ -68,16 +71,16 @@ export const gridSchemas: VxeGridProps<any> = {
 };
 // 表单参数定义
 export const formSchamas: VbenFormProps = {
-  wrapperClass: 'grid-cols-12', // 24栅格,
+  wrapperClass: 'md:grid-cols-12 sm:grid-cols-1', // 24栅格,
   commonConfig: {
-    formItemClass: 'col-span-12',
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-0 pt-0',
   },
   schema: [
     {
       fieldName: 'baseinfo',
       component: 'Divider',
       label: '基础信息',
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
@@ -116,9 +119,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入字段名称',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'required',
-      detailSpan: 6,
     },
     {
       fieldName: 'remark',
@@ -127,9 +129,8 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入字段注释',
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'required',
-      detailSpan: 6,
     },
     {
       fieldName: 'fieldSize',
@@ -138,8 +139,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入字段长度',
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'dataType',
@@ -149,8 +149,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请选择数据类型',
         code: 'dev_schema_field_data_type',
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'isPrimary',
@@ -162,8 +161,7 @@ export const formSchamas: VbenFormProps = {
         renderType: 'RadioGroup',
         isBtn: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'nullable',
@@ -175,8 +173,7 @@ export const formSchamas: VbenFormProps = {
         renderType: 'RadioGroup',
         isBtn: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'defaultValue',
@@ -185,8 +182,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入默认值',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'ext.memorandum',
@@ -196,14 +192,13 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入备忘录',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'formProps',
       component: 'Divider',
       label: '表单属性',
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
@@ -219,8 +214,7 @@ export const formSchamas: VbenFormProps = {
       label: '组件类型',
       component: 'Select',
       defaultValue: 'Input',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         class: 'w-full',
         options: componentData,
@@ -231,8 +225,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'ext.searchType',
       label: '搜索类型',
       component: 'Select',
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         class: 'w-full',
         placeholder: '请选择搜索类型',
@@ -249,7 +242,7 @@ export const formSchamas: VbenFormProps = {
       label: '表别名',
       help: '有些自定义查询需要追加表别名',
       component: 'Input',
-      formItemClass: 'col-span-3',
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         placeholder: '请输入表别名',
       },
@@ -258,8 +251,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'ext.placeholder',
       label: '占位文本',
       component: 'Input',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         placeholder: '请输入占位文本',
       },
@@ -268,8 +260,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'ext.help',
       label: '提示语',
       component: 'Textarea',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         placeholder: '请输入提示语',
       },
@@ -279,8 +270,7 @@ export const formSchamas: VbenFormProps = {
       label: '新增隐藏',
       component: 'ApiDict',
       defaultValue: 0,
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
@@ -293,8 +283,7 @@ export const formSchamas: VbenFormProps = {
       label: '编辑隐藏',
       component: 'ApiDict',
       defaultValue: 0,
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
@@ -307,8 +296,7 @@ export const formSchamas: VbenFormProps = {
       label: '列表隐藏',
       component: 'ApiDict',
       defaultValue: 0,
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
@@ -321,8 +309,7 @@ export const formSchamas: VbenFormProps = {
       label: '详情隐藏',
       component: 'ApiDict',
       defaultValue: 0,
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
@@ -335,8 +322,7 @@ export const formSchamas: VbenFormProps = {
       label: '新增禁止',
       component: 'ApiDict',
       defaultValue: 0,
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
@@ -349,8 +335,7 @@ export const formSchamas: VbenFormProps = {
       label: '编辑禁止',
       component: 'ApiDict',
       defaultValue: 0,
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
@@ -363,8 +348,7 @@ export const formSchamas: VbenFormProps = {
       label: '必填',
       component: 'ApiDict',
       defaultValue: 0,
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
@@ -377,8 +361,7 @@ export const formSchamas: VbenFormProps = {
       label: '搜索',
       component: 'ApiDict',
       defaultValue: 0,
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
@@ -390,8 +373,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'ext.span',
       label: '栅格占位',
       component: 'InputNumber',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         min: 1,
         max: 24,
@@ -402,8 +384,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'ext.searchSpan',
       label: '搜索栅格占位',
       component: 'InputNumber',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         min: 1,
         max: 24,
@@ -416,7 +397,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'extProps',
       component: 'Divider',
       label: '扩展属性',
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
@@ -432,8 +413,7 @@ export const formSchamas: VbenFormProps = {
       label: '被字段控制名',
       component: 'Input',
       labelWidth: 120,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       help: '该字段被控制的表单字段名',
       componentProps: {
         placeholder: '请输入被字段控制名',
@@ -444,8 +424,7 @@ export const formSchamas: VbenFormProps = {
       label: '被字段控制值',
       component: 'Input',
       labelWidth: 120,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       help: '被字段控制的表单字段值为该值时，才显示 多个则使用英文逗号分割',
       componentProps: {
         placeholder: '请输入被字段控制值',
@@ -456,8 +435,7 @@ export const formSchamas: VbenFormProps = {
       label: 'excel列处理类型',
       labelWidth: 120,
       component: 'ApiDict',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         code: 'excel_column_handler',
         placeholder: '请选择excel列处理类型',

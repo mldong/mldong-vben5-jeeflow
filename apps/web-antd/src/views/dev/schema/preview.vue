@@ -40,5 +40,4 @@ defineExpose(DrawerApi);
 </template>
 <style scoped lang="less">
 @import '#/assets/styles/common-form.less';
-@import '#/assets/styles/common-detail.less';
 </style>

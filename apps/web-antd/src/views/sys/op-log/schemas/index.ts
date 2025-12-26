@@ -192,9 +192,9 @@ export const searchFormSchemas: VbenFormProps = {
 };
 // 表单参数定义
 export const formSchamas: VbenFormProps = {
-  wrapperClass: 'grid-cols-12', // 24栅格,
+  wrapperClass: 'md:grid-cols-12 sm:grid-cols-1', // 24栅格,
   commonConfig: {
-    formItemClass: 'col-span-12',
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-0 pt-0',
   },
   schema: [
     {
@@ -204,8 +204,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入名称",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'account',
@@ -214,8 +213,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入访问账号",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'ip',
@@ -224,8 +222,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入ip",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'location',
@@ -234,8 +231,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入地址",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'browser',
@@ -244,8 +240,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入浏览器",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'os',
@@ -254,8 +249,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入操作系统",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'opType',
@@ -265,8 +259,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: "请输入操作类型",
         code: 'sys_op_log_op_type',
       } as any,
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
     },
     {
       fieldName: 'success',
@@ -275,8 +268,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入是否成功",
       } as any,
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       render(value){
         return h(Tag, {
             size: 'small',
@@ -296,8 +288,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入操作时间",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     
     {
@@ -307,8 +298,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入请求地址",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
      {
       fieldName: 'reqMethod',
@@ -317,8 +307,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入请求方式",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     
     {
@@ -328,8 +317,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入类名称",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'methodName',
@@ -338,8 +326,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入方法名称",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
    
     {
@@ -349,8 +336,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入扮演者账号",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'requestNo',
@@ -359,8 +345,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入请求编号",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'message',
@@ -369,8 +354,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入具体消息",
       } as any,
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     
     {
@@ -380,8 +364,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入请求参数",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'result',
@@ -390,8 +373,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入返回结果",
       } as any,
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'signValue',
@@ -400,8 +382,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: "请输入签名数据",
       } as any,
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
   ],
 };

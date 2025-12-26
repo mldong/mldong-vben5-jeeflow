@@ -83,9 +83,9 @@ export const searchFormSchemas: VbenFormProps = {
 };
 // 表单参数定义
 export const formSchamas: VbenFormProps = {
-  wrapperClass: 'grid-cols-12', // 24栅格,
+  wrapperClass: 'md:grid-cols-12 sm:grid-cols-1', // 24栅格,
   commonConfig: {
-    formItemClass: 'col-span-12',
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-0 pt-0',
   },
   schema: [
     {
@@ -106,9 +106,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入角色名称',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
-      detailSpan: 12,
     },
     {
       fieldName: 'code',
@@ -118,9 +117,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入唯一编码',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
-      detailSpan: 12,
     },
     {
       fieldName: 'roleType',
@@ -131,8 +129,7 @@ export const formSchamas: VbenFormProps = {
         allowClear: true,
         code: 'sys_role_role_type',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'selectRequired',
     },
     {
@@ -143,8 +140,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入排序',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
     },
     {
@@ -158,8 +154,7 @@ export const formSchamas: VbenFormProps = {
         isBtn: true,
         renderType: 'RadioGroup',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'selectRequired',
     },
     {
@@ -169,8 +164,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入备注',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
   ],
 };

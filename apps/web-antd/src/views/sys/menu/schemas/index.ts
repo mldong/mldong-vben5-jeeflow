@@ -71,9 +71,9 @@ export const gridSchemas: VxeGridProps<any> = {
 };
 // 表单参数定义
 export const formSchamas: VbenFormProps = {
-  wrapperClass: 'grid-cols-12', // 24栅格,
+  wrapperClass: 'md:grid-cols-12 sm:grid-cols-1', // 24栅格,
   commonConfig: {
-    formItemClass: 'col-span-12',
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-0 pt-0',
     labelWidth: 110,
   },
   schema: [
@@ -91,7 +91,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'baseinfo',
       component: 'Divider',
       label: '基本信息',
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
@@ -113,8 +113,7 @@ export const formSchamas: VbenFormProps = {
         isBtn: true,
         renderType: 'RadioGroup',
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'selectRequired',
     },
     {
@@ -128,8 +127,7 @@ export const formSchamas: VbenFormProps = {
         labelField: 'name',
         valueField: 'id',
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'name',
@@ -139,9 +137,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入菜单名称',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'required',
-      detailSpan: 6,
     },
     {
       fieldName: 'code',
@@ -151,9 +148,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入唯一编码',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'required',
-      detailSpan: 6,
     },
     {
       fieldName: 'path',
@@ -164,8 +160,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入路由/接口地址',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -183,8 +178,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入组件地址',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -204,8 +198,7 @@ export const formSchamas: VbenFormProps = {
         isBtn: true,
         renderType: 'RadioGroup',
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -222,8 +215,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请选择图标',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -241,8 +233,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入内外链地址',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       dependencies: {
         triggerFields: ['openType'],
         disabled: (values) => {
@@ -259,8 +250,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入排序',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'enabled',
@@ -273,8 +263,7 @@ export const formSchamas: VbenFormProps = {
         isBtn: true,
         renderType: 'RadioGroup',
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
     },
     {
       fieldName: 'isShow',
@@ -287,8 +276,7 @@ export const formSchamas: VbenFormProps = {
         isBtn: true,
         renderType: 'RadioGroup',
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -308,8 +296,7 @@ export const formSchamas: VbenFormProps = {
         isBtn: true,
         renderType: 'RadioGroup',
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
     },
     {
       fieldName: 'isCache',
@@ -322,8 +309,7 @@ export const formSchamas: VbenFormProps = {
         isBtn: true,
         renderType: 'RadioGroup',
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -336,7 +322,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'extinfo',
       component: 'Divider',
       label: '扩展信息',
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
@@ -356,8 +342,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入激活路径',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -375,8 +360,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请选择激活图标',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -404,8 +388,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -433,8 +416,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -462,8 +444,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -491,8 +472,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -520,8 +500,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -549,8 +528,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -568,8 +546,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入标签页数',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -597,8 +574,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {
@@ -616,8 +592,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入菜单参数',
         allowClear: true,
       },
-      formItemClass: 'col-span-9',
-      detailSpan: 9,
+      formItemClass: 'md:col-span-9 sm:col-span-1',
       dependencies: {
         triggerFields: ['type'],
         disabled: (values) => {

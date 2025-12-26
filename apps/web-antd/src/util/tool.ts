@@ -257,7 +257,15 @@ export const toPascalCase = (str: any) => {
   // 将处理后的单词拼接成一个新的字符串
   return pascalCaseWords.join('');
 };
-
+/**
+ * 下划线转小驼峰
+ * @param str
+ */
+export const toCamelCase = (str: any) => {
+  return str.replaceAll(/(_\w)/g, (m: any) => {
+    return m[1].toUpperCase();
+  });
+};
 /**
  * 转-kebab
  */
@@ -436,7 +444,7 @@ export const vbenFormToDetailForm = (formOptions: VbenFormProps) => {
   schema?.push({
     component: 'Input',
     label: '隐藏域',
-    formItemClass: 'col-span-12',
+    formItemClass: 'md:col-span-12 sm:col-span-1',
     fieldName: '__detail__',
     defaultValue: true,
     dependencies: {
@@ -451,10 +459,10 @@ export const vbenFormToDetailForm = (formOptions: VbenFormProps) => {
   return {
     ...formOptions,
     wrapperClass:
-      'gap-x-0 gap-y-0 border-b-[1px] border-[#E4E4E7] grid-cols-12',
+      'gap-x-0 gap-y-0 border-b-[1px] border-[#E4E4E7] md:grid-cols-12 sm:grid-cols-1',
     commonConfig: {
       formItemClass:
-        'border-t-[1px] border-l-[1px] border-r-[1px] border-[#E4E4E7] pb-0 pt-0 col-span-12',
+        'border-t-[1px] border-l-[1px] border-r-[1px] border-[#E4E4E7] pb-0 pt-0 md:col-span-12 sm:col-span-1',
       labelClass: defaultLabelClass,
     },
     schema,

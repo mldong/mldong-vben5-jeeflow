@@ -5,9 +5,8 @@ import { useVbenForm } from '@vben/common-ui';
 
 import { Alert, Space, Spin, Tag } from 'ant-design-vue';
 
-import { Description } from '#/components/description';
-import { useSchemaStore } from '#/store/schema';
-import { schemaToDetailForm } from '#/util/tool';
+import { schemaToFormOptions, useSchemaStore } from '#/store/schema';
+import { vbenFormToDetailForm } from '#/util/tool';
 
 const props = defineProps({
   tableName: {
@@ -27,13 +26,21 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  schemaData: {
+    // 后端的schema数据
+    type: Object,
+    default: () => ({}),
+  },
 });
 const schemaStore = useSchemaStore();
 const schema = computed(() => {
-  return schemaStore.getSchema(props.tableName);
-});
-const schemaDescItems = computed(() => {
-  return schemaToDetailForm(schema.value, props.data);
+  if (props.tableName) {
+    return schemaStore.getSchema(props.tableName);
+  }
+  if (Object.keys(props.schemaData).length > 0) {
+    return schemaToFormOptions(props.schemaData);
+  }
+  return {};
 });
 
 const formObj = computed(() => {
@@ -41,9 +48,16 @@ const formObj = computed(() => {
     showDefaultActions: false,
     ...schema.value,
   });
+  const [DetailForm, detailApi] = useVbenForm({
+    showDefaultActions: false,
+    ...vbenFormToDetailForm(schema.value),
+  });
+  detailApi?.setValues(cData.value);
   return {
     form: Form,
     api,
+    detailForm: DetailForm,
+    detailApi,
   };
 });
 const tableNotExist = ref(false);
@@ -107,18 +121,7 @@ const spinning = computed(() => {
     </Alert>
   </div>
   <Spin :spinning="spinning" v-else>
-    <div v-if="view" class="desc-wrap">
-      <div v-for="item in schemaDescItems" :key="item.field" class="desc-card">
-        <Description
-          :data="cData"
-          :label-style="{
-            width: '120px',
-          }"
-          :schema="item.children"
-          :title="schemaDescItems.length === 1 ? undefined : item.label"
-        />
-      </div>
-    </div>
+    <component v-if="view" :is="markRaw(formObj?.detailForm)" />
     <Spin v-else :spinning="spinning">
       <component :is="markRaw(formObj?.form)" />
     </Spin>
@@ -126,5 +129,4 @@ const spinning = computed(() => {
 </template>
 <style scoped lang="less">
 @import '#/assets/styles/common-form.less';
-@import '#/assets/styles/common-detail.less';
 </style>

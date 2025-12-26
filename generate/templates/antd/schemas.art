@@ -21,6 +21,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: '<{$value.fieldCamelName}>',
       title: '<{$value.remark}>',
+      minWidth: 80,
       cellRender: {
         name: '<{$value.component}>',
         props: {<{each $value.componentProps val,index}>
@@ -58,9 +59,9 @@ export const searchFormSchemas: VbenFormProps = {
 };
 // 表单参数定义
 export const formSchamas: VbenFormProps = {
-  wrapperClass: 'grid-cols-12', // 24栅格,
+  wrapperClass: 'md:grid-cols-12 sm:grid-cols-1', // 12栅格,
   commonConfig: {
-    formItemClass: 'col-span-12',
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-0 pt-0',
   },
   schema: [<{each columns.filter(item=>item.ext.editHide!=1 || item.ext.addHide!=1)}>
     {
@@ -80,10 +81,8 @@ export const formSchamas: VbenFormProps = {
         },<{else}>
         <{index}>: <{stringify(val)}>,<{/if}><{/each}>
       } as any,<{if $value.ext.span}>
-      formItemClass: `col-span-${Number($value.ext.span) / 2}`,
-      detailSpan: Number(item.ext.span) / 2,<{else}>
-      formItemClass: 'col-span-12',
-      detailSpan: 12,<{/if}><{if $value.ext.required == 1}>
+      formItemClass: `sm:col-span-${Number($value.ext.span) / 2} sm:col-span-1 pb-0 pt-0`,<{else}>
+      formItemClass: 'md:col-span-12 sm:col-span-1',<{/if}><{if $value.ext.required == 1}>
       rules: 'required',<{/if}>
     },<{/each}>
   ],
