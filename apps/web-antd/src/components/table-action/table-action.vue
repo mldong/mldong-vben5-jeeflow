@@ -44,6 +44,10 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
+  spaceProps: {
+    type: Object,
+    default: () => ({}),
+  },
 });
 
 const MenuItem = Menu.Item;
@@ -170,6 +174,8 @@ const handleMenuClick = (e: any) => {
 <template>
   <div class="m-table-action">
     <Space
+      v-bind="props.spaceProps"
+      :wrap="true"
       :size="
         getActions?.some((item: ActionItem) => item.type === 'link') ? 0 : 8
       "
