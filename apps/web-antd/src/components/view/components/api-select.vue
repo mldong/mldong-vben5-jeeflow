@@ -19,6 +19,7 @@ const props = defineProps<{
   params?: Record<string, any>;
   // 请求方式
   requestMethod?: 'get' | 'post';
+  resultField?: string;
   value?: Array<number | string> | null | number | string | undefined;
   valueField?: string;
 }>();
@@ -49,7 +50,6 @@ const value = computed({
 </script>
 
 <template>
-  {{ props.requestMethod }}
   <ApiComponent
     v-if="value"
     v-model="value"
@@ -69,6 +69,7 @@ const value = computed({
           : [value],
     }"
     :component="ApiView"
+    :result-field="resultField"
     :label-field="labelField"
     :value-field="valueField"
     :children-field="childrenField"
