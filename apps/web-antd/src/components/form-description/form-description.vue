@@ -24,12 +24,12 @@ const [Description, formApi] = useVbenForm({
   ...vbenFormToDetailForm(props.formOptions),
 });
 onMounted(() => {
-  formApi?.setValues(props.data);
+  formApi?.setValues(props.data, false);
 });
 watch(
   () => props.data,
   () => {
-    formApi?.setValues(props.data);
+    formApi?.setValues(props.data, false);
   },
   {
     deep: true,
