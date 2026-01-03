@@ -2,7 +2,7 @@ import type { VbenFormProps } from '#/adapter/form';
 import type { DescItem } from '#/components/description';
 
 import { usePreferences } from '@vben/preferences';
-import { isFunction } from '@vben/utils';
+import { cloneDeep, isFunction } from '@vben/utils';
 
 import { requestClient } from '#/api/request';
 import { componentMap as viewComponentMap } from '#/components/view/component-map';
@@ -369,7 +369,8 @@ export const gridRefreshRemove = (gridApi: any, ids: any[]) => {
  */
 export const vbenFormToDetailForm = (formOptions: VbenFormProps) => {
   const { isDark } = usePreferences();
-  const schema = formOptions.schema?.map((item) => {
+  const copyFormOptions: VbenFormProps = cloneDeep(formOptions);
+  const schema = copyFormOptions.schema?.map((item) => {
     const key = `${item.component}`;
     if (key === 'Divider') {
       return item;
