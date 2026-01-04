@@ -70,6 +70,7 @@ const { promise: fetchDataFn } = useQuery({
   queryKey: [
     'api-select',
     props.api,
+    props.requestMethod || 'post',
     JSON.stringify(props.params || {}),
     searchValue.value,
     props.searchKeys,
@@ -84,7 +85,7 @@ async function fetchOptions() {
 <template>
   <ApiComponent
     :api="
-      props.cache
+      props.cache && !props.showSearch
         ? fetchOptions
         : createApiFunction(props.api, props.requestMethod)
     "
