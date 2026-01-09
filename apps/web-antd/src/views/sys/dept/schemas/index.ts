@@ -11,9 +11,15 @@ export const gridSchemas: VxeGridProps<any> = {
     zoom: true, // 最大化最小化
   },
   columns: [
-    { field: 'name', title: '部门名称', treeNode: true, align: 'left' },
-    { field: 'code', title: '唯一编码' },
-    { field: 'sort', title: '排序' },
+    {
+      field: 'name',
+      title: '部门名称',
+      treeNode: true,
+      align: 'left',
+      minWidth: 80,
+    },
+    { field: 'code', title: '唯一编码', minWidth: 80 },
+    { field: 'sort', title: '排序', width: 80 },
     {
       width: 220,
       title: '操作',
@@ -25,9 +31,9 @@ export const gridSchemas: VxeGridProps<any> = {
 };
 // 表单参数定义
 export const formSchamas: VbenFormProps = {
-  wrapperClass: 'grid-cols-12', // 24栅格,
+  wrapperClass: 'md:grid-cols-12 sm:grid-cols-1', // 24栅格,
   commonConfig: {
-    formItemClass: 'col-span-12',
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0',
   },
   schema: [
     {
@@ -51,8 +57,7 @@ export const formSchamas: VbenFormProps = {
         labelField: 'name',
         valueField: 'id',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'name',
@@ -62,9 +67,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入部门名称',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
-      detailSpan: 12,
     },
     {
       fieldName: 'code',
@@ -74,9 +78,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入唯一编码',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
-      detailSpan: 12,
     },
     {
       fieldName: 'enabled',
@@ -89,8 +92,7 @@ export const formSchamas: VbenFormProps = {
         isBtn: true,
         renderType: 'RadioGroup',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'selectRequired',
     },
     {
@@ -101,8 +103,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入排序',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
     },
     {
@@ -116,8 +117,7 @@ export const formSchamas: VbenFormProps = {
         mode: 'multiple',
         showSearch: true,
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'mainLeaderId',
@@ -129,8 +129,7 @@ export const formSchamas: VbenFormProps = {
         api: '/sys/user/select',
         showSearch: true,
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'remark',
@@ -139,8 +138,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入备注',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
   ],
 };

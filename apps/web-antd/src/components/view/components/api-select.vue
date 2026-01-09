@@ -6,6 +6,9 @@ import { ApiComponent } from '@vben/common-ui';
 import ApiView from '#/components/view/api-view.vue';
 import { withCache } from '#/store/api-cache';
 
+defineOptions({
+  inheritAttrs: false,
+});
 const props = defineProps<{
   /** 获取options数据的函数 */
   api?: ((arg?: any) => Promise<any[] | Record<string, any>>) | string;
@@ -16,6 +19,7 @@ const props = defineProps<{
   params?: Record<string, any>;
   // 请求方式
   requestMethod?: 'get' | 'post';
+  resultField?: string;
   value?: Array<number | string> | null | number | string | undefined;
   valueField?: string;
 }>();
@@ -31,7 +35,7 @@ const emit = defineEmits<{
 const withCacheApi = computed(() => {
   return withCache(props.api, {
     expireTime: props.cacheExpireTime,
-    requestMethod: props.requestMethod,
+    requestMethod: props.requestMethod || 'post',
   }) as any;
 });
 
@@ -65,6 +69,7 @@ const value = computed({
           : [value],
     }"
     :component="ApiView"
+    :result-field="resultField"
     :label-field="labelField"
     :value-field="valueField"
     :children-field="childrenField"

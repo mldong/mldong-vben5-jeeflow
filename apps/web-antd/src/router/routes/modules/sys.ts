@@ -231,6 +231,48 @@ const routes: RouteRecordRaw[] = [
         path: '/sys/timer/index',
         component: () => import('#/views/sys/timer/index.vue'),
       },
+      {
+        meta: {
+          icon: 'ant-design:alert-outlined',
+          title: '日志管理',
+          order: 100,
+          perms: ['admin', 'sys:log:manage'], // 拥有权限码才能访问
+        },
+        name: 'sys:log:manage',
+        path: '/sys/log/manage',
+        children: [
+          {
+            meta: {
+              icon: 'ant-design:fund-view-outlined',
+              title: '访问日志',
+              order: 10,
+              perms: ['admin', 'sys:visLog'], // 拥有权限码才能访问
+              component: '/sys/vis-log/index',
+              btns: {
+                'sys:visLog:page': '分页查询访问日志',
+              },
+            },
+            name: 'sys:visLog',
+            path: '/sys/vis-log/index',
+            component: () => import('#/views/sys/vis-log/index.vue'),
+          },
+          {
+            meta: {
+              icon: 'ant-design:warning-outlined',
+              title: '操作日志',
+              order: 20,
+              perms: ['admin', 'sys:opLog'], // 拥有权限码才能访问
+              component: '/sys/op-log/index',
+              btns: {
+                'sys:opLog:page': '分页查询访问日志',
+              },
+            },
+            name: 'sys:opLog',
+            path: '/sys/op-log/index',
+            component: () => import('#/views/sys/op-log/index.vue'),
+          },
+        ],
+      },
     ],
   },
 ];

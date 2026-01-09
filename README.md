@@ -5,7 +5,8 @@
 1. 完整版的演示为antd版
 2. 当前开源内容只有系统设置和在线开发模块
 3. 工作流模块暂无开源计划。如需获取该模块或了解更多相关信息，请直接联系作者
-
+## ⭐⭐⭐ 工作流设计器已开源 ⭐⭐⭐
+演示站用到的工作流设计器是自研的，已开源，详见工作流模块文档[mldong-flow-designer-plus](https://gitee.com/mldong/flow-designer)
 ## 简介
 
 mldong-vben5基于vben5的快速开发框架前端工程
@@ -149,7 +150,7 @@ node main.mjs -t biz_demo -d 1
 - [配套后端-fastapi版](https://gitee.com/mldong/mldong-fastapi)
 - [配套后端-nodejs版](https://gitee.com/mldong/mldong-koa)
 - [配套后端-GoLang版](https://gitee.com/mldong/mldong-goframe)
-- [vben5文档](https://doc.mldong.com/mldong/front-pro/pro-explain.html/)
+- [vben5文档](https://doc.mldong.com/mldong/front-pro/pro-explain.html)
 
 ## 学习视频
 

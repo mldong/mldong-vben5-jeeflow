@@ -15,6 +15,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'schemaGroupId',
       title: '所属分组',
+      minWidth: 80,
       cellRender: {
         name: 'ApiSelect',
         props: {
@@ -22,8 +23,8 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'tableName', title: '表名称' },
-    { field: 'remark', title: '表注释' },
+    { field: 'tableName', title: '表名称', minWidth: 80 },
+    { field: 'remark', title: '表注释', width: 80 },
     {
       field: 'tableType',
       title: '表类型',
@@ -43,7 +44,7 @@ export const gridSchemas: VxeGridProps<any> = {
         name: 'IconPicker',
       },
     },
-    { field: 'updateTime', title: '更新时间', width: 160 },
+    { field: 'updateTime', title: '更新时间', width: 140 },
     {
       width: 230,
       title: '操作',
@@ -89,16 +90,16 @@ export const searchFormSchemas: VbenFormProps = {
 };
 // 表单参数定义
 export const formSchamas: VbenFormProps = {
-  wrapperClass: 'grid-cols-12', // 24栅格,
+  wrapperClass: 'md:grid-cols-12 sm:grid-cols-1', // 24栅格,
   commonConfig: {
-    formItemClass: 'col-span-12',
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0',
   },
   schema: [
     {
       fieldName: 'baseinfo',
       component: 'Divider',
       label: '基础信息',
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
@@ -127,9 +128,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入表名称',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'required',
-      detailSpan: 6,
     },
     {
       fieldName: 'remark',
@@ -139,9 +139,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入表注释',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'required',
-      detailSpan: 6,
     },
     {
       fieldName: 'schemaGroupId',
@@ -152,8 +151,7 @@ export const formSchamas: VbenFormProps = {
         allowClear: true,
         api: '/dev/schemaGroup/select',
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'tableType',
@@ -164,8 +162,7 @@ export const formSchamas: VbenFormProps = {
         allowClear: true,
         code: 'dev_schema_table_type',
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'formType',
@@ -176,8 +173,7 @@ export const formSchamas: VbenFormProps = {
         allowClear: true,
         code: 'dev_schema_form_type',
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'isTree',
@@ -189,8 +185,7 @@ export const formSchamas: VbenFormProps = {
         renderType: 'RadioGroup',
         isBtn: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'sort',
@@ -200,8 +195,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入排序',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'icon',
@@ -210,8 +204,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请选择图标',
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'otherRemark',
@@ -220,14 +213,13 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入额外说明',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'layoutProps',
       component: 'Divider',
       label: '布局属性',
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
@@ -253,15 +245,13 @@ export const formSchamas: VbenFormProps = {
           ]);
         },
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'ext.searchLayout',
       label: '搜索表单布局',
       component: 'ApiSelect',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         class: 'w-full',
         placeholder: '请选择搜索表单布局',
@@ -278,8 +268,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'ext.labelWidth',
       label: '标签宽度',
       component: 'Input',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         placeholder: '请输入标签宽度',
       },
@@ -288,8 +277,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'ext.labelAlign',
       label: '标签对齐',
       component: 'ApiSelect',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         class: 'w-full',
         placeholder: '请选择对齐方式',
@@ -305,8 +293,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'ext.searchLabelWidth',
       label: '搜索标签宽度',
       component: 'Input',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         placeholder: '请输入标签宽度',
       },
@@ -315,8 +302,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'ext.searchLabelAlign',
       label: '搜索标签对齐',
       component: 'ApiSelect',
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         class: 'w-full',
         placeholder: '请选择搜索对齐方式',
@@ -332,7 +318,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'extProps',
       component: 'Divider',
       label: '扩展属性',
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
@@ -350,8 +336,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入菜单标题',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'ext.async',
@@ -373,8 +358,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
     },
     {
       fieldName: 'ext.hideMenu',
@@ -395,8 +379,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
     },
     {
       fieldName: 'ext.ignoreSync',
@@ -417,8 +400,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
     },
     {
       fieldName: 'ext.isCreateRoute',
@@ -439,16 +421,14 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'col-span-3',
-      detailSpan: 3,
+      formItemClass: 'md:col-span-3 sm:col-span-1',
     },
     {
       fieldName: 'ext.defaultAuthTypeList',
       label: '默认功能权限',
       help: '模板可根据该配置生成对应功能，同时生成对应的路由权限按钮',
       component: 'Select',
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       defaultValue: [
         'list',
         'save',
@@ -510,8 +490,7 @@ export const formSchamas: VbenFormProps = {
       help: '和默认功能权限一起，生成对应的路由权限按钮',
       labelWidth: 120,
       component: 'CustomAuthTypeList',
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'ext.customApiList',
@@ -519,16 +498,14 @@ export const formSchamas: VbenFormProps = {
       help: '在原有的crud接口基础上追加接口',
       labelWidth: 120,
       component: 'CustomApiList',
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'ext.actions',
       label: '操作按钮配置',
       labelWidth: 120,
       component: 'TableActionList',
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
   ],
 };

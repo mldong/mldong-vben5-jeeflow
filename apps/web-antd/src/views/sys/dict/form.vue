@@ -41,7 +41,11 @@ const [Modal, modalApi] = useVbenModal({
         submitApi(values)
           .then(() => {
             message.success('保存成功');
-            gridApi.value?.reload();
+            if (isUpdate.value) {
+              gridApi.value?.query();
+            } else {
+              gridApi.value?.reload();
+            }
             modalApi.close();
           })
           .finally(() => {

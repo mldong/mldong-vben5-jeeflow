@@ -1,7 +1,8 @@
-import type { CustomComponentType } from './types';
-
 import type { Component } from 'vue';
 
+import type { CustomComponentType } from './types';
+
+import { componentMap as viewComponentMap } from '#/components/view/component-map';
 import { getFileNameWithoutExtension, toPascalCase } from '#/util/tool';
 
 const componentMap = new Map<CustomComponentType | string, Component>();
@@ -27,6 +28,17 @@ Object.keys(modules).forEach((key) => {
 export const registerComponent = (components: any) => {
   componentMap.forEach((value, key) => {
     components[key] = value as Component;
+  });
+  registerViewComponent(components);
+};
+
+/**
+ * 注册view组件
+ * @param components
+ */
+export const registerViewComponent = (components: any) => {
+  viewComponentMap.forEach((value, key) => {
+    components[`View-${key}`] = value as Component;
   });
 };
 export { componentMap };

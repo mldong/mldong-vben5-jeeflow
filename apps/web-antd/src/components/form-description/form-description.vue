@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import type { PropType } from 'vue';
+
 import type { VbenFormProps } from '@vben/common-ui';
 
-import { onMounted, type PropType, ref, watch } from 'vue';
+import { onMounted, watch } from 'vue';
 
-import { schemaToDetailForm } from '#/util/tool';
+import { useVbenForm } from '@vben/common-ui';
 
-import { type DescItem, Description } from '../description';
+import { vbenFormToDetailForm } from '#/util/tool';
 
 const props = defineProps({
   formOptions: {
@@ -16,37 +18,18 @@ const props = defineProps({
     type: Object,
     default: () => ({}),
   },
-  descriptionProps: {
-    type: Object,
-    default: () => ({}),
-  },
 });
-
-const schemaDescItems = ref<DescItem[]>([]);
-const initialSchemaDescItems = () => {
-  if (
-    Object.keys(props.formOptions).length > 0 &&
-    Object.keys(props.data).length > 0
-  ) {
-    schemaDescItems.value = schemaToDetailForm(props.formOptions, props.data);
-  }
-};
+const [Description, formApi] = useVbenForm({
+  showDefaultActions: false,
+  ...vbenFormToDetailForm(props.formOptions),
+});
 onMounted(() => {
-  initialSchemaDescItems();
+  formApi?.setValues(props.data, false);
 });
 watch(
   () => props.data,
   () => {
-    initialSchemaDescItems();
-  },
-  {
-    deep: true,
-  },
-);
-watch(
-  () => props.formOptions,
-  () => {
-    initialSchemaDescItems();
+    formApi?.setValues(props.data, false);
   },
   {
     deep: true,
@@ -54,22 +37,8 @@ watch(
 );
 </script>
 <template>
-  <div class="desc-wrap">
-    <div
-      v-for="schema in schemaDescItems"
-      :key="schema.field"
-      class="desc-card"
-    >
-      <Description
-        :data="data"
-        :label-style="{
-          width: '150px',
-        }"
-        :schema="schema.children"
-        :title="schemaDescItems.length === 1 ? undefined : schema.label"
-        v-bind="descriptionProps"
-      />
-    </div>
-  </div>
+  <Description />
 </template>
-<style lang="less" scoped></style>
+<style scoped lang="less">
+@import '#/assets/styles/common-form.less';
+</style>

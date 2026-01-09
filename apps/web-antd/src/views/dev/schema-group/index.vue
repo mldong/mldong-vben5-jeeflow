@@ -15,6 +15,7 @@ import {
 } from '#/api/dev/schema-group';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
+import { gridRefreshRemove } from '#/util/tool';
 
 import DetailForm from './detail.vue';
 import SchemaGroupForm from './form.vue';
@@ -58,12 +59,10 @@ const gridOptions: VxeGridProps<any> = {
 };
 const gridEvents: VxeGridListeners<any> = {
   checkboxChange() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
   checkboxAll() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
@@ -108,7 +107,7 @@ const handleDelete = (row: any) => {
   }
   devSchemaGroupRemove({ ids }).then(() => {
     message.success('删除成功');
-    gridApi.reload();
+    gridRefreshRemove(gridApi, ids);
   });
 };
 </script>

@@ -12,7 +12,8 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { <{moduleName}><{className}>Page, <{moduleName}><{className}>Remove } from '#/api/<{moduleName}>/<{kebabCaseName}>';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';<{if isTree}>
-import { getChildIds } from '#/util/tool';<{/if}>
+import { getChildIds } from '#/util/tool';<{/if}><{if !isTree}>
+import { gridRefreshRemove } from '#/util/tool';<{/if}>
 
 import DetailForm from './detail.vue';
 import <{className}>Form from './form.vue';
@@ -144,7 +145,7 @@ const handleDelete = (row: any) => {<{if isTree}>
   }<{/if}>
   <{moduleName}><{className}>Remove({ ids }).then(() => {
     message.success('删除成功');
-    gridApi.reload();
+    gridRefreshRemove(gridApi, ids);
   });
 };<{ if isTree}>
 /**

@@ -15,6 +15,7 @@ import {
 } from '#/api/dev/schema-field';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
+import { gridRefreshRemove } from '#/util/tool';
 
 import DetailForm from './detail.vue';
 import SchemaFieldForm from './form.vue';
@@ -65,12 +66,10 @@ const gridOptions: VxeGridProps<any> = {
 };
 const gridEvents: VxeGridListeners<any> = {
   checkboxChange() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
   checkboxAll() {
-    // eslint-disable-next-line no-use-before-define
     const records = gridApi.grid.getCheckboxRecords();
     hasTopTableDropDownActions.value = records.length > 0;
   },
@@ -80,7 +79,6 @@ const gridEvents: VxeGridListeners<any> = {
       hoverRowId: e.newRow.id,
       schemaId: props.schemaId,
     }).then(() => {
-      // eslint-disable-next-line no-use-before-define
       gridApi.reload();
     });
   },
@@ -127,7 +125,7 @@ const handleDelete = (row: any) => {
   }
   devSchemaFieldRemove({ ids }).then(() => {
     message.success('删除成功');
-    gridApi.reload();
+    gridRefreshRemove(gridApi, ids);
   });
 };
 const handleOpenUpdateKeys = () => {

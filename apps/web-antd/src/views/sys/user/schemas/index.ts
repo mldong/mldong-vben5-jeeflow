@@ -2,7 +2,17 @@ import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
 
+import { useIsMobile } from '@vben/hooks';
+
 import { z } from '#/adapter/form';
+
+const { isMobile } = useIsMobile();
+const pcColumns = isMobile.value
+  ? []
+  : [
+      { field: 'deptName', title: '所属部门', minWidth: 80 },
+      { field: 'postName', title: '所属岗位', minWidth: 80 },
+    ];
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -14,7 +24,8 @@ export const gridSchemas: VxeGridProps<any> = {
   },
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'userName', title: '用户名' },
+    ...pcColumns,
+    { field: 'userName', title: '用户名', minWidth: 80 },
     // {
     //   field: 'roleIds',
     //   title: '所属角色',
@@ -25,7 +36,8 @@ export const gridSchemas: VxeGridProps<any> = {
     //     },
     //   },
     // },
-    { field: 'realName', title: '姓名' },
+    { field: 'realName', title: '姓名', minWidth: 80 },
+
     // { field: 'nickName', title: '昵称' },
     // {
     //   field: 'sex',
@@ -40,6 +52,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'isLocked',
       title: '是否锁定',
+      width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
@@ -47,7 +60,7 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'mobilePhone', title: '手机号码' },
+    { field: 'mobilePhone', title: '手机号码', width: 120 },
     // { field: 'tel', title: '联系电话' },
     {
       width: 160,
@@ -102,9 +115,9 @@ export const searchFormSchemas: VbenFormProps = {
 };
 // 表单参数定义
 export const formSchamas: VbenFormProps = {
-  wrapperClass: 'grid-cols-12', // 24栅格,
+  wrapperClass: 'md:grid-cols-12 sm:grid-cols-1', // 24栅格,
   commonConfig: {
-    formItemClass: 'col-span-12',
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0',
   },
   schema: [
     {
@@ -121,7 +134,7 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'baseinfo',
       component: 'Divider',
       label: '基础信息',
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
@@ -140,9 +153,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入用户名',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'required',
-      detailSpan: 6,
     },
     {
       fieldName: 'realName',
@@ -152,9 +164,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入姓名',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'required',
-      detailSpan: 6,
     },
     {
       fieldName: 'password',
@@ -165,7 +176,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入密码',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: z
         .string()
         .regex(/[\w!@#$%^&*]{5,18}/, '密码由5-18位数字、字母、特殊字符组成。'),
@@ -185,7 +196,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入确认密码',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: z
         .string()
         .regex(/[\w!@#$%^&*]{5,18}/, '密码由5-18位数字、字母、特殊字符组成。'),
@@ -221,8 +232,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入昵称',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'sex',
@@ -235,8 +245,7 @@ export const formSchamas: VbenFormProps = {
         renderType: 'RadioGroup',
         isBtn: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'email',
@@ -246,8 +255,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入邮箱',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
-      detailSpan: 6,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'mobilePhone',
@@ -257,15 +265,14 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入手机号码',
         allowClear: true,
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'required',
-      detailSpan: 6,
     },
     {
       fieldName: 'otherinfo',
       label: '其他信息',
       component: 'Divider',
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
@@ -287,9 +294,8 @@ export const formSchamas: VbenFormProps = {
         labelField: 'name',
         valueField: 'id',
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'selectRequired',
-      detailSpan: 6,
     },
     {
       fieldName: 'postId',
@@ -298,11 +304,11 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请选择所属岗位',
         allowClear: true,
+        cache: true,
         api: '/sys/post/select',
       },
-      formItemClass: 'col-span-6',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'selectRequired',
-      detailSpan: 6,
     },
     {
       fieldName: 'roleIds',
@@ -311,11 +317,11 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请选择所属角色',
         allowClear: true,
+        cache: true,
         api: '/sys/role/select',
       },
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'selectRequired',
-      detailSpan: 12,
       dependencies: {
         if() {
           return false;
@@ -331,8 +337,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入联系电话',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'avatar',
@@ -341,7 +346,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请选择头像',
       },
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'remark',
@@ -350,8 +355,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入备注',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
   ],
 };

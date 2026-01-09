@@ -1,7 +1,10 @@
-import { createApiFunction } from "#/util/tool";
+import { createApiFunction } from '#/util/tool';
 
 // 缓存存储Map
-const cacheStore = new Map<string, { data: any; timestamp: number; expireTime: number }>();
+const cacheStore = new Map<
+  string,
+  { data: any; expireTime: number; timestamp: number }
+>();
 // 正在进行的请求Map，用于去重
 const pendingRequests = new Map<string, Promise<any>>();
 
@@ -18,15 +21,15 @@ const DEFAULT_EXPIRE_TIME = 5 * 60 * 1000;
 const generateCacheKey = (
   api: ((arg?: any) => Promise<any>) | string,
   params: any | undefined,
-  requestMethod: string | undefined
+  requestMethod: string | undefined,
 ): string => {
   let url: string;
-  
+
   if (typeof api === 'string') {
     url = api;
   } else if (typeof api === 'function') {
     // 优先使用函数名，否则使用函数toString的前100个字符作为标识
-    url = api.name || api.toString().substring(0, 100);
+    url = api.name || api.toString().slice(0, 100);
   } else {
     url = String(api);
   }
@@ -36,12 +39,15 @@ const generateCacheKey = (
   if (params && typeof params === 'object') {
     try {
       // 对对象键进行排序以确保一致性
-      const sortedParams = Object.keys(params).sort().reduce((obj: any, key) => {
-        obj[key] = params[key];
-        return obj;
-      }, {});
+      const sortedParams = Object.keys(params)
+        .sort()
+        // eslint-disable-next-line unicorn/no-array-reduce
+        .reduce((obj: any, key) => {
+          obj[key] = params[key];
+          return obj;
+        }, {});
       normalizedParams = JSON.stringify(sortedParams);
-    } catch (e) {
+    } catch {
       normalizedParams = String(params);
     }
   } else {
@@ -68,31 +74,38 @@ const cleanExpiredCache = () => {
  * 包装API函数以支持缓存
  * @param api API函数或URL字符串
  * @param options 缓存选项
+ * @param options.expireTime 缓存过期时间（毫秒），默认为5分钟
+ * @param options.params 默认参数
+ * @param options.requestMethod 请求方法
  * @returns 带缓存功能的API函数
  */
 export const withCache = <
-  T extends ((arg?: any) => Promise<any[] | Record<string, any>>) | string
+  T extends ((arg?: any) => Promise<any[] | Record<string, any>>) | string,
 >(
   api?: T,
   options: {
     expireTime?: number;
     params?: any;
     requestMethod?: 'get' | 'post';
-  } = {}
+  } = {},
 ) => {
   if (api === undefined) {
     return undefined;
   }
-  
-  const { expireTime = DEFAULT_EXPIRE_TIME, params, requestMethod = 'get' } = options;
+
+  const {
+    expireTime = DEFAULT_EXPIRE_TIME,
+    params,
+    requestMethod = 'get',
+  } = options;
 
   return async (requestParams?: any): Promise<any[] | Record<string, any>> => {
     // 合并默认参数和请求参数
     const finalParams = requestParams || params;
-    
+
     // 生成缓存键
     const cacheKey = generateCacheKey(api, finalParams, requestMethod);
-    
+
     // 定期清理过期缓存（每100次调用清理一次）
     if (Math.random() < 0.01) {
       cleanExpiredCache();
@@ -100,30 +113,30 @@ export const withCache = <
 
     // 1. 检查是否有正在进行的相同请求
     if (pendingRequests.has(cacheKey)) {
-      console.log('[Cache] 请求去重:', cacheKey);
       return pendingRequests.get(cacheKey);
     }
 
     // 2. 检查是否存在有效缓存
     const cachedItem = cacheStore.get(cacheKey);
-    if (cachedItem && Date.now() - cachedItem.timestamp < cachedItem.expireTime) {
-      console.log('[Cache] 缓存命中:', cacheKey);
+    if (
+      cachedItem &&
+      Date.now() - cachedItem.timestamp < cachedItem.expireTime
+    ) {
       return cachedItem.data;
     }
 
     // 3. 没有缓存且没有正在进行的请求，创建新的请求Promise
-    console.log('[Cache] 发起新请求:', cacheKey);
     const requestPromise = (async () => {
       try {
         // 执行API调用
-        const funApi = createApiFunction(api, finalParams);
+        const funApi = createApiFunction(api, requestMethod);
         const result = await funApi(finalParams);
 
         // 存储到缓存
         cacheStore.set(cacheKey, {
           data: result,
           timestamp: Date.now(),
-          expireTime
+          expireTime,
         });
 
         return result;
@@ -154,7 +167,7 @@ export const withCache = <
 export const clearCache = (
   api: ((arg?: any) => Promise<any>) | string,
   params?: any,
-  requestMethod: 'get' | 'post' = 'get'
+  requestMethod: 'get' | 'post' = 'get',
 ) => {
   const cacheKey = generateCacheKey(api, params, requestMethod);
   cacheStore.delete(cacheKey);
@@ -175,6 +188,6 @@ export const clearAllCache = () => {
 export const getCacheStats = () => {
   return {
     cacheCount: cacheStore.size,
-    pendingRequestCount: pendingRequests.size
+    pendingRequestCount: pendingRequests.size,
   };
 };

@@ -12,6 +12,7 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { sysRolePage, sysRoleRemove } from '#/api/sys/role';
 import { Icon } from '#/components/icon';
 import { TableAction } from '#/components/table-action';
+import { gridRefreshRemove } from '#/util/tool';
 
 import AuthData from './auth-data.vue';
 import AuthMenu from './auth-menu.vue';
@@ -109,7 +110,7 @@ const handleDelete = (row: any) => {
   }
   sysRoleRemove({ ids }).then(() => {
     message.success('删除成功');
-    gridApi.reload();
+    gridRefreshRemove(gridApi, ids);
   });
 };
 // 授权菜单

@@ -1,5 +1,7 @@
 <script lang="ts" setup>
-import { computed, onMounted, type PropType, ref, watch } from 'vue';
+import type { PropType } from 'vue';
+
+import { computed, onMounted, ref, watch } from 'vue';
 
 import { useAccess } from '@vben/access';
 import { cloneDeep } from '@vben/utils';
@@ -52,11 +54,13 @@ const [SearchFormKeysTable, gridApi] = useVbenVxeGrid({
         field: 'fieldName',
         title: '列名',
         align: 'left',
+        maxWidth: 80,
         dragSort: canRowDrag.value,
       },
       {
         field: 'remark',
         title: '注释',
+        maxWidth: 80,
         align: 'left',
       },
     ],
@@ -86,7 +90,7 @@ const [SearchFormKeysTable, gridApi] = useVbenVxeGrid({
       const keys = dataSource.value
         .map((item: any) => item.fieldName)
         .join(',');
-      // eslint-disable-next-line no-use-before-define
+
       handleSubmit(keys);
     },
   },

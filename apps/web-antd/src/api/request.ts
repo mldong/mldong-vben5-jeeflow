@@ -94,6 +94,10 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
   // 通用的错误处理,如果没有进入上面的错误处理逻辑，就会进入这里
   client.addResponseInterceptor(
     errorMessageResponseInterceptor((msg: string, _error) => {
+      if (_error?.status === 500 || _error?.status === 404) {
+        message.error('服务器重启中，请稍后再试');
+        return;
+      }
       if (
         _error?.config?.responseReturn === 'raw' ||
         _error?.config?.responseReturn === 'body'
@@ -107,7 +111,7 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
         message.error('登录已过期，请重新登录');
         doReAuthenticate();
       } else {
-        message.error(_error?.data?.msg);
+        message.error(_error?.data?.msg || msg);
       }
     }),
   );

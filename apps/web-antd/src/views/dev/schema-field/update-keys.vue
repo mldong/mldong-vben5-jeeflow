@@ -26,10 +26,10 @@ defineExpose(ModalApi);
   <div>
     <Modal class="w-[80%]" title="调整搜索/列表排序">
       <Row>
-        <Col :span="12">
+        <Col :md="12" :sm="24">
           <KeysTable :schema-id="record.schemaId" type="searchFormKeys" />
         </Col>
-        <Col :span="12">
+        <Col :md="12" :sm="24">
           <KeysTable :schema-id="record.schemaId" type="listKeys" />
         </Col>
       </Row>

@@ -668,6 +668,9 @@ importers:
       '@iconify/json':
         specifier: ^2.2.282
         version: 2.2.336
+      '@tanstack/vue-query':
+        specifier: 'catalog:'
+        version: 5.83.0(vue@3.5.17(typescript@5.8.3))
       '@types/sm-crypto':
         specifier: 'catalog:'
         version: 0.3.4

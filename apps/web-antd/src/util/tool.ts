@@ -1,9 +1,11 @@
 import type { VbenFormProps } from '#/adapter/form';
 import type { DescItem } from '#/components/description';
 
-import { isFunction } from '@vben/utils';
+import { usePreferences } from '@vben/preferences';
+import { cloneDeep, isFunction } from '@vben/utils';
 
 import { requestClient } from '#/api/request';
+import { componentMap as viewComponentMap } from '#/components/view/component-map';
 
 export const omit = (obj: any, keysToOmit: string[]) => {
   // 如果 obj 不是对象或者 keysToOmit 不是数组，则直接返回 obj
@@ -337,4 +339,133 @@ export const createApiFunction = (
     };
   }
   return api;
+};
+
+/**
+ * 刷新表格数据-删除后刷新
+ * @param gridApi
+ * @param ids
+ */
+export const gridRefreshRemove = (gridApi: any, ids: any[]) => {
+  if (gridApi.grid.getTableData()?.fullData?.length === ids.length) {
+    const { pager }: any = gridApi.grid.getProxyInfo();
+    if (pager.currentPage > 1) {
+      pager.currentPage = pager.currentPage - 1;
+      gridApi.query();
+    } else {
+      if (pager.total > ids.length) {
+        gridApi.query();
+      } else {
+        gridApi.reload();
+      }
+    }
+  } else {
+    gridApi.query();
+  }
+};
+/**
+ * 将表单元数据转换为详情表单
+ * @param formOptions
+ */
+export const vbenFormToDetailForm = (formOptions: VbenFormProps) => {
+  const { isDark } = usePreferences();
+  const copyFormOptions: VbenFormProps = cloneDeep(formOptions);
+  const schema = copyFormOptions.schema?.map((item) => {
+    const key = `${item.component}`;
+    if (key === 'Divider') {
+      return item;
+    }
+    if (item.render && typeof item.render === 'function') {
+      return {
+        ...item,
+        component: (props: any, e: any) => {
+          return item.render?.(
+            props.modelValue,
+            e.attrs?.__record__ || props?.__record__ || {},
+          );
+        },
+        rules: undefined,
+        dependencies: {
+          ...item.dependencies,
+          triggerFields: [
+            ...(item.dependencies?.triggerFields || []),
+            '__detail__',
+          ],
+          componentProps(values: any, formApi: any) {
+            const componentProps =
+              typeof item.componentProps === 'function'
+                ? item.componentProps(
+                    { ...values, __record__: values },
+                    formApi,
+                  )
+                : {
+                    ...item.componentProps,
+                    __record__: values,
+                  };
+            return componentProps;
+          },
+        },
+      };
+    }
+    if (item.ifDetail === false) {
+      item.dependencies = {
+        ...item.dependencies,
+        if: false,
+        triggerFields: [
+          ...(item.dependencies?.triggerFields || []),
+          '__detail__',
+        ],
+      };
+    }
+    // 处理ifDetail为函数的情况
+    if (item.ifDetail && typeof item.ifDetail === 'function') {
+      item.dependencies = {
+        ...item.dependencies,
+        if: item.ifDetail,
+        triggerFields: [
+          ...(item.dependencies?.triggerFields || []),
+          '__detail__',
+          item.fieldName,
+        ],
+      };
+    }
+
+    return {
+      ...item,
+      component: viewComponentMap.has(key) ? `View-${key}` : 'View-Default',
+      rules: undefined,
+      ...(item.labelWidth && !item.labelClass
+        ? {
+            labelClass: ` w-[${item.labelWidth}px]`,
+          }
+        : {}),
+    };
+  });
+  // 增加隐藏域，说明这个是详情表单
+  schema?.push({
+    component: 'Input',
+    label: '隐藏域',
+    formItemClass: 'md:col-span-12 sm:col-span-1',
+    fieldName: '__detail__',
+    defaultValue: true,
+    dependencies: {
+      if: false,
+      triggerFields: ['__detail__'],
+    },
+  });
+  let defaultLabelClass = `border-r-[1px] border-[#E4E4E7] ${isDark.value ? '' : 'bg-[#FBFBFB]'} pb-1 pt-1 pr-1 h-full`;
+  if (formOptions.commonConfig?.labelWidth) {
+    defaultLabelClass += ` w-[${formOptions.commonConfig.labelWidth}px]`;
+  }
+  return {
+    ...formOptions,
+    wrapperClass:
+      'gap-x-0 gap-y-0 border-b-[1px] border-[#E4E4E7] md:grid-cols-12 sm:grid-cols-1',
+    commonConfig: {
+      formItemClass:
+        'border-t-[1px] border-l-[1px] border-r-[1px] border-[#E4E4E7] pb-0 pt-0 md:col-span-12 sm:col-span-1',
+      labelClass: defaultLabelClass,
+    },
+    schema,
+  };
 };

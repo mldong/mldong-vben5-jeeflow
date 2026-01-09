@@ -9,7 +9,7 @@ import { computed, toRaw } from 'vue';
 
 import { useAccess } from '@vben/access';
 import { confirm } from '@vben/common-ui';
-import { isBoolean, isFunction } from '@vben/utils';
+import { cloneDeep, isBoolean, isFunction } from '@vben/utils';
 
 import {
   Button,
@@ -39,6 +39,15 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
+  useVbenConfirm: {
+    // 兼容 vben 弹窗
+    type: Boolean,
+    default: true,
+  },
+  spaceProps: {
+    type: Object,
+    default: () => ({}),
+  },
 });
 
 const MenuItem = Menu.Item;
@@ -62,6 +71,29 @@ const handleVbenConfirm = async (action: ActionItem) => {
     action.onClick = () => {
       confirm(action.confirm as any);
     };
+  }
+  const popConfirm: any = cloneDeep(action.popConfirm);
+  if (
+    !action.confirm &&
+    props.useVbenConfirm &&
+    popConfirm &&
+    popConfirm?.title
+  ) {
+    action.onClick = () => {
+      confirm({
+        icon: 'warning',
+        content: popConfirm?.title || '',
+        confirmText: popConfirm?.okText,
+        cancelText: popConfirm?.cancelText,
+        beforeClose: ({ isConfirm }) => {
+          if (isConfirm) {
+            popConfirm?.confirm?.();
+          }
+          return true;
+        },
+      });
+    };
+    delete action.popConfirm;
   }
 };
 const getActions = computed(() => {
@@ -142,13 +174,15 @@ const handleMenuClick = (e: any) => {
 <template>
   <div class="m-table-action">
     <Space
+      v-bind="props.spaceProps"
+      :wrap="true"
       :size="
         getActions?.some((item: ActionItem) => item.type === 'link') ? 0 : 8
       "
     >
       <template v-for="(action, index) in getActions" :key="index">
         <Popconfirm
-          v-if="action.popConfirm"
+          v-if="action.popConfirm && action.disabled !== true"
           v-bind="getPopConfirmProps(action.popConfirm)"
         >
           <template v-if="action.popConfirm.icon" #icon>
@@ -197,32 +231,24 @@ const handleMenuClick = (e: any) => {
       </slot>
       <template #overlay>
         <Menu @click="handleMenuClick">
-          <MenuItem v-for="(action, index) in getDropdownList" :key="index">
-            <template v-if="action.popConfirm">
+          <MenuItem
+            :disabled="action.disabled"
+            v-for="(action, index) in getDropdownList"
+            :key="index"
+          >
+            <template v-if="action.popConfirm && action.disabled !== true">
               <Popconfirm v-bind="getPopConfirmProps(action.popConfirm)">
                 <template v-if="action.popConfirm.icon" #icon>
                   <Icon :icon="action.popConfirm.icon" />
                 </template>
-                <div
-                  :class="
-                    action.disabled === true
-                      ? 'cursor-not-allowed text-gray-300'
-                      : ''
-                  "
-                >
+                <div>
                   <Icon v-if="action.icon" :icon="action.icon" />
                   <span class="ml-1">{{ action.text }}</span>
                 </div>
               </Popconfirm>
             </template>
             <template v-else>
-              <div
-                :class="
-                  action.disabled === true
-                    ? 'cursor-not-allowed text-gray-300'
-                    : ''
-                "
-              >
+              <div>
                 <Icon v-if="action.icon" :icon="action.icon" />
                 {{ action.label }}
               </div>

@@ -15,6 +15,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'groupCode',
       title: '所属分组',
+      minWidth: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
@@ -22,12 +23,13 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'name', title: '字典名称' },
-    { field: 'code', title: '唯一编码' },
-    { field: 'sort', title: '排序' },
+    { field: 'name', title: '字典名称', minWidth: 80 },
+    { field: 'code', title: '唯一编码', minWidth: 80 },
+    { field: 'sort', title: '排序', width: 80 },
     {
       field: 'dataType',
       title: '数据类型',
+      width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
@@ -38,6 +40,7 @@ export const gridSchemas: VxeGridProps<any> = {
     {
       field: 'enabled',
       title: '是否启用',
+      width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
@@ -102,9 +105,9 @@ export const searchFormSchemas: VbenFormProps = {
 };
 // 表单参数定义
 export const formSchamas: VbenFormProps = {
-  wrapperClass: 'grid-cols-12', // 24栅格,
+  wrapperClass: 'md:grid-cols-12 sm:grid-cols:1', // 24栅格,
   commonConfig: {
-    formItemClass: 'col-span-12',
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0',
   },
   schema: [
     {
@@ -127,8 +130,7 @@ export const formSchamas: VbenFormProps = {
         code: 'sys_dict_group_code',
         renderType: 'Select',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'selectRequired',
     },
     {
@@ -139,9 +141,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入字典名称',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
-      detailSpan: 12,
     },
     {
       fieldName: 'code',
@@ -151,9 +152,8 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入唯一编码',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
-      detailSpan: 12,
     },
     {
       fieldName: 'dataType',
@@ -166,8 +166,7 @@ export const formSchamas: VbenFormProps = {
         isBtn: true,
         renderType: 'RadioGroup',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'selectRequired',
     },
     {
@@ -181,8 +180,7 @@ export const formSchamas: VbenFormProps = {
         isBtn: true,
         renderType: 'RadioGroup',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'selectRequired',
     },
     {
@@ -193,8 +191,7 @@ export const formSchamas: VbenFormProps = {
         placeholder: '请输入排序',
         allowClear: true,
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'remark',
@@ -203,8 +200,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         placeholder: '请输入备注',
       },
-      formItemClass: 'col-span-12',
-      detailSpan: 12,
+      formItemClass: 'md:col-span-12 sm:col-span-1',
     },
   ],
 };

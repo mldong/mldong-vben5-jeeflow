@@ -58,10 +58,10 @@ export const schemaToFormOptions = (schema: any) => {
     return schema;
   }
   return {
-    wrapperClass: 'grid-cols-12 m-drag-wrap', // 24栅格,
+    wrapperClass: 'md:grid-cols-12 sm:grid-cols-1 m-drag-wrap', // 24栅格,
     layout: schema?.ext?.layout || 'horizontal',
     commonConfig: {
-      formItemClass: 'col-span-12 m-drag-row',
+      formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0 m-drag-row',
       labelWidth: schema?.ext?.labelWidth
         ? Number.parseInt(schema?.ext.labelWidth)
         : undefined,
@@ -80,9 +80,8 @@ export const schemaToFormOptions = (schema: any) => {
           componentProps,
           help: item.ext.help || undefined,
           formItemClass: item.ext.span
-            ? `col-span-${Number(item.ext.span)}`
-            : 'col-span-12',
-          detailSpan: item.ext.span ? Number(item.ext.span) : 12,
+            ? `md:col-span-${Number(item.ext.span)} sm:col-span-1`
+            : 'md:col-span-12 sm:col-span-1',
           ifDetail() {
             return !item.ext?.viewHide;
           },
@@ -126,7 +125,7 @@ export const schemaToFormOptions = (schema: any) => {
             // 分割线
             return {
               ...res,
-              formItemClass: 'col-span-12',
+              formItemClass: 'md:col-span-12 sm:col-span-1',
               hideLabel: true,
               renderComponentContent: () => {
                 return {
