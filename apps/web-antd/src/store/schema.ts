@@ -70,8 +70,8 @@ export const schemaToFormOptions = (schema: any) => {
       .filter((item: any) => item.ext.addHide !== true)
       .map((item: any) => {
         const componentProps = toComponentProps(item);
-        if (item.ext.span && Number(item.ext.span) > 12) {
-          item.ext.span = 12;
+        if (item.ext.span && Number(item.ext.span) > 24) {
+          item.ext.span = 24;
         }
         const res: any = {
           fieldName: item.fieldCamelName || toCamelCase(item.fieldName),
@@ -80,7 +80,7 @@ export const schemaToFormOptions = (schema: any) => {
           componentProps,
           help: item.ext.help || undefined,
           formItemClass: item.ext.span
-            ? `md:col-span-${Number(item.ext.span)} sm:col-span-1`
+            ? `md:col-span-${Number(item.ext.span) / 2} sm:col-span-1`
             : 'md:col-span-12 sm:col-span-1',
           ifDetail() {
             return !item.ext?.viewHide;
