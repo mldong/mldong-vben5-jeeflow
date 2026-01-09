@@ -84,6 +84,7 @@ const formSchema = [
     fieldName: 'ext.span',
     label: '栅格数',
     component: 'ApiRadioGroup',
+    help: '原始数据是24栅格，转为tailwind后，只能是12栅格',
     componentProps: {
       class: 'w-full',
       placeholder: '请输入栅格数',
@@ -92,10 +93,10 @@ const formSchema = [
       api: () => {
         const options = [];
         for (let i = 1; i <= 12; i++) {
-          if (![7, 9, 10, 11].includes(i)) {
+          if (![1, 5, 7, 8, 9, 10, 11].includes(i)) {
             options.push({
               label: i < 10 ? `0${i}` : i,
-              value: i,
+              value: i * 2,
             });
           }
         }

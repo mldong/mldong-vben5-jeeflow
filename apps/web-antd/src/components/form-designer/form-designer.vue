@@ -273,6 +273,7 @@ const handleSave = () => {
       justify-content: center;
       cursor: pointer;
       color: white;
+      z-index: 9999;
     }
     .m-drag-row-remove-selected {
       display: flex;
@@ -282,4 +283,7 @@ const handleSave = () => {
     border-top: 6px solid #1890ff;
   }
 }
+</style>
+<style scoped lang="less">
+@import '#/assets/styles/common-form.less';
 </style>
