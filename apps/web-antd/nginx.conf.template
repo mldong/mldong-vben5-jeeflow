@@ -1,0 +1,33 @@
+events {
+  worker_connections 1024;
+}
+
+http {
+  include       /etc/nginx/mime.types;
+  default_type  application/octet-stream;
+  sendfile      on;
+
+  # 启用预压缩文件支持
+  gzip_static on;          # 关键：优先使用 .gz 文件
+  gzip_vary on;            # 添加 Vary: Accept-Encoding 头
+
+  server {
+    listen 80;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # SPA 路由回退
+    location / {
+      try_files $uri $uri/ /index.html;
+    }
+
+    # API 代理
+    location /api/ {
+      proxy_pass http://backend:8080/;
+      proxy_set_header Host $host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+    }
+  }
+}
