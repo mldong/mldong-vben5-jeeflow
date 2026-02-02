@@ -45,7 +45,9 @@ class WebSocketManager {
       if (!accessStore.accessToken) return;
 
       // 使用token作为子协议
-      this.ws = new WebSocket(this.url, [accessStore.accessToken]);
+      this.ws = new WebSocket(`${this.url}?token=${accessStore.accessToken}`, [
+        accessStore.accessToken,
+      ]);
 
       this.ws.addEventListener('open', () => {
         // eslint-disable-next-line no-console
