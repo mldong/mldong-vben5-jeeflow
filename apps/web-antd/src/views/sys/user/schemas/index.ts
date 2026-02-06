@@ -2,10 +2,12 @@ import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
 
+import { useAccess } from '@vben/access';
 import { useIsMobile } from '@vben/hooks';
 
 import { z } from '#/adapter/form';
 
+const { hasAccessByCodes } = useAccess();
 const { isMobile } = useIsMobile();
 const pcColumns = isMobile.value
   ? []
@@ -311,20 +313,20 @@ export const formSchamas: VbenFormProps = {
       rules: 'selectRequired',
     },
     {
-      fieldName: 'roleIds',
+      fieldName: 'roleIdList',
       label: '所属角色',
-      component: 'ApiSelect',
+      component: 'ApiCheckboxClassGroup',
       componentProps: {
         placeholder: '请选择所属角色',
         allowClear: true,
-        cache: true,
+        cache: false,
         api: '/sys/role/select',
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'selectRequired',
       dependencies: {
         if() {
-          return false;
+          return hasAccessByCodes(['admin', 'sys:user:grantRole']);
         },
         triggerFields: ['id'],
       },

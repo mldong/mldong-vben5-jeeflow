@@ -27,10 +27,16 @@ const [Modal, modalApi] = useVbenModal({
       sysUserDetail({
         id: record.value?.id,
       }).then((data) => {
-        formApi.setValues(data);
+        formApi.setValues({
+          ...data,
+          roleIdList: data.roleIds ? data.roleIds.split(',') : [],
+        });
       });
     } else {
-      formApi.setValues(record.value);
+      formApi.setValues({
+        ...record.value,
+        roleIdList: record.value.roleIds ? record.value.roleIds.split(',') : [],
+      });
     }
   },
   onConfirm() {
