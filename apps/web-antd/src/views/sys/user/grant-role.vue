@@ -1,11 +1,13 @@
 <script lang="ts" setup>
+import type { VbenFormProps } from '#/adapter/form';
+
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
-import { useVbenForm, type VbenFormProps } from '#/adapter/form';
+import { useVbenForm } from '#/adapter/form';
 import { grantRole } from '#/api/sys/user';
 
 const record = ref();
@@ -25,21 +27,12 @@ const formSchamas: VbenFormProps = {
     {
       fieldName: 'roleIdList',
       label: '选择角色',
-      component: 'ApiSelect',
+      component: 'ApiCheckboxClassGroup',
       componentProps: () => {
         return {
           placeholder: '请选择角色',
           allowClear: true,
           api: '/sys/role/select',
-          mode: 'multiple',
-          params: {
-            includeType: 1,
-            pageNum: 1,
-            pageSize: 1000,
-            includeIds: record.value.roleIds
-              ? record.value.roleIds.split(',')
-              : [],
-          },
         };
       },
       formItemClass: 'col-span-12',
