@@ -11,7 +11,6 @@ import CheckboxClassGroup from './checkbox-class-group.vue';
 
 const props = defineProps<{
   api: ((arg?: any) => Promise<any[] | Record<string, any>>) | string;
-  readonly?: boolean;
   // 请求方式
   requestMethod?: 'get' | 'post';
   value?: Array<CheckboxValueType>;
@@ -40,7 +39,6 @@ defineExpose({
     :api="createApiFunction(api, requestMethod)"
     v-model="value"
     model-prop-name="value"
-    :disabled="readonly"
     :component="CheckboxClassGroup"
   />
 </template>

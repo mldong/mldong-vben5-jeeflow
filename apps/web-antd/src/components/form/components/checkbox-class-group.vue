@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { PropType } from 'vue';
 
-import { computed } from 'vue';
+import { computed, onMounted, watch } from 'vue';
+
+import { usePreferences } from '@vben/preferences';
 
 import { Checkbox, CheckboxGroup } from 'ant-design-vue';
 
@@ -25,12 +27,18 @@ const props = defineProps({
     type: String,
     default: 'appCodeName',
   },
+  sortKey: {
+    type: String,
+    default: 'sort',
+  },
   options: {
     type: Array,
     default: () => [],
   },
 });
+
 const emits = defineEmits(['update:value']);
+const { isDark } = usePreferences();
 
 // 不使用 useVModel，而是手动处理双向绑定
 const mValue = computed({
@@ -45,7 +53,7 @@ const mValue = computed({
 // 按照 ext.appCodeName 分组，空值归为未分组
 const groupedOptions = computed<any>(() => {
   const groups: any = {};
-
+  const sortMap: any = {};
   props.options.forEach((option: any) => {
     // 处理空值情况
     let groupName = option.ext?.[props.groupKey];
@@ -53,6 +61,9 @@ const groupedOptions = computed<any>(() => {
     // 如果 appCodeName 为空、null、undefined 或空字符串，则归为未分组
     if (!groupName || groupName.trim() === '') {
       groupName = props.ungroupedName;
+      sortMap[`${groupName}`] = 9_999_999_999_999;
+    } else {
+      sortMap[`${groupName}`] = option.ext?.[props.sortKey] || 999;
     }
 
     if (!groups[groupName]) {
@@ -65,16 +76,90 @@ const groupedOptions = computed<any>(() => {
   return Object.keys(groups)
     .map((groupName) => ({
       groupName,
+      sort: sortMap[`${groupName}`],
       options: groups[groupName],
     }))
     .sort((a, b) => {
-      // 将未分组放在最后
-      if (a.groupName === props.ungroupedName) return 1;
-      if (b.groupName === props.ungroupedName) return -1;
-      // 其他分组按名称排序
-      return a.groupName.localeCompare(b.groupName);
+      // 按sort正序排序
+      return a.sort - b.sort;
     });
 });
+onMounted(() => {
+  document.documentElement.style.setProperty(
+    '--checkbox-group-background-color',
+    isDark.value ? '220deg 13.06% 9%' : 'white',
+  );
+  document.documentElement.style.setProperty(
+    '--checkbox-group-border-color',
+    isDark.value ? '220deg 13.06% 15%' : '#d9d9d9',
+  );
+  document.documentElement.style.setProperty(
+    '--checkbox-group-header-background',
+    isDark.value ? '220deg 13.06% 12%' : '#fafafa',
+  );
+  document.documentElement.style.setProperty(
+    '--checkbox-group-header-border-color',
+    isDark.value ? '220deg 13.06% 20%' : '#f0f0f0',
+  );
+  document.documentElement.style.setProperty(
+    '--checkbox-group-text-color',
+    isDark.value ? 'rgb(255 255 255)' : '#333',
+  );
+  document.documentElement.style.setProperty(
+    '--checkbox-group-title-color',
+    isDark.value ? 'rgb(255 255 255)' : '#000',
+  );
+  document.documentElement.style.setProperty(
+    '--checkbox-group-hover-border-color',
+    isDark.value ? '220deg 13.06% 40%' : '#40a9ff',
+  );
+  document.documentElement.style.setProperty(
+    '--checkbox-group-hover-shadow',
+    isDark.value
+      ? '0 2px 8px rgb(24 144 255 / 5%)'
+      : '0 2px 8px rgb(24 144 255 / 10%)',
+  );
+});
+
+watch(
+  () => isDark.value,
+  (val) => {
+    document.documentElement.style.setProperty(
+      '--checkbox-group-background-color',
+      val ? '220deg 13.06% 9%' : 'white',
+    );
+    document.documentElement.style.setProperty(
+      '--checkbox-group-border-color',
+      val ? '220deg 13.06% 15%' : '#d9d9d9',
+    );
+    document.documentElement.style.setProperty(
+      '--checkbox-group-header-background',
+      val ? '220deg 13.06% 12%' : '#fafafa',
+    );
+    document.documentElement.style.setProperty(
+      '--checkbox-group-header-border-color',
+      val ? '220deg 13.06% 20%' : '#f0f0f0',
+    );
+    document.documentElement.style.setProperty(
+      '--checkbox-group-text-color',
+      val ? 'rgb(255 255 255)' : '#333',
+    );
+    document.documentElement.style.setProperty(
+      '--checkbox-group-title-color',
+      val ? 'rgb(255 255 255)' : '#000',
+    );
+    document.documentElement.style.setProperty(
+      '--checkbox-group-hover-border-color',
+      val ? '220deg 13.06% 40%' : '#40a9ff',
+    );
+    document.documentElement.style.setProperty(
+      '--checkbox-group-hover-shadow',
+      val
+        ? '0 2px 8px rgb(24 144 255 / 5%)'
+        : '0 2px 8px rgb(24 144 255 / 10%)',
+    );
+  },
+);
 </script>
 <template>
   <div class="checkbox-group-container">
@@ -156,7 +241,7 @@ const groupedOptions = computed<any>(() => {
 .checkbox-group-container {
   width: 100%;
   padding: 10px;
-  background-color: white;
+  background-color: var(--checkbox-group-background-color);
   border-radius: 5px;
   box-shadow: 0 1px 2px rgb(255 255 255 / 10%);
 }
@@ -170,8 +255,8 @@ const groupedOptions = computed<any>(() => {
 
 .option-group-vertical {
   overflow: hidden;
-  background: #fff;
-  border: 1px solid #d9d9d9;
+  background: var(--checkbox-group-background-color);
+  border: 1px solid var(--checkbox-group-border-color);
   border-radius: 6px;
   box-shadow: 0 1px 2px rgb(0 0 0 / 3%);
 }
@@ -180,14 +265,14 @@ const groupedOptions = computed<any>(() => {
   display: flex;
   align-items: center;
   padding: 5px 16px;
-  background: #fafafa;
-  border-bottom: 1px solid #f0f0f0;
+  background: var(--checkbox-group-header-background);
+  border-bottom: 1px solid var(--checkbox-group-header-border-color);
 }
 
 .group-title-vertical {
   font-size: 14px;
   font-weight: 600;
-  color: #000;
+  color: var(--checkbox-group-title-color);
 }
 
 .group-options-vertical {
@@ -210,12 +295,13 @@ const groupedOptions = computed<any>(() => {
 
 .option-label-vertical {
   font-size: 14px;
-  color: #333;
+  color: var(--checkbox-group-text-color);
 }
 
 .option-remark-vertical {
   font-size: 12px;
-  color: #666;
+  color: var(--checkbox-group-text-color);
+  opacity: 0.7;
 }
 
 /* 根据列数调整间距 */
@@ -237,7 +323,7 @@ const groupedOptions = computed<any>(() => {
 
 /* 悬停效果 */
 .option-group-vertical:hover {
-  border-color: #40a9ff;
-  box-shadow: 0 2px 8px rgb(24 144 255 / 10%);
+  border-color: var(--checkbox-group-hover-border-color);
+  box-shadow: var(--checkbox-group-hover-shadow);
 }
 </style>
