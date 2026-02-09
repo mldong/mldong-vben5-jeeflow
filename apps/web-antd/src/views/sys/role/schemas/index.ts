@@ -99,6 +99,16 @@ export const formSchamas: VbenFormProps = {
       },
     },
     {
+      fieldName: 'appCode',
+      label: '应用编码',
+      component: 'Input',
+      ifDetail: false,
+      dependencies: {
+        show: false,
+        triggerFields: ['appCode'],
+      },
+    },
+    {
       fieldName: 'name',
       label: '角色名称',
       component: 'Input',

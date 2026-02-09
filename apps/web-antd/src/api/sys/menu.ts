@@ -53,3 +53,10 @@ export const menuSyncRoute = (data: any): Promise<any> => {
     },
   });
 };
+/**
+ * 应用列表
+ * @param data 参数
+ */
+export async function sysMenuAppList(data: any) {
+  return requestClient.post('/sys/menu/appList', data);
+}

@@ -88,6 +88,16 @@ export const formSchamas: VbenFormProps = {
       },
     },
     {
+      fieldName: 'appCode',
+      label: '应用编码',
+      component: 'Input',
+      ifDetail: false,
+      dependencies: {
+        show: false,
+        triggerFields: ['appCode'],
+      },
+    },
+    {
       fieldName: 'baseinfo',
       component: 'Divider',
       label: '基本信息',
@@ -120,12 +130,17 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'parentId',
       label: '所属上级',
       component: 'ApiTreeSelect',
-      componentProps: {
-        placeholder: '请选择所属上级',
-        allowClear: true,
-        api: '/sys/menu/tree',
-        labelField: 'name',
-        valueField: 'id',
+      componentProps: (values: any) => {
+        return {
+          placeholder: '请选择所属上级',
+          allowClear: true,
+          api: '/sys/menu/tree',
+          labelField: 'name',
+          valueField: 'id',
+          params: {
+            m_EQ_appCode: values.appCode,
+          },
+        };
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },

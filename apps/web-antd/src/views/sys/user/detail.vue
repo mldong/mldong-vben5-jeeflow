@@ -18,12 +18,18 @@ const [Modal, ModalApi] = useVbenModal({
   onOpenChange(isOpen) {
     record.value = isOpen ? ModalApi.getData()?.record : {};
     if (isOpen) {
-      formApi.setValues(record.value);
+      formApi.setValues({
+        ...record.value,
+        roleIdList: record.value.roleIds ? record.value.roleIds.split(',') : [],
+      });
       sysUserDetail({
         id: record.value?.id,
       }).then((data) => {
         record.value = data;
-        formApi.setValues(data);
+        formApi.setValues({
+          ...data,
+          roleIdList: data.roleIds ? data.roleIds.split(',') : [],
+        });
       });
     }
   },

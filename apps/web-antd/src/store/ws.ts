@@ -1,11 +1,16 @@
 // store/ws.ts
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 
 import { useAccessStore } from '@vben/stores';
 
 // store/ws.ts
 import { defineStore } from 'pinia';
-
+// 辅助函数：生成完整的 WebSocket URL
+function buildWebSocketUrl(path: string): string {
+  const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+  const host = window.location.host; // 包含端口
+  return `${protocol}://${host}${path}`;
+}
 class WebSocketManager {
   /**
    * 是否已连接
@@ -24,7 +29,7 @@ class WebSocketManager {
   private heartbeatTimer: number = 30_000; // 30秒发送一次心跳
   private isConnected: boolean = false;
 
-  private messageCallback: ((data: any) => void) | null = null;
+  private messageCallback: Array<((data: any) => void) | null> = [];
 
   private reconnectInterval: number = 5000;
 
@@ -45,14 +50,17 @@ class WebSocketManager {
       if (!accessStore.accessToken) return;
 
       // 使用token作为子协议
-      this.ws = new WebSocket(this.url, [accessStore.accessToken]);
+      this.ws = new WebSocket(`${this.url}?token=${accessStore.accessToken}`, [
+        accessStore.accessToken,
+      ]);
 
       this.ws.addEventListener('open', () => {
         // eslint-disable-next-line no-console
         console.log('WebSocket连接已建立');
         this.isConnected = true;
         this.clearReconnectTimer();
-
+        const websocketStore = useWebsocketStore();
+        websocketStore.updateConnectionStatus(this.isConnected);
         // 连接成功后启动心跳检测
         this.startHeartbeat();
       });
@@ -70,8 +78,12 @@ class WebSocketManager {
             console.log('收到心跳响应');
           }
 
-          if (this.messageCallback) {
-            this.messageCallback(data);
+          if (this.messageCallback?.length > 0) {
+            this.messageCallback.forEach((callback) => {
+              if (callback) {
+                callback(data);
+              }
+            });
           }
         } catch (error) {
           console.error('解析消息失败:', error);
@@ -82,15 +94,21 @@ class WebSocketManager {
         // eslint-disable-next-line no-console
         console.log('WebSocket连接已关闭');
         this.isConnected = false;
+        const websocketStore = useWebsocketStore();
+        websocketStore.updateConnectionStatus(this.isConnected);
         this.stopHeartbeat(); // 连接关闭时停止心跳
         this.attemptReconnect();
+        // this.messageCallback = [];
       });
 
       // eslint-disable-next-line unicorn/prefer-add-event-listener
       this.ws.onerror = (error) => {
         console.error('WebSocket发生错误:', error);
         this.isConnected = false;
+        const websocketStore = useWebsocketStore();
+        websocketStore.updateConnectionStatus(this.isConnected);
         this.stopHeartbeat(); // 错误时停止心跳
+        // this.messageCallback = [];
       };
     } catch (error) {
       console.error('创建WebSocket连接失败:', error);
@@ -109,6 +127,8 @@ class WebSocketManager {
       this.ws = null;
     }
     this.isConnected = false;
+    const websocketStore = useWebsocketStore();
+    websocketStore.updateConnectionStatus(this.isConnected);
   }
 
   /**
@@ -116,7 +136,7 @@ class WebSocketManager {
    * @param callback 消息处理回调函数
    */
   onMessage(callback: (data: any) => void): void {
-    this.messageCallback = callback;
+    this.messageCallback.push(callback);
   }
 
   /**
@@ -210,17 +230,8 @@ class WebSocketManager {
 
 // 创建Pinia Store
 export const useWebsocketStore = defineStore('websocket', () => {
-  const wsManager = new WebSocketManager('ws://localhost:18080/ws');
-  const messages = ref<any[]>([]);
-  const isConnected = computed(() => wsManager.connected);
-
-  // 初始化WebSocket连接
-  const initWebsocket = () => {
-    wsManager.onMessage((data) => {
-      messages.value.push(data);
-      // 可以在这里触发其他业务逻辑
-    });
-  };
+  const wsManager = new WebSocketManager(buildWebSocketUrl('/ws'));
+  const isConnected = ref(false); // 使用本地ref存储连接状态
 
   // 建立连接
   const connect = () => {
@@ -228,7 +239,10 @@ export const useWebsocketStore = defineStore('websocket', () => {
       wsManager.connect();
     }
   };
-
+  // 提供一个方法让外部可以更新连接状态
+  const updateConnectionStatus = (status: boolean) => {
+    isConnected.value = status;
+  };
   // 断开连接
   const disconnect = () => {
     wsManager.disconnect();
@@ -260,18 +274,19 @@ export const useWebsocketStore = defineStore('websocket', () => {
       }
     }
   };
-
+  const getWsManager = () => {
+    return wsManager;
+  };
   return {
     // 状态
     isConnected,
-    messages,
-
     // 方法
-    initWebsocket,
     connect,
     disconnect,
     sendMessage,
     getConnectionStatus,
+    updateConnectionStatus,
+    getWsManager,
   };
 });
 

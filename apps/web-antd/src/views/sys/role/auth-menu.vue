@@ -10,6 +10,12 @@ import { roleMenuIds, saveRoleMenu } from '#/api/sys/rbac';
 import { $t } from '#/locales';
 import { getAllNodeIds, getLeafNodeIds } from '#/util/tool';
 
+const props = defineProps({
+  appCode: {
+    type: String,
+    default: undefined,
+  },
+});
 const record = ref();
 const treeRef = ref();
 const treeData = ref([]);
@@ -30,6 +36,7 @@ const currentExpandedKeys = ref([]);
  */
 const handleFetchSuccess = () => {
   roleMenuIds({
+    appCode: props.appCode,
     roleId: record.value.id,
     // appCode: props.appCode,
   }).then((res: any) => {
@@ -50,6 +57,7 @@ const [Drawer, DrawerApi] = useVbenDrawer({
       });
       sysMenuTree({
         filterByUser: 1,
+        m_EQ_appCode: props.appCode,
       })
         .then((res) => {
           treeData.value = res;
