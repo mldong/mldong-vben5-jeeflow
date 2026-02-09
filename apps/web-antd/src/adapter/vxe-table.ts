@@ -60,6 +60,7 @@ function handleClearEvent(params: any) {
     return false;
   }
 }
+// 表格配置项可以用 cellRender: { name: 'CellImage' },
 
 function initVxeTable() {
   setupVbenVxeTable({
