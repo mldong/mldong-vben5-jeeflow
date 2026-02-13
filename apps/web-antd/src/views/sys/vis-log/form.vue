@@ -22,6 +22,7 @@ const [VisLogForm, formApi] = useVbenForm({
   ...formSchamas,
 });
 const [Modal, modalApi] = useVbenModal({
+  closeOnClickModal: false,
   onOpenChange(isOpen) {
     isUpdate.value = modalApi.getData()?.isUpdate ?? false;
     record.value = isOpen ? modalApi.getData()?.record || {} : {};
@@ -62,7 +63,10 @@ const [Modal, modalApi] = useVbenModal({
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal :title="isUpdate ? '编辑系统访问日志表' : '新增系统访问日志表'" class="w-[40%]">
+  <Modal
+    :title="isUpdate ? '编辑系统访问日志表' : '新增系统访问日志表'"
+    class="w-[40%]"
+  >
     <div class="common-form">
       <VisLogForm />
     </div>

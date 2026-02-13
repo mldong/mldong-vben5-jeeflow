@@ -22,6 +22,7 @@ const [BasicForm, formApi] = useVbenForm({
   ...formSchamas,
 });
 const [Modal, modalApi] = useVbenModal({
+  closeOnClickModal: false,
   onOpenChange(isOpen) {
     isUpdate.value = modalApi.getData()?.isUpdate ?? false;
     record.value = isOpen ? modalApi.getData()?.record || {} : {};

@@ -6,7 +6,7 @@ import { useVbenForm } from '@vben/common-ui';
 import { Alert, Space, Spin, Tag } from 'ant-design-vue';
 
 import { schemaToFormOptions, useSchemaStore } from '#/store/schema';
-import { vbenFormToDetailForm } from '#/util/tool';
+import { updateDetailFormTheme, vbenFormToDetailForm } from '#/util/tool';
 
 const props = defineProps({
   tableName: {
@@ -52,6 +52,7 @@ const formObj = computed(() => {
     showDefaultActions: false,
     ...vbenFormToDetailForm(schema.value),
   });
+  updateDetailFormTheme(schema.value, detailApi);
   detailApi?.setValues(cData.value);
   return {
     form: Form,

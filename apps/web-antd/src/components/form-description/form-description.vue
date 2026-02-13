@@ -7,7 +7,7 @@ import { onMounted, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
 
-import { vbenFormToDetailForm } from '#/util/tool';
+import { updateDetailFormTheme, vbenFormToDetailForm } from '#/util/tool';
 
 const props = defineProps({
   formOptions: {
@@ -24,11 +24,13 @@ const [Description, formApi] = useVbenForm({
   ...vbenFormToDetailForm(props.formOptions),
 });
 onMounted(() => {
+  updateDetailFormTheme(props.formOptions, formApi);
   formApi?.setValues(props.data, false);
 });
 watch(
   () => props.data,
   () => {
+    updateDetailFormTheme(props.formOptions, formApi);
     formApi?.setValues(props.data, false);
   },
   {

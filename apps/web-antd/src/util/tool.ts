@@ -469,3 +469,25 @@ export const vbenFormToDetailForm = (formOptions: VbenFormProps) => {
     schema,
   };
 };
+/**
+ * 更新表单主题样式
+ * @param formOptions 表单配置
+ * @param formApi 表单API实例
+ */
+export const updateDetailFormTheme = (formOptions: any, formApi: any) => {
+  const { isDark } = usePreferences();
+  let defaultLabelClass = `border-r-[1px] border-[#E4E4E7] ${isDark.value ? '' : 'bg-[#FBFBFB]'} pb-1 pt-1 pr-1 h-full`;
+  if (formOptions?.commonConfig?.labelWidth) {
+    defaultLabelClass += ` w-[${formOptions.commonConfig.labelWidth}px]`;
+  }
+  // 使用 formApi.setState 更新表单配置
+  formApi?.setState({
+    wrapperClass:
+      'gap-x-0 gap-y-0 border-b-[1px] border-[#E4E4E7] md:grid-cols-12 sm:grid-cols-1',
+    commonConfig: {
+      formItemClass:
+        'border-t-[1px] border-l-[1px] border-r-[1px] border-[#E4E4E7] pb-0 pt-0 md:col-span-12 sm:col-span-1',
+      labelClass: defaultLabelClass,
+    },
+  });
+};

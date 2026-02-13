@@ -6,7 +6,7 @@ import { useVbenForm, useVbenModal } from '@vben/common-ui';
 import { TabPane, Tabs } from 'ant-design-vue';
 
 import { devSchemaDetail, devSchemaGetByTableName } from '#/api/dev/schema';
-import { vbenFormToDetailForm } from '#/util/tool';
+import { updateDetailFormTheme, vbenFormToDetailForm } from '#/util/tool';
 
 import { formSchamas } from './schemas';
 
@@ -21,12 +21,13 @@ const [Modal, ModalApi] = useVbenModal({
   onOpenChange(isOpen) {
     record.value = isOpen ? ModalApi.getData()?.record : {};
     if (isOpen) {
-      formApi.setValues(record.value);
+      updateDetailFormTheme(formSchamas, formApi);
+      formApi.setValues(record.value, false);
       devSchemaDetail({
         id: record.value?.id,
       }).then((data) => {
         record.value = data;
-        formApi.setValues(data);
+        formApi.setValues(data, false);
       });
       devSchemaGetByTableName({
         tableName: record.value.tableName,
