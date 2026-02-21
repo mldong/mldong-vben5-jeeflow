@@ -42,7 +42,10 @@ const transformRoute = (asyncRoutes: any) => {
     if (!children) {
       children = transformBtns(element.meta.btns);
     }
-
+    let icon = element.meta?.icon || '';
+    if (element.meta?.icon?.name) {
+      icon = element.meta?.icon?.name?.replace('Icon-', '');
+    }
     const componentName = element?.meta?.component;
     res.push({
       code: element.name,
@@ -56,7 +59,7 @@ const transformRoute = (asyncRoutes: any) => {
           ? 1
           : 2,
       ignoreSync: element.meta.ignoreSync,
-      icon: element.meta?.icon || '',
+      icon,
       isShow: element?.meta?.hideInMenu === true ? 0 : 1,
       isLink: element?.meta?.link ? 1 : 0,
       isCache: element?.meta?.keepAlive === false ? 0 : 1,
