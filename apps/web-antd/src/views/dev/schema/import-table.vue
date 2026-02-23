@@ -1,15 +1,13 @@
 <script lang="ts" setup>
+import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
+
 import { reactive, ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
-import {
-  useVbenVxeGrid,
-  type VxeGridListeners,
-  type VxeGridProps,
-} from '#/adapter/vxe-table';
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { devSchemaDbTable } from '#/api/dev/schema';
 
 import SelectSchemaGroup from './select-schema-group.vue';
@@ -118,13 +116,19 @@ const [Grid, gridApi] = useVbenVxeGrid({
     ],
   },
 });
+const parentGridApi = ref();
 const [Modal, ModalApi] = useVbenModal({
   onOpenChange(isOpen) {
+    parentGridApi.value = ModalApi.getData().gridApi;
     if (isOpen) {
       devSchemaDbTable({}).then((res) => {
         dataSource.value = res;
         gridApi.reload();
       });
+    } else {
+      if (parentGridApi.value) {
+        parentGridApi.value.reload();
+      }
     }
   },
   onConfirm() {

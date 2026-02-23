@@ -168,7 +168,7 @@ onMounted(() => {
       <div
         v-else
         :style="{ minWidth: '200px' }"
-        class="border-border bg-card mr-2 h-full overflow-auto rounded-[var(--radius)] border p-2"
+        class="mr-2 h-full overflow-auto rounded-[var(--radius)] border border-border bg-card p-2"
       >
         <List class="h-full" size="small" bordered :data-source="groupList">
           <template #renderItem="{ item }">

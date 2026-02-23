@@ -133,6 +133,9 @@ const handleDelete = (row: any) => {
   });
 };
 const handleImport = () => {
+  importTableRef.value.setData({
+    gridApi,
+  });
   importTableRef.value.open();
 };
 const handleSchemaField = (record: any) => {
