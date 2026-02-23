@@ -94,13 +94,13 @@ const showDot = computed(() =>
   notifications.value.some((item) => !item.isRead),
 );
 const menus = computed(() => [
-  {
-    handler: () => {
-      router.push({ name: 'Profile' });
-    },
-    icon: 'lucide:user',
-    text: $t('page.auth.profile'),
-  },
+  // {
+  //   handler: () => {
+  //     router.push({ name: 'Profile' });
+  //   },
+  //   icon: 'lucide:user',
+  //   text: $t('page.auth.profile'),
+  // },
   {
     handler: () => {
       openWindow(VBEN_DOC_URL, {
@@ -117,7 +117,7 @@ const menus = computed(() => [
       });
     },
     icon: UserOutlined,
-    text: '个人中心',
+    text: $t('page.auth.profile'),
   },
   {
     handler: () => {

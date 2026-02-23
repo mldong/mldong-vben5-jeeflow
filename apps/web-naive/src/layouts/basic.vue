@@ -92,13 +92,13 @@ const showDot = computed(() =>
 );
 
 const menus = computed(() => [
-  {
-    handler: () => {
-      router.push({ name: 'Profile' });
-    },
-    icon: 'lucide:user',
-    text: $t('page.auth.profile'),
-  },
+  // {
+  //   handler: () => {
+  //     router.push({ name: 'Profile' });
+  //   },
+  //   icon: 'lucide:user',
+  //   text: $t('page.auth.profile'),
+  // },
   {
     handler: () => {
       openWindow(VBEN_DOC_URL, {
@@ -119,7 +119,7 @@ const menus = computed(() => [
         icon: 'ant-design:user-outlined',
       });
     },
-    text: '个人中心',
+    text: $t('page.auth.profile'),
   },
   {
     handler: () => {
