@@ -17,6 +17,7 @@ const props = defineProps<{
   labelField?: string;
   /** 传递给api的参数 */
   params?: Record<string, any>;
+  pathSeparator?: string;
   // 请求方式
   requestMethod?: 'get' | 'post';
   resultField?: string;
@@ -73,5 +74,6 @@ const value = computed({
     :label-field="labelField"
     :value-field="valueField"
     :children-field="childrenField"
+    :path-separator="pathSeparator"
   />
 </template>

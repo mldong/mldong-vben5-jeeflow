@@ -3,30 +3,41 @@ import { computed } from 'vue';
 
 const props = withDefaults(
   defineProps<{
+    childrenField?: string;
     displaySeparator?: string;
     options?: Array<any>;
+    pathSeparator?: string; // 新增属性，用于层级路径分隔符
     separator?: string;
     value?: Array<number | string> | null | number | string | undefined;
   }>(),
   {
     separator: ',',
     displaySeparator: ', ',
+    pathSeparator: '\\', // 默认路径分隔符为斜杠
     value: undefined,
     options: () => [],
+    childrenField: 'children',
   },
 );
 defineEmits(['update:value']);
-// 递归查找选项（支持树形结构）
-const findOption = (
+// 递归查找选项并返回包含路径信息的对象（支持树形结构）
+const findOptionWithPath = (
   value: number | string,
   options: any[],
-): any | undefined => {
+  parentPath: string[] = [],
+): undefined | { option: any; path: string[] } => {
   for (const option of options) {
     if (option.value === value) {
-      return option;
+      return {
+        option,
+        path: [...parentPath, option.label],
+      };
     }
-    if (option.children && option.children.length > 0) {
-      const found = findOption(value, option.children);
+    if (option[props.childrenField] && option[props.childrenField].length > 0) {
+      const found = findOptionWithPath(value, option[props.childrenField], [
+        ...parentPath,
+        option.label,
+      ]);
       if (found) {
         return found;
       }
@@ -34,7 +45,6 @@ const findOption = (
   }
   return undefined;
 };
-
 const displayValue = computed(() => {
   // 如果没有选项或值为空，直接返回值
   if (
@@ -52,15 +62,23 @@ const displayValue = computed(() => {
   // 处理数组值（多选情况）
   if (Array.isArray(values)) {
     const labels = values.map((val) => {
-      const option = findOption(val, props.options!);
-      return option ? option.label : val;
+      const result = findOptionWithPath(val, props.options!);
+      if (result) {
+        // 如果是树形结构，返回路径形式的标签
+        return result.path.join(props.pathSeparator);
+      }
+      return val;
     });
     return labels.join(props.displaySeparator);
   }
 
   // 处理单个值
-  const option = findOption(values, props.options);
-  return option ? option.label : props.value;
+  const result = findOptionWithPath(values, props.options);
+  if (result) {
+    // 如果是树形结构，返回路径形式的标签
+    return result.path.join(props.pathSeparator);
+  }
+  return props.value;
 });
 </script>
 <template>
