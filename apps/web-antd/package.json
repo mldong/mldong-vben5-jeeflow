@@ -27,8 +27,8 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@ant-design/icons-vue": "^7.0.1",
-    "@iconify/json": "^2.2.282",
+    "@ant-design/icons-vue": "catalog:",
+    "@iconify/json": "catalog:",
     "@tanstack/vue-query": "catalog:",
     "@types/sm-crypto": "catalog:",
     "@vben/access": "workspace:*",
