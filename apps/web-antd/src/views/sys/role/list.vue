@@ -205,6 +205,7 @@ const handleAuthData = (record: any) => {
             {
               label: '授权菜单',
               type: 'link',
+              disabled: ![1, '1'].includes(row.roleType),
               size: 'small',
               auth: ['admin', 'sys:rbac:saveRoleMenu'],
               onClick: handleAuthMenu.bind(null, row),
@@ -223,6 +224,7 @@ const handleAuthData = (record: any) => {
               icon: 'ant-design:database-outlined',
               type: 'link',
               size: 'small',
+              disabled: ![2, '2'].includes(row.roleType),
               auth: ['admin', 'sys:role:grantDataScope'],
               onClick: handleAuthData.bind(null, row),
             },
