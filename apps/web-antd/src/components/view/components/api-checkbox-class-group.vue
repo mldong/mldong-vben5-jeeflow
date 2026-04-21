@@ -7,9 +7,9 @@ import { withCache } from '#/store/api-cache';
 
 import CheckboxClassGroup from './checkbox-class-group.vue';
 
-defineOptions({
-  inheritAttrs: false,
-});
+// defineOptions({
+//   inheritAttrs: false,
+// });
 const props = defineProps<{
   /** 获取options数据的函数 */
   api?: ((arg?: any) => Promise<any[] | Record<string, any>>) | string;
