@@ -33,6 +33,10 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  view: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const emits = defineEmits(['update:value']);
@@ -128,6 +132,7 @@ function updateThemeVars(dark: boolean) {
     <Radio.Group
       v-bind="$attrs"
       v-model:value="mValue"
+      :disabled="view || $attrs.disabled === true"
       class="grouped-radio-wrapper w-full"
     >
       <div class="groups-vertical-container">
