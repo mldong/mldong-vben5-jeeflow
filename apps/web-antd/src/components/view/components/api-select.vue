@@ -6,9 +6,9 @@ import { ApiComponent } from '@vben/common-ui';
 import ApiView from '#/components/view/api-view.vue';
 import { withCache } from '#/store/api-cache';
 
-defineOptions({
-  inheritAttrs: false,
-});
+// defineOptions({
+//   inheritAttrs: false,
+// });
 const props = defineProps<{
   /** 获取options数据的函数 */
   api?: ((arg?: any) => Promise<any[] | Record<string, any>>) | string;
