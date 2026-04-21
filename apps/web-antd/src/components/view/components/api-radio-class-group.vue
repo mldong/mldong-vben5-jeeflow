@@ -5,7 +5,7 @@ import { ApiComponent } from '@vben/common-ui';
 
 import { withCache } from '#/store/api-cache';
 
-import CheckboxClassGroup from './checkbox-class-group.vue';
+import RadioClassGroup from './radio-class-group.vue';
 
 // defineOptions({
 //   inheritAttrs: false,
@@ -55,7 +55,7 @@ const value = computed({
     :api="withCacheApi"
     :request-method="requestMethod"
     :params="params"
-    :component="CheckboxClassGroup"
+    :component="RadioClassGroup"
     :result-field="resultField"
     :label-field="labelField"
     :value-field="valueField"
