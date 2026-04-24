@@ -6,8 +6,13 @@ import { useRouter } from 'vue-router';
 
 import { AuthenticationLoginExpiredModal } from '@vben/common-ui';
 import { VBEN_DOC_URL, VBEN_GITHUB_URL } from '@vben/constants';
-import { useWatermark } from '@vben/hooks';
-import { BookOpenText, CircleHelp, SvgGithubIcon } from '@vben/icons';
+import { useTabs, useWatermark } from '@vben/hooks';
+import {
+  BookOpenText,
+  CircleHelp,
+  SvgGiteeIcon,
+  UserOutlined,
+} from '@vben/icons';
 import {
   BasicLayout,
   LockScreen,
@@ -18,9 +23,14 @@ import { preferences } from '@vben/preferences';
 import { useAccessStore, useUserStore } from '@vben/stores';
 import { openWindow } from '@vben/utils';
 
+import { message } from 'antdv-next';
+
+import { unPlayUser } from '#/api/sys/user';
 import { $t } from '#/locales';
 import { useAuthStore } from '#/store';
 import LoginForm from '#/views/_core/authentication/login.vue';
+
+import Ad from './ad.vue';
 
 const notifications = ref<NotificationItem[]>([
   {
@@ -83,15 +93,14 @@ const { destroyWatermark, updateWatermark } = useWatermark();
 const showDot = computed(() =>
   notifications.value.some((item) => !item.isRead),
 );
-
 const menus = computed(() => [
-  {
-    handler: () => {
-      router.push({ name: 'Profile' });
-    },
-    icon: 'lucide:user',
-    text: $t('page.auth.profile'),
-  },
+  // {
+  //   handler: () => {
+  //     router.push({ name: 'Profile' });
+  //   },
+  //   icon: 'lucide:user',
+  //   text: $t('page.auth.profile'),
+  // },
   {
     handler: () => {
       openWindow(VBEN_DOC_URL, {
@@ -103,12 +112,21 @@ const menus = computed(() => [
   },
   {
     handler: () => {
+      router.push({
+        name: 'sys:personal',
+      });
+    },
+    icon: UserOutlined,
+    text: $t('page.auth.profile'),
+  },
+  {
+    handler: () => {
       openWindow(VBEN_GITHUB_URL, {
         target: '_blank',
       });
     },
-    icon: SvgGithubIcon,
-    text: 'GitHub',
+    icon: SvgGiteeIcon,
+    text: '码云',
   },
   {
     handler: () => {
@@ -128,7 +146,18 @@ const avatar = computed(() => {
 async function handleLogout() {
   await authStore.logout(false);
 }
-
+function handleLogoutPlay() {
+  unPlayUser({}).then((data) => {
+    accessStore.setAccessToken(data.token);
+    accessStore.setRefreshToken(data.refreshToken);
+    message.success('退出扮演成功！');
+    const { closeCurrentTab } = useTabs();
+    closeCurrentTab();
+    setTimeout(() => {
+      location.reload();
+    }, 600);
+  });
+}
 function handleNoticeClear() {
   notifications.value = [];
 }
@@ -179,6 +208,7 @@ watch(
         description="ann.vben@gmail.com"
         tag-text="Pro"
         @logout="handleLogout"
+        @logout-play="handleLogoutPlay"
       />
     </template>
     <template #notification>
@@ -198,6 +228,7 @@ watch(
       >
         <LoginForm />
       </AuthenticationLoginExpiredModal>
+      <Ad />
     </template>
     <template #lock-screen>
       <LockScreen :avatar @to-login="handleLogout" />

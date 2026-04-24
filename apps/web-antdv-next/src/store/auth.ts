@@ -33,8 +33,8 @@ export const useAuthStore = defineStore('auth', () => {
     let userInfo: null | UserInfo = null;
     try {
       loginLoading.value = true;
-      const { accessToken } = await loginApi(params);
-
+      const { token } = await loginApi(params);
+      const accessToken = token;
       // 如果成功获取到 accessToken
       if (accessToken) {
         accessStore.setAccessToken(accessToken);
@@ -49,7 +49,7 @@ export const useAuthStore = defineStore('auth', () => {
 
         userStore.setUserInfo(userInfo);
         accessStore.setAccessCodes(accessCodes);
-
+        userStore.setAccessCodes(accessCodes);
         if (accessStore.loginExpired) {
           accessStore.setLoginExpired(false);
         } else {
@@ -101,9 +101,15 @@ export const useAuthStore = defineStore('auth', () => {
     let userInfo: null | UserInfo = null;
     userInfo = await getUserInfoApi();
     userStore.setUserInfo(userInfo);
+    accessStore.setPlayer(userInfo.ext?.isPlayer || false);
     return userInfo;
   }
-
+  async function fetchAccessCodes() {
+    let accessCodes: Array<string> = [];
+    accessCodes = await getAccessCodesApi();
+    accessStore.setAccessCodes(accessCodes);
+    return accessCodes;
+  }
   function $reset() {
     loginLoading.value = false;
   }
@@ -113,6 +119,7 @@ export const useAuthStore = defineStore('auth', () => {
     authLogin,
     fetchUserInfo,
     loginLoading,
+    fetchAccessCodes,
     logout,
   };
 });

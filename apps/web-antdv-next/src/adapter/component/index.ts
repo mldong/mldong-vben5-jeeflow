@@ -34,6 +34,7 @@ import { $t } from '@vben/locales';
 import { isEmpty } from '@vben/utils';
 
 import { message, Modal, notification } from 'antdv-next';
+import { registerComponent } from '#/components/form/component-map';
 
 const AutoComplete = defineAsyncComponent(
   () => import('antdv-next/dist/auto-complete/index'),
@@ -583,7 +584,8 @@ async function initComponentAdapter() {
     TreeSelect: withDefaultPlaceholder(TreeSelect, 'select'),
     Upload: withPreviewUpload(),
   };
-
+  // 自动注册自定义组件
+  registerComponent(components);
   // 将组件注册到全局共享状态中
   globalShareState.setComponents(components);
 

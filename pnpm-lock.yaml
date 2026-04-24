@@ -747,6 +747,15 @@ importers:
 
   apps/web-antdv-next:
     dependencies:
+      '@iconify/json':
+        specifier: 'catalog:'
+        version: 2.2.438
+      '@tanstack/vue-query':
+        specifier: 'catalog:'
+        version: 5.92.9(vue@3.5.28(typescript@5.9.3))
+      '@types/sm-crypto':
+        specifier: 'catalog:'
+        version: 0.3.4
       '@vben/access':
         specifier: workspace:*
         version: link:../../packages/effects/access
@@ -792,6 +801,9 @@ importers:
       '@vueuse/core':
         specifier: 'catalog:'
         version: 14.2.1(vue@3.5.28(typescript@5.9.3))
+      aieditor:
+        specifier: 'catalog:'
+        version: 1.4.2(@tiptap/extension-code-block@2.27.2(@tiptap/core@2.27.2(@tiptap/pm@2.27.2))(@tiptap/pm@2.27.2))(highlight.js@11.11.1)
       antdv-next:
         specifier: 'catalog:'
         version: 1.0.2(date-fns@4.1.0)(vue@3.5.28(typescript@5.9.3))
@@ -801,6 +813,9 @@ importers:
       pinia:
         specifier: ^3.0.4
         version: 3.0.4(typescript@5.9.3)(vue@3.5.28(typescript@5.9.3))
+      sm-crypto:
+        specifier: 'catalog:'
+        version: 0.3.14
       vue:
         specifier: ^3.5.27
         version: 3.5.28(typescript@5.9.3)

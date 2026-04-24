@@ -26,6 +26,9 @@
     "#/*": "./src/*"
   },
   "dependencies": {
+    "@iconify/json": "catalog:",
+    "@tanstack/vue-query": "catalog:",
+    "@types/sm-crypto": "catalog:",
     "@vben/access": "workspace:*",
     "@vben/common-ui": "workspace:*",
     "@vben/constants": "workspace:*",
@@ -41,9 +44,11 @@
     "@vben/types": "workspace:*",
     "@vben/utils": "workspace:*",
     "@vueuse/core": "catalog:",
+    "aieditor": "catalog:",
     "antdv-next": "catalog:",
     "dayjs": "catalog:",
     "pinia": "catalog:",
+    "sm-crypto": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
   }

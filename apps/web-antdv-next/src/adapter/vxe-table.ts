@@ -3,10 +3,13 @@ import type { VxeTableGridOptions } from '@vben/plugins/vxe-table';
 import { h } from 'vue';
 
 import { setupVbenVxeTable, useVbenVxeGrid } from '@vben/plugins/vxe-table';
+import { globalShareState } from '@vben/common-ui';
 
 import { Button, Image } from 'antdv-next';
 
-import { useVbenForm } from './form';
+import { modelPropNameMap, useVbenForm } from './form';
+import { get } from '#/util/tool';
+import { componentMap } from '#/components/view/component-map';
 
 setupVbenVxeTable({
   configVxeTable: (vxeUI) => {
@@ -25,9 +28,9 @@ setupVbenVxeTable({
         proxyConfig: {
           autoLoad: true,
           response: {
-            result: 'items',
-            total: 'total',
-            list: 'items',
+            result: 'rows',
+            total: 'recordCount',
+            list: 'rows',
           },
           showActiveMsg: true,
           showResponseMsg: false,
@@ -58,7 +61,54 @@ setupVbenVxeTable({
         );
       },
     });
-
+    // 注册@/components/view/下面所有列渲染器
+      componentMap.forEach((comp, key) => {
+        // 创建一个渲染器
+        vxeUI.renderer.add(key, {
+          // 默认显示模板
+          renderDefault(renderOpts, params) {
+            const { row, column } = params;
+            return h(comp, {
+              ...renderOpts.props,
+              value: get(row, column.field),
+            });
+          },
+        });
+      });
+      // 这里可以自行扩展 vxe-table 的全局配置，比如自定义格式化
+      // vxeUI.formats.add
+      // 增加编辑组件
+      const components = globalShareState.getComponents();
+      Object.keys(components).forEach((key: any) => {
+        const comp = components[key];
+        const modelPropName = modelPropNameMap[key] || 'value';
+        vxeUI.renderer.add(key, {
+          renderTableEdit(renderOpts, params) {
+            const { row, column, $table } = params;
+            return h(comp, {
+              ...renderOpts.props,
+              [modelPropName]: row[column.field],
+              [`onUpdate:${modelPropName}`]: (value: any) => {
+                params.row[params.column.field] = value;
+                $table.updateStatus(params);
+              },
+            });
+          },
+          // 可编辑显示模板
+          renderTableCell(renderOpts, params) {
+            const { props } = renderOpts;
+            const comp = (componentMap as any).get(renderOpts.name as any);
+            const { column, row } = params;
+            const value = get(row, column.field);
+            return comp
+              ? h(comp, {
+                  ...props,
+                  value,
+                })
+              : value;
+          },
+        });
+      });
     // 这里可以自行扩展 vxe-table 的全局配置，比如自定义格式化
     // vxeUI.formats.add
   },
