@@ -136,7 +136,7 @@ const handleCancel = (row: any) => {
             return reject(new Error('请输入取消原因'));
           }
         } else {
-          reject(new Error('已取消'));
+          resolve(true);
         }
       });
     },
