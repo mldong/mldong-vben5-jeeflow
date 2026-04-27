@@ -239,12 +239,12 @@ const routes: RouteRecordRaw[] = [
           perms: ['admin', 'sys:task-execution-queue'], // 拥有权限码才能访问
           component: '/sys/task-execution-queue/index',
           btns: {
-            'sys:taskExecutioQueue:page': '分页查询待执行任务队列',
-            'sys:taskExecutioQueue:detail': '查看待执行任务队列详情',
-            'sys:taskExecutioQueue:remove': '删除待执行任务队列',
-            'sys:taskExecutioHistory:page': '分页查询已完成任务的历史归档',
-            'sys:taskExecutioHistory:detail': '查看已完成任务的历史归档详情',
-            'sys:taskExecutioHistory:remove': '删除已完成任务的历史归档',
+            'sys:taskExecutionQueue:page': '分页查询待执行任务队列',
+            'sys:taskExecutionQueue:detail': '查看待执行任务队列详情',
+            'sys:taskExecutionQueue:remove': '删除待执行任务队列',
+            'sys:taskExecutinHistory:page': '分页查询已完成任务的历史归档',
+            'sys:taskExecutinHistory:detail': '查看已完成任务的历史归档详情',
+            'sys:taskExecutinHistory:remove': '删除已完成任务的历史归档',
           },
         },
         name: 'sys:task-execution-queue',
