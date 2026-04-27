@@ -241,10 +241,12 @@ const routes: RouteRecordRaw[] = [
           btns: {
             'sys:taskExecutionQueue:page': '分页查询待执行任务队列',
             'sys:taskExecutionQueue:detail': '查看待执行任务队列详情',
+            'sys:taskExecutionQueue:cancelTask': '取消任务',
             'sys:taskExecutionQueue:remove': '删除待执行任务队列',
             'sys:taskExecutionHistory:page': '分页查询已完成任务的历史归档',
             'sys:taskExecutionHistory:detail': '查看已完成任务的历史归档详情',
             'sys:taskExecutionHistory:remove': '删除已完成任务的历史归档',
+            'sys:taskExecutionHistory:restore': '恢复到任务队列',
           },
         },
         name: 'sys:task-execution-queue',
