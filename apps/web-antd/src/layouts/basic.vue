@@ -145,6 +145,11 @@ function handleMakeAll() {
     notifications.value.forEach((item) => (item.isRead = true));
   });
 }
+function handleViewAll() {
+  router.push({
+    name: 'sys:message',
+  });
+}
 watch(
   () => ({
     enable: preferences.app.watermark,
@@ -249,6 +254,7 @@ onMounted(() => {
         @read="(item) => item.id && markRead(item.id)"
         @remove="(item) => item.id && remove(item.id)"
         @make-all="handleMakeAll"
+        @view-all="handleViewAll"
       />
     </template>
     <template #extra>
