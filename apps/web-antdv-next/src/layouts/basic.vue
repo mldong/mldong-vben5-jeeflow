@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { NotificationItem } from '@vben/layouts';
 
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 
 import { AuthenticationLoginExpiredModal } from '@vben/common-ui';
@@ -25,6 +25,11 @@ import { openWindow } from '@vben/utils';
 
 import { message } from 'antdv-next';
 
+import {
+  sysMessagePage,
+  sysMessageRemove,
+  sysMessageSetRead,
+} from '#/api/sys/message';
 import { unPlayUser } from '#/api/sys/user';
 import { $t } from '#/locales';
 import { useAuthStore } from '#/store';
@@ -32,58 +37,7 @@ import LoginForm from '#/views/_core/authentication/login.vue';
 
 import Ad from './ad.vue';
 
-const notifications = ref<NotificationItem[]>([
-  {
-    id: 1,
-    avatar: 'https://avatar.vercel.sh/vercel.svg?text=VB',
-    date: '3小时前',
-    isRead: true,
-    message: '描述信息描述信息描述信息',
-    title: '收到了 14 份新周报',
-  },
-  {
-    id: 2,
-    avatar: 'https://avatar.vercel.sh/1',
-    date: '刚刚',
-    isRead: false,
-    message: '描述信息描述信息描述信息',
-    title: '朱偏右 回复了你',
-  },
-  {
-    id: 3,
-    avatar: 'https://avatar.vercel.sh/1',
-    date: '2024-01-01',
-    isRead: false,
-    message: '描述信息描述信息描述信息',
-    title: '曲丽丽 评论了你',
-  },
-  {
-    id: 4,
-    avatar: 'https://avatar.vercel.sh/satori',
-    date: '1天前',
-    isRead: false,
-    message: '描述信息描述信息描述信息',
-    title: '代办提醒',
-  },
-  {
-    id: 5,
-    avatar: 'https://avatar.vercel.sh/satori',
-    date: '1天前',
-    isRead: false,
-    message: '描述信息描述信息描述信息',
-    title: '跳转Workspace示例',
-    link: '/workspace',
-  },
-  {
-    id: 6,
-    avatar: 'https://avatar.vercel.sh/satori',
-    date: '1天前',
-    isRead: false,
-    message: '描述信息描述信息描述信息',
-    title: '跳转外部链接示例',
-    link: 'https://doc.vben.pro',
-  },
-]);
+const notifications = ref<NotificationItem[]>([]);
 
 const router = useRouter();
 const userStore = useUserStore();
@@ -159,22 +113,42 @@ function handleLogoutPlay() {
   });
 }
 function handleNoticeClear() {
-  notifications.value = [];
+  sysMessageSetRead({
+    ids: [],
+  }).then(() => {
+    notifications.value = [];
+  });
 }
 
 function markRead(id: number | string) {
-  const item = notifications.value.find((item) => item.id === id);
-  if (item) {
-    item.isRead = true;
-  }
+  sysMessageSetRead({
+    ids: [id],
+  }).then(() => {
+    const item = notifications.value.find((item) => item.id === id);
+    if (item) {
+      item.isRead = true;
+    }
+  });
 }
-
 function remove(id: number | string) {
-  notifications.value = notifications.value.filter((item) => item.id !== id);
+  sysMessageRemove({
+    ids: [id],
+  }).then(() => {
+    notifications.value = notifications.value.filter((item) => item.id !== id);
+  });
 }
 
 function handleMakeAll() {
-  notifications.value.forEach((item) => (item.isRead = true));
+  sysMessageSetRead({
+    ids: [],
+  }).then(() => {
+    notifications.value.forEach((item) => (item.isRead = true));
+  });
+}
+function handleViewAll() {
+  router.push({
+    name: 'sys:message',
+  });
 }
 watch(
   () => ({
@@ -196,6 +170,67 @@ watch(
     immediate: true,
   },
 );
+onMounted(() => {
+  sysMessagePage({
+    pageSize: 5,
+    m_EQ_isRead: 0,
+  }).then((res) => {
+    // 将API返回的数据结构转换为通知组件所需的数据格式
+    if (res?.rows && Array.isArray(res.rows)) {
+      const convertedNotifications = res.rows.map((message: any) => {
+        let link = message.url;
+        const query: any = {};
+
+        // 判断是否为外部链接
+        if (
+          !(
+            message.url &&
+            (message.url.startsWith('http://') ||
+              message.url.startsWith('https://'))
+          )
+        ) {
+          // 是内部链接，解析URL并提取查询参数
+          try {
+            // 添加一个基础URL用于解析相对路径
+            const fullUrl = message.url.startsWith('/')
+              ? new URL(message.url, window.location.origin).href
+              : message.url;
+
+            const urlObj = new URL(fullUrl);
+            link = urlObj.pathname; // 获取路径部分
+
+            // 提取查询参数
+            for (const [key, value] of urlObj.searchParams) {
+              query[key] = value;
+            }
+          } catch (error) {
+            // 如果URL解析失败，保持原样
+            console.warn('Failed to parse URL:', message.url, error);
+            link = message.url;
+          }
+        }
+
+        return {
+          id: message.id,
+          avatar: message.avatar || preferences.app.defaultAvatar, // 可以根据实际情况设置头像
+          date: message.createTime, // 使用消息创建时间
+          isRead: message.isRead === 1 || message.isRead === true, // 根据实际字段判断是否已读
+          message: message.content, // 消息内容
+          title: message.title, // 消息标题
+          link, // 解析后的链接路径
+          query: {
+            ...query,
+            ...message.ext?.query,
+          }, // 解析出的查询参数
+          state: message.ext?.state,
+        };
+      });
+
+      // 替换原有的模拟数据
+      notifications.value = convertedNotifications;
+    }
+  });
+});
 </script>
 
 <template>
@@ -219,6 +254,7 @@ watch(
         @read="(item) => item.id && markRead(item.id)"
         @remove="(item) => item.id && remove(item.id)"
         @make-all="handleMakeAll"
+        @view-all="handleViewAll"
       />
     </template>
     <template #extra>

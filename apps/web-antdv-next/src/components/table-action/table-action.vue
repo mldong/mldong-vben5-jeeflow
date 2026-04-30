@@ -1,15 +1,16 @@
 <script setup lang="ts">
-import type { ButtonType } from 'antdv-next';
 import type { PropType } from 'vue';
-import type { ActionItem, PopConfirm } from './types';
 
-import { h, computed } from 'vue';
+import type { ActionItem } from './types';
+
+import { computed, h } from 'vue';
 
 import { useAccess } from '@vben/access';
 import { confirm } from '@vben/common-ui';
 import { isBoolean, isFunction } from '@vben/utils';
 
-import { Button, Dropdown, Popconfirm, Space, Tooltip } from 'antdv-next';
+import { Button, Dropdown, Space, Tooltip } from 'antdv-next';
+
 import { Icon } from '#/components/icon';
 
 const props = defineProps({
@@ -46,7 +47,7 @@ const realDropdownActions = computed(() =>
 const getActions = computed(() =>
   realActions.value.map((action) => {
     const copy = { ...action };
-    
+
     // 只在没有处理过的时候绑定
     if (props.useVbenConfirm && copy.popConfirm) {
       const oriClick = copy.onClick;
@@ -116,9 +117,15 @@ const getButtonProps = (action: ActionItem) => {
 
 <template>
   <div class="m-table-action">
-    <Space wrap :size="getActions.some(i => i.type === 'link') ? 0 : 8">
+    <Space wrap :size="getActions.some((i) => i.type === 'link') ? 0 : 8">
       <template v-for="(action, index) in getActions" :key="index">
-        <Tooltip v-bind="typeof action.tooltip === 'string' ? { title: action.tooltip } : action.tooltip">
+        <Tooltip
+          v-bind="
+            typeof action.tooltip === 'string'
+              ? { title: action.tooltip }
+              : action.tooltip
+          "
+        >
           <Button v-bind="getButtonProps(action)" @click="action.onClick">
             <template #icon v-if="action.icon">
               <Icon :icon="action.icon" />
@@ -130,9 +137,9 @@ const getButtonProps = (action: ActionItem) => {
     </Space>
 
     <Dropdown
-      v-if="dropdownMenu.items.length"
+      v-if="dropdownMenu.items.length > 0"
       :menu="dropdownMenu"
-      trigger="hover"
+      :trigger="['hover']"
     >
       <slot name="more">
         <Button size="small" type="link">

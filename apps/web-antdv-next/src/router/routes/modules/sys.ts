@@ -233,6 +233,28 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
+          icon: 'ant-design:alibaba-outlined',
+          title: '任务执行记录',
+          order: 90,
+          perms: ['admin', 'sys:task-execution-queue'], // 拥有权限码才能访问
+          component: '/sys/task-execution-queue/index',
+          btns: {
+            'sys:taskExecutionQueue:page': '分页查询待执行任务队列',
+            'sys:taskExecutionQueue:detail': '查看待执行任务队列详情',
+            'sys:taskExecutionQueue:cancelTask': '取消任务',
+            'sys:taskExecutionQueue:remove': '删除待执行任务队列',
+            'sys:taskExecutionHistory:page': '分页查询已完成任务的历史归档',
+            'sys:taskExecutionHistory:detail': '查看已完成任务的历史归档详情',
+            'sys:taskExecutionHistory:remove': '删除已完成任务的历史归档',
+            'sys:taskExecutionHistory:restore': '恢复到任务队列',
+          },
+        },
+        name: 'sys:task-execution-queue',
+        path: '/sys/task-execution-queue/index',
+        component: () => import('#/views/sys/task-execution-queue/index.vue'),
+      },
+      {
+        meta: {
           icon: 'ant-design:alert-outlined',
           title: '日志管理',
           order: 100,

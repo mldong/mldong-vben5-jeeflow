@@ -196,7 +196,7 @@ const navigateTo = (message: any) => {
               label: '设置已读',
               type: 'link',
               size: 'small',
-              disabled: row.isRead,
+              disabled: row.isRead === 1,
               onClick: handleSetRead.bind(null, row),
             },
             {
