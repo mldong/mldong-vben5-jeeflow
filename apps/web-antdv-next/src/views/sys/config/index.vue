@@ -7,8 +7,9 @@ import { computed, onMounted, reactive, ref } from 'vue';
 import { ColPage } from '@vben/common-ui';
 import { useIsMobile } from '@vben/hooks';
 
-import { Button, List, ListItem, message, Tooltip } from 'antdv-next';
+import { Button, message, Tooltip } from 'antdv-next';
 
+import { List, ListItem } from '#/adapter/component/list';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { sysConfigPage, sysConfigRemove } from '#/api/sys/config';
 import { getByDictType } from '#/api/sys/dict';

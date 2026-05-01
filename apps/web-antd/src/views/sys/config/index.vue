@@ -261,3 +261,17 @@ onMounted(() => {
     <DetailForm ref="detailFormRef" />
   </ColPage>
 </template>
+<style lang="less" scoped>
+//  ========== 修复暗黑模式高亮颜色 ==========
+//  light 模式（你原来的颜色）
+:deep(.bg-blue-100) {
+  background-color: #dbeafe !important;
+  color: #2563eb !important;
+}
+
+//  dark 模式（自动切换的柔和深色）
+:deep(.dark .bg-blue-100) {
+  background-color: rgba(30, 58, 138, 0.4) !important;
+  color: #93c5fd !important;
+}
+</style>

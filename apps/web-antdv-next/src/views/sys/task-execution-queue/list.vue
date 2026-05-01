@@ -6,7 +6,7 @@ import { ref } from 'vue';
 
 import { Page, prompt } from '@vben/common-ui';
 
-import { Button, message, Textarea } from 'antdv-next';
+import { Button, message, TextArea } from 'antdv-next';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import {
@@ -140,7 +140,7 @@ const handleCancel = (row: any) => {
         }
       });
     },
-    component: Textarea,
+    component: TextArea,
     componentProps: {
       class: 'flex flex-col',
     },

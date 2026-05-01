@@ -34,6 +34,8 @@
     "build:naive": "pnpm run build --filter=@vben/web-naive",
     "build:tdesign": "pnpm run build --filter=@vben/web-tdesign",
     "build:play": "pnpm run build --filter=@vben/playground",
+    "build:antdv-next": "pnpm run build --filter=@vben/web-antdv-next",
+    "build:mock": "cross-env NODE_OPTIONS=--max-old-space-size=8192 turbo build:mock",
     "changeset": "pnpm exec changeset",
     "check": "pnpm run check:circular && pnpm run check:dep && pnpm run check:type && pnpm check:cspell",
     "check:circular": "vsh check-circular",
