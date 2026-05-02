@@ -81,6 +81,18 @@ const formSchema = [
     },
   },
   {
+    fieldName: 'ext.required',
+    label: '必填',
+    component: 'ApiDict',
+    defaultValue: 0,
+    componentProps: {
+      isBtn: true,
+      code: 'yes_no',
+      placeholder: '请选择必填',
+      renderType: 'RadioGroup',
+    },
+  },
+  {
     fieldName: 'ext.span',
     label: '栅格数',
     component: 'ApiRadioGroup',
