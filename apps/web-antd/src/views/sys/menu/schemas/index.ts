@@ -601,7 +601,7 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'ext.query',
       label: '菜单参数',
-      component: 'Input',
+      component: 'KeyValueEditor',
       help: '用于配置页面的菜单参数，会在菜单中传递给页面。',
       componentProps: {
         placeholder: '请输入菜单参数',
