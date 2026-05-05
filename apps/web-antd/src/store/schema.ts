@@ -169,17 +169,17 @@ export const useSchemaStore = defineStore('app-schema', {
     requestData(code: string) {
       if (!code) return Promise.resolve({});
       return new Promise((resolve, reject) => {
-        let dictData = this.cache[code];
-        if (dictData) {
+        let resData = this.cache[code];
+        if (resData) {
           let maxTime = 1000;
           const timerFun = () => {
-            dictData = this.cache[code];
-            if (dictData.length > 0) {
-              resolve(dictData);
+            resData = this.cache[code];
+            if (resData && Object.keys(resData).length > 0) {
+              resolve(resData);
             } else {
               maxTime--;
               if (maxTime <= 0) {
-                resolve(dictData);
+                reject(new Error('数据模型不存在'));
               } else {
                 setTimeout(() => {
                   timerFun();
@@ -200,6 +200,8 @@ export const useSchemaStore = defineStore('app-schema', {
           .then((res) => {
             if (res?.code !== 0) {
               reject(res?.msg);
+              // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+              delete this.cache[code];
               return;
             }
             this.cache[code] = res?.data;
@@ -214,3 +216,89 @@ export const useSchemaStore = defineStore('app-schema', {
     },
   },
 });
+
+// 新增：将schema转换为表格列定义
+export const schemaToTableColumns = (schema: any) => {
+  if (Object.keys(schema).length === 0) {
+    return [];
+  }
+
+  return schema.columns
+    .filter((item: any) => item.ext?.listHide !== 1) // 可以通过ext.listHide控制是否隐藏在列表中
+    .map((item: any) => {
+      const column: any = {
+        field: item.fieldCamelName || toCamelCase(item.fieldName),
+        title: item.remark,
+        minWidth: item.ext?.minWidth || 120,
+        // 如果有宽度设置则使用
+        ...(item.ext?.width ? { width: Number.parseInt(item.ext.width) } : {}),
+      };
+
+      // 根据组件类型设置不同的渲染方式
+      if (['Avatar', 'Image'].includes(item.component)) {
+        column.cellRender = { name: 'CellImage' };
+      } else if (['Switch'].includes(item.component)) {
+        column.cellRender = { name: 'CellSwitch' };
+      } else if (['Link'].includes(item.component)) {
+        column.cellRender = { name: 'CellLink' };
+      }
+
+      // 如果字段是ID或隐藏字段，可以设置为不可见
+      if (item.fieldCamelName === 'id' || item.ext?.listHide === 1) {
+        column.visible = false;
+      }
+
+      return column;
+    });
+};
+
+// 新增：将schema转换为搜索表单定义
+export const schemaToSearchFormOptions = (schema: any) => {
+  if (Object.keys(schema).length === 0) {
+    return {};
+  }
+
+  // 过滤出用于搜索的字段
+  const searchFields = schema.columns
+    .filter((item: any) => {
+      return item.ext?.search && item.ext?.searchType;
+    })
+    .map((item: any) => {
+      const componentProps = toComponentProps(item);
+
+      // 为搜索表单调整组件属性
+      if (item.component === 'Input') {
+        componentProps.placeholder = `请输入${item.remark}`;
+      } else if (
+        ['ApiDict', 'ApiSelect', 'AutoComplete', 'Select'].includes(
+          item.component,
+        )
+      ) {
+        componentProps.placeholder = `请选择${item.remark}`;
+        componentProps.allowClear = true;
+      } else if (['DatePicker', 'RangePicker'].includes(item.component)) {
+        componentProps.placeholder = ['开始日期', '结束日期'];
+      }
+
+      const res: any = {
+        fieldName: `m_${item.ext?.searchType}_${item.fieldCamelName || toCamelCase(item.fieldName)}`,
+        label: item.remark,
+        component: item.component,
+        componentProps,
+      };
+
+      // 特殊处理某些组件类型
+      if (['InputNumber'].includes(item.component)) {
+        res.componentProps = {
+          ...res.componentProps,
+          class: 'w-full',
+        };
+      }
+
+      return res;
+    });
+
+  return {
+    schema: searchFields,
+  };
+};
