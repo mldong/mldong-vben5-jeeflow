@@ -64,7 +64,7 @@ const gridOptions = computed<VxeGridProps>(() => {
   if (!schema.value) return {};
 
   // 直接在这里获取表格列 ✅
-  let columns = schemaToTableColumns(schema.value);
+  const columns = schemaToTableColumns(schema.value);
   if (props.showActions) {
     columns.push({
       width: 200,
@@ -75,7 +75,6 @@ const gridOptions = computed<VxeGridProps>(() => {
       ...props.actionColumn,
     });
   }
-  columns = [{ type: 'checkbox', width: 60 }, ...columns];
 
   const apiUrl = props.api || `/lowCode/${props.tableName}/page`;
   return {
