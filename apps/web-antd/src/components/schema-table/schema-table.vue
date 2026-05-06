@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
-import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
-import { Page } from '@vben/common-ui';
+import { Page, useVbenDrawer, useVbenModal } from '@vben/common-ui';
 
 import { Spin } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { requestClient } from '#/api/request';
+import { FormDescription } from '#/components/form-description';
 import {
+  schemaToFormOptions,
   schemaToSearchFormOptions,
   schemaToTableColumns,
   useSchemaStore,
@@ -17,10 +19,10 @@ import {
 
 interface Props {
   tableName: string;
-  api?: string; // 自定义API地址，如果不提供则使用默认的分页API
+  api?: string;
   pageSize?: number;
-  showActions?: boolean; // 是否显示操作列
-  actionColumn?: any; // 自定义操作列
+  showActions?: boolean;
+  actionColumn?: any;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -31,74 +33,58 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const schemaStore = useSchemaStore();
+const tableNotExist = ref(false);
+const detailData = ref({});
 
-// 使用computed来获取schema，这样会在schema store更新时自动响应
+// Vben5 标准弹窗
+const [ModalModal, ModalApi] = useVbenModal({
+  footer: false,
+  title: '数据详情',
+});
+const [DrawerDrawer, DrawerApi] = useVbenDrawer({
+  footer: false,
+  title: '数据详情',
+});
+// schema 相关
 const schema = computed(() => {
-  if (props.tableName) {
-    // 使用schema store的getter来获取转换后的表格配置
-    const rawSchema = schemaStore.cache[props.tableName];
-    if (rawSchema) {
-      return rawSchema;
-    }
-  }
-  return null;
+  if (!props.tableName) return null;
+  return schemaStore.cache[props.tableName] ?? null;
 });
 
-const tableNotExist = ref(false);
-const GridRef = shallowRef<null | {
-  formOptions: any;
-  Grid: any;
-  gridApi: any;
-}>(null);
+const detailFormOptions = computed(() => {
+  return schemaToFormOptions(schema.value || {});
+});
+
 const schemaLoaded = computed(() => {
   return !!schema.value && Object.keys(schema.value).length > 0;
 });
 
-// 监听tableName变化，加载schema数据
-watch(
-  () => props.tableName,
-  async (newTableName) => {
-    if (newTableName) {
-      tableNotExist.value = false;
-      try {
-        await schemaStore.requestData(newTableName);
-      } catch (error) {
-        console.error('Failed to load schema:', error);
-        tableNotExist.value = true;
-      }
-    }
-  },
-  { immediate: true },
-);
+// 表格配置（修复：内部直接获取列，不嵌套 computed）
+const gridOptions = computed<VxeGridProps>(() => {
+  if (!schema.value) return {};
 
-// 初始化时加载schema
-onMounted(() => {
-  if (props.tableName) {
-    schemaStore.requestData(props.tableName).catch(() => {
-      tableNotExist.value = true;
+  // 直接在这里获取表格列 ✅
+  let columns = schemaToTableColumns(schema.value);
+  if (props.showActions) {
+    columns.push({
+      width: 200,
+      title: '操作',
+      align: 'center',
+      slots: { default: 'ACTION' },
+      fixed: 'right',
+      ...props.actionColumn,
     });
   }
-});
+  columns = [{ type: 'checkbox', width: 60 }, ...columns];
 
-// 创建表格组件
-function createGrid() {
-  if (!schema.value || !schemaLoaded.value) return;
-
-  // 动态API地址
   const apiUrl = props.api || `/lowCode/${props.tableName}/page`;
-
-  const gridOptions: VxeGridProps<any> = {
+  return {
     border: false,
     height: 'auto',
     keepSource: true,
-    pagerConfig: {},
-    columns: getTableColumns(),
-    toolbarConfig: {
-      refresh: true, // 刷新
-      print: false, // 打印
-      export: false, // 导出
-      zoom: true, // 最大化最小化
-    },
+    pagerConfig: { pageSize: props.pageSize },
+    columns,
+    toolbarConfig: { refresh: true, print: false, export: false, zoom: true },
     proxyConfig: {
       ajax: {
         query: async ({ page }, formValues) => {
@@ -111,65 +97,49 @@ function createGrid() {
       },
     },
   };
+});
 
-  const gridEvents: VxeGridListeners<any> = {
-    // 可以在这里添加表格事件
-  };
-
-  const formOptions = schemaToSearchFormOptions(schema.value);
-  // 创建表格实例
-  const [GridComponent, gridApi] = useVbenVxeGrid({
-    formOptions,
-    gridOptions,
-    gridEvents,
-  });
-
-  GridRef.value = {
-    Grid: GridComponent,
-    gridApi,
-    formOptions,
-  };
-}
-
-// 获取表格列配置
-function getTableColumns() {
-  if (!schema.value) return [];
-
-  // 使用新的转换方法获取表格列配置
-  const columns = schemaToTableColumns(schema.value);
-
-  // 添加操作列
-  if (props.showActions) {
-    columns.push({
-      width: 200,
-      title: '操作',
-      align: 'center',
-      slots: { default: 'ACTION' },
-      fixed: 'right',
-      ...props.actionColumn,
-    });
-  }
-
-  return columns;
-}
-
-// 当schema加载完成时创建Grid
-watch(
-  schemaLoaded,
-  async (loaded) => {
-    if (loaded) {
-      // 确保DOM更新后再创建Grid
-      await nextTick();
-      GridRef.value = null;
-      await nextTick();
-      createGrid();
+// 表格事件
+const gridEvents = computed<VxeGridListeners>(() => ({
+  cellDblclick: ({ row }) => {
+    detailData.value = row;
+    if (schema.value.formType === 2) {
+      DrawerApi.open();
+    } else {
+      ModalApi.open();
     }
   },
-  { immediate: true },
+}));
+
+// 搜索表单
+const formOptions = computed(() =>
+  schemaToSearchFormOptions(schema.value || {}),
 );
 
-// 计算属性：是否显示Grid组件
-const showGrid = computed(() => GridRef.value && schemaLoaded.value);
+// 初始化表格
+const [Grid, gridApi] = useVbenVxeGrid({
+  formOptions,
+  gridOptions,
+  gridEvents,
+});
+
+// 加载 schema
+const loadSchema = async () => {
+  if (!props.tableName) return;
+  tableNotExist.value = false;
+  try {
+    await schemaStore.requestData(props.tableName);
+  } catch {
+    tableNotExist.value = true;
+  }
+};
+
+watch(
+  () => props.tableName,
+  () => loadSchema(),
+  { immediate: true },
+);
+onMounted(() => loadSchema());
 </script>
 
 <template>
@@ -180,30 +150,39 @@ const showGrid = computed(() => GridRef.value && schemaLoaded.value);
     >
       表格配置不存在！
     </div>
+
     <div
       v-else-if="!schemaLoaded"
       class="flex h-64 items-center justify-center"
     >
       <Spin size="large" />
     </div>
-    <component
-      :is="GridRef?.Grid"
-      v-else-if="showGrid"
-      :show-search-form="GridRef?.formOptions?.schema?.length !== 0"
-    >
-      <template #ACTION="{ row }">
-        <slot name="actions" :row="row"></slot>
+
+    <Grid v-else :show-search-form="formOptions?.schema?.length !== 0">
+      <template #toolbar-actions>
+        <div
+          class="flex items-center justify-center rounded-md border border-orange-200 bg-orange-50 px-4 py-1 text-sm text-orange-500 dark:border-orange-800/30 dark:bg-orange-900/20 dark:text-orange-400"
+        >
+          <Icon icon="ant-design:info-circle-outlined" class="mr-1 text-base" />
+          双击表格行可查看详情
+        </div>
       </template>
-    </component>
+
+      <template #ACTION="slotProps">
+        <slot name="actions" v-bind="slotProps"></slot>
+      </template>
+    </Grid>
+    <DrawerDrawer class="w-[60%]" v-if="schema.formType === 2">
+      <FormDescription :form-options="detailFormOptions" :data="detailData" />
+    </DrawerDrawer>
+    <ModalModal v-else class="w-[60%]">
+      <FormDescription :form-options="detailFormOptions" :data="detailData" />
+    </ModalModal>
   </Page>
 </template>
 
 <style scoped>
 .query-form {
   margin-bottom: 1rem;
-}
-
-.table-container {
-  overflow-x: auto;
 }
 </style>

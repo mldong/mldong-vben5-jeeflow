@@ -232,22 +232,11 @@ export const schemaToTableColumns = (schema: any) => {
         minWidth: item.ext?.minWidth || 120,
         // 如果有宽度设置则使用
         ...(item.ext?.width ? { width: Number.parseInt(item.ext.width) } : {}),
+        cellRender: {
+          name: item.component,
+          props: toComponentProps(item),
+        },
       };
-
-      // 根据组件类型设置不同的渲染方式
-      if (['Avatar', 'Image'].includes(item.component)) {
-        column.cellRender = { name: 'CellImage' };
-      } else if (['Switch'].includes(item.component)) {
-        column.cellRender = { name: 'CellSwitch' };
-      } else if (['Link'].includes(item.component)) {
-        column.cellRender = { name: 'CellLink' };
-      }
-
-      // 如果字段是ID或隐藏字段，可以设置为不可见
-      if (item.fieldCamelName === 'id' || item.ext?.listHide === 1) {
-        column.visible = false;
-      }
-
       return column;
     });
 };
@@ -276,6 +265,9 @@ export const schemaToSearchFormOptions = (schema: any) => {
       ) {
         componentProps.placeholder = `请选择${item.remark}`;
         componentProps.allowClear = true;
+        if (item.ext?.searchType === 'IN') {
+          componentProps.mode = 'multiple';
+        }
       } else if (['DatePicker', 'RangePicker'].includes(item.component)) {
         componentProps.placeholder = ['开始日期', '结束日期'];
       }

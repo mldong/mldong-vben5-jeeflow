@@ -23,11 +23,6 @@ export const componentPropsData: any[] = [
         );
       },
     },
-    ifDetail(e: any) {
-      return componentData.some((item) =>
-        item?.props?.some((itemm: any) => itemm?.ifDetail(e)),
-      );
-    },
   },
 ];
 Object.keys(modules).forEach((key) => {
@@ -45,13 +40,6 @@ Object.keys(modules).forEach((key) => {
             return values.component === item.value;
           },
           ...itemm.dependencies,
-        };
-        const ifDetail = itemm.ifDetail;
-        itemm.ifDetail = (e: any) => {
-          if (ifDetail && typeof ifDetail === 'function') {
-            return ifDetail(e);
-          }
-          return e?.values?.component === item.value;
         };
         // 子项key增加组件名称前辍，例：ext.Input_type
         itemm.fieldName = itemm.fieldName.replace('ext.', `ext.${item.value}_`);
