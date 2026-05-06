@@ -7,6 +7,8 @@ import { TabPane, Tabs } from 'ant-design-vue';
 
 import DynamicSchemaForm from '#/components/dynamic-schema-form/dynamic-schema-form.vue';
 
+import DynamicTable from './table.vue';
+
 const record = ref({
   id: undefined,
   tableName: '',
@@ -33,6 +35,9 @@ defineExpose(DrawerApi);
         </TabPane>
         <TabPane key="detail" tab="详情">
           <DynamicSchemaForm :table-name="record.tableName" :view="true" />
+        </TabPane>
+        <TabPane key="table" tab="表格">
+          <DynamicTable :table-name="record.tableName" />
         </TabPane>
       </Tabs>
     </Drawer>

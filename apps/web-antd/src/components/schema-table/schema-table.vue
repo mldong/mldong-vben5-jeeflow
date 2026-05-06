@@ -10,6 +10,7 @@ import { Spin } from 'ant-design-vue';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { requestClient } from '#/api/request';
 import { FormDescription } from '#/components/form-description';
+import { Icon } from '#/components/icon';
 import {
   schemaToFormOptions,
   schemaToSearchFormOptions,
@@ -102,7 +103,7 @@ const gridOptions = computed<VxeGridProps>(() => {
 const gridEvents = computed<VxeGridListeners>(() => ({
   cellDblclick: ({ row }) => {
     detailData.value = row;
-    if (schema.value.formType === 2) {
+    if (schema.value?.formType === 2) {
       DrawerApi.open();
     } else {
       ModalApi.open();
@@ -118,13 +119,14 @@ const dialogClass = computed(() => {
   return `w-[${schema.value?.ext?.dialogWidth || '60%'}]`;
 });
 
-// 初始化表格
-const [Grid, gridApi] = useVbenVxeGrid({
-  formOptions,
-  gridOptions,
-  gridEvents,
+const gridObj = computed(() => {
+  const [Grid, gridApi] = useVbenVxeGrid({
+    formOptions: formOptions.value,
+    gridOptions: gridOptions.value,
+    gridEvents: gridEvents.value,
+  });
+  return { Grid, gridApi };
 });
-
 // 加载 schema
 const loadSchema = async () => {
   if (!props.tableName) return;
@@ -160,7 +162,11 @@ onMounted(() => loadSchema());
       <Spin size="large" />
     </div>
 
-    <Grid v-else :show-search-form="formOptions?.schema?.length !== 0">
+    <component
+      :is="gridObj?.Grid"
+      v-else
+      :show-search-form="formOptions?.schema?.length !== 0"
+    >
       <template #toolbar-actions>
         <div
           class="flex items-center justify-center rounded-md border border-orange-200 bg-orange-50 px-4 py-1 text-sm text-orange-500 dark:border-orange-800/30 dark:bg-orange-900/20 dark:text-orange-400"
@@ -173,8 +179,8 @@ onMounted(() => loadSchema());
       <template #ACTION="slotProps">
         <slot name="actions" v-bind="slotProps"></slot>
       </template>
-    </Grid>
-    <DrawerDrawer :class="dialogClass" v-if="schema.formType === 2">
+    </component>
+    <DrawerDrawer :class="dialogClass" v-if="schema?.formType === 2">
       <FormDescription :form-options="detailFormOptions" :data="detailData" />
     </DrawerDrawer>
     <ModalModal v-else :class="dialogClass">
