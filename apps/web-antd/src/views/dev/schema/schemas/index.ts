@@ -168,12 +168,25 @@ export const formSchamas: VbenFormProps = {
       fieldName: 'formType',
       label: '表单类型',
       component: 'ApiDict',
+      labelWidth: 60,
       componentProps: {
         placeholder: '请选择表单类型',
         allowClear: true,
         code: 'dev_schema_form_type',
       },
-      formItemClass: 'md:col-span-6 sm:col-span-1',
+      formItemClass: 'md:col-span-2 sm:col-span-1',
+    },
+    {
+      fieldName: 'ext.dialogWidth',
+      label: '弹窗/抽屉宽度',
+      component: 'Input',
+      labelWidth: 120,
+      help: '请填写数字，如：500px、50%',
+      componentProps: {
+        placeholder: '请输入弹窗/抽屉宽度',
+        allowClear: true,
+      },
+      formItemClass: 'md:col-span-4 sm:col-span-1',
     },
     {
       fieldName: 'isTree',

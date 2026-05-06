@@ -114,6 +114,9 @@ const gridEvents = computed<VxeGridListeners>(() => ({
 const formOptions = computed(() =>
   schemaToSearchFormOptions(schema.value || {}),
 );
+const dialogClass = computed(() => {
+  return `w-[${schema.value?.ext?.dialogWidth || '60%'}]`;
+});
 
 // 初始化表格
 const [Grid, gridApi] = useVbenVxeGrid({
@@ -171,10 +174,10 @@ onMounted(() => loadSchema());
         <slot name="actions" v-bind="slotProps"></slot>
       </template>
     </Grid>
-    <DrawerDrawer class="w-[60%]" v-if="schema.formType === 2">
+    <DrawerDrawer :class="dialogClass" v-if="schema.formType === 2">
       <FormDescription :form-options="detailFormOptions" :data="detailData" />
     </DrawerDrawer>
-    <ModalModal v-else class="w-[60%]">
+    <ModalModal v-else :class="dialogClass">
       <FormDescription :form-options="detailFormOptions" :data="detailData" />
     </ModalModal>
   </Page>
