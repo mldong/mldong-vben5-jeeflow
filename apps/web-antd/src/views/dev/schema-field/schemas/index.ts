@@ -128,6 +128,7 @@ export const formSchamas: VbenFormProps = {
       component: 'Input',
       componentProps: {
         placeholder: '请输入字段注释',
+        allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: 'required',
@@ -138,6 +139,7 @@ export const formSchamas: VbenFormProps = {
       component: 'InputNumber',
       componentProps: {
         placeholder: '请输入字段长度',
+        allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -181,6 +183,7 @@ export const formSchamas: VbenFormProps = {
       component: 'Textarea',
       componentProps: {
         placeholder: '请输入默认值',
+        allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
@@ -191,6 +194,7 @@ export const formSchamas: VbenFormProps = {
       help: '方便配置人员对特殊情况做备忘',
       componentProps: {
         placeholder: '请输入备忘录',
+        allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
@@ -218,6 +222,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         class: 'w-full',
         options: componentData,
+        allowClear: true,
       },
       rules: 'selectRequired',
     },
@@ -229,6 +234,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         class: 'w-full',
         placeholder: '请选择搜索类型',
+        allowClear: true,
         options: [
           { label: '等值', value: 'EQ' },
           { label: '包含', value: 'IN' },
@@ -245,6 +251,7 @@ export const formSchamas: VbenFormProps = {
       formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         placeholder: '请输入表别名',
+        allowClear: true,
       },
     },
     {
@@ -254,6 +261,7 @@ export const formSchamas: VbenFormProps = {
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         placeholder: '请输入占位文本',
+        allowClear: true,
       },
     },
     {
@@ -263,6 +271,7 @@ export const formSchamas: VbenFormProps = {
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         placeholder: '请输入提示语',
+        allowClear: true,
       },
     },
     {
@@ -378,6 +387,7 @@ export const formSchamas: VbenFormProps = {
         min: 1,
         max: 24,
         placeholder: '请输入栅格占位',
+        allowClear: true,
       },
     },
     {
@@ -389,10 +399,70 @@ export const formSchamas: VbenFormProps = {
         min: 1,
         max: 24,
         placeholder: '请输入搜索栅格占位',
+        allowClear: true,
       },
     },
     // 组件自定义配置
     ...componentPropsData,
+    {
+      fieldName: 'layoutProps',
+      component: 'Divider',
+      label: '布局属性',
+      formItemClass: 'md:col-span-12 sm:col-span-1',
+      componentProps: {},
+      hideLabel: true,
+      renderComponentContent: () => {
+        return {
+          default: () => {
+            return '布局属性';
+          },
+        };
+      },
+    },
+    {
+      fieldName: 'ext.labelWidth',
+      label: '表单标签宽度',
+      component: 'Input',
+      labelWidth: 120,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
+      componentProps: {
+        placeholder: '请输入表单标签宽度',
+        allowClear: true,
+      },
+    },
+    {
+      fieldName: 'ext.searchLabelWidth',
+      label: '搜索表单标签宽度',
+      component: 'Input',
+      labelWidth: 120,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
+      componentProps: {
+        placeholder: '请输入搜索表单标签宽度',
+        allowClear: true,
+      },
+    },
+    {
+      fieldName: 'ext.minWidth',
+      label: '表格列最小宽度',
+      component: 'Input',
+      labelWidth: 120,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
+      componentProps: {
+        placeholder: '请输入表格列最小宽度',
+        allowClear: true,
+      },
+    },
+    {
+      fieldName: 'ext.width',
+      label: '表格列宽度',
+      component: 'Input',
+      labelWidth: 120,
+      formItemClass: 'md:col-span-6 sm:col-span-1',
+      componentProps: {
+        placeholder: '请输入表格列宽度',
+        allowClear: true,
+      },
+    },
     {
       fieldName: 'extProps',
       component: 'Divider',
@@ -417,6 +487,7 @@ export const formSchamas: VbenFormProps = {
       help: '该字段被控制的表单字段名',
       componentProps: {
         placeholder: '请输入被字段控制名',
+        allowClear: true,
       },
     },
     {
@@ -428,6 +499,7 @@ export const formSchamas: VbenFormProps = {
       help: '被字段控制的表单字段值为该值时，才显示 多个则使用英文逗号分割',
       componentProps: {
         placeholder: '请输入被字段控制值',
+        allowClear: true,
       },
     },
     {
@@ -439,6 +511,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         code: 'excel_column_handler',
         placeholder: '请选择excel列处理类型',
+        allowClear: true,
       },
     },
   ],

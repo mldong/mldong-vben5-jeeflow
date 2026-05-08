@@ -250,6 +250,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         class: 'w-full',
         placeholder: '请选择表单布局',
+        allowClear: true,
         api: () => {
           return Promise.resolve([
             { label: '水平', value: 'horizontal' },
@@ -268,6 +269,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         class: 'w-full',
         placeholder: '请选择搜索表单布局',
+        allowClear: true,
         api: () => {
           return Promise.resolve([
             { label: '水平', value: 'horizontal' },
@@ -284,6 +286,7 @@ export const formSchamas: VbenFormProps = {
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         placeholder: '请输入标签宽度',
+        allowClear: true,
       },
     },
     {
@@ -294,6 +297,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         class: 'w-full',
         placeholder: '请选择对齐方式',
+        allowClear: true,
         api: () => {
           return Promise.resolve([
             { label: '左对齐', value: 'left' },
@@ -309,6 +313,7 @@ export const formSchamas: VbenFormProps = {
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         placeholder: '请输入标签宽度',
+        allowClear: true,
       },
     },
     {
@@ -319,6 +324,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         class: 'w-full',
         placeholder: '请选择搜索对齐方式',
+        allowClear: true,
         api: () => {
           return Promise.resolve([
             { label: '左对齐', value: 'left' },
@@ -348,6 +354,7 @@ export const formSchamas: VbenFormProps = {
       component: 'Input',
       componentProps: {
         placeholder: '请输入菜单标题',
+        allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -457,6 +464,7 @@ export const formSchamas: VbenFormProps = {
       componentProps: {
         mode: 'tags',
         class: 'w-full',
+        allowClear: true,
         options: [
           {
             label: '列表',

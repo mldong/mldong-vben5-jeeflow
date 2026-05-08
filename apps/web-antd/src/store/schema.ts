@@ -77,6 +77,9 @@ export const schemaToFormOptions = (schema: any) => {
           fieldName: item.fieldCamelName || toCamelCase(item.fieldName),
           label: item.remark,
           component: item.component,
+          labelWidth: item?.ext?.labelWidth
+          ? Number.parseInt(item?.ext.labelWidth)
+          : undefined,
           componentProps,
           help: item.ext.help || undefined,
           formItemClass: item.ext.span
@@ -276,6 +279,9 @@ export const schemaToSearchFormOptions = (schema: any) => {
         fieldName: `m_${item.ext?.searchType}_${item.fieldCamelName || toCamelCase(item.fieldName)}`,
         label: item.remark,
         component: item.component,
+        labelWidth: item?.ext?.searchLabelWidth
+        ? Number.parseInt(item?.ext.searchLabelWidth)
+        : undefined,
         componentProps,
       };
 
@@ -291,6 +297,11 @@ export const schemaToSearchFormOptions = (schema: any) => {
     });
 
   return {
+    commonConfig: {
+      labelWidth: schema?.ext?.searchLabelWidth
+        ? Number.parseInt(schema?.ext.searchLabelWidth)
+        : undefined,
+    },
     schema: searchFields,
   };
 };
