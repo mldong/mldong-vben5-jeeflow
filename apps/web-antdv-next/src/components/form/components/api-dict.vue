@@ -3,7 +3,7 @@ import type { PropType } from 'vue';
 
 import { computed } from 'vue';
 
-import { requestClient } from '#/api/request';
+import { useDictStore } from '#/store/dict';
 
 import { ApiCheckboxGroup, ApiRadioGroup, ApiSelect } from '..';
 
@@ -43,11 +43,10 @@ const DictComponent = computed(() => {
   }
   return ApiSelect;
 });
+const dictStore = useDictStore();
+
 const fetch: any = () => {
-  return requestClient.post('/sys/dict/getByDictType', {
-    dictType: props.code,
-    ...props.params,
-  });
+  return dictStore.requestData(props.code as string);
 };
 </script>
 <template>

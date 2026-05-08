@@ -27,7 +27,8 @@ const findOptionWithPath = (
   parentPath: string[] = [],
 ): undefined | { option: any; path: string[] } => {
   for (const option of options) {
-    if (option.value === value) {
+    // eslint-disable-next-line eqeqeq
+    if (option.value == value) {
       return {
         option,
         path: [...parentPath, option.label],

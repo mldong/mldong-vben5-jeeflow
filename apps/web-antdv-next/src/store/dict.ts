@@ -41,7 +41,9 @@ export const useDictStore = defineStore('app-dict', {
             } else {
               maxTime--;
               if (maxTime <= 0) {
-                resolve(dictData);
+                reject(new Error('请求超时'));
+                // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+                delete this.cache[code];
               } else {
                 setTimeout(() => {
                   timerFun();
