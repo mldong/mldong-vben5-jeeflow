@@ -579,5 +579,34 @@ export const formSchamas: VbenFormProps = {
         };
       },
     },
+    {
+      fieldName: 'ext.expandFields',
+      label: '展开列字段',
+      labelWidth: 120,
+      component: 'ApiSelect',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
+      rules: 'selectRequired',
+      dependencies: {
+        triggerFields: ['ext.storageType'],
+        if: (values: any) => {
+          return [2].includes(values.ext.storageType);
+        },
+      },
+      componentProps: (values: any) => {
+        return {
+          api: '/dev/schemaField/select',
+          placeholder: '请选择展开列字段',
+          searchKeys: 'fieldName,remark',
+          params: {
+            m_EQ_schemaId: values.schemaId,
+            labelKey: 'remark',
+            valueKey: 'fieldName',
+          },
+          allowClear: true,
+          showSearch: true,
+          mode: 'multiple',
+        };
+      },
+    },
   ],
 };
