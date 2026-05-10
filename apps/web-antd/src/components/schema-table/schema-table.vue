@@ -35,16 +35,27 @@ const props = withDefaults(defineProps<Props>(), {
 
 const schemaStore = useSchemaStore();
 const tableNotExist = ref(false);
+
 const detailData = ref({});
 
 // Vben5 标准弹窗
 const [ModalModal, ModalApi] = useVbenModal({
   footer: false,
   title: '数据详情',
+  onOpenChange(isOpen) {
+    if (!isOpen) {
+      detailData.value = {};
+    }
+  },
 });
 const [DrawerDrawer, DrawerApi] = useVbenDrawer({
   footer: false,
   title: '数据详情',
+  onOpenChange(isOpen) {
+    if (!isOpen) {
+      detailData.value = {};
+    }
+  },
 });
 // schema 相关
 const schema = computed(() => {
@@ -101,12 +112,34 @@ const gridOptions = computed<VxeGridProps>(() => {
 
 // 表格事件
 const gridEvents = computed<VxeGridListeners>(() => ({
-  cellDblclick: ({ row }) => {
-    detailData.value = row;
+  cellDblclick: async ({ row }) => {
+    if (!row.id) return;
     if (schema.value?.formType === 2) {
       DrawerApi.open();
+      DrawerApi.setState({ loading: true });
     } else {
       ModalApi.open();
+      ModalApi.setState({
+        loading: true,
+      });
+    }
+    try {
+      // 改为 POST 请求，id 放请求体
+      const res = await requestClient.post(
+        `/lowCode/${props.tableName}/detail`,
+        {
+          id: row.id,
+        },
+      );
+      detailData.value = res;
+    } finally {
+      if (schema.value?.formType === 2) {
+        DrawerApi.setState({ loading: false });
+      } else {
+        ModalApi.setState({
+          loading: false,
+        });
+      }
     }
   },
 }));
