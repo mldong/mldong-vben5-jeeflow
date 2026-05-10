@@ -9,6 +9,7 @@ const record = ref({
   id: undefined,
 });
 const [Drawer, DrawerApi] = useVbenDrawer({
+  destroyOnClose: true,
   onOpenChange(isOpen) {
     record.value = isOpen
       ? DrawerApi.getData()?.record

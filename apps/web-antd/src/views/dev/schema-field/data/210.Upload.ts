@@ -38,20 +38,8 @@ export default {
     },
     {
       fieldName: 'ext.multiple',
-      component: 'Select',
-      componentProps: {
-        class: 'w-full',
-        options: [
-          {
-            label: '是',
-            value: true,
-          },
-          {
-            label: '否',
-            value: false,
-          },
-        ],
-      },
+      component: 'Switch',
+      componentProps: {},
       defaultValue: false,
       label: '是否多选',
       formItemClass: 'col-span-6',

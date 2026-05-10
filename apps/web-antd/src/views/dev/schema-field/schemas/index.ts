@@ -503,6 +503,19 @@ export const formSchamas: VbenFormProps = {
       },
     },
     {
+      fieldName: 'ext.storageType',
+      label: '存储类型',
+      labelWidth: 120,
+      component: 'ApiDict',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
+      componentProps: {
+        code: 'dev_schema_field_storage_type',
+        placeholder: '请选择存储类型',
+        allowClear: true,
+        autoSelect: 'first',
+      },
+    },
+    {
       fieldName: 'ext.excelColumnHandlerType',
       label: 'excel列处理类型',
       labelWidth: 120,
@@ -512,6 +525,58 @@ export const formSchamas: VbenFormProps = {
         code: 'excel_column_handler',
         placeholder: '请选择excel列处理类型',
         allowClear: true,
+      },
+    },
+
+    {
+      fieldName: 'ext.targetTable',
+      label: '目标表',
+      labelWidth: 120,
+      component: 'ApiSelect',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
+      dependencies: {
+        triggerFields: ['ext.storageType'],
+        if: (values: any) => {
+          return [4, 5].includes(values.ext.storageType);
+        },
+      },
+      rules: 'selectRequired',
+      componentProps: {
+        api: '/dev/schema/select',
+        placeholder: '请选择目标表',
+        searchKeys: 'tableName,remark',
+        params: {
+          labelKey: 'remark',
+        },
+        allowClear: true,
+        showSearch: true,
+      },
+    },
+    {
+      fieldName: 'ext.foreignKey',
+      label: '外键',
+      labelWidth: 120,
+      component: 'ApiSelect',
+      formItemClass: 'md:col-span-6 sm:col-span-1',
+      rules: 'selectRequired',
+      dependencies: {
+        triggerFields: ['ext.storageType'],
+        if: (values: any) => {
+          return [4, 5].includes(values.ext.storageType);
+        },
+      },
+      componentProps: (values: any) => {
+        return {
+          api: '/dev/schemaField/select',
+          placeholder: '请选择外键',
+          searchKeys: 'fieldName,remark',
+          params: {
+            m_EQ_schemaId: values.ext.targetTable,
+            labelKey: 'remark',
+          },
+          allowClear: true,
+          showSearch: true,
+        };
       },
     },
   ],
