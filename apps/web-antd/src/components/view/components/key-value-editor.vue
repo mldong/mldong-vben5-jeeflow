@@ -2,22 +2,24 @@
 import { computed } from 'vue';
 
 import { Table, TableColumn } from 'ant-design-vue';
-// 类型定义
-export interface KeyValueItem {
-  key: string;
-  value: string;
-}
+
 const props = defineProps<{
-  value?: KeyValueItem[];
+  value?: Record<string, any>; // 现在是 对象！
 }>();
 
-// 兼容 v-model:value 规范，空实现不修改
+// 空实现，兼容 v-model
 defineEmits<{
-  'update:value': [val: KeyValueItem[]];
+  'update:value': [val: Record<string, any>];
 }>();
 
+// 把对象转成表格数据
 const tableData = computed(() => {
-  return props.value ?? [];
+  const obj = props.value ?? {};
+  if (typeof obj !== 'object') return [];
+  return Object.entries(obj).map(([key, value]) => ({
+    key,
+    value: typeof value === 'object' ? JSON.stringify(value) : value,
+  }));
 });
 </script>
 
