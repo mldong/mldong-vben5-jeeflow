@@ -1,11 +1,4 @@
 import fs from 'node:fs';
-/**
- *  ● 引入path依赖库
-    ● 引入fs依赖库
-    ● 获取当前目录
-    ● 定义数据目录常量
-    ● 定义一个函数，入参为json文件名称，出参为数据目录对应文件的内容，并将内容转成json对象
- */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -128,6 +121,162 @@ const getMetaData = (tableName) => {
       },
     );
   });
+};
+
+/**
+ * 获取数据库表列表
+ * POST /dev/schema/dbTable
+ */
+const getDbTables = () => {
+  const dbTableUrl = apiUrl.replace('/getByTableName', '/dbTable');
+  return new Promise((resolve, reject) => {
+    request(
+      {
+        headers: {
+          appId,
+          appSecret,
+        },
+        json: true,
+        method: 'POST',
+        url: dbTableUrl,
+        body: {},
+      },
+      (err, res, body) => {
+        if (err) {
+          reject(err);
+        }
+        if (body.code === 0) {
+          resolve(body?.data || []);
+        } else {
+          reject(body?.msg);
+        }
+      },
+    );
+  });
+};
+
+/**
+ * 导入表到元数据系统
+ * POST /dev/schema/importTable
+ * @param schemaGroupId 分组ID
+ * @param tableNames 表名称数组
+ */
+const importTable = (schemaGroupId, tableNames) => {
+  const importUrl = apiUrl.replace('/getByTableName', '/importTable');
+  return new Promise((resolve, reject) => {
+    request(
+      {
+        headers: {
+          appId,
+          appSecret,
+        },
+        json: true,
+        method: 'POST',
+        url: importUrl,
+        body: {
+          schemaGroupId,
+          tableNames,
+        },
+      },
+      (err, res, body) => {
+        if (err) {
+          reject(err);
+        }
+        if (body.code === 0) {
+          resolve(body?.data);
+        } else {
+          reject(body?.msg);
+        }
+      },
+    );
+  });
+};
+
+/**
+ * 自动导入表并重新生成代码
+ * @param tableName 表名称
+ */
+const autoImportAndGenerate = async (tableName) => {
+  console.log('\n========================================');
+  console.log(`⚡ 自动导入模式启动`);
+  console.log('========================================');
+  console.log(`数据模型 ${tableName} 不存在，正在自动导入...`);
+
+  try {
+    // 1. 检查数据库表是否存在
+    console.log('\n[步骤 1/4] 检查数据库表...');
+    const dbTables = await getDbTables();
+    const tableExists = dbTables.some((table) => table.name === tableName);
+
+    if (!tableExists) {
+      console.log(`❌ 数据库中不存在表 ${tableName}`);
+      console.log('请先在数据库中创建该表，然后重新执行命令。');
+      console.log('========================================');
+      return;
+    }
+
+    // 2. 显示表信息
+    console.log('[步骤 2/4] 获取表信息...');
+    const tableInfo = dbTables.find((table) => table.name === tableName);
+    console.log(`✅ 找到表: ${tableInfo.name}`);
+    console.log(`   表注释: ${tableInfo.comment || '无'}`);
+
+    // 3. 导入到元数据系统（默认分组ID为1）
+    console.log('\n[步骤 3/4] 导入到元数据系统...');
+    const schemaGroupId = '1'; // 默认分组（字符串类型）
+    await importTable(schemaGroupId, [tableName]);
+    console.log(`✅ 导入成功！表已添加到分组 ${schemaGroupId}`);
+
+    // 4. 重新获取元数据并生成代码
+    console.log('\n[步骤 4/4] 重新生成代码...');
+    const data = await getMetaData(tableName);
+
+    // 继续执行正常的生成流程
+    const selectedTemplates = getSelectedTemplates(data);
+    appendComponentProps(data);
+
+    selectedTemplates.forEach((template) => {
+      const templateContent = template.templateContent;
+      const renderContent = artTemplate.render(templateContent, data);
+      const targetPath = artTemplate.render(template.targetPath, data);
+      const targetFileName = artTemplate.render(template.targetFileName, data);
+      const targetFile = path.join(rootDir, targetPath, targetFileName);
+      createDir(path.join(rootDir, targetPath));
+
+      if (cover === 1) {
+        fs.writeFileSync(targetFile, renderContent);
+      } else {
+        if (fs.existsSync(targetFile)) {
+          if (argv.data === 1) {
+            fs.writeFileSync(targetFile, renderContent);
+          }
+        } else {
+          fs.writeFileSync(targetFile, renderContent);
+        }
+      }
+    });
+
+    createCustomComponent(data);
+
+    console.log('\n========================================');
+    console.log('✅ 代码生成完成！');
+    console.log('========================================');
+    console.log('提示：建议在后端管理系统中完善元数据：');
+    console.log('  1. 检查字段组件类型是否正确');
+    console.log('  2. 配置字典字段的字典编码');
+    console.log('  3. 设置搜索字段和列表字段');
+    console.log('  4. 完成表单设计（可选）');
+    console.log('========================================');
+  } catch (error) {
+    console.log('\n========================================');
+    console.log(`❌ 自动导入失败: ${error}`);
+    console.log('========================================');
+    console.log('可能的原因：');
+    console.log('  1. 后端服务未正常运行');
+    console.log('  2. 表不存在于数据库中');
+    console.log('  3. 网络连接问题');
+    console.log('\n请检查后端服务或尝试手动导入。');
+  }
 };
 
 /**
@@ -407,7 +556,12 @@ tableName?.split(',').forEach((tableName) => {
       // 创建自定义表单/列表组件(src/views/<{moduleName}>/<{tableCamelName}>/components/form|view目录下)
       createCustomComponent(data);
     })
-    .catch((error) => {
-      console.log(error);
+    .catch(async (error) => {
+      if (error === '数据模型不存在') {
+        // 自动导入并重新生成
+        await autoImportAndGenerate(tableName);
+      } else {
+        console.log(error);
+      }
     });
 });
