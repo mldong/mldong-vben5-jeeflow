@@ -410,6 +410,8 @@ bash .qoder/build-skills.sh --target with_wf
 
 ## 🔗 相关文档
 
+- [规则索引](rules/RULES.md) - 🆕 项目规范索引
+- [编码规范](rules/coding-standards.md) - 开发规范
 - [BRANCH_RULES.md](BRANCH_RULES.md) - 分支管理规范
 - [SKILL_DEVELOPMENT_PROGRESS.md](SKILL_DEVELOPMENT_PROGRESS.md) - 技能开发进度
 - [skills/SKILLS.md](skills/SKILLS.md) - 技能索引

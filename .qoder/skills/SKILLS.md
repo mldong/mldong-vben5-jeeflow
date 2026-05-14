@@ -191,10 +191,9 @@ touch .qoder/skills/{skill-name}/SKILL.md
 
 - [快速开始](../../README.md)
 - [代码生成器](../../generate/)
-- [Vben5 表单技能](./vben5-form/SKILL.md)
-- [Vben5 表格技能](./vben5-grid/SKILL.md)
-- [CRUD 技能](./crud/SKILL.md)
-- [多平台构建指南](../BUILD_GUIDE.md) - 🆕 一键生成多个 AI 编辑器格式
+- [规则索引](../rules/RULES.md) - 🆕 项目规范索引
+- [编码规范](../rules/coding-standards.md) - 目录结构、命名、CRUD开发规范
+- [多平台构建指南](../BUILD_GUIDE.md) - 一键生成多个 AI 编辑器格式
 - [分支管理规范](../BRANCH_RULES.md)
 - [开发进度](../SKILL_DEVELOPMENT_PROGRESS.md)
 
