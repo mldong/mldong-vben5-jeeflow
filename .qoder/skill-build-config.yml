@@ -1,0 +1,167 @@
+# mldong-vben5 技能规则库构建配置
+# 单一真值源，多版本差异化构建
+#
+# ## 分支管理规范
+# - master 分支（基础版）：维护前端基础和 SKILL_DEVELOPMENT_PROGRESS.md
+# - feature/wf 分支（工作流版）：包含前端基础技能 + 工作流专属技能，维护 SKILL_WF_PROGRESS.md
+# - 合并规范：
+#   - 前端基础技能更新 → 只修改 SKILL_DEVELOPMENT_PROGRESS.md（在 master 分支）
+#   - 工作流技能更新 → 只修改 SKILL_WF_PROGRESS.md（在 feature/wf 分支）
+#   - 严禁在 feature/wf 分支修改 SKILL_DEVELOPMENT_PROGRESS.md 中的工作流相关内容
+#   - 通过 git merge master 同步基础技能，避免冲突
+
+# ==================== 真值源配置 ====================
+source:
+  path: .qoder # 真值源路径
+  version: frontend # 前端版本
+
+# ==================== 版本配置 ====================
+version_config:
+  # 工作流版本
+  with_wf:
+    vue_version: 3.5.13
+    vite_version: 6.3.5
+    typescript_version: 5.8.3
+    antdv_version: 4.2.6
+    description: 'Vue 3.5.13 + Vite 6.3.5 + TypeScript 5.8.3 + Ant Design Vue 4.2.6（含工作流模块）'
+
+    # 工作流版本专属技能
+    exclusive_skills: []
+
+    # 需要移除的技能
+    remove_skills: []
+
+    # 版本专属内容替换
+    content_replacements: {}
+
+  # 非工作流版本
+  without_wf:
+    vue_version: 3.5.13
+    vite_version: 6.3.5
+    typescript_version: 5.8.3
+    antdv_version: 4.2.6
+    description: 'Vue 3.5.13 + Vite 6.3.5 + TypeScript 5.8.3 + Ant Design Vue 4.2.6（不含工作流模块）'
+
+    # 需要移除的技能（工作流相关）
+    remove_skills: []
+    # - workflow                              # 如果有工作流技能
+
+    # 版本专属内容替换
+    content_replacements: {}
+
+# ==================== 平台适配配置 ====================
+platform_config:
+  # Qoder 原生格式
+  qoder:
+    format: skill # Qoder 原生格式
+    output: .qoder # 输出路径
+    keep_frontmatter: true # 保留 YAML Front Matter
+    entry_file: null # 不需要入口文件
+    skill_dir: skills # 技能文件夹名
+    rules_dir: rules # 规则文件夹名
+
+  # Cursor 格式
+  cursor:
+    format: rules # Cursor 规则格式
+    output: .cursor # 输出路径
+    entry_file: AGENTS.md # 入口文件
+    skill_dir: agents # 技能文件夹名
+    rules_dir: rules # 规则文件夹名
+    keep_frontmatter: false # 剥离 YAML Front Matter
+
+  # Trae 格式（同 Cursor）
+  trae:
+    format: rules # Trae 规则格式
+    output: .trae # 输出路径
+    entry_file: AGENTS.md # 入口文件
+    skill_dir: agents # 技能文件夹名
+    rules_dir: rules # 规则文件夹名
+    keep_frontmatter: false # 剥离 YAML Front Matter
+
+  # GitHub Copilot
+  copilot:
+    format: instructions # Copilot 指令格式
+    output: .github # 输出路径
+    entry_file: copilot-instructions.md # 入口文件
+    skill_dir: null # 不需要技能文件夹
+    rules_dir: null # 合并到单文件
+    keep_frontmatter: false
+
+  # Windsurf/Codeium
+  windsurf:
+    format: instructions # Windsurf 指令格式
+    output: .codeium # 输出路径
+    entry_file: instructions.md # 入口文件
+    skill_dir: null
+    rules_dir: null
+    keep_frontmatter: false
+
+  # Cline
+  cline:
+    format: rules # Cline 规则格式
+    output: . # 输出到根目录
+    entry_file: CLAUDE.md # 入口文件
+    skill_dir: null
+    rules_dir: null
+    keep_frontmatter: false
+
+  # Continue
+  continue:
+    format: config # Continue 配置格式
+    output: .continue # 输出路径
+    entry_file: config.json # 配置文件
+    skill_dir: rules # 技能文件夹名
+    rules_dir: rules
+    keep_frontmatter: false
+
+# ==================== 模块过滤规则 ====================
+module_filter:
+  # 非工作流版本需要剔除的模块
+  exclude_modules:
+    - wf # 工作流模块
+
+  # 非工作流版本需要剔除的技能文件
+  exclude_skills: []
+  # - workflow                            # 工作流相关技能（如果有）
+
+# ==================== 产物输出配置 ====================
+output:
+  # 工作流版本
+  with_wf:
+    path: dist/with_wf # 输出路径
+    formats: [qoder, cursor, trae] # 生成的格式
+    apply_version_config: with_wf # 应用工作流版本配置
+    apply_module_filter: false # 不过滤模块
+
+  # 非工作流版本
+  without_wf:
+    path: dist/without_wf # 输出路径
+    formats: [qoder, cursor, trae]
+    apply_version_config: without_wf # 应用非工作流版本配置
+    apply_module_filter: true # 过滤工作流模块
+
+  # ==================== 构建控制 ====================
+  # 增量构建（只重新构建变化的文件）
+  incremental: true
+
+  # 构建产物清理
+  clean_before_build: false # 构建前是否清理旧产物
+
+  # 日志级别
+  log_level: INFO # DEBUG, INFO, WARNING, ERROR
+
+  # 并发数
+  concurrency: 4 # 并发处理文件数
+
+# ==================== 验证配置 ====================
+validation:
+  # 构建后验证
+  enabled: true
+
+  # 验证项目
+  checks:
+    - yaml_syntax # YAML 语法检查
+    - markdown_syntax # Markdown 语法检查
+    - frontmatter_required # Front Matter 必须存在
+    - required_fields # 必需字段检查（name, description）
+    - link_validation # 链接有效性检查（可选）
