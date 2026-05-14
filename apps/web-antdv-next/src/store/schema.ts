@@ -214,3 +214,86 @@ export const useSchemaStore = defineStore('app-schema', {
     },
   },
 });
+
+// 新增：将schema转换为表格列定义
+export const schemaToTableColumns = (schema: any) => {
+  if (Object.keys(schema).length === 0) {
+    return [];
+  }
+
+  return schema.columns
+    .filter((item: any) => item.ext?.listHide !== 1) // 可以通过ext.listHide控制是否隐藏在列表中
+    .map((item: any) => {
+      const column: any = {
+        field: item.fieldCamelName || toCamelCase(item.fieldName),
+        title: item.remark,
+        minWidth: item.ext?.minWidth || 120,
+        // 如果有宽度设置则使用
+        ...(item.ext?.width ? { width: Number.parseInt(item.ext.width) } : {}),
+        cellRender: {
+          name: item.component,
+          props: toComponentProps(item),
+        },
+      };
+      return column;
+    });
+};
+
+// 新增：将schema转换为搜索表单定义
+export const schemaToSearchFormOptions = (schema: any) => {
+  if (Object.keys(schema).length === 0) {
+    return {};
+  }
+
+  // 过滤出用于搜索的字段的
+  const searchFields = schema.columns
+    .filter((item: any) => {
+      return item.ext?.search && item.ext?.searchType;
+    })
+    .map((item: any) => {
+      const componentProps = toComponentProps(item);
+
+      // 为搜索表单调整组件属性
+      if (item.component === 'Input') {
+        componentProps.placeholder = `请输入${item.remark}`;
+      } else if (
+        ['ApiDict', 'ApiSelect', 'AutoComplete', 'Select'].includes(
+          item.component,
+        )
+      ) {
+        componentProps.placeholder = `请选择${item.remark}`;
+        componentProps.allowClear = true;
+        if (item.ext?.searchType === 'IN') {
+          componentProps.mode = 'multiple';
+        }
+      } else if (['DatePicker', 'RangePicker'].includes(item.component)) {
+        componentProps.placeholder = ['开始日期', '结束日期'];
+      }
+
+      const res: any = {
+        fieldName: `m_${item.ext?.searchType}_${item.fieldCamelName || toCamelCase(item.fieldName)}`,
+        label: item.remark,
+        component: item.component,
+        componentProps,
+      };
+
+      // 特殊处理某些组件类型
+      if (['InputNumber'].includes(item.component)) {
+        res.componentProps = {
+          ...res.componentProps,
+          class: 'w-full',
+        };
+      }
+
+      return res;
+    });
+
+  return {
+    commonConfig: {
+      labelWidth: schema?.ext?.searchLabelWidth
+        ? Number.parseInt(schema?.ext.searchLabelWidth)
+        : undefined,
+    },
+    schema: searchFields,
+  };
+};

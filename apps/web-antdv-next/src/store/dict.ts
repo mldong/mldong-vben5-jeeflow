@@ -36,12 +36,12 @@ export const useDictStore = defineStore('app-dict', {
           let maxTime = 1000;
           const timerFun = () => {
             dictData = this.cache[code];
-            if (dictData.length > 0) {
+            if (dictData && Array.isArray(dictData) && dictData.length > 0) {
               resolve(dictData);
             } else {
               maxTime--;
               if (maxTime <= 0) {
-                resolve(dictData);
+                resolve(dictData || []);
               } else {
                 setTimeout(() => {
                   timerFun();
