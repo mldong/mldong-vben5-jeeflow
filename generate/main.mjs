@@ -36,6 +36,24 @@ const argv = yargs(hideBin(process.argv))
     describe: '模块名称（如：biz、sys等），不指定则使用表前缀',
     type: 'string',
   })
+  .option('api-url', {
+    alias: 'u',
+    demandOption: false,
+    describe: 'API 地址，覆盖配置文件中的 apiUrl',
+    type: 'string',
+  })
+  .option('app-id', {
+    alias: 'i',
+    demandOption: false,
+    describe: '应用 ID，覆盖配置文件中的 appId',
+    type: 'string',
+  })
+  .option('app-secret', {
+    alias: 's',
+    demandOption: false,
+    describe: '应用密钥，覆盖配置文件中的 appSecret',
+    type: 'string',
+  })
   .option('cover', {
     alias: 'c',
     default: 0,
@@ -51,7 +69,14 @@ const argv = yargs(hideBin(process.argv))
   .help()
   .alias('help', 'h').argv;
 // 获取tableName和cover参数
-const { cover, module: customModule, tableName } = argv;
+const {
+  cover,
+  module: customModule,
+  tableName,
+  apiUrl: customApiUrl,
+  appId: customAppId,
+  appSecret: customAppSecret,
+} = argv;
 // 创建一个兼容函数
 function getDirname(importMetaUrl) {
   // 如果运行环境支持 import.meta.dirname，则直接使用
@@ -90,7 +115,18 @@ if (customModule) {
 }
  */
 // 从cconfig模块中获取apiUrl、theme、appId、appSecret、templates属性，采用析构的方式
-const { apiUrl, appId, appSecret, templates, theme } = config;
+const {
+  apiUrl: configApiUrl,
+  appId: configAppId,
+  appSecret: configAppSecret,
+  templates,
+  theme,
+} = config;
+
+// 使用命令行参数覆盖配置文件（如果有提供）
+const apiUrl = customApiUrl || configApiUrl;
+const appId = customAppId || configAppId;
+const appSecret = customAppSecret || configAppSecret;
 // 控制台打印apiUrl
 console.log(`apiUrl: ${apiUrl}`);
 console.log(`theme: ${theme}`);

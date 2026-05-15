@@ -7,6 +7,41 @@ description: 使用项目的代码生成工具生成CRUD（增删改查）代码
 
 本项目在 `generate` 目录下内置了一个代码生成工具，可以根据数据库表结构元数据自动生成完整的CRUD代码。
 
+## 快速参考
+
+### 常用命令
+
+```bash
+# 基础用法（使用配置文件）
+cd generate && node main.mjs -t table_name
+
+# 指定模块名
+cd generate && node main.mjs -t stu_student -m biz
+
+# 临时指定 API 地址
+cd generate && node main.mjs -t table_name -u http://localhost:18080/dev/schema/getByTableName
+
+# 使用临时凭证
+cd generate && node main.mjs -t table_name -i admin -s 123456
+
+# 覆盖已生成的文件
+cd generate && node main.mjs -t table_name -c 1
+```
+
+### 参数速查表
+
+| 参数 | 别名 | 必填 | 说明 | 示例 |
+|------|------|------|------|------|
+| `--tableName` | `-t` | ✅ | 表名称 | `-t stu_student` |
+| `--module` | `-m` | ❌ | 模块名称 | `-m biz` |
+| `--api-url` | `-u` | ❌ | API 地址 | `-u http://localhost:18080/...` |
+| `--app-id` | `-i` | ❌ | 应用 ID | `-i admin` |
+| `--app-secret` | `-s` | ❌ | 应用密钥 | `-s 123456` |
+| `--cover` | `-c` | ❌ | 覆盖模式 | `-c 1` (强制覆盖) |
+| `--data` | `-d` | ❌ | 仅生成元数据 | `-d 1` (仅 schemas) |
+
+---
+
 ## 完整开发流程
 
 ### 流程概述
@@ -29,10 +64,6 @@ description: 使用项目的代码生成工具生成CRUD（增删改查）代码
 3. 从数据库表列表中选择要导入的表（支持多选）
 4. 选择所属分组
 5. 确认导入
-
-**涉及接口：**
-- `POST /dev/schema/dbTable` - 获取数据库表列表
-- `POST /dev/schema/importTable` - 导入表到数据模型
 
 ### 第三步：二次维护元数据（核心步骤）
 
@@ -67,12 +98,6 @@ description: 使用项目的代码生成工具生成CRUD（增删改查）代码
 - 自定义接口
 - 操作按钮配置
 
-**涉及接口：**
-- `POST /dev/schema/page` - 分页查询数据模型
-- `POST /dev/schema/save` - 添加数据模型
-- `POST /dev/schema/update` - 修改数据模型
-- `POST /dev/schema/detail` - 查看数据模型详情
-
 #### 3.2 维护模型字段
 
 点击数据模型列表中的**模型字段**按钮，对每个字段进行详细配置：
@@ -94,14 +119,6 @@ description: 使用项目的代码生成工具生成CRUD（增删改查）代码
 - 支持拖拽调整字段顺序
 - 影响表单和列表中的显示顺序
 
-**涉及接口：**
-- `POST /dev/schemaField/page` - 分页查询模型字段
-- `POST /dev/schemaField/save` - 添加模型字段
-- `POST /dev/schemaField/update` - 修改模型字段
-- `POST /dev/schemaField/remove` - 删除模型字段
-- `POST /dev/schemaField/updateSort` - 更新字段排序
-- `POST /dev/schemaField/detail` - 查看字段详情
-
 #### 3.3 调整搜索和列表字段
 
 点击**调整搜索/列表排序**按钮：
@@ -109,19 +126,12 @@ description: 使用项目的代码生成工具生成CRUD（增删改查）代码
 - 选择要在列表中显示的字段
 - 调整字段顺序
 
-**涉及接口：**
-- `POST /dev/schema/updateSearchFormKeys` - 更新搜索表单字段
-- `POST /dev/schema/updateListKeys` - 更新列表字段
-
 #### 3.4 表单设计（可选）
 
 点击**表单设计**按钮，使用可视化表单设计器：
 - 拖拽组件布局
 - 配置表单字段排列
 - 设置分组、分步等
-
-**涉及接口：**
-- `POST /dev/schema/updateDesigner` - 更新表单设计
 
 ### 第四步：预览元数据
 
@@ -131,9 +141,9 @@ description: 使用项目的代码生成工具生成CRUD（增删改查）代码
 - 点击数据模型列表中的**预览**按钮
 - 查看完整的 JSON 元数据结构
 
-**方式二：通过接口获取**
-- `GET /dev/schema/getByTableName?tableName=表名`
-- 返回包含完整字段配置的元数据
+**方式二：通过代码生成器自动获取**
+- 代码生成器会自动调用 `GET /dev/schema/getByTableName?tableName=表名` 获取元数据
+- 无需手动调用
 
 ### 第五步：生成 CRUD 代码
 
@@ -141,11 +151,15 @@ description: 使用项目的代码生成工具生成CRUD（增删改查）代码
 
 ```bash
 cd generate
-node main.mjs -t <tableName> [-c <cover>] [-d <dataOnly>]
+node main.mjs -t <tableName> [-m <module>] [-u <api-url>] [-i <app-id>] [-s <app-secret>] [-c <cover>] [-d <dataOnly>]
 ```
 
 **参数说明：**
 - `-t, --tableName`（必填）：表名称，多个表用逗号分隔
+- `-m, --module`（可选）：模块名称（如 biz、sys 等），不指定则使用表前缀
+- `-u, --api-url`（可选）：API 地址，覆盖配置文件中的 apiUrl
+- `-i, --app-id`（可选）：应用 ID，覆盖配置文件中的 appId
+- `-s, --app-secret`（可选）：应用密钥，覆盖配置文件中的 appSecret
 - `-c, --cover`（可选）：覆盖模式
   - `0`（默认）：不覆盖已存在的文件
   - `1`：强制覆盖所有文件
@@ -154,74 +168,121 @@ node main.mjs -t <tableName> [-c <cover>] [-d <dataOnly>]
   - `0`（默认）：生成所有文件
   - `1`：仅生成元数据 schemas
 
-**✨ 一键自动导入功能**：
+**⚠️ 数据模型不存在时的引导**：
 
-如果表结构尚未导入元数据系统，脚本会**自动**执行以下流程（无需用户介入）：
+如果表结构尚未导入元数据系统，代码生成器会给出友好提示，引导您手动导入：
 
 ```
 ========================================
-⚡ 自动导入模式启动
+⚠️  数据模型 biz_student 不存在
 ========================================
-数据模型 biz_student 不存在，正在自动导入...
+请先在后端管理系统中导入表结构：
+  1. 进入：在线开发 → 数据模型
+  2. 点击“导入”按钮
+  3. 选择表：biz_student
+  4. 选择所属分组并确认
+  5. 完善元数据配置（字段组件、搜索字段等）
 
-[步骤 1/4] 检查数据库表...
-[步骤 2/4] 获取表信息...
-✅ 找到表: biz_student
-   表注释: 学生表
-
-[步骤 3/4] 导入到元数据系统...
-✅ 导入成功！表已添加到分组 1
-
-[步骤 4/4] 重新生成代码...
-✅ 代码生成完成！
-========================================
-提示：建议在后端管理系统中完善元数据：
-  1. 检查字段组件类型是否正确
-  2. 配置字典字段的字典编码
-  3. 设置搜索字段和列表字段
-  4. 完成表单设计（可选）
+导入完成后，重新执行命令：
+  node main.mjs -t biz_student
 ========================================
 ```
 
-**自动导入流程详解**：
+**手动导入流程**：
 
 | 步骤 | 操作 | 说明 |
 |------|------|------|
-| 1️⃣ | **检查数据库表** | 从数据库获取表列表，验证表是否存在 |
-| 2️⃣ | **获取表信息** | 显示表名称、表注释等信息 |
-| 3️⃣ | **导入元数据** | 自动调用导入接口，分组ID默认为 1 |
-| 4️⃣ | **生成代码** | 重新获取元数据并生成所有文件 |
-
-**一键完成的优势**：
-
-- ⚡ **极速**：单个命令完成所有步骤，约10秒
-- ✅ **全自动**：无需用户选择，无需 AI 介入处理
-- 🎯 **精准**：自动验证表存在，避免导入错误
-- 💡 **友好**：清晰的进度提示和后续建议
+| 1️⃣ | **进入数据模型** | 在线开发 → 数据模型 |
+| 2️⃣ | **导入表结构** | 点击“导入”按钮，从数据库选择表 |
+| 3️⃣ | **维护元数据** | 配置字段组件、字典、搜索字段等 |
+| 4️⃣ | **生成代码** | 重新运行代码生成命令 |
 
 **可能遇到的错误**：
 
 | 错误 | 原因 | 解决方案 |
 |------|------|----------|
-| 数据库中不存在表 | 表未在数据库中创建 | 先在数据库中创建表结构 |
-| 后端服务未运行 | 无法连接到 localhost:18080 | 启动 backend-mock 服务 |
+| 数据模型不存在 | 表未导入到元数据系统 | 按提示手动导入 |
+| 后端服务未运行 | 无法连接到 localhost:18080 | 启动后端服务 |
 | 网络连接问题 | 请求超时或失败 | 检查网络配置 |
 
 **执行示例**：
 
 ```bash
-# 场景1：数据模型已存在
+# 场晧1：数据模型已存在
 cd generate && node main.mjs -t biz_student
 # → 直接生成代码
 
-# 场景2：数据模型不存在（自动导入）
+# 场晧2：数据模型不存在（引导导入）
 cd generate && node main.mjs -t biz_student
-# → 自动导入 + 生成代码（一键完成）
+# → 显示导入引导提示
 
-# 场景3：批量生成多个表
+# 场晧3：批量生成多个表
 cd generate && node main.mjs -t biz_student,biz_class,biz_teacher
 # → 依次处理每个表
 ```
+
+### 🔧 高级用法
+
+**场景 4：指定模块名（表前缀与模块不一致）**
+
+当表名是 `stu_student`，但需要生成到 `biz` 模块时：
+
+```bash
+cd generate && node main.mjs -t stu_student -m biz
+```
+
+生成结果：
+- API 文件：`src/api/biz/student.ts`
+- 视图文件：`src/views/biz/student/`
+- 接口路径：`/biz/student/*`
+- 函数名：`bizStudentPage`, `bizStudentSave` 等
+
+**场景 5：临时使用不同的 API 地址**
+
+从 `vite.config.mts` 动态读取 API 地址：
+
+```bash
+# 方式1：直接指定 API 地址
+cd generate && node main.mjs -t stu_student -m biz \
+  -u http://localhost:18080/dev/schema/getByTableName
+
+# 方式2：从环境变量读取
+cd generate && node main.mjs -t stu_student -m biz \
+  -u "$API_URL"
+```
+
+**场景 6：使用临时凭证**
+
+测试环境或临时账号：
+
+```bash
+cd generate && node main.mjs -t stu_student -m biz \
+  -u http://test.example.com/api \
+  -i test_user \
+  -s test_password
+```
+
+**场景 7：完整参数示例**
+
+```bash
+cd generate && node main.mjs \
+  -t stu_student \
+  -m biz \
+  -u http://localhost:18080/dev/schema/getByTableName \
+  -i admin \
+  -s 123456 \
+  -c 1
+```
+
+### ⚙️ 配置优先级
+
+```
+命令行参数 > 配置文件 (generate/config/default.json)
+```
+
+- 如果提供了命令行参数（如 `-u`、`-i`、`-s`），则使用命令行参数
+- 否则使用 `default.json` 中的配置
+- 建议：日常开发使用配置文件，特殊场景（测试、多环境）使用命令行参数
 
 ### 第六步：检查并优化生成的代码
 
