@@ -30,6 +30,12 @@ const argv = yargs(hideBin(process.argv))
     describe: '表名称',
     type: 'string',
   })
+  .option('module', {
+    alias: 'm',
+    demandOption: false,
+    describe: '模块名称（如：biz、sys等），不指定则使用表前缀',
+    type: 'string',
+  })
   .option('cover', {
     alias: 'c',
     default: 0,
@@ -45,7 +51,7 @@ const argv = yargs(hideBin(process.argv))
   .help()
   .alias('help', 'h').argv;
 // 获取tableName和cover参数
-const { cover, tableName } = argv;
+const { cover, module: customModule, tableName } = argv;
 // 创建一个兼容函数
 function getDirname(importMetaUrl) {
   // 如果运行环境支持 import.meta.dirname，则直接使用
@@ -63,6 +69,9 @@ const rootDir = path.resolve(genDir, '../');
 
 // 控制台打印tableName和cover
 console.log(`tableName: ${tableName}, cover: ${cover}`);
+if (customModule) {
+  console.log(`module: ${customModule} (自定义)`);
+}
 /**
  * {
   "apiUrl": "https://lowcode.mldong.com/api/dev/schema/getByTableName",
@@ -89,7 +98,7 @@ console.log(`appId: ${appId}`);
 console.log(`appSecret: ${appSecret}`);
 console.log(`templates: ${JSON.stringify(templates, null, 2)}`);
 /**
- * 定义一个函数，请求接中获取元数据，入骖为tableName，出参为元数据,使用Promise异步处理
+ * 定义一个函数，请求接口中获取元数据，入参为tableName，出参为元数据,使用Promise异步处理
  * curl -H 'appId:1631219416960266241' -X GET https://lowcode.mldong.com/api/dev/schema/getByTableName?tableName=sys_role
  * 使用request请求库发送请求
  */
@@ -116,9 +125,14 @@ const getMetaData = (tableName) => {
           const d = body?.data;
           // 增加kebab-case字段
           if (d) {
+            // 先计算 kebabCaseName（使用原始的 moduleName）
             d.kebabCaseName = tableName
               .replace(`${d.moduleName}_`, '')
               .replaceAll('_', '-');
+            // 如果指定了自定义模块名，再覆盖 moduleName
+            if (customModule) {
+              d.moduleName = customModule;
+            }
             d.config = config;
           }
           resolve(d);
