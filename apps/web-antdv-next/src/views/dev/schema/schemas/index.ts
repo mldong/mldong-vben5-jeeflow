@@ -420,7 +420,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'md:col-span-3 sm:col-span-1',
+      formItemClass: 'md:col-span-4 sm:col-span-1',
     },
     {
       fieldName: 'ext.isCreateRoute',
@@ -441,7 +441,7 @@ export const formSchamas: VbenFormProps = {
           },
         ],
       },
-      formItemClass: 'md:col-span-3 sm:col-span-1',
+      formItemClass: 'md:col-span-8 sm:col-span-1',
     },
     {
       fieldName: 'ext.defaultAuthTypeList',

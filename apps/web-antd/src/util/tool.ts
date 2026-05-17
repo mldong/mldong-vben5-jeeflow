@@ -462,6 +462,7 @@ export const vbenFormToDetailForm = (formOptions: VbenFormProps) => {
     wrapperClass:
       'gap-x-0 gap-y-0 border-b-[1px] border-[#E4E4E7] md:grid-cols-12 sm:grid-cols-1',
     commonConfig: {
+      ...formOptions?.commonConfig,
       formItemClass:
         'border-t-[1px] border-l-[1px] border-r-[1px] border-[#E4E4E7] pb-0 pt-0 md:col-span-12 sm:col-span-1',
       labelClass: defaultLabelClass,
@@ -485,6 +486,7 @@ export const updateDetailFormTheme = (formOptions: any, formApi: any) => {
     wrapperClass:
       'gap-x-0 gap-y-0 border-b-[1px] border-[#E4E4E7] md:grid-cols-12 sm:grid-cols-1',
     commonConfig: {
+      ...formOptions?.commonConfig,
       formItemClass:
         'border-t-[1px] border-l-[1px] border-r-[1px] border-[#E4E4E7] pb-0 pt-0 md:col-span-12 sm:col-span-1',
       labelClass: defaultLabelClass,

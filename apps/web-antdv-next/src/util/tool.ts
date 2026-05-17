@@ -1,4 +1,5 @@
 import type { VbenFormProps } from '#/adapter/form';
+
 import { usePreferences } from '@vben/preferences';
 import { cloneDeep, isFunction } from '@vben/utils';
 
@@ -62,7 +63,6 @@ export const ifDetail = (renderCallbackParams: any): boolean => {
   }
   return schema.ifDetail !== false;
 };
-
 
 // 获取子节点id
 export const getChildIds = (record: any) => {
@@ -130,7 +130,7 @@ export const getAllNodeIds = (treeData: any) => {
  * -转大驼峰
  * @param str
  */
-export function toPascalCase (str: any){
+export function toPascalCase(str: any) {
   // 将连字符或下划线替换为空格，以便后续处理
   const words = str.replaceAll(/[-_]/g, ' ').split(' ');
 
@@ -144,7 +144,7 @@ export function toPascalCase (str: any){
 
   // 将处理后的单词拼接成一个新的字符串
   return pascalCaseWords.join('');
-};
+}
 /**
  * 下划线转小驼峰
  * @param str
@@ -350,6 +350,7 @@ export const vbenFormToDetailForm = (formOptions: VbenFormProps) => {
     wrapperClass:
       'gap-x-0 gap-y-0 border-b-[1px] border-[#E4E4E7] md:grid-cols-12 sm:grid-cols-1',
     commonConfig: {
+      ...formOptions?.commonConfig,
       formItemClass:
         'border-t-[1px] border-l-[1px] border-r-[1px] border-[#E4E4E7] pb-0 pt-0 md:col-span-12 sm:col-span-1',
       labelClass: defaultLabelClass,
@@ -373,6 +374,7 @@ export const updateDetailFormTheme = (formOptions: any, formApi: any) => {
     wrapperClass:
       'gap-x-0 gap-y-0 border-b-[1px] border-[#E4E4E7] md:grid-cols-12 sm:grid-cols-1',
     commonConfig: {
+      ...formOptions?.commonConfig,
       formItemClass:
         'border-t-[1px] border-l-[1px] border-r-[1px] border-[#E4E4E7] pb-0 pt-0 md:col-span-12 sm:col-span-1',
       labelClass: defaultLabelClass,
