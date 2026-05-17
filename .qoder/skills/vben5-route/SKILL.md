@@ -237,11 +237,121 @@
 **效果**：
 
 - 访问 `/sys/user/detail/1` 时
-- 菜单不显示"用户详情"
-- 但左侧菜单高亮"用户管理"
+- 菜单不显示“用户详情”
+- 但左侧菜单高亮“用户管理”
 - 面包屑显示：首页 > 用户管理 > 用户详情
 
-### 场景 2：表单demo激活父级菜单
+### 场景 2：文章列表 → 文章详情（实战案例）
+
+这是一个最常见的 CRUD 业务场景：
+
+**路由配置**：
+
+```typescript
+// 文章列表页（常规路由，显示在菜单中）
+{
+  meta: {
+    icon: 'ant-design:read-outlined',
+    title: '文章管理',
+    component: '/demo/route/scene/article/list',
+  },
+  name: 'demo:route:scene:article:list',
+  path: '/demo/route/scene/article/list',
+  component: () => import('#/views/demo/route/article-list.vue'),
+}
+
+// 文章详情页（隐藏菜单，激活文章管理菜单）
+{
+  meta: {
+    hideInMenu: true,  // 不显示在菜单
+    activePath: '/demo/route/scene/article/list',  // 激活列表页菜单
+    title: '文章详情',
+  },
+  name: 'demo:route:scene:article:detail',
+  path: '/demo/route/scene/article/detail',
+  component: () => import('#/views/demo/route/article-detail.vue'),
+}
+```
+
+**列表页跳转**：
+
+```vue
+<script lang="ts" setup>
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
+const handleView = (row: any) => {
+  router.push({
+    path: '/demo/route/scene/article/detail',
+    query: { id: row.id },  // 通过 query 传递参数
+  });
+};
+</script>
+
+<template>
+  <Button type="link" @click="handleView(row)">
+    查看详情
+  </Button>
+</template>
+```
+
+**详情页接收参数并返回**：
+
+```vue
+<script lang="ts" setup>
+import { ref, onMounted } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { Page } from '@vben/common-ui';
+import { Button } from 'ant-design-vue';
+
+const route = useRoute();
+const router = useRouter();
+const article = ref<any>(null);
+
+onMounted(() => {
+  // 通过 route.query.id 获取文章 ID
+  const id = Number(route.query.id);
+  // 加载文章详情...
+});
+
+// 返回列表
+const handleBack = () => {
+  router.push('/demo/route/scene/article/list');
+};
+</script>
+
+<template>
+  <Page auto-content-height title="文章详情">
+    <template #extra>
+      <Button @click="handleBack">
+        返回列表
+      </Button>
+    </template>
+    <!-- 文章内容 -->
+  </Page>
+</template>
+```
+
+**用户体验流程**：
+
+```
+1. 左侧菜单点击“文章管理”
+   ↓
+2. 显示文章列表页面
+   ↓
+3. 点击某行的“查看详情”按钮
+   ↓
+4. 跳转到文章详情页（URL: /demo/route/scene/article/detail?id=1）
+   ↓
+5. 左侧菜单仍然高亮“文章管理”（因为 activePath）
+   ↓
+6. 点击顶部“返回列表”按钮
+   ↓
+7. 返回文章列表页
+```
+
+### 场景 3：表单demo激活父级菜单
 
 ```typescript
 // 演示页面（不在菜单中显示）

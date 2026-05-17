@@ -153,18 +153,15 @@ columns: [
     sortable: true,     // 可排序
   },
   
-  // 带组件渲染的列
+  // 带字典渲染的列
   {
     field: 'status',
     title: '状态',
     minWidth: 100,
     cellRender: {
-      name: 'CellTag',  // 使用标签组件
+      name: 'ApiDict',  // 使用字典组件
       props: {
-        items: [
-          { value: 1, label: '启用', color: 'green' },
-          { value: 0, label: '禁用', color: 'red' },
-        ],
+        code: 'yes_no',  // 字典code
       },
     },
   },
@@ -201,21 +198,25 @@ columns: [
 
 Vben5 提供了多种单元格渲染组件：
 
-**CellTag - 标签显示**：
+**ApiDict - 字典组件（推荐）**：
 ```typescript
 {
   field: 'status',
+  title: '状态',
   cellRender: {
-    name: 'CellTag',
+    name: 'ApiDict',
     props: {
-      items: [
-        { value: 1, label: '启用', color: 'green' },
-        { value: 0, label: '禁用', color: 'red' },
-      ],
+      code: 'yes_no',  // 字典code，从系统字典管理获取
     },
   },
 }
 ```
+
+**字典组件优势**：
+- ✅ 动态加载字典数据
+- ✅ 统一管理，易于维护
+- ✅ 支持多语言
+- ✅ 修改字典无需改代码
 
 **使用项目组件**：
 ```typescript
@@ -229,6 +230,8 @@ Vben5 提供了多种单元格渲染组件：
 
 ### 自定义列插槽
 
+**推荐使用 TableAction 组件**：
+
 ```typescript
 {
   width: 160,
@@ -241,9 +244,35 @@ Vben5 提供了多种单元格渲染组件：
 
 ```vue
 <template #ACTION="{ row }">
-  <a-button type="link" @click="handleEdit(row)">编辑</a-button>
-  <a-button type="link" danger @click="handleDelete(row)">删除</a-button>
+  <TableAction
+    :actions="[
+      {
+        label: '编辑',
+        type: 'link',
+        size: 'small',
+        icon: 'ant-design:edit-outlined',
+        auth: ['admin', 'sys:user:update'],
+        onClick: () => handleEdit(row),
+      },
+      {
+        label: '删除',
+        type: 'link',
+        size: 'small',
+        danger: true,
+        icon: 'ant-design:delete-outlined',
+        auth: ['admin', 'sys:user:remove'],
+        popConfirm: {
+          title: '确定删除吗？',
+          confirm: () => handleDelete(row),
+        },
+      },
+    ]"
+  />
 </template>
+
+<script lang="ts" setup>
+import { TableAction } from '#/components/table-action';
+</script>
 ```
 
 ---
@@ -346,16 +375,143 @@ toolbarConfig: {
 
 ### 自定义工具栏按钮
 
+**推荐使用 TableAction 组件**：
+
 ```vue
 <template #toolbar-buttons>
-  <a-button type="primary" @click="handleAdd">
-    <PlusOutlined /> 新增
-  </a-button>
-  <a-button danger :disabled="!hasSelection" @click="handleBatchDelete">
-    <DeleteOutlined /> 批量删除
-  </a-button>
+  <TableAction
+    :actions="[
+      {
+        label: '新增',
+        type: 'primary',
+        icon: 'ant-design:plus-outlined',
+        auth: ['admin', 'sys:user:save'],
+        onClick: handleAdd,
+      },
+    ]"
+    :drop-down-actions="[
+      {
+        label: '删除',
+        icon: 'ant-design:delete-outlined',
+        ifShow: hasTopTableDropDownActions,
+        auth: ['admin', 'sys:user:remove'],
+        popConfirm: {
+          title: '确定删除吗？',
+          confirm: handleBatchDelete,
+        },
+      },
+    ]"
+  />
 </template>
+
+<script lang="ts" setup>
+import { TableAction } from '#/components/table-action';
+
+const hasTopTableDropDownActions = ref(false);
+
+const gridEvents: VxeGridListeners<any> = {
+  checkboxChange() {
+    const records = gridApi.grid.getCheckboxRecords();
+    hasTopTableDropDownActions.value = records.length > 0;
+  },
+  checkboxAll() {
+    const records = gridApi.grid.getCheckboxRecords();
+    hasTopTableDropDownActions.value = records.length > 0;
+  },
+};
+</script>
 ```
+
+**TableAction 属性说明**：
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| actions | ActionItem[] | 主按钮列表 |
+| dropDownActions | ActionItem[] | 下拉菜单按钮列表 |
+| divider | boolean | 下拉菜单是否显示分隔线（默认 true） |
+| useVbenConfirm | boolean | 是否使用 Vben 确认框（默认 true） |
+| spaceProps | object | Space 组件属性 |
+
+**ActionItem 配置**：
+
+```typescript
+interface ActionItem extends ButtonProps {
+  label: string;                    // 按钮文本
+  type?: 'primary' | 'link' | 'default' | 'dashed' | 'text';
+  icon?: string;                    // 图标，如 'ant-design:plus-outlined'
+  size?: 'small' | 'middle' | 'large';
+  auth?: string[];                  // 权限码，如 ['admin', 'sys:user:save']
+  onClick?: () => void;             // 点击事件
+  ifShow?: boolean | Function;      // 是否显示
+  danger?: boolean;                 // 危险按钮（红色）
+  disabled?: boolean;               // 禁用
+  popConfirm?: {                    // 气泡确认框
+    title: string;                  // 确认标题
+    confirm: () => void;            // 确认回调
+    cancel?: () => void;            // 取消回调
+    okText?: string;                // 确认按钮文本
+    cancelText?: string;            // 取消按钮文本
+    icon?: string;                  // 图标
+  };
+  tooltip?: string | TooltipProps;  // 提示文本
+  confirm?: AlertProps;             // Vben 确认框配置
+}
+```
+
+**TableAction 使用场景**：
+
+1. **工具栏按钮**：
+   ```vue
+   <template #toolbar-buttons>
+     <TableAction
+       :actions="[{ label: '新增', type: 'primary', onClick: handleAdd }]"
+       :drop-down-actions="[
+         { label: '批量删除', danger: true, popConfirm: {...} }
+       ]"
+     />
+   </template>
+   ```
+
+2. **行操作按钮**：
+   ```vue
+   <template #ACTION="{ row }">
+     <TableAction
+       :actions="[
+         { label: '编辑', type: 'link', size: 'small', onClick: () => handleEdit(row) },
+         { label: '删除', type: 'link', size: 'small', danger: true, popConfirm: {...} },
+       ]"
+     />
+   </template>
+   ```
+
+3. **权限控制**：
+   ```typescript
+   {
+     label: '删除',
+     auth: ['admin', 'sys:user:remove'],  // 有权限才显示
+     popConfirm: {...}
+   }
+   ```
+
+4. **条件显示**：
+   ```typescript
+   {
+     label: '批量删除',
+     ifShow: hasSelection,  // 根据条件显示
+     onClick: handleBatchDelete
+   }
+   ```
+
+5. **气泡确认框**：
+   ```typescript
+   {
+     label: '删除',
+     popConfirm: {
+       title: '确定删除吗？',
+       confirm: () => handleDelete(row),
+     }
+   }
+   ```
 
 ---
 
@@ -427,33 +583,66 @@ const [Grid, gridApi] = useVbenVxeGrid({
 
 ## 常用场景
 
-### 场景1：基础 CRUD 表格
+### 场曷1：远程数据请求（标准 CRUD 表格）
+
+这是最常用的场景，参考 `sys/user/index.vue`：
 
 ```typescript
-const gridOptions: VxeGridProps = {
-  toolbarConfig: {
-    refresh: true,
-    zoom: true,
-    search: true,
-  },
-  border: false,
-  height: 'auto',
-  keepSource: true,
-  proxyConfig: {
-    ajax: {
-      query: async ({ page }, formValues) => {
-        return await api.page({
-          pageNum: page.currentPage,
-          pageSize: page.pageSize,
-          ...formValues,
-        });
+import type { VxeGridProps } from '@vben/plugins/vxe-table';
+import type { VbenFormProps } from '#/adapter/form';
+
+import { Page } from '@vben/common-ui';
+
+import { message } from 'ant-design-vue';
+
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
+import { sysUserPage, sysUserRemove } from '#/api/sys/user';
+import { TableAction } from '#/components/table-action';
+import { gridRefreshRemove } from '#/util/tool';
+
+// 搜索表单配置
+const formOptions: VbenFormProps = {
+  schema: [
+    {
+      component: 'Input',
+      fieldName: 'm_LIKE_userName',  // ✅ 驼峰命名
+      label: '用户名',
+      componentProps: {
+        placeholder: '请输入用户名',
+        allowClear: true,
       },
     },
-  },
+    {
+      component: 'Input',
+      fieldName: 'm_LIKE_realName',
+      label: '姓名',
+      componentProps: {
+        placeholder: '请输入姓名',
+        allowClear: true,
+      },
+    },
+  ],
+  collapsed: true,
+};
+
+// 表格配置
+const gridOptions: VxeGridProps<any> = {  // ✅ 使用 <any> 泛型
   columns: [
-    { type: 'checkbox', width: 60 },
-    { field: 'name', title: '姓名', minWidth: 120 },
-    { field: 'status', title: '状态', minWidth: 100 },
+    { type: 'checkbox', width: 60, fixed: 'left' },
+    { field: 'userName', title: '用户名', minWidth: 120 },
+    { field: 'realName', title: '姓名', minWidth: 120 },
+    { field: 'mobilePhone', title: '手机号', minWidth: 130 },
+    {
+      field: 'isLocked',
+      title: '是否锁定',
+      width: 100,
+      cellRender: {
+        name: 'ApiDict',  // ✅ 使用字典组件
+        props: {
+          code: 'yes_no',
+        },
+      },
+    },
     {
       width: 160,
       title: '操作',
@@ -462,13 +651,402 @@ const gridOptions: VxeGridProps = {
       fixed: 'right',
     },
   ],
-  pagerConfig: {
-    enabled: true,
+  border: false,
+  height: 'auto',
+  keepSource: true,
+  pagerConfig: {},  // 启用远程分页
+  toolbarConfig: {
+    refresh: true,
+    zoom: true,
+    slots: {
+      buttons: 'toolbar-buttons',
+    },
   },
+  // 远程数据请求
+  proxyConfig: {
+    ajax: {
+      query: async ({ page }, formValues) => {  // ✅ 直接从参数获取表单值
+        return await sysUserPage({
+          pageNum: page.currentPage,
+          pageSize: page.pageSize,
+          ...formValues,  // ✅ 展开搜索条件
+        });
+      },
+    },
+  },
+};
+
+const [Grid, gridApi] = useVbenVxeGrid({
+  formOptions,
+  gridOptions,
+});
+
+// 删除用户
+const handleDelete = (row: any) => {
+  let ids: any[] = [];
+  if (row) {
+    ids.push(row.id);
+  } else {
+    ids = gridApi.grid.getCheckboxRecords().map((item: any) => item.id);
+  }
+  sysUserRemove({ ids }).then(() => {
+    message.success('删除成功');
+    gridRefreshRemove(gridApi, ids);
+  });
 };
 ```
 
-### 场景2：树形表格
+**模板使用**：
+
+```vue
+<template>
+  <Page auto-content-height>
+    <Grid>
+      <template #toolbar-buttons>
+        <TableAction
+          :actions="[
+            {
+              label: '新增用户',
+              type: 'primary',
+              icon: 'ant-design:plus-outlined',
+            },
+          ]"
+          :drop-down-actions="[
+            {
+              label: '批量删除',
+              icon: 'ant-design:delete-outlined',
+              danger: true,
+              popConfirm: {
+                title: '确定删除选中的用户吗？',
+                confirm: () => handleDelete(null),
+              },
+            },
+          ]"
+        />
+      </template>
+
+      <template #ACTION="{ row }">
+        <TableAction
+          :actions="[
+            {
+              label: '编辑',
+              type: 'link',
+              size: 'small',
+            },
+            {
+              label: '删除',
+              type: 'link',
+              size: 'small',
+              danger: true,
+              popConfirm: {
+                title: '确定删除吗？',
+                confirm: () => handleDelete(row),
+              },
+            },
+          ]"
+        />
+      </template>
+    </Grid>
+  </Page>
+</template>
+```
+
+**关键点**：
+
+1. **proxyConfig.ajax.query**：接收两个参数 `({ page }, formValues)`
+2. **formValues**：自动包含搜索表单的值，无需手动获取
+3. **分页参数映射**：
+   - `page.currentPage` → `pageNum`
+   - `page.pageSize` → `pageSize`
+4. **后端返回格式**：`{ records: [...], total: 100 }`
+5. **类型定义**：使用 `VxeGridProps<any>` 泛型
+
+### 场曷2：树形表格（id、parentId 转换）
+
+后端返回扁平数据（id、parentId），前端自动转换为树形结构。参考菜单列表：
+
+```typescript
+import type { VxeGridProps } from '@vben/plugins/vxe-table';
+
+import { Page } from '@vben/common-ui';
+
+import { message } from 'ant-design-vue';
+
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
+import { sysMenuList, sysMenuRemove } from '#/api/sys/menu';
+import { TableAction } from '#/components/table-action';
+
+const gridOptions: VxeGridProps<any> = {
+  columns: [
+    {
+      field: 'name',
+      title: '菜单名称',
+      minWidth: 200,
+      treeNode: true,  // ✅ 树节点列
+      align: 'left',
+    },
+    { field: 'path', title: '路由地址', minWidth: 150 },
+    {
+      field: 'type',
+      title: '菜单类型',
+      width: 100,
+      cellRender: {
+        name: 'ApiDict',  // ✅ 使用字典
+        props: {
+          code: 'menu_type',
+        },
+      },
+    },
+    {
+      width: 160,
+      title: '操作',
+      align: 'center',
+      slots: { default: 'ACTION' },
+      fixed: 'right',
+    },
+  ],
+  border: false,
+  height: 'auto',
+  keepSource: true,
+  pagerConfig: {
+    enabled: false,  // ✅ 树形表格不需要分页
+  },
+  toolbarConfig: {
+    refresh: true,
+    zoom: true,
+    slots: {
+      buttons: 'toolbar-buttons',
+    },
+  },
+  // 树形配置 - 转换扁平数据
+  treeConfig: {
+    transform: true,         // ✅ 启用数据转换
+    rowField: 'id',          // ID 字段
+    parentField: 'parentId', // 父级 ID 字段
+    childrenField: 'children',
+  },
+  // 数据请求
+  proxyConfig: {
+    ajax: {
+      query: async () => {
+        // 返回扁平数据：[{id: 1, parentId: 0, name: '系统管理'}, {id: 2, parentId: 1, name: '用户管理'}]
+        return await sysMenuList({});
+      },
+    },
+  },
+};
+
+const [Grid, gridApi] = useVbenVxeGrid({ gridOptions });
+
+const handleDelete = (row: any) => {
+  sysMenuRemove({ id: row.id }).then(() => {
+    message.success('删除成功');
+    gridApi.query();
+  });
+};
+```
+
+**关键点**：
+
+1. **treeConfig.transform: true**：前端将扁平数据转换为树形
+2. **rowField / parentField**：指定 ID 和父级 ID 字段
+3. **treeNode: true**：标记树节点列，显示展开/折叠图标
+4. **pagerConfig.enabled: false**：树形表格通常不需要分页
+5. **后端返回格式**：`[{id, parentId, ...}]` 扁平数组
+
+---
+
+### 场曷3：树形表格（直接使用 children）
+
+后端直接返回树形数据（包含 children 数组）。参考菜单树：
+
+```typescript
+import type { VxeGridProps } from '@vben/plugins/vxe-table';
+
+import { Page } from '@vben/common-ui';
+
+import { message } from 'ant-design-vue';
+
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
+import { sysMenuTree, sysMenuRemove } from '#/api/sys/menu';
+import { TableAction } from '#/components/table-action';
+
+const gridOptions: VxeGridProps<any> = {
+  columns: [
+    {
+      field: 'name',
+      title: '菜单名称',
+      minWidth: 200,
+      treeNode: true,
+      align: 'left',
+    },
+    { field: 'path', title: '路由地址', minWidth: 150 },
+    {
+      field: 'type',
+      title: '菜单类型',
+      width: 100,
+      cellRender: {
+        name: 'ApiDict',
+        props: {
+          code: 'menu_type',
+        },
+      },
+    },
+    {
+      width: 160,
+      title: '操作',
+      align: 'center',
+      slots: { default: 'ACTION' },
+      fixed: 'right',
+    },
+  ],
+  border: false,
+  height: 'auto',
+  keepSource: true,
+  pagerConfig: {
+    enabled: false,
+  },
+  toolbarConfig: {
+    refresh: true,
+    zoom: true,
+    slots: {
+      buttons: 'toolbar-buttons',
+    },
+  },
+  // 树形配置 - 直接使用 children
+  treeConfig: {
+    transform: false,        // ✅ 不转换，直接使用 children
+    rowField: 'id',
+    parentField: 'parentId',
+    childrenField: 'children',
+  },
+  // 数据请求
+  proxyConfig: {
+    ajax: {
+      query: async () => {
+        // 返回树形数据：[{id: 1, name: '系统管理', children: [{id: 2, name: '用户管理'}]}]
+        return await sysMenuTree({});
+      },
+    },
+  },
+};
+
+const [Grid, gridApi] = useVbenVxeGrid({ gridOptions });
+```
+
+**关键点**：
+
+1. **treeConfig.transform: false**：后端已返回树形结构
+2. **childrenField: 'children'**：指定子节点字段
+3. **后端返回格式**：`[{id, name, children: [...]}]` 嵌套数组
+4. **适用场景**：后端已经处理好树形结构
+
+**树形数据对比**：
+
+| 方式 | transform | 后端返回 | 前端处理 |
+|------|-----------|---------|---------|
+| **id、parentId** | `true` | `[{id, parentId}]` | 自动转换 |
+| **children** | `false` | `[{id, children: []}]` | 直接使用 |
+
+---
+
+### 场曷4：前端分页（展开行）
+
+一次性加载所有数据，前端分页处理。参考字典枚举列表：
+
+```typescript
+import type { VxeGridProps } from '@vben/plugins/vxe-table';
+
+import { ref, onMounted } from 'vue';
+
+import { Page } from '@vben/common-ui';
+
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
+import { enumDictList } from '#/api/sys/dict';
+
+// 存储所有数据
+const dictData = ref<any[]>([]);
+
+const gridOptions: VxeGridProps<any> = {
+  columns: [
+    { type: 'expand', width: 60, slots: { content: 'expandedRowRender' } },  // ✅ 展开列
+    {
+      field: 'name',
+      title: '字典名称',
+      minWidth: 150,
+      align: 'left',
+    },
+  ],
+  data: [],  // ✅ 初始为空
+  border: false,
+  height: 'auto',
+  pagerConfig: {
+    pageSize: 10,  // 每页10条
+  },
+  toolbarConfig: {
+    refresh: true,
+    zoom: true,
+  },
+  // 前端分页处理
+  proxyConfig: {
+    ajax: {
+      query: async ({ page }) => {
+        const { currentPage, pageSize } = page;
+        // ✅ 手动切片实现分页
+        return {
+          recordCount: dictData.value.length,
+          totalPage: Math.ceil(dictData.value.length / pageSize),
+          rows: dictData.value.slice(
+            (currentPage - 1) * pageSize,
+            currentPage * pageSize,
+          ),
+        };
+      },
+    },
+  },
+};
+
+const [Grid, gridApi] = useVbenVxeGrid({ gridOptions });
+
+// 加载数据
+onMounted(async () => {
+  const data = await enumDictList({});
+  dictData.value = data || [];
+  gridApi.reload();  // ✅ 触发分页查询
+});
+```
+
+**模板使用展开行**：
+
+```vue
+<template>
+  <Page auto-content-height>
+    <Grid>
+      <template #expandedRowRender="{ row }">
+        <div class="pl-10">
+          <div v-for="item in row.items" :key="item.dictItemKey" class="py-1">
+            <span class="mr-4">{{ item.name }}</span>
+            <span class="mr-4">{{ item.dictItemKey }}</span>
+            <span v-if="item.dictItemKey !== item.dictItemValue">
+              {{ item.dictItemValue }}
+            </span>
+          </div>
+        </div>
+      </template>
+    </Grid>
+  </Page>
+</template>
+```
+
+**关键点**：
+
+1. **proxyConfig.ajax.query**：手动实现分页逻辑
+2. **返回格式**：`{ recordCount, totalPage, rows }`
+3. **gridApi.reload()**：加载数据后调用，触发分页查询
+4. **type: 'expand'**：展开行，显示子数据
+5. **适用场景**：数据量小（< 1000条），需要展开查看详情
+
+### 场景3：树形表格
 
 ```typescript
 const gridOptions: VxeGridProps<TreeData> = {
@@ -493,11 +1071,36 @@ const gridOptions: VxeGridProps<TreeData> = {
 };
 ```
 
-### 场景3：可编辑表格
+### 场曷5：静态数据表格（简单列表）
 
 ```typescript
-const gridOptions: VxeGridProps = {
-  // ... 其他配置
+const gridOptions: VxeGridProps<any> = {
+  data: [
+    { id: 1, name: '张三', age: 25 },
+    { id: 2, name: '李四', age: 30 },
+  ],
+  columns: [
+    { field: 'id', title: 'ID', width: 80 },
+    { field: 'name', title: '姓名', minWidth: 120 },
+  ],
+  border: false,
+  height: 'auto',
+  pagerConfig: {
+    enabled: false,
+  },
+};
+
+const [Grid, gridApi] = useVbenVxeGrid({ gridOptions });
+```
+
+**适用场景**：数据量极小（< 50条），不需要分页、搜索
+
+---
+
+### 场曷6：可编辑表格
+
+```typescript
+const gridOptions: VxeGridProps<any> = {
   editConfig: {
     trigger: 'click',   // 触发方式：click/dblclick
     mode: 'cell',       // 编辑模式：cell/row
@@ -510,7 +1113,9 @@ const gridOptions: VxeGridProps = {
 };
 ```
 
-### 场景4：远程排序
+---
+
+### 场曷7：远程排序
 
 ```typescript
 const gridOptions: VxeGridProps = {
@@ -542,6 +1147,49 @@ const gridOptions: VxeGridProps = {
 
 ## 注意事项
 
+### 类型定义规范
+
+**正确导入**：
+```typescript
+import type { VxeGridProps } from '@vben/plugins/vxe-table';
+import type { VbenFormProps } from '#/adapter/form';
+```
+
+**错误导入**：
+```typescript
+// ❌ 错误：不要从 #/adapter/vxe-table 导入类型
+import type { VxeGridProps } from '#/adapter/vxe-table';
+```
+
+**使用泛型**：
+```typescript
+// ✅ 正确：使用 <any> 泛型
+const gridOptions: VxeGridProps<any> = {
+  columns: [...],
+};
+
+// ❌ 错误：不使用泛型可能导致类型推断问题
+const gridOptions: VxeGridProps = {
+  columns: [...],
+};
+```
+
+### 类型推断问题
+
+使用 `VxeGridProps<any>` 后，通常不需要 `@ts-expect-error` 注释。
+
+但如果遇到类型推断错误，可以添加：
+
+```typescript
+// @ts-expect-error - VxeGridProps 类型推断问题
+const [Grid, gridApi] = useVbenVxeGrid({
+  formOptions,
+  gridOptions,
+});
+```
+
+这是已知问题，不影响功能使用。
+
 ### 布局相关
 
 1. **表格高度**：
@@ -568,16 +1216,101 @@ const gridOptions: VxeGridProps = {
 
 ### 数据请求
 
-1. **分页参数映射**：
+#### 远程分页
+
+1. **proxyConfig.ajax.query 参数**：
+   - 第一个参数：`{ page, sort }` 包含分页和排序信息
+   - 第二个参数：`formValues` 自动包含搜索表单的值
+
+2. **分页参数映射**：
    - `page.currentPage` → `pageNum`
    - `page.pageSize` → `pageSize`
 
-2. **排序参数**：
-   - `sort.field` → 排序字段
-   - `sort.order` → 排序方式（asc/desc）
+3. **后端返回格式**：
+   ```typescript
+   {
+     records: [...],  // 当前页数据
+     total: 100       // 总记录数
+   }
+   ```
 
-3. **表单值合并**：
-   - 使用 `...formValues` 展开表单值
+4. **正确用法**：
+   ```typescript
+   // ✅ 正确：直接从参数获取 formValues
+   proxyConfig: {
+     ajax: {
+       query: async ({ page }, formValues) => {
+         return await api({
+           pageNum: page.currentPage,
+           pageSize: page.pageSize,
+           ...formValues,
+         });
+       },
+     },
+   }
+   ```
+
+5. **不推荐用法**：
+   ```typescript
+   // ❌ 不推荐：手动获取表单值（复杂）
+   proxyConfig: {
+     ajax: {
+       query: async ({ page }) => {
+         return await gridApi.formApi.getValues().then(async (values) => {
+           return await api({
+             pageNum: page.currentPage,
+             pageSize: page.pageSize,
+             ...values,
+           });
+         });
+       },
+     },
+   }
+   ```
+
+#### 前端分页
+
+1. **手动实现分页逻辑**：
+   ```typescript
+   proxyConfig: {
+     ajax: {
+       query: async ({ page }) => {
+         const { currentPage, pageSize } = page;
+         return {
+           recordCount: allData.value.length,
+           totalPage: Math.ceil(allData.value.length / pageSize),
+           rows: allData.value.slice(
+             (currentPage - 1) * pageSize,
+             currentPage * pageSize,
+           ),
+         };
+       },
+     },
+   }
+   ```
+
+2. **返回格式**：
+   ```typescript
+   {
+     recordCount: 100,   // 总记录数
+     totalPage: 10,      // 总页数
+     rows: [...]         // 当前页数据
+   }
+   ```
+
+3. **加载数据后调用 reload**：
+   ```typescript
+   onMounted(async () => {
+     const data = await api({});
+     allData.value = data || [];
+     gridApi.reload();  // ✅ 触发分页查询
+   });
+   ```
+
+#### 排序参数
+
+- `sort.field` → 排序字段
+- `sort.order` → 排序方式（asc/desc）
 
 ### 性能优化
 
