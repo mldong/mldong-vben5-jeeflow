@@ -284,15 +284,13 @@ const router = useRouter();
 const handleView = (row: any) => {
   router.push({
     path: '/demo/route/scene/article/detail',
-    query: { id: row.id },  // 通过 query 传递参数
+    query: { id: row.id }, // 通过 query 传递参数
   });
 };
 </script>
 
 <template>
-  <Button type="link" @click="handleView(row)">
-    查看详情
-  </Button>
+  <Button type="link" @click="handleView(row)"> 查看详情 </Button>
 </template>
 ```
 
@@ -324,9 +322,7 @@ const handleBack = () => {
 <template>
   <Page auto-content-height title="文章详情">
     <template #extra>
-      <Button @click="handleBack">
-        返回列表
-      </Button>
+      <Button @click="handleBack"> 返回列表 </Button>
     </template>
     <!-- 文章内容 -->
   </Page>

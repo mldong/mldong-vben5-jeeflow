@@ -30,6 +30,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
 ```
 
 **返回值**：
+
 - `Grid`：表格组件，可在模板中使用
 - `gridApi`：表格 API，用于程序化控制表格
 
@@ -60,16 +61,16 @@ const [Grid, gridApi] = useVbenVxeGrid({
 
 ### VxeGridProps 核心属性
 
-| 属性 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| gridOptions | VxeGridProps | {} | VXE Table 配置 |
-| gridEvents | VxeGridListeners | {} | VXE Table 事件 |
-| formOptions | VbenFormProps | - | 搜索表单配置 |
-| showSearchForm | boolean | true | 是否显示搜索表单 |
-| tableTitle | string | - | 表格标题 |
-| tableTitleHelp | string | - | 标题帮助 |
-| gridClass | string | - | 表格 class |
-| separator | boolean | - | 搜索表单与表格的分隔条 |
+| 属性           | 类型             | 默认值 | 说明                   |
+| -------------- | ---------------- | ------ | ---------------------- |
+| gridOptions    | VxeGridProps     | {}     | VXE Table 配置         |
+| gridEvents     | VxeGridListeners | {}     | VXE Table 事件         |
+| formOptions    | VbenFormProps    | -      | 搜索表单配置           |
+| showSearchForm | boolean          | true   | 是否显示搜索表单       |
+| tableTitle     | string           | -      | 表格标题               |
+| tableTitleHelp | string           | -      | 标题帮助               |
+| gridClass      | string           | -      | 表格 class             |
+| separator      | boolean          | -      | 搜索表单与表格的分隔条 |
 
 ### gridOptions 核心配置
 
@@ -77,23 +78,23 @@ const [Grid, gridApi] = useVbenVxeGrid({
 const gridOptions: VxeGridProps = {
   // 工具栏配置
   toolbarConfig: {
-    refresh: true,      // 刷新按钮
-    print: false,       // 打印按钮
-    export: false,      // 导出按钮
-    custom: true,       // 自定义列按钮
-    zoom: true,         // 最大化按钮
-    search: true,       // 搜索表单切换按钮
+    refresh: true, // 刷新按钮
+    print: false, // 打印按钮
+    export: false, // 导出按钮
+    custom: true, // 自定义列按钮
+    zoom: true, // 最大化按钮
+    search: true, // 搜索表单切换按钮
   },
-  
+
   // 边框
   border: true,
-  
+
   // 高度
   height: 'auto',
-  
+
   // 保持源码
   keepSource: true,
-  
+
   // 代理配置（数据请求）
   proxyConfig: {
     ajax: {
@@ -106,26 +107,26 @@ const gridOptions: VxeGridProps = {
       },
     },
   },
-  
+
   // 列配置
   columns: [],
-  
+
   // 复选框配置
   checkboxConfig: {
-    highlight: true,    // 选中行高亮
-    checkField: 'id',   // 选中字段
+    highlight: true, // 选中行高亮
+    checkField: 'id', // 选中字段
   },
-  
+
   // 排序配置
   sortConfig: {
-    trigger: 'cell',    // 点击单元格排序
-    remote: true,       // 远程排序
+    trigger: 'cell', // 点击单元格排序
+    remote: true, // 远程排序
   },
-  
+
   // 分页配置
   pagerConfig: {
-    enabled: true,      // 启用分页
-    pageSize: 10,       // 每页条数
+    enabled: true, // 启用分页
+    pageSize: 10, // 每页条数
     pageSizes: [10, 20, 50, 100], // 每页条数选项
   },
 };
@@ -141,31 +142,31 @@ const gridOptions: VxeGridProps = {
 columns: [
   // 复选列
   { type: 'checkbox', width: 60, fixed: 'left' },
-  
+
   // 序号列
   { type: 'seq', width: 60, title: '序号' },
-  
+
   // 数据列
   {
     field: 'name',
     title: '姓名',
     minWidth: 120,
-    sortable: true,     // 可排序
+    sortable: true, // 可排序
   },
-  
+
   // 带字典渲染的列
   {
     field: 'status',
     title: '状态',
     minWidth: 100,
     cellRender: {
-      name: 'ApiDict',  // 使用字典组件
+      name: 'ApiDict', // 使用字典组件
       props: {
-        code: 'yes_no',  // 字典code
+        code: 'yes_no', // 字典code
       },
     },
   },
-  
+
   // 操作列
   {
     width: 160,
@@ -174,31 +175,32 @@ columns: [
     slots: { default: 'ACTION' }, // 使用插槽
     fixed: 'right',
   },
-]
+];
 ```
 
 ### 列常用属性
 
-| 属性 | 类型 | 说明 |
-|------|------|------|
-| field | string | 字段名 |
-| title | string | 列标题 |
-| width | number | 列宽 |
-| minWidth | number | 最小列宽 |
-| fixed | string | 固定列：left/right |
-| sortable | boolean | 是否可排序 |
-| visible | boolean | 是否可见 |
-| align | string | 对齐方式：left/center/right |
-| cellRender | object | 单元格渲染组件 |
-| slots | object | 插槽配置 |
-| treeNode | boolean | 是否树节点 |
-| formatter | Function | 格式化函数 |
+| 属性       | 类型     | 说明                        |
+| ---------- | -------- | --------------------------- |
+| field      | string   | 字段名                      |
+| title      | string   | 列标题                      |
+| width      | number   | 列宽                        |
+| minWidth   | number   | 最小列宽                    |
+| fixed      | string   | 固定列：left/right          |
+| sortable   | boolean  | 是否可排序                  |
+| visible    | boolean  | 是否可见                    |
+| align      | string   | 对齐方式：left/center/right |
+| cellRender | object   | 单元格渲染组件              |
+| slots      | object   | 插槽配置                    |
+| treeNode   | boolean  | 是否树节点                  |
+| formatter  | Function | 格式化函数                  |
 
 ### cellRender 组件
 
 Vben5 提供了多种单元格渲染组件：
 
 **ApiDict - 字典组件（推荐）**：
+
 ```typescript
 {
   field: 'status',
@@ -213,12 +215,14 @@ Vben5 提供了多种单元格渲染组件：
 ```
 
 **字典组件优势**：
+
 - ✅ 动态加载字典数据
 - ✅ 统一管理，易于维护
 - ✅ 支持多语言
 - ✅ 修改字典无需改代码
 
 **使用项目组件**：
+
 ```typescript
 {
   field: 'gender',
@@ -295,12 +299,12 @@ formOptions: VbenFormProps = {
     },
     {
       component: 'Select',
-      fieldName: 'm_IN_status',  // 使用 m_IN_ 支持多选
+      fieldName: 'm_IN_status', // 使用 m_IN_ 支持多选
       label: '状态',
       componentProps: {
         placeholder: '请选择状态',
         allowClear: true,
-        mode: 'multiple',  // 开启多选模式
+        mode: 'multiple', // 开启多选模式
         options: [
           { label: '启用', value: 1 },
           { label: '禁用', value: 0 },
@@ -325,7 +329,7 @@ formOptions: VbenFormProps = {
 **搜索字段命名规范**：
 
 | 前缀 | 说明 | 示例 | 适用场景 |
-|------|------|------|----------|
+| --- | --- | --- | --- |
 | `m_LIKE_` | 模糊搜索 | `m_LIKE_name` | 文本字段 |
 | `m_EQ_` | 精确匹配 | `m_EQ_id` | 唯一值 |
 | `m_IN_` | 包含匹配（多选） | `m_IN_status` | **枚举字段（推荐）** |
@@ -362,10 +366,10 @@ toolbarConfig: {
   export: false,      // 导出
   custom: true,       // 自定义列
   zoom: true,         // 最大化
-  
+
   // 搜索表单切换
   search: true,       // 显示搜索表单切换按钮
-  
+
   // 自定义插槽
   slots: {
     buttons: 'toolbar-buttons',
@@ -424,43 +428,45 @@ const gridEvents: VxeGridListeners<any> = {
 
 **TableAction 属性说明**：
 
-| 属性 | 类型 | 说明 |
-|------|------|------|
-| actions | ActionItem[] | 主按钮列表 |
-| dropDownActions | ActionItem[] | 下拉菜单按钮列表 |
-| divider | boolean | 下拉菜单是否显示分隔线（默认 true） |
-| useVbenConfirm | boolean | 是否使用 Vben 确认框（默认 true） |
-| spaceProps | object | Space 组件属性 |
+| 属性            | 类型         | 说明                                |
+| --------------- | ------------ | ----------------------------------- |
+| actions         | ActionItem[] | 主按钮列表                          |
+| dropDownActions | ActionItem[] | 下拉菜单按钮列表                    |
+| divider         | boolean      | 下拉菜单是否显示分隔线（默认 true） |
+| useVbenConfirm  | boolean      | 是否使用 Vben 确认框（默认 true）   |
+| spaceProps      | object       | Space 组件属性                      |
 
 **ActionItem 配置**：
 
 ```typescript
 interface ActionItem extends ButtonProps {
-  label: string;                    // 按钮文本
+  label: string; // 按钮文本
   type?: 'primary' | 'link' | 'default' | 'dashed' | 'text';
-  icon?: string;                    // 图标，如 'ant-design:plus-outlined'
+  icon?: string; // 图标，如 'ant-design:plus-outlined'
   size?: 'small' | 'middle' | 'large';
-  auth?: string[];                  // 权限码，如 ['admin', 'sys:user:save']
-  onClick?: () => void;             // 点击事件
-  ifShow?: boolean | Function;      // 是否显示
-  danger?: boolean;                 // 危险按钮（红色）
-  disabled?: boolean;               // 禁用
-  popConfirm?: {                    // 气泡确认框
-    title: string;                  // 确认标题
-    confirm: () => void;            // 确认回调
-    cancel?: () => void;            // 取消回调
-    okText?: string;                // 确认按钮文本
-    cancelText?: string;            // 取消按钮文本
-    icon?: string;                  // 图标
+  auth?: string[]; // 权限码，如 ['admin', 'sys:user:save']
+  onClick?: () => void; // 点击事件
+  ifShow?: boolean | Function; // 是否显示
+  danger?: boolean; // 危险按钮（红色）
+  disabled?: boolean; // 禁用
+  popConfirm?: {
+    // 气泡确认框
+    title: string; // 确认标题
+    confirm: () => void; // 确认回调
+    cancel?: () => void; // 取消回调
+    okText?: string; // 确认按钮文本
+    cancelText?: string; // 取消按钮文本
+    icon?: string; // 图标
   };
-  tooltip?: string | TooltipProps;  // 提示文本
-  confirm?: AlertProps;             // Vben 确认框配置
+  tooltip?: string | TooltipProps; // 提示文本
+  confirm?: AlertProps; // Vben 确认框配置
 }
 ```
 
 **TableAction 使用场景**：
 
 1. **工具栏按钮**：
+
    ```vue
    <template #toolbar-buttons>
      <TableAction
@@ -473,6 +479,7 @@ interface ActionItem extends ButtonProps {
    ```
 
 2. **行操作按钮**：
+
    ```vue
    <template #ACTION="{ row }">
      <TableAction
@@ -485,6 +492,7 @@ interface ActionItem extends ButtonProps {
    ```
 
 3. **权限控制**：
+
    ```typescript
    {
      label: '删除',
@@ -494,6 +502,7 @@ interface ActionItem extends ButtonProps {
    ```
 
 4. **条件显示**：
+
    ```typescript
    {
      label: '批量删除',
@@ -605,7 +614,7 @@ const formOptions: VbenFormProps = {
   schema: [
     {
       component: 'Input',
-      fieldName: 'm_LIKE_userName',  // ✅ 驼峰命名
+      fieldName: 'm_LIKE_userName', // ✅ 驼峰命名
       label: '用户名',
       componentProps: {
         placeholder: '请输入用户名',
@@ -626,7 +635,8 @@ const formOptions: VbenFormProps = {
 };
 
 // 表格配置
-const gridOptions: VxeGridProps<any> = {  // ✅ 使用 <any> 泛型
+const gridOptions: VxeGridProps<any> = {
+  // ✅ 使用 <any> 泛型
   columns: [
     { type: 'checkbox', width: 60, fixed: 'left' },
     { field: 'userName', title: '用户名', minWidth: 120 },
@@ -637,7 +647,7 @@ const gridOptions: VxeGridProps<any> = {  // ✅ 使用 <any> 泛型
       title: '是否锁定',
       width: 100,
       cellRender: {
-        name: 'ApiDict',  // ✅ 使用字典组件
+        name: 'ApiDict', // ✅ 使用字典组件
         props: {
           code: 'yes_no',
         },
@@ -654,7 +664,7 @@ const gridOptions: VxeGridProps<any> = {  // ✅ 使用 <any> 泛型
   border: false,
   height: 'auto',
   keepSource: true,
-  pagerConfig: {},  // 启用远程分页
+  pagerConfig: {}, // 启用远程分页
   toolbarConfig: {
     refresh: true,
     zoom: true,
@@ -665,11 +675,12 @@ const gridOptions: VxeGridProps<any> = {  // ✅ 使用 <any> 泛型
   // 远程数据请求
   proxyConfig: {
     ajax: {
-      query: async ({ page }, formValues) => {  // ✅ 直接从参数获取表单值
+      query: async ({ page }, formValues) => {
+        // ✅ 直接从参数获取表单值
         return await sysUserPage({
           pageNum: page.currentPage,
           pageSize: page.pageSize,
-          ...formValues,  // ✅ 展开搜索条件
+          ...formValues, // ✅ 展开搜索条件
         });
       },
     },
@@ -782,7 +793,7 @@ const gridOptions: VxeGridProps<any> = {
       field: 'name',
       title: '菜单名称',
       minWidth: 200,
-      treeNode: true,  // ✅ 树节点列
+      treeNode: true, // ✅ 树节点列
       align: 'left',
     },
     { field: 'path', title: '路由地址', minWidth: 150 },
@@ -791,7 +802,7 @@ const gridOptions: VxeGridProps<any> = {
       title: '菜单类型',
       width: 100,
       cellRender: {
-        name: 'ApiDict',  // ✅ 使用字典
+        name: 'ApiDict', // ✅ 使用字典
         props: {
           code: 'menu_type',
         },
@@ -809,7 +820,7 @@ const gridOptions: VxeGridProps<any> = {
   height: 'auto',
   keepSource: true,
   pagerConfig: {
-    enabled: false,  // ✅ 树形表格不需要分页
+    enabled: false, // ✅ 树形表格不需要分页
   },
   toolbarConfig: {
     refresh: true,
@@ -820,8 +831,8 @@ const gridOptions: VxeGridProps<any> = {
   },
   // 树形配置 - 转换扁平数据
   treeConfig: {
-    transform: true,         // ✅ 启用数据转换
-    rowField: 'id',          // ID 字段
+    transform: true, // ✅ 启用数据转换
+    rowField: 'id', // ID 字段
     parentField: 'parentId', // 父级 ID 字段
     childrenField: 'children',
   },
@@ -915,7 +926,7 @@ const gridOptions: VxeGridProps<any> = {
   },
   // 树形配置 - 直接使用 children
   treeConfig: {
-    transform: false,        // ✅ 不转换，直接使用 children
+    transform: false, // ✅ 不转换，直接使用 children
     rowField: 'id',
     parentField: 'parentId',
     childrenField: 'children',
@@ -943,10 +954,10 @@ const [Grid, gridApi] = useVbenVxeGrid({ gridOptions });
 
 **树形数据对比**：
 
-| 方式 | transform | 后端返回 | 前端处理 |
-|------|-----------|---------|---------|
-| **id、parentId** | `true` | `[{id, parentId}]` | 自动转换 |
-| **children** | `false` | `[{id, children: []}]` | 直接使用 |
+| 方式             | transform | 后端返回               | 前端处理 |
+| ---------------- | --------- | ---------------------- | -------- |
+| **id、parentId** | `true`    | `[{id, parentId}]`     | 自动转换 |
+| **children**     | `false`   | `[{id, children: []}]` | 直接使用 |
 
 ---
 
@@ -969,7 +980,7 @@ const dictData = ref<any[]>([]);
 
 const gridOptions: VxeGridProps<any> = {
   columns: [
-    { type: 'expand', width: 60, slots: { content: 'expandedRowRender' } },  // ✅ 展开列
+    { type: 'expand', width: 60, slots: { content: 'expandedRowRender' } }, // ✅ 展开列
     {
       field: 'name',
       title: '字典名称',
@@ -977,11 +988,11 @@ const gridOptions: VxeGridProps<any> = {
       align: 'left',
     },
   ],
-  data: [],  // ✅ 初始为空
+  data: [], // ✅ 初始为空
   border: false,
   height: 'auto',
   pagerConfig: {
-    pageSize: 10,  // 每页10条
+    pageSize: 10, // 每页10条
   },
   toolbarConfig: {
     refresh: true,
@@ -1012,7 +1023,7 @@ const [Grid, gridApi] = useVbenVxeGrid({ gridOptions });
 onMounted(async () => {
   const data = await enumDictList({});
   dictData.value = data || [];
-  gridApi.reload();  // ✅ 触发分页查询
+  gridApi.reload(); // ✅ 触发分页查询
 });
 ```
 
@@ -1057,14 +1068,14 @@ const gridOptions: VxeGridProps<TreeData> = {
       field: 'name',
       title: '名称',
       minWidth: 200,
-      treeNode: true,    // 树节点
+      treeNode: true, // 树节点
       align: 'left',
     },
     // ... 其他列
   ],
   treeConfig: {
-    transform: false,    // 是否转换数据
-    rowField: 'id',      // 行 ID 字段
+    transform: false, // 是否转换数据
+    rowField: 'id', // 行 ID 字段
     parentField: 'parentId', // 父级 ID 字段
     childrenField: 'children', // 子节点字段
   },
@@ -1102,13 +1113,23 @@ const [Grid, gridApi] = useVbenVxeGrid({ gridOptions });
 ```typescript
 const gridOptions: VxeGridProps<any> = {
   editConfig: {
-    trigger: 'click',   // 触发方式：click/dblclick
-    mode: 'cell',       // 编辑模式：cell/row
-    showStatus: true,   // 显示编辑状态
+    trigger: 'click', // 触发方式：click/dblclick
+    mode: 'cell', // 编辑模式：cell/row
+    showStatus: true, // 显示编辑状态
   },
   columns: [
-    { field: 'name', title: '姓名', minWidth: 120, editRender: { name: 'input' } },
-    { field: 'age', title: '年龄', minWidth: 100, editRender: { name: 'input' } },
+    {
+      field: 'name',
+      title: '姓名',
+      minWidth: 120,
+      editRender: { name: 'input' },
+    },
+    {
+      field: 'age',
+      title: '年龄',
+      minWidth: 100,
+      editRender: { name: 'input' },
+    },
   ],
 };
 ```
@@ -1121,7 +1142,7 @@ const gridOptions: VxeGridProps<any> = {
 const gridOptions: VxeGridProps = {
   sortConfig: {
     trigger: 'cell',
-    remote: true,       // 远程排序
+    remote: true, // 远程排序
   },
   columns: [
     { field: 'name', title: '姓名', minWidth: 120, sortable: true },
@@ -1150,18 +1171,21 @@ const gridOptions: VxeGridProps = {
 ### 类型定义规范
 
 **正确导入**：
+
 ```typescript
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 import type { VbenFormProps } from '#/adapter/form';
 ```
 
 **错误导入**：
+
 ```typescript
 // ❌ 错误：不要从 #/adapter/vxe-table 导入类型
 import type { VxeGridProps } from '#/adapter/vxe-table';
 ```
 
 **使用泛型**：
+
 ```typescript
 // ✅ 正确：使用 <any> 泛型
 const gridOptions: VxeGridProps<any> = {
@@ -1227,6 +1251,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
    - `page.pageSize` → `pageSize`
 
 3. **后端返回格式**：
+
    ```typescript
    {
      records: [...],  // 当前页数据
@@ -1235,6 +1260,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
    ```
 
 4. **正确用法**：
+
    ```typescript
    // ✅ 正确：直接从参数获取 formValues
    proxyConfig: {
@@ -1271,6 +1297,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
 #### 前端分页
 
 1. **手动实现分页逻辑**：
+
    ```typescript
    proxyConfig: {
      ajax: {
@@ -1290,6 +1317,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
    ```
 
 2. **返回格式**：
+
    ```typescript
    {
      recordCount: 100,   // 总记录数
@@ -1303,7 +1331,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
    onMounted(async () => {
      const data = await api({});
      allData.value = data || [];
-     gridApi.reload();  // ✅ 触发分页查询
+     gridApi.reload(); // ✅ 触发分页查询
    });
    ```
 
