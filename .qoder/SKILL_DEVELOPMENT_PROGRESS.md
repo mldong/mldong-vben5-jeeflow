@@ -1,6 +1,7 @@
 # mldong-vben5 技能开发进度报告
 
 > **⚠️ 分支说明**：
+>
 > - **master 分支**（基础版）：维护前端技能和进度
 > - **feature/wf 分支**（工作流版）：包含前端技能 + 工作流专属技能
 > - **工作流版本进度**：请查看 [SKILL_WF_PROGRESS.md](SKILL_WF_PROGRESS.md)
@@ -13,6 +14,7 @@
 **文件**：`.qoder/` 目录下的构建系统
 
 **内容**：
+
 - ✅ 支持 7 个 AI 编辑器平台（Qoder、Cursor、Trae、Copilot、Windsurf、Cline、Continue）
 - ✅ Python 构建脚本（`skill-builder.py`）
 - ✅ Shell 构建脚本（`build-skills.sh`）
@@ -20,6 +22,7 @@
 - ✅ 详细的跨平台转换指南
 
 **技术栈**：
+
 - **前端框架**：Vue 3 + Vite + TypeScript
 - **UI 组件库**：Ant Design Vue
 - **表单组件**：@vben/form-ui
@@ -30,31 +33,32 @@
 
 按照前端开发需求，已完成 **5 个核心技能**：
 
-| 技能 | 状态 | 功能 | 最后更新 |
-|------|------|------|---------|
-| crud | ✅ | CRUD 代码生成 + 元数据优化 | 2026-05-14 |
-| schemas-optimization | ✅ | Schemas 智能优化 | 2026-05-14 |
-| vben5-form | ✅ | Vben5 表单组件使用指南 | 2026-05-14 |
-| vben5-grid | ✅ | Vben5 表格组件使用指南 | 2026-05-14 |
-| vben5-route | ✅ | Vben5 路由配置使用指南 | 2026-05-14 |
+| 技能                 | 状态 | 功能                       | 最后更新   |
+| -------------------- | ---- | -------------------------- | ---------- |
+| crud                 | ✅   | CRUD 代码生成 + 元数据优化 | 2026-05-14 |
+| schemas-optimization | ✅   | Schemas 智能优化           | 2026-05-14 |
+| vben5-form           | ✅   | Vben5 表单组件使用指南     | 2026-05-14 |
+| vben5-grid           | ✅   | Vben5 表格组件使用指南     | 2026-05-14 |
+| vben5-route          | ✅   | Vben5 路由配置使用指南     | 2026-05-14 |
 
 ### 3. 规则体系建设（7个开发规范已完成）
 
 按照项目编码规范，已完成 **7 个核心规则**：
 
-| 规则 | 状态 | 功能 | 最后更新 |
-|------|------|------|---------|
-| coding-standards.md | ✅ | 编码规范总索引 | 2026-05-14 |
-| naming-conventions.md | ✅ | 命名规范（kebab-case统一） | 2026-05-14 |
-| api-standards.md | ✅ | API 接口规范 | 2026-05-14 |
-| component-usage.md | ✅ | 组件使用规范 | 2026-05-14 |
-| page-standards.md | ✅ | 页面开发规范 | 2026-05-14 |
-| route-standards.md | ✅ | 路由配置规范 | 2026-05-14 |
-| icon-usage.md | ✅ | 图标使用规范 | 2026-05-14 |
+| 规则                  | 状态 | 功能                       | 最后更新   |
+| --------------------- | ---- | -------------------------- | ---------- |
+| coding-standards.md   | ✅   | 编码规范总索引             | 2026-05-14 |
+| naming-conventions.md | ✅   | 命名规范（kebab-case统一） | 2026-05-14 |
+| api-standards.md      | ✅   | API 接口规范               | 2026-05-14 |
+| component-usage.md    | ✅   | 组件使用规范               | 2026-05-14 |
+| page-standards.md     | ✅   | 页面开发规范               | 2026-05-14 |
+| route-standards.md    | ✅   | 路由配置规范               | 2026-05-14 |
+| icon-usage.md         | ✅   | 图标使用规范               | 2026-05-14 |
 
 ### 5. 技能索引和文档
 
 **文件**：
+
 - `.qoder/skills/SKILLS.md` - 技能索引和使用指南（✅ 已创建）
 - `.qoder/SKILL_DEVELOPMENT_PROGRESS.md` - 开发进度报告（✅ 当前文件）
 - `.qoder/BRANCH_RULES.md` - 分支管理规范（✅ 已创建）
@@ -64,15 +68,18 @@
 ### 6. 多平台构建脚本（✅ 已完成）
 
 **脚本文件**：
+
 - ✅ `.qoder/skill-builder.py` - 主构建脚本
 - ✅ `.qoder/build-skills.sh` - Shell 入口脚本
 - ✅ `.qoder/skill-build-config.yml` - 构建配置文件
 
 **构建目标**：
+
 - with_wf: 工作流版本（包含 wf 模块）
 - without_wf: 非工作流版本（过滤 wf 模块）
 
 **输出格式**：
+
 - qoder: Qoder 原生格式
 - cursor: Cursor 规则格式
 - trae: Trae 规则格式
@@ -120,13 +127,13 @@
 
 ### 待开发功能
 
-| 优先级 | 技能 | 预计工作量 | 状态 |
-|--------|------|-----------|------|
-| P1 | api-generator | 1.5小时 | ⏳ 待开发 |
-| P2 | workflow | 2小时 | ⏳ 待开发 |
-| P2 | state-management | 1.5小时 | ⏳ 待开发 |
-| P3 | routing | 1小时 | ⏳ 待开发 |
-| P3 | auth | 1小时 | ⏳ 待开发 |
+| 优先级 | 技能             | 预计工作量 | 状态      |
+| ------ | ---------------- | ---------- | --------- |
+| P1     | api-generator    | 1.5小时    | ⏳ 待开发 |
+| P2     | workflow         | 2小时      | ⏳ 待开发 |
+| P2     | state-management | 1.5小时    | ⏳ 待开发 |
+| P3     | routing          | 1小时      | ⏳ 待开发 |
+| P3     | auth             | 1小时      | ⏳ 待开发 |
 
 ## 🎯 下一步工作
 
@@ -239,6 +246,7 @@
 **决策**：`.qoder/` 目录作为唯一真值源，通过构建脚本生成其他平台格式
 
 **原因**：
+
 - 避免多版本维护困难
 - 保证技能内容一致性
 - 简化更新流程
@@ -248,6 +256,7 @@
 **决策**：master 维护基础版，feature/wf 维护工作流版
 
 **原因**：
+
 - 基础版适合大多数项目
 - 工作流版满足特定需求
 - 避免代码冗余
@@ -257,6 +266,7 @@
 **决策**：优先开发 CRUD 相关技能（crud、schemas-optimization）
 
 **原因**：
+
 - CRUD 是最高频的开发场景
 - 代码生成器是项目核心功能
 - 快速提升开发效率
