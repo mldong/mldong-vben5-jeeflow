@@ -9,10 +9,11 @@ trigger: always_on
 ## 📚 规范索引
 
 | 规范文档 | 说明 | 适用范围 |
-|---------|------|---------|
+| --- | --- | --- |
 | [命名规范](./naming-conventions.md) | 文件、目录、组件命名规则 | 所有代码 |
 | [API 接口规范](./api-standards.md) | API 文件编写规范 | `src/api/` |
 | [组件使用规范](./component-usage.md) | 组件引入和 Vben 组件使用 | 所有 Vue 文件 |
+| [图标使用规范](./icon-usage.md) | Icon组件、Iconify图标使用 | 所有 Vue 文件 |
 | [页面开发规范](./page-standards.md) | 列表页、表单页、详情页规范 | `src/views/` |
 | [路由配置规范](./route-standards.md) | 前端路由配置和菜单同步 | `src/router/routes/modules/` |
 | [扩展模式文档](./extension-patterns/README.md) | 7 种扩展功能开发模式 | 复杂业务场景 |
@@ -67,28 +68,28 @@ export async function sysRoleSave(data: any) {
 
 ### 核心规则
 
-| 规则 | 说明 |
-|------|------|
-| **参数** | 统一使用 `data: any` |
-| **请求方式** | 统一使用 POST |
-| **注释格式** | JSDoc `/** ... */` |
-| **函数间距** | 函数之间无空行 |
-| **列表查询** | 使用 `post<any>` |
-| **其他操作** | 使用 `post` |
+| 规则         | 说明                 |
+| ------------ | -------------------- |
+| **参数**     | 统一使用 `data: any` |
+| **请求方式** | 统一使用 POST        |
+| **注释格式** | JSDoc `/** ... */`   |
+| **函数间距** | 函数之间无空行       |
+| **列表查询** | 使用 `post<any>`     |
+| **其他操作** | 使用 `post`          |
 
 ### 命名规范
 
 ```typescript
 // 标准 CRUD
-sysRolePage       // 分页查询
-sysRoleSave       // 新增
-sysRoleUpdate     // 修改
-sysRoleRemove     // 删除
-sysRoleDetail     // 详情
+sysRolePage; // 分页查询
+sysRoleSave; // 新增
+sysRoleUpdate; // 修改
+sysRoleRemove; // 删除
+sysRoleDetail; // 详情
 
 // 特殊操作（无模块前缀）
-grantDataScope    // 授权数据权限
-resetPassword     // 重置密码
+grantDataScope; // 授权数据权限
+resetPassword; // 重置密码
 ```
 
 ### 接口地址规范
@@ -230,7 +231,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
 ### 命名规范
 
 | 字段 | 格式 | 示例 |
-|------|------|------|
+| --- | --- | --- |
 | **name** | 冒号分隔 | `sys:user` |
 | **path** | 斜杠分隔 | `/sys/user/index` |
 | **meta.component** | 无 .vue 后缀 | `/sys/user/index` |
@@ -239,6 +240,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
 ### 同步菜单
 
 路由配置修改后，必须同步菜单：
+
 1. 进入：**系统设置 → 菜单管理 → 前端路由**
 2. 点击：**同步前端路由** 按钮
 3. 验证：在菜单管理中查看新增的菜单和按钮权限
@@ -251,15 +253,15 @@ const [Grid, gridApi] = useVbenVxeGrid({
 
 项目总结了 7 种扩展模式，覆盖常见复杂业务场景：
 
-| 模式 | 场景 | 说明 |
-|------|------|------|
-| **模式 1** | Drawer 扩展 | 字典项管理等附属功能 |
-| **模式 2** | Modal 扩展 | 授权菜单等复杂交互 |
-| **模式 3** | 工具栏扩展 | 枚举字典等工具栏按钮 |
-| **模式 4** | 多应用 Tab | 角色管理（多应用切换） |
-| **模式 5** | 多角色入口 | 认定业务（多阶段流程） |
-| **模式 6** | 主从模块 | 字典 + 字典项（一对多） |
-| **模式 7** | 自定义组件 | 按钮配置、地址对象等 |
+| 模式       | 场景        | 说明                    |
+| ---------- | ----------- | ----------------------- |
+| **模式 1** | Drawer 扩展 | 字典项管理等附属功能    |
+| **模式 2** | Modal 扩展  | 授权菜单等复杂交互      |
+| **模式 3** | 工具栏扩展  | 枚举字典等工具栏按钮    |
+| **模式 4** | 多应用 Tab  | 角色管理（多应用切换）  |
+| **模式 5** | 多角色入口  | 认定业务（多阶段流程）  |
+| **模式 6** | 主从模块    | 字典 + 字典项（一对多） |
+| **模式 7** | 自定义组件  | 按钮配置、地址对象等    |
 
 **详细文档**：[查看扩展模式文档](./extension-patterns/README.md)
 
@@ -271,9 +273,9 @@ const [Grid, gridApi] = useVbenVxeGrid({
 
 ```typescript
 // 格式: ['admin', '{appCode}:{module}:{action}']
-auth: ['admin', 'sys:role:save']         // 新增
-auth: ['admin', 'sys:role:update']       // 修改
-auth: ['admin', 'sys:rbac:saveRoleMenu'] // 跨模块
+auth: ['admin', 'sys:role:save']; // 新增
+auth: ['admin', 'sys:role:update']; // 修改
+auth: ['admin', 'sys:rbac:saveRoleMenu']; // 跨模块
 ```
 
 ### 常用图标
@@ -288,13 +290,13 @@ ant-design:table-outlined
 
 ### 接口地址规范
 
-| 操作 | 格式 | 示例 |
-|------|------|------|
-| 分页查询 | `/{module}/{entity}/page` | `/sys/role/page` |
-| 新增 | `/{module}/{entity}/save` | `/sys/role/save` |
-| 修改 | `/{module}/{entity}/update` | `/sys/role/update` |
-| 删除 | `/{module}/{entity}/remove` | `/sys/role/remove` |
-| 详情 | `/{module}/{entity}/detail` | `/sys/role/detail` |
+| 操作     | 格式                             | 示例                       |
+| -------- | -------------------------------- | -------------------------- |
+| 分页查询 | `/{module}/{entity}/page`        | `/sys/role/page`           |
+| 新增     | `/{module}/{entity}/save`        | `/sys/role/save`           |
+| 修改     | `/{module}/{entity}/update`      | `/sys/role/update`         |
+| 删除     | `/{module}/{entity}/remove`      | `/sys/role/remove`         |
+| 详情     | `/{module}/{entity}/detail`      | `/sys/role/detail`         |
 | 特殊操作 | `/{module}/{entity}/{camelCase}` | `/sys/role/grantDataScope` |
 
 ---

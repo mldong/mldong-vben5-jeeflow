@@ -1,6 +1,7 @@
 ---
 trigger: always_on
 ---
+
 # 规则索引 - mldong-vben5
 
 > **类型**: Rules（规则）- 始终生效  
@@ -12,10 +13,10 @@ trigger: always_on
 
 ### 规则 vs 技能
 
-| 类型 | 作用域 | 触发方式 | 示例 |
-|------|--------|---------|------|
-| **Rules（规则）** | 全局 | 始终生效 | 命名规范、代码风格、目录结构 |
-| **Skills（技能）** | 特定任务 | 手动触发 | CRUD生成、Schemas优化 |
+| 类型               | 作用域   | 触发方式 | 示例                         |
+| ------------------ | -------- | -------- | ---------------------------- |
+| **Rules（规则）**  | 全局     | 始终生效 | 命名规范、代码风格、目录结构 |
+| **Skills（技能）** | 特定任务 | 手动触发 | CRUD生成、Schemas优化        |
 
 ---
 
@@ -24,19 +25,19 @@ trigger: always_on
 ### ✅ 已定义的规则
 
 | # | 规则文件 | 说明 | 状态 |
-|---|---------|------|------|
+| --- | --- | --- | --- |
 | 1 | [coding-standards.md](coding-standards.md) | 编码规范（目录结构、命名、CRUD开发） | ✅ 已定义 |
+| 2 | [icon-usage.md](icon-usage.md) | 图标使用规范（Icon组件、Iconify图标） | ✅ 已定义 |
 
 ### 🔄 待定义的规则
 
-| # | 规则文件 | 说明 | 状态 |
-|---|---------|------|------|
-| 2 | naming-conventions.md | 详细命名规范 | 🔄 待拆分 |
-| 3 | architecture.md | 架构规范（路由、状态管理、API） | 🔄 待定义 |
-| 4 | git-commit.md | Git 提交规范 | 🔄 待定义 |
-| 5 | testing.md | 测试规范 | 🔄 待定义 |
-| 6 | performance.md | 性能优化规范 | 🔄 待定义 |
-| 7 | security.md | 安全规范 | 🔄 待定义 |
+| #   | 规则文件        | 说明                            | 状态      |
+| --- | --------------- | ------------------------------- | --------- |
+| 3   | architecture.md | 架构规范（路由、状态管理、API） | 🔄 待定义 |
+| 4   | git-commit.md   | Git 提交规范                    | 🔄 待定义 |
+| 5   | testing.md      | 测试规范                        | 🔄 待定义 |
+| 6   | performance.md  | 性能优化规范                    | 🔄 待定义 |
+| 7   | security.md     | 安全规范                        | 🔄 待定义 |
 
 ---
 
@@ -60,16 +61,16 @@ src/views/{module}/{entity}/
 
 ```typescript
 // 标准 CRUD：{module}{Entity}{Action}
-sysRolePage           // 分页查询
-sysRoleSave           // 新增
-sysRoleUpdate         // 修改
-sysRoleRemove         // 删除
-sysRoleDetail         // 详情
+sysRolePage; // 分页查询
+sysRoleSave; // 新增
+sysRoleUpdate; // 修改
+sysRoleRemove; // 删除
+sysRoleDetail; // 详情
 
 // 特殊操作：直接动作名称（camelCase）
-resetPassword         // 重置密码
-grantRole             // 授权角色
-locked                // 锁定
+resetPassword; // 重置密码
+grantRole; // 授权角色
+locked; // 锁定
 
 // 参数统一使用 data: any
 export async function sysRolePage(data: any) {
@@ -79,13 +80,13 @@ export async function sysRolePage(data: any) {
 
 ### 文件命名规范
 
-| 类型 | 规范 | 示例 |
-|------|------|------|
-| **模块目录** | kebab-case | `sys/user`, `biz/student` |
-| **Vue 文件** | kebab-case | `list.vue`, `form.vue` |
-| **组件文件** | kebab-case | `table-action`, `icon-picker` |
-| **API 文件** | kebab-case | `role.ts`, `user.ts` |
-| **TypeScript 文件** | kebab-case | `schemas/index.ts` |
+| 类型                | 规范       | 示例                          |
+| ------------------- | ---------- | ----------------------------- |
+| **模块目录**        | kebab-case | `sys/user`, `biz/student`     |
+| **Vue 文件**        | kebab-case | `list.vue`, `form.vue`        |
+| **组件文件**        | kebab-case | `table-action`, `icon-picker` |
+| **API 文件**        | kebab-case | `role.ts`, `user.ts`          |
+| **TypeScript 文件** | kebab-case | `schemas/index.ts`            |
 
 **统一规则**：所有目录和文件命名统一使用 kebab-case（短横线命名法）。
 

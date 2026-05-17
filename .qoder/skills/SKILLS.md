@@ -21,15 +21,15 @@
 | 2 | schemas-optimization | `schemas-optimization/` | Schemas 优化 | Schemas 智能优化 |
 | 3 | vben5-form | `vben5-form/` | Vben5 表单 | Vben5 表单组件使用指南 |
 | 4 | vben5-grid | `vben5-grid/` | Vben5 表格 | Vben5 表格组件使用指南 |
+| 5 | vben5-route | `vben5-route/` | Vben5 路由 | Vben5 路由配置使用指南 |
 
 ### ⏳ 待开发的技能
 
 | 序号 | 技能名称 | 对应文档 | 优先级 | 说明 |
 |------|---------|---------|--------|------|
-| 5 | api-generator | API 接口 | P1 | API 接口生成规范 |
-| 6 | workflow | 工作流设计器 | P2 | 工作流引擎使用指南 |
-| 7 | state-management | Pinia 状态管理 | P2 | 状态管理最佳实践 |
-| 8 | routing | 路由配置 | P3 | 路由权限配置 |
+| 6 | api-generator | API 接口 | P1 | API 接口生成规范 |
+| 7 | workflow | 工作流设计器 | P2 | 工作流引擎使用指南 |
+| 8 | state-management | Pinia 状态管理 | P2 | 状态管理最佳实践 |
 | 9 | auth | 认证授权 | P3 | 登录认证流程 |
 
 ## 🎯 使用方式
@@ -52,6 +52,7 @@ AI 助手会自动加载对应的技能文件并按照规范执行。
 | 2 | schemas-optimization | Schemas 优化、表单优化、表格优化、字段识别 |
 | 3 | vben5-form | 表单、useVbenForm、表单布局、表单验证 |
 | 4 | vben5-grid | 表格、useVbenVxeGrid、表格配置、搜索表单 |
+| 5 | vben5-route | 路由、菜单配置、activePath、权限配置 |
 
 ## 📖 技能详细说明
 
@@ -112,6 +113,21 @@ AI 助手会自动加载对应的技能文件并按照规范执行。
 - 表格配置示例
 - 搜索表单集成代码
 - 工具栏自定义示例
+
+### 5. vben5-route
+
+**功能**：Vben5 路由配置使用指南
+
+**使用场景**：
+- 配置路由 meta 属性（activePath、perms、hideInMenu 等）
+- 菜单高亮和激活路径设置
+- 按钮权限配置（btns）
+- 前端路由同步到后端
+
+**输出**：
+- 路由配置示例
+- 菜单同步指南
+- 权限配置示例
 
 ## 🔧 多平台支持
 
