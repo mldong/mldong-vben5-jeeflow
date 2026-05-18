@@ -26,7 +26,7 @@ export const preferences: Preferences = {
   app: {
     // ✅ 前端模式：手动配置路由文件
     accessMode: 'frontend',
-    
+
     // ❌ 后端模式：后端返回路由
     // accessMode: 'backend',
   },
@@ -87,48 +87,48 @@ export const preferences: Preferences = {
 
 ```typescript
 // ✅ 正确：冒号分隔
-name: 'sys:user'
-name: 'sys:role'
-name: 'biz:recognition:apply'
+name: 'sys:user';
+name: 'sys:role';
+name: 'biz:recognition:apply';
 
 // ❌ 错误
-name: 'sysUser'
-name: 'sys_user'
-name: 'SysUser'
+name: 'sysUser';
+name: 'sys_user';
+name: 'SysUser';
 ```
 
 ### meta.path（路由路径）
 
 ```typescript
 // ✅ 正确：斜杠分隔，kebab-case
-path: '/sys/user/index'
-path: '/sys/dict-item/index'
-path: '/biz/recognition/apply'
+path: '/sys/user/index';
+path: '/sys/dict-item/index';
+path: '/biz/recognition/apply';
 
 // ❌ 错误
-path: '/sys/userIndex'
-path: '/sys/dictItem/index'
+path: '/sys/userIndex';
+path: '/sys/dictItem/index';
 ```
 
 ### meta.component（组件路径）
 
 ```typescript
 // ✅ 正确：无 .vue 后缀
-component: '/sys/user/index'
-component: '/sys/dict-item/index'
+component: '/sys/user/index';
+component: '/sys/dict-item/index';
 
 // ❌ 错误：带 .vue 后缀
-component: '/sys/user/index.vue'
+component: '/sys/user/index.vue';
 ```
 
 ### component（动态导入）
 
 ```typescript
 // ✅ 正确：有 .vue 后缀
-component: () => import('#/views/sys/user/index.vue')
+component: () => import('#/views/sys/user/index.vue');
 
 // ❌ 错误：无 .vue 后缀
-component: () => import('#/views/sys/user/index')
+component: () => import('#/views/sys/user/index');
 ```
 
 ## 🔑 权限码配置
@@ -136,10 +136,11 @@ component: () => import('#/views/sys/user/index')
 ### perms（菜单权限）
 
 ```typescript
-perms: ['admin', 'sys:user']
+perms: ['admin', 'sys:user'];
 ```
 
 **规则**：
+
 - `'admin'`：超级管理员权限
 - `'sys:user'`：具体菜单权限码
 
@@ -156,6 +157,7 @@ btns: {
 ```
 
 **规则**：
+
 - key：按钮权限码
 - value：按钮说明
 
@@ -192,14 +194,14 @@ btns: {
 
 ### 同步原理
 
-| 前端路由字段 | 后端菜单字段 | 说明 |
-|------------|-------------|------|
-| meta.component | component | 页面路径 |
-| meta.btns | children (type=3/4) | 按钮权限 |
-| meta.perms | perms | 访问权限 |
-| meta.order | sort | 排序 |
-| meta.icon | icon | 图标 |
-| meta.title | name | 标题 |
+| 前端路由字段   | 后端菜单字段        | 说明     |
+| -------------- | ------------------- | -------- |
+| meta.component | component           | 页面路径 |
+| meta.btns      | children (type=3/4) | 按钮权限 |
+| meta.perms     | perms               | 访问权限 |
+| meta.order     | sort                | 排序     |
+| meta.icon      | icon                | 图标     |
+| meta.title     | name                | 标题     |
 
 ### 操作步骤
 
@@ -214,6 +216,7 @@ btns: {
 **新增/修改路由后，必须同步菜单！**
 
 否则：
+
 - ❌ 角色管理中看不到新菜单
 - ❌ 无法为角色分配权限
 - ❌ 按钮权限不生效

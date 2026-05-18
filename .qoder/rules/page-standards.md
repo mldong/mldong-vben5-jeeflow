@@ -18,7 +18,12 @@ import { Page } from '@vben/common-ui';
 import { useVbenVxeGrid, useVbenForm } from '#/adapter/vxe-table';
 import { message } from 'ant-design-vue';
 import { TableAction } from '#/components/table-action';
-import { sysRolePage, sysRoleSave, sysRoleUpdate, sysRoleRemove } from '#/api/sys/role';
+import {
+  sysRolePage,
+  sysRoleSave,
+  sysRoleUpdate,
+  sysRoleRemove,
+} from '#/api/sys/role';
 import { formSchemas, gridSchemas, searchFormSchemas } from './schemas';
 
 // 表单
@@ -107,7 +112,7 @@ const handleBatchDelete = () => {
           ]"
         />
       </template>
-      
+
       <template #ACTION="{ row }">
         <TableAction
           :actions="[
@@ -172,7 +177,7 @@ const [Modal, modalApi] = useVbenModal({
       if (e.valid) {
         const values = await formApi.getValues();
         modalApi.setState({ loading: true, confirmLoading: true });
-        
+
         const submitApi = record.value?.id ? sysRoleUpdate : sysRoleSave;
         submitApi(values).then(() => {
           message.success('保存成功');
