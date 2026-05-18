@@ -84,7 +84,8 @@ class SkillBuilder:
         """解析格式参数"""
         if format == 'all':
             return ['qoder', 'cursor', 'trae']
-        return [format]
+        # 支持逗号分隔的多个格式
+        return [f.strip() for f in format.split(',')]
     
     def _parse_versions(self, version: str) -> List[str]:
         """解析版本参数"""
@@ -110,7 +111,10 @@ class SkillBuilder:
             rules = self._apply_version_config_rules(rules, version)
         
         # 4. 格式转换
-        if format in ['cursor', 'trae', 'copilot', 'windsurf', 'cline']:
+        if format in [
+            'qoder', 'cursor', 'trae',
+            'copilot', 'windsurf', 'cline'
+        ]:
             skills = self._convert_to_platform_format(skills, format)
             rules = self._convert_rules_to_platform_format(rules, format)
         
@@ -272,16 +276,192 @@ class SkillBuilder:
         keep_frontmatter = platform_config.get('keep_frontmatter', False)
         
         for skill in skills:
-            if not keep_frontmatter:
-                # 剥离 YAML Front Matter
+            # Qoder 使用 trigger 字段
+            if platform == 'qoder':
+                skill['content'] = self._convert_to_qoder_format(skill)
+            # Cursor 使用 MDC 格式
+            elif platform == 'cursor':
+                skill['content'] = self._convert_to_mdc(skill, platform_config)
+            # Trae 使用 .md 格式 + alwaysApply
+            elif platform == 'trae':
+                skill['content'] = self._convert_to_trae_format(skill, platform_config)
+            elif not keep_frontmatter:
+                # 其他平台：剥离 YAML Front Matter
                 skill['content'] = skill['body']
         
         return skills
     
+    def _convert_to_trae_format(self, skill: Dict, platform_config: Dict) -> str:
+        """转换为 Trae 的 .md 格式（支持 alwaysApply）"""
+        metadata = skill.get('metadata', {})
+        body = skill.get('body', skill['content'])
+        mdc_config = platform_config.get('mdc_config', {})
+        
+        # 构建 Trae Front Matter
+        desc = metadata.get('description', skill['name'])
+        if metadata.get('workflow', False):
+            desc = f"[工作流] {desc}"
+        
+        trae_frontmatter = {
+            'alwaysApply': mdc_config.get('alwaysApply', False),
+            'description': desc
+        }
+        
+        # 生成 YAML
+        import yaml
+        frontmatter_yaml = yaml.dump(
+            trae_frontmatter,
+            default_flow_style=False,
+            allow_unicode=True
+        ).strip()
+        
+        # 组合文件
+        content = f"---\n{frontmatter_yaml}\n---\n\n{body}"
+        
+        return content
+    
+    def _convert_to_mdc(self, skill: Dict, platform_config: Dict) -> str:
+        """转换为 Cursor 的 MDC 格式"""
+        metadata = skill.get('metadata', {})
+        body = skill.get('body', skill['content'])
+        
+        # 构建 MDC Front Matter（Cursor 标准格式）
+        desc = metadata.get('description', skill['name'])
+        if metadata.get('workflow', False):
+            desc = f"[工作流] {desc}"
+        
+        mdc_frontmatter = {
+            'name': skill['name'],
+            'description': desc,
+            'alwaysApply': True
+        }
+        
+        # 生成 YAML
+        import yaml
+        frontmatter_yaml = yaml.dump(
+            mdc_frontmatter,
+            default_flow_style=False,
+            allow_unicode=True
+        ).strip()
+        
+        # 组合 MDC 文件
+        mdc_content = f"---\n{frontmatter_yaml}\n---\n\n{body}"
+        
+        return mdc_content
+    
+    def _convert_to_qoder_format(self, skill: Dict) -> str:
+        """转换为 Qoder 的格式（带 trigger 字段）"""
+        metadata = skill.get('metadata', {})
+        body = skill.get('body', skill['content'])
+        
+        # 去除原有的 YAML front matter
+        if body.startswith('---'):
+            body = body.split('---\n\n', 1)[-1] if '---\n\n' in body else body.split('---\n', 1)[-1] if '---\n' in body else body
+        
+        # Qoder 技能文件使用 trigger 字段控制触发方式
+        # 技能文件默认使用 manual（手动触发）
+        qoder_frontmatter = {
+            'name': skill['name'],
+            'description': metadata.get('description', skill['name']),
+            'trigger': 'manual',
+            'alwaysApply': False
+        }
+        
+        # 生成 YAML
+        import yaml
+        frontmatter_yaml = yaml.dump(
+            qoder_frontmatter,
+            default_flow_style=False,
+            allow_unicode=True
+        ).strip()
+        
+        # 组合文件
+        return f"---\n{frontmatter_yaml}\n---\n\n{body}"
+    
     def _convert_rules_to_platform_format(self, rules: List[Dict], platform: str) -> List[Dict]:
         """转换规则文件为平台格式"""
-        # 规则文件通常不需要特殊转换
+        platform_config = self.config.get('platform_config', {}).get(platform, {})
+        
+        # Qoder 使用 trigger 字段
+        if platform == 'qoder':
+            for rule in rules:
+                rule['content'] = self._convert_rule_to_qoder(rule)
+        # Cursor 使用 MDC 格式
+        elif platform == 'cursor':
+            for rule in rules:
+                rule['content'] = self._convert_rule_to_mdc(rule)
+        # Trae 使用 MD 格式
+        elif platform == 'trae':
+            for rule in rules:
+                rule['content'] = self._convert_rule_to_trae(rule)
+        
         return rules
+    
+    def _convert_rule_to_qoder(self, rule: Dict) -> str:
+        """将规则转换为 Qoder 格式（保留 trigger 字段）"""
+        # 规则文件使用 trigger 字段控制触发方式
+        content = rule['content']
+        # 去除原有的 YAML front matter
+        if content.startswith('---'):
+            content = content.split('---\n\n', 1)[-1] if '---\n\n' in content else content.split('---\n', 1)[-1] if '---\n' in content else content
+        
+        qoder_frontmatter = {
+            'trigger': 'always_on',  # 规则文件默认始终生效
+            'alwaysApply': True
+        }
+        
+        import yaml
+        frontmatter_yaml = yaml.dump(
+            qoder_frontmatter,
+            default_flow_style=False,
+            allow_unicode=True
+        ).strip()
+        
+        # 组合文件
+        return f"---\n{frontmatter_yaml}\n---\n\n{content}"
+    
+    def _convert_rule_to_mdc(self, rule: Dict) -> str:
+        """将规则转换为 Cursor MDC 格式"""
+        content = rule['content']
+        # 去除原有的 YAML front matter
+        if content.startswith('---'):
+            content = content.split('---\n\n', 1)[-1] if '---\n\n' in content else content.split('---\n', 1)[-1] if '---\n' in content else content
+        
+        # 规则文件使用 alwaysApply: false（不全局应用）
+        mdc_frontmatter = {
+            'alwaysApply': False
+        }
+        
+        import yaml
+        frontmatter_yaml = yaml.dump(
+            mdc_frontmatter,
+            default_flow_style=False,
+            allow_unicode=True
+        ).strip()
+        
+        # 组合 MDC 文件
+        return f"---\n{frontmatter_yaml}\n---\n\n{content}"
+    
+    def _convert_rule_to_trae(self, rule: Dict) -> str:
+        """将规则转换为 Trae MD 格式"""
+        content = rule['content']
+        # 去除原有的 YAML front matter
+        if content.startswith('---'):
+            content = content.split('---\n\n', 1)[-1] if '---\n\n' in content else content.split('---\n', 1)[-1] if '---\n' in content else content
+        
+        trae_frontmatter = {
+            'alwaysApply': False
+        }
+        
+        import yaml
+        frontmatter_yaml = yaml.dump(
+            trae_frontmatter,
+            default_flow_style=False,
+            allow_unicode=True
+        ).strip()
+        
+        # 组合 MD 文件
+        return f"---\n{frontmatter_yaml}\n---\n\n{content}"
     
     def _get_output_path(self, target: str, format: str, version: str) -> Path:
         """获取输出路径"""
@@ -294,13 +474,14 @@ class SkillBuilder:
         """写入技能文件"""
         platform_config = self.config.get('platform_config', {}).get(format, {})
         skill_dir = platform_config.get('skill_dir', 'skills')
+        file_ext = platform_config.get('file_extension', '.md')
         
         if skill_dir:
             skills_output = output_path / skill_dir
         else:
             skills_output = output_path
         
-        # 清空旧的技能文件（避免残留）
+        # 只清空技能目录（不影响规则文件）
         if skills_output.exists():
             shutil.rmtree(skills_output)
         
@@ -308,7 +489,8 @@ class SkillBuilder:
         
         for skill in skills:
             if skill_dir:
-                skill_file = skills_output / skill['name'] / 'SKILL.md'
+                # 使用配置的文件扩展名
+                skill_file = skills_output / f"{skill['name']}{file_ext}"
             else:
                 skill_file = skills_output / f"{skill['name']}.md"
             
@@ -320,13 +502,15 @@ class SkillBuilder:
         """写入规则文件"""
         platform_config = self.config.get('platform_config', {}).get(format, {})
         rules_dir = platform_config.get('rules_dir', 'rules')
+        file_ext = platform_config.get('file_extension', '.md')
         
         if rules_dir:
             rules_output = output_path / rules_dir
             rules_output.mkdir(parents=True, exist_ok=True)
             
             for rule in rules:
-                rule_file = rules_output / f"{rule['name']}.md"
+                # 使用配置的文件扩展名
+                rule_file = rules_output / f"{rule['name']}{file_ext}"
                 rule_file.write_text(rule['content'], encoding='utf-8')
                 logger.debug(f"写入规则: {rule_file}")
     

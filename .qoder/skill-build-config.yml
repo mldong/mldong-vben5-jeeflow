@@ -62,21 +62,33 @@ platform_config:
 
   # Cursor 格式
   cursor:
-    format: rules # Cursor 规则格式
+    format: mdc # Cursor MDC 格式
     output: .cursor # 输出路径
-    entry_file: AGENTS.md # 入口文件
-    skill_dir: agents # 技能文件夹名
+    entry_file: null # 不需要入口文件
+    skill_dir: rules # 技能文件夹名（使用 rules）
     rules_dir: rules # 规则文件夹名
-    keep_frontmatter: false # 剥离 YAML Front Matter
+    keep_frontmatter: true # 保留 Front Matter（但转换为 MDC 格式）
+    mdc_config:
+      apply: intelligent # 默认智能匹配
+      priority: medium # 默认优先级
+      version: [] # 版本标识
+      platform: # 支持的平台
+        - cursor
+        - qoder
+    file_extension: .mdc # 文件扩展名
 
-  # Trae 格式（同 Cursor）
+  # Trae 格式（使用 .md 格式）
   trae:
     format: rules # Trae 规则格式
     output: .trae # 输出路径
-    entry_file: AGENTS.md # 入口文件
-    skill_dir: agents # 技能文件夹名
+    entry_file: null # 不需要入口文件
+    skill_dir: rules # 技能文件夹名（使用 rules）
     rules_dir: rules # 规则文件夹名
-    keep_frontmatter: false # 剥离 YAML Front Matter
+    keep_frontmatter: true # 保留 Front Matter
+    mdc_config:
+      alwaysApply: false # 默认不始终应用
+      description: true # 包含描述字段
+    file_extension: .md # Trae 使用 .md 扩展名
 
   # GitHub Copilot
   copilot:
