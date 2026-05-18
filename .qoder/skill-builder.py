@@ -421,47 +421,100 @@ class SkillBuilder:
         return f"---\n{frontmatter_yaml}\n---\n\n{content}"
     
     def _convert_rule_to_mdc(self, rule: Dict) -> str:
-        """将规则转换为 Cursor MDC 格式"""
+        """将规则转换为 Cursor MDC 格式（根据 trigger 转换）"""
         content = rule['content']
-        # 去除原有的 YAML front matter
+        
+        # 解析原有的 front matter
+        frontmatter = {}
+        body = content
         if content.startswith('---'):
-            content = content.split('---\n\n', 1)[-1] if '---\n\n' in content else content.split('---\n', 1)[-1] if '---\n' in content else content
+            parts = content.split('---', 2)
+            if len(parts) >= 3:
+                try:
+                    import yaml
+                    frontmatter = yaml.safe_load(parts[1]) or {}
+                    body = parts[2].lstrip('\n')
+                except:
+                    pass
         
-        # 规则文件使用 alwaysApply: false（不全局应用）
-        mdc_frontmatter = {
-            'alwaysApply': False
-        }
+        # 根据 trigger 字段转换为 alwaysApply
+        trigger = frontmatter.pop('trigger', None)
         
+        if trigger == 'always_on':
+            frontmatter['alwaysApply'] = True
+        elif trigger == 'manual':
+            frontmatter['alwaysApply'] = False
+        elif trigger == 'glob':
+            frontmatter['alwaysApply'] = False
+            # glob -> globs（单数转复数）
+            if 'glob' in frontmatter:
+                frontmatter['globs'] = frontmatter.pop('glob')
+        elif trigger == 'model_decision':
+            frontmatter['alwaysApply'] = False
+            # description 字段保留
+        else:
+            # 默认手动触发
+            if 'alwaysApply' not in frontmatter:
+                frontmatter['alwaysApply'] = False
+        
+        # 生成 YAML
         import yaml
         frontmatter_yaml = yaml.dump(
-            mdc_frontmatter,
+            frontmatter,
             default_flow_style=False,
             allow_unicode=True
         ).strip()
         
         # 组合 MDC 文件
-        return f"---\n{frontmatter_yaml}\n---\n\n{content}"
+        return f"---\n{frontmatter_yaml}\n---\n\n{body}"
     
     def _convert_rule_to_trae(self, rule: Dict) -> str:
-        """将规则转换为 Trae MD 格式"""
+        """将规则转换为 Trae MD 格式（根据 trigger 转换）"""
         content = rule['content']
-        # 去除原有的 YAML front matter
+        
+        # 解析原有的 front matter
+        frontmatter = {}
+        body = content
         if content.startswith('---'):
-            content = content.split('---\n\n', 1)[-1] if '---\n\n' in content else content.split('---\n', 1)[-1] if '---\n' in content else content
+            parts = content.split('---', 2)
+            if len(parts) >= 3:
+                try:
+                    import yaml
+                    frontmatter = yaml.safe_load(parts[1]) or {}
+                    body = parts[2].lstrip('\n')
+                except:
+                    pass
         
-        trae_frontmatter = {
-            'alwaysApply': False
-        }
+        # 根据 trigger 字段转换为 alwaysApply
+        trigger = frontmatter.pop('trigger', None)
         
+        if trigger == 'always_on':
+            frontmatter['alwaysApply'] = True
+        elif trigger == 'manual':
+            frontmatter['alwaysApply'] = False
+        elif trigger == 'glob':
+            frontmatter['alwaysApply'] = False
+            # glob -> globs（单数转复数）
+            if 'glob' in frontmatter:
+                frontmatter['globs'] = frontmatter.pop('glob')
+        elif trigger == 'model_decision':
+            frontmatter['alwaysApply'] = False
+            # description 字段保留
+        else:
+            # 默认手动触发
+            if 'alwaysApply' not in frontmatter:
+                frontmatter['alwaysApply'] = False
+        
+        # 生成 YAML
         import yaml
         frontmatter_yaml = yaml.dump(
-            trae_frontmatter,
+            frontmatter,
             default_flow_style=False,
             allow_unicode=True
         ).strip()
         
         # 组合 MD 文件
-        return f"---\n{frontmatter_yaml}\n---\n\n{content}"
+        return f"---\n{frontmatter_yaml}\n---\n\n{body}"
     
     def _get_output_path(self, target: str, format: str, version: str) -> Path:
         """获取输出路径"""
