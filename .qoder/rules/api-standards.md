@@ -1,5 +1,6 @@
 ---
-trigger: always_on
+trigger: glob
+glob: src/api/**/*.ts
 ---
 
 # API 接口规范

@@ -1,5 +1,6 @@
 ---
-trigger: always_on
+trigger: glob
+glob: src/views/**/*.vue
 ---
 
 # 页面开发规范

@@ -65,7 +65,7 @@ platform_config:
     format: mdc # Cursor MDC 格式
     output: .cursor # 输出路径
     entry_file: null # 不需要入口文件
-    skill_dir: rules # 技能文件夹名（使用 rules）
+    skill_dir: skills # 技能文件夹名
     rules_dir: rules # 规则文件夹名
     keep_frontmatter: true # 保留 Front Matter（但转换为 MDC 格式）
     mdc_config:
@@ -82,7 +82,7 @@ platform_config:
     format: rules # Trae 规则格式
     output: .trae # 输出路径
     entry_file: null # 不需要入口文件
-    skill_dir: rules # 技能文件夹名（使用 rules）
+    skill_dir: skills # 技能文件夹名
     rules_dir: rules # 规则文件夹名
     keep_frontmatter: true # 保留 Front Matter
     mdc_config:

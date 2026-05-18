@@ -8,15 +8,15 @@ trigger: always_on
 
 ## 📚 规范索引
 
-| 规范文档 | 说明 | 适用范围 |
-| --- | --- | --- |
-| [命名规范](./naming-conventions.md) | 文件、目录、组件命名规则 | 所有代码 |
-| [API 接口规范](./api-standards.md) | API 文件编写规范 | `src/api/` |
-| [组件使用规范](./component-usage.md) | 组件引入和 Vben 组件使用 | 所有 Vue 文件 |
-| [图标使用规范](./icon-usage.md) | Icon组件、Iconify图标使用 | 所有 Vue 文件 |
-| [页面开发规范](./page-standards.md) | 列表页、表单页、详情页规范 | `src/views/` |
-| [路由配置规范](./route-standards.md) | 前端路由配置和菜单同步 | `src/router/routes/modules/` |
-| [扩展模式文档](./extension-patterns/README.md) | 7 种扩展功能开发模式 | 复杂业务场景 |
+| 规范文档 | 说明 | 触发方式 | 适用范围 |
+| --- | --- | --- | --- |
+| [命名规范](./naming-conventions.md) | 文件、目录、组件命名规则 | 🟢 全局 | 所有代码 |
+| [API 接口规范](./api-standards.md) | API 文件编写规范 | 🟡 按文件 | `src/api/` |
+| [组件使用规范](./component-usage.md) | 组件引入和 Vben 组件使用 | 🟢 全局 | 所有 Vue 文件 |
+| [图标使用规范](./icon-usage.md) | Icon组件、Iconify图标使用 | 🟢 全局 | 所有 Vue 文件 |
+| [页面开发规范](./page-standards.md) | 列表页、表单页、详情页规范 | 🟡 按文件 | `src/views/` |
+| [路由配置规范](./route-standards.md) | 前端路由配置和菜单同步 | 🟡 按文件 | `src/router/routes/modules/` |
+| [扩展模式文档](./extension-patterns/README.md) | 7 种扩展功能开发模式 | 🔵 AI决策 | 复杂业务场景 |
 
 ---
 

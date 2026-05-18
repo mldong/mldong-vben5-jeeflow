@@ -1,5 +1,6 @@
 ---
-trigger: always_on
+trigger: glob
+glob: src/router/**/*.ts
 ---
 
 # 路由配置规范

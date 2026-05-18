@@ -1,5 +1,6 @@
 ---
-trigger: always_on
+trigger: model_decision
+description: 7种复杂业务扩展模式，适用于Drawer/Modal扩展、多Tab入口、主从模块等场景
 ---
 
 # 扩展功能开发模式

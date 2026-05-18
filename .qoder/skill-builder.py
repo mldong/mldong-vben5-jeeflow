@@ -399,26 +399,46 @@ class SkillBuilder:
     
     def _convert_rule_to_qoder(self, rule: Dict) -> str:
         """将规则转换为 Qoder 格式（保留 trigger 字段）"""
-        # 规则文件使用 trigger 字段控制触发方式
         content = rule['content']
-        # 去除原有的 YAML front matter
+
+        # 解析原有的 front matter
+        source_frontmatter = {}
+        body = content
         if content.startswith('---'):
-            content = content.split('---\n\n', 1)[-1] if '---\n\n' in content else content.split('---\n', 1)[-1] if '---\n' in content else content
-        
+            parts = content.split('---', 2)
+            if len(parts) >= 3:
+                try:
+                    import yaml
+                    source_frontmatter = yaml.safe_load(parts[1]) or {}
+                    body = parts[2].lstrip('\n')
+                except:
+                    pass
+
+        # 从源文件读取 trigger 类型，保留原始配置
+        trigger = source_frontmatter.get('trigger', 'always_on')
+
         qoder_frontmatter = {
-            'trigger': 'always_on',  # 规则文件默认始终生效
-            'alwaysApply': True
+            'trigger': trigger,
+            'alwaysApply': True if trigger == 'always_on' else False
         }
-        
+
+        # glob 类型：保留 glob 模式
+        if trigger == 'glob' and 'glob' in source_frontmatter:
+            qoder_frontmatter['glob'] = source_frontmatter['glob']
+
+        # model_decision 类型：保留 description
+        if trigger == 'model_decision' and 'description' in source_frontmatter:
+            qoder_frontmatter['description'] = source_frontmatter['description']
+
         import yaml
         frontmatter_yaml = yaml.dump(
             qoder_frontmatter,
             default_flow_style=False,
             allow_unicode=True
         ).strip()
-        
+
         # 组合文件
-        return f"---\n{frontmatter_yaml}\n---\n\n{content}"
+        return f"---\n{frontmatter_yaml}\n---\n\n{body}"
     
     def _convert_rule_to_mdc(self, rule: Dict) -> str:
         """将规则转换为 Cursor MDC 格式（根据 trigger 转换）"""
