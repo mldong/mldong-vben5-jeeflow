@@ -2,7 +2,7 @@ export default {
   label: '多行文本',
   value: 'Textarea',
   type: 'form',
-  icon: 'ant-design:file-text-outlined',
+  icon: 'ant-design:align-left-outlined',
   props: [
     {
       fieldName: 'ext.showCount',

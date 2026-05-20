@@ -2,7 +2,7 @@ export default {
   label: '日期',
   value: 'DatePicker',
   type: 'form',
-  icon: 'ant-design:field-time-outlined',
+  icon: 'ant-design:calendar-outlined',
   props: [
     {
       fieldName: 'ext.mode',

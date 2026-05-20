@@ -2,7 +2,7 @@ export default {
   label: '远程单选组',
   value: 'ApiRadioGroup',
   type: 'form',
-  icon: 'ant-design:group-outlined',
+  icon: 'ant-design:border-horizontal-outlined',
   props: [
     {
       fieldName: 'ext.api',

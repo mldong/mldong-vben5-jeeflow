@@ -2,7 +2,7 @@ export default {
   label: '字典',
   value: 'ApiDict',
   type: 'form',
-  icon: 'ant-design:disconnect-outlined',
+  icon: 'ant-design:database-outlined',
   props: [
     {
       fieldName: 'ext.code',

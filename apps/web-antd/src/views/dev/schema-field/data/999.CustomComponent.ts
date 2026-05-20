@@ -2,7 +2,7 @@ export default {
   label: '自定义组件',
   value: 'CustomComponent',
   type: 'form',
-  icon: 'ant-design:customer-service-outlined',
+  icon: 'ant-design:tool-outlined',
   props: [
     {
       fieldName: 'ext.componentName',

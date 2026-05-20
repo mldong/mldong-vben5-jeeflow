@@ -2,7 +2,7 @@ export default {
   label: '单选组',
   value: 'RadioGroup',
   type: 'form',
-  icon: 'ant-design:radius-setting-outlined',
+  icon: 'ant-design:appstore-outlined',
   props: [
     {
       fieldName: 'ext.dataType',

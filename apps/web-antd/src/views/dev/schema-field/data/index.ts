@@ -1,6 +1,41 @@
 const modules: any = import.meta.glob('./**/*.ts', { eager: true });
 export const componentData: any[] = [];
 export const formComponentData: any[] = [];
+
+/** 控件分组（key 为组件 value，值为分组名） */
+const groupMap: Record<string, string> = {
+  Input: '基础输入',
+  InputNumber: '基础输入',
+  InputPassword: '基础输入',
+  TextArea: '基础输入',
+  Switch: '基础输入',
+  AiEditor: '基础输入',
+  Select: '选择器',
+  RadioGroup: '选择器',
+  CheckboxGroup: '选择器',
+  RadioClassGroup: '选择器',
+  CheckboxClassGroup: '选择器',
+  DatePicker: '日期上传',
+  RangePicker: '日期上传',
+  Upload: '日期上传',
+  Avatar: '日期上传',
+  ApiDict: 'API数据',
+  ApiCascader: 'API数据',
+  ApiSelect: 'API数据',
+  ApiTreeSelect: 'API数据',
+  ApiRadioGroup: 'API数据',
+  ApiCheckboxGroup: 'API数据',
+  ApiRadioClassGroup: 'API数据',
+  ApiCheckboxClassGroup: 'API数据',
+  Divider: '布局',
+  IconPicker: '布局',
+  CustomComponent: '布局',
+  KeyValueEditor: '布局',
+  LabelValueEditor: '布局',
+};
+
+/** 按分组整理后的控件列表，供 form-designer 左侧面板渲染 */
+export const formComponentGroups: { items: any[]; label: string }[] = [];
 export const componentPropsData: any[] = [
   {
     fieldName: 'componentConfig',
@@ -57,5 +92,18 @@ Object.keys(modules).forEach((key) => {
       });
       componentPropsData.push(...props);
     });
+  }
+});
+
+// 按分组整理 formComponentData
+const groupOrder = ['基础输入', 'API数据', '日期上传', '选择器', '布局'];
+const grouped: Record<string, any[]> = {};
+formComponentData.forEach((item: any) => {
+  const group = groupMap[item.value] || '基础输入';
+  (grouped[group] ||= []).push(item);
+});
+groupOrder.forEach((label) => {
+  if (grouped[label]) {
+    formComponentGroups.push({ items: grouped[label], label });
   }
 });

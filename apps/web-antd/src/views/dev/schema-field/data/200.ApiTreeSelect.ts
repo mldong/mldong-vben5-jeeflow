@@ -2,7 +2,7 @@ export default {
   label: '远程树',
   value: 'ApiTreeSelect',
   type: 'form',
-  icon: 'ant-design:trademark-outlined',
+  icon: 'ant-design:partition-outlined',
   props: [
     {
       fieldName: 'ext.api',

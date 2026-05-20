@@ -2,7 +2,7 @@ export default {
   label: '下拉选择',
   value: 'Select',
   type: 'form',
-  icon: 'ant-design:select-outlined',
+  icon: 'ant-design:down-circle-outlined',
   props: [
     {
       fieldName: 'ext.dataType',

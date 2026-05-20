@@ -2,7 +2,7 @@ export default {
   label: '日期区间',
   value: 'RangePicker',
   type: 'form',
-  icon: 'ant-design:calculator-outlined',
+  icon: 'ant-design:field-time-outlined',
   props: [
     {
       fieldName: 'ext.format',

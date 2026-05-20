@@ -8,7 +8,7 @@ import Sortable from 'sortablejs';
 
 import { Icon } from '#/components/icon';
 import { schemaToFormOptionsAll } from '#/store/schema';
-import { formComponentData } from '#/views/dev/schema-field/data';
+import { formComponentGroups } from '#/views/dev/schema-field/data';
 
 import { TableAction } from '../table-action';
 import ComponentProps from './components/component-props.vue';
@@ -27,7 +27,7 @@ const formDesignerRef = ref();
 const sortableRef = ref();
 const currentIndex = ref(-1);
 const tabActiveKey = ref('formProps');
-const activeKey = ref('base');
+const activeKey = ref(formComponentGroups.slice(0, 3).map((g) => g.label));
 const domRef = ref();
 const PreviewFormRef = ref();
 const schema = computed({
@@ -201,10 +201,14 @@ const handleSave = () => {
   <div ref="formDesignerRef" class="m-form-designer flex w-full">
     <div class="w-[300px]">
       <Collapse v-model:active-key="activeKey">
-        <CollapsePanel key="base" header="基础控件">
+        <CollapsePanel
+          v-for="group in formComponentGroups"
+          :key="group.label"
+          :header="group.label"
+        >
           <div class="grid grid-cols-2 gap-1">
             <div
-              v-for="item in formComponentData"
+              v-for="item in group.items"
               :key="item.value"
               class="col-span-1"
               @click="handleAdd(item)"

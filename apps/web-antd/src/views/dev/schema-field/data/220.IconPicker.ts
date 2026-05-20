@@ -2,7 +2,7 @@ export default {
   label: '图标选择器',
   value: 'IconPicker',
   type: 'form',
-  icon: 'ant-design:idcard-outlined',
+  icon: 'ant-design:picture-outlined',
   props: [
     {
       fieldName: 'ext.copy',
