@@ -1,6 +1,7 @@
 export default {
   label: '多行文本',
   value: 'Textarea',
+  icon: 'ant-design:file-text-outlined',
   props: [
     {
       fieldName: 'ext.showCount',

@@ -42,7 +42,12 @@ Object.keys(modules).forEach((key) => {
           ...itemm.dependencies,
         };
         // 子项key增加组件名称前辍，例：ext.Input_type
-        itemm.fieldName = itemm.fieldName.replace('ext.', `ext.${item.value}_`);
+        if (!itemm.fieldName.startsWith(`ext.${item.value}_`)) {
+          itemm.fieldName = itemm.fieldName.replace(
+            'ext.',
+            `ext.${item.value}_`,
+          );
+        }
       });
       componentPropsData.push(...props);
     });

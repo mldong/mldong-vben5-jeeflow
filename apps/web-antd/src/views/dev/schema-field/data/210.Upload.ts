@@ -1,6 +1,7 @@
 export default {
   label: '附件上传',
   value: 'Upload',
+  icon: 'ant-design:upload-outlined',
   props: [
     {
       fieldName: 'ext.action',
@@ -35,6 +36,9 @@ export default {
       component: 'InputNumber',
       formItemClass: 'col-span-6',
       detailSpan: 6,
+      componentProps: {
+        class: 'w-full',
+      },
     },
     {
       fieldName: 'ext.multiple',

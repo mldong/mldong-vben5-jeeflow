@@ -1,6 +1,7 @@
 export default {
   label: '单行文本',
   value: 'Input',
+  icon: 'ant-design:info-outlined',
   props: [
     {
       fieldName: 'ext.type',
@@ -44,6 +45,7 @@ export default {
       componentProps: {
         placeholder: '请输入最大长度',
         min: 1,
+        class: 'w-full',
       },
     },
     {

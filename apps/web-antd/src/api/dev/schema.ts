@@ -76,3 +76,10 @@ export async function updateListKeys(data: any) {
 export async function updateSearchFormKeys(data: any) {
   return requestClient.post('/dev/schema/updateSearchFormKeys', data);
 }
+/**
+ * 更新表单设计
+ * @param data 参数
+ */
+export async function updateDesigner(data: any) {
+  return requestClient.post('/dev/schema/updateDesigner', data);
+}

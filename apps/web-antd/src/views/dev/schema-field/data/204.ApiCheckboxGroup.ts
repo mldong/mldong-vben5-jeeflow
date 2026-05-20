@@ -1,6 +1,7 @@
 export default {
   label: '远程多选组',
   value: 'ApiCheckboxGroup',
+  icon: 'ant-design:gift-outlined',
   props: [
     {
       fieldName: 'ext.api',

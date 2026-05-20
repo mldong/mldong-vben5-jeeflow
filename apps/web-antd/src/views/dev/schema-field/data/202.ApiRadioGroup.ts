@@ -1,6 +1,7 @@
 export default {
   label: '远程单选组',
   value: 'ApiRadioGroup',
+  icon: 'ant-design:group-outlined',
   props: [
     {
       fieldName: 'ext.api',
