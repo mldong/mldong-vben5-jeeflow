@@ -51,11 +51,11 @@
     "dayjs": "catalog:",
     "pinia": "catalog:",
     "sm-crypto": "catalog:",
-    "sortablejs": "^1.15.6",
+    "sortablejs": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
   },
   "devDependencies": {
-    "@types/sortablejs": "^1.15.8"
+    "@types/sortablejs": "catalog:"
   }
 }
