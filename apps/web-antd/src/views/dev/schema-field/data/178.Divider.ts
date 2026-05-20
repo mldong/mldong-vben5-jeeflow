@@ -1,6 +1,7 @@
 export default {
   label: '分割线',
   value: 'Divider',
+  type: 'form',
   icon: 'ant-design:line-outlined',
   props: [
     {

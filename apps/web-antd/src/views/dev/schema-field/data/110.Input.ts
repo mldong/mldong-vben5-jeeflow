@@ -1,6 +1,7 @@
 export default {
   label: '单行文本',
   value: 'Input',
+  type: 'form',
   icon: 'ant-design:info-outlined',
   props: [
     {

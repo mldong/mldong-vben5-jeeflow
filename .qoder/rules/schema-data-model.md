@@ -146,29 +146,34 @@ updateSearchFormKeys(data)       // 修改搜索表单字段排序
 
 ### 组件类型（component）
 
-| 组件值 | 说明 | 分类 |
-|--------|------|------|
-| `Input` | 文本输入框 | 基础 |
-| `InputNumber` | 数字输入框 | 基础 |
-| `InputPassword` | 密码输入框 | 基础 |
-| `Textarea` | 文本域 | 基础 |
-| `Select` | 下拉选择 | 基础 |
-| `RadioGroup` | 单选组 | 基础 |
-| `CheckboxGroup` | 多选组 | 基础 |
-| `Switch` | 开关 | 基础 |
-| `Divider` | 分割线 | 布局 |
-| `ApiDict` | 字典下拉 | API |
-| `ApiSelect` | 远程搜索下拉 | API |
-| `ApiTreeSelect` | 远程树选择 | API |
-| `ApiCascader` | 远程级联选择 | API |
-| `ApiRadioGroup` | 远程单选组 | API |
-| `ApiCheckboxGroup` | 远程多选组 | API |
-| `DatePicker` | 日期选择 | 日期 |
-| `RangePicker` | 日期范围 | 日期 |
-| `Upload` | 文件上传 | 高级 |
-| `IconPicker` | 图标选择 | 高级 |
-| `TableLink` | 表格链接 | 高级 |
-| `CustomComponent` | 自定义组件 | 扩展 |
+> 每个组件的 data 文件（`src/views/dev/schema-field/data/{nnn}.{Name}.ts`）新增 `type` 字段，
+> 用于区分组件适用场景。`index.ts` 自动导出两份列表：
+> - `componentData`：全部组件（schema-field 管理页使用）
+> - `formComponentData`：仅 `type: 'form'` 的组件（form-designer 使用，过滤掉回显组件）
+
+| 组件值 | 说明 | type | 分类 |
+|--------|------|------|------|
+| `Input` | 文本输入框 | form | 基础 |
+| `InputNumber` | 数字输入框 | form | 基础 |
+| `InputPassword` | 密码输入框 | form | 基础 |
+| `Textarea` | 文本域 | form | 基础 |
+| `Select` | 下拉选择 | form | 基础 |
+| `RadioGroup` | 单选组 | form | 基础 |
+| `CheckboxGroup` | 多选组 | form | 基础 |
+| `Switch` | 开关 | form | 基础 |
+| `Divider` | 分割线 | form | 布局 |
+| `ApiDict` | 字典下拉 | form | API |
+| `ApiSelect` | 远程搜索下拉 | form | API |
+| `ApiTreeSelect` | 远程树选择 | form | API |
+| `ApiCascader` | 远程级联选择 | form | API |
+| `ApiRadioGroup` | 远程单选组 | form | API |
+| `ApiCheckboxGroup` | 远程多选组 | form | API |
+| `DatePicker` | 日期选择 | form | 日期 |
+| `RangePicker` | 日期范围 | form | 日期 |
+| `Upload` | 文件上传 | form | 高级 |
+| `IconPicker` | 图标选择 | form | 高级 |
+| `TableLink` | 表格链接（回显） | display | 高级 |
+| `CustomComponent` | 自定义组件 | form | 扩展 |
 
 ### ext 扩展配置（完整清单）
 
@@ -286,6 +291,9 @@ Store: useSchemaStore.requestData(tableName) → 缓存 → schemaToFormOptions(
 
 ### 4.2 schemaToFormOptions（表单）
 
+> **公共映射逻辑**：`buildFormFieldSchema(item)` 是 `schemaToFormOptions` 和 `schemaToFormOptionsAll` 的单一真值源。
+> 新增映射规则只需改一处。
+
 ```typescript
 schemaToFormOptions(schema) → VbenFormProps
 ```
@@ -305,7 +313,6 @@ schemaToFormOptions(schema) → VbenFormProps
 | `column.ext.help` | `schema[].help` |
 | `column.ext.viewHide` | `schema[].ifDetail() → false` |
 | `column.ext.addHide === 1` | 过滤掉，不生成 |
-| `column.ext.labelWidth` | `schema[].labelWidth` |
 
 **特殊组件处理**：
 
@@ -314,7 +321,12 @@ schemaToFormOptions(schema) → VbenFormProps
 - `InputNumber` → 追加 `class: 'w-full'`
 - `fieldCamelName === 'id'` 或 `Input` 且 `type === 'hidden'` → `dependencies.show: false`
 
-### 4.3 schemaToTableColumns（表格）
+**schemaToFormOptionsAll**：
+- 与 `schemaToFormOptions` 完全相同的映射逻辑，但**移除 `addHide` 过滤**
+- 专供 form-designer 使用，保证 columns[] 索引与预览 DOM 位置一一对应
+- 避免因过滤导致的索引错乱（currentIndex / Sortable / 删除操作依赖索引对齐）
+
+### 4.3 schemaToTableColumns（表格列）
 
 ```typescript
 schemaToTableColumns(schema) → VxeGridProps.columns
@@ -360,12 +372,14 @@ schemaToSearchFormOptions(schema) → VbenFormProps
 | `src/api/dev/schema-group.ts` | 分组 API |
 | `src/api/dev/schema.ts` | 数据模型 API |
 | `src/api/dev/schema-field.ts` | 字段 API（含 updateSort） |
-| `src/store/schema.ts` | Schema Store + 三个转换函数 |
+| `src/store/schema.ts` | Schema Store + 四个转换函数（`schemaToFormOptions`、`schemaToFormOptionsAll`、`schemaToTableColumns`、`schemaToSearchFormOptions`） |
 | `src/views/dev/schema/` | 数据模型管理页面 |
 | `src/views/dev/schema-field/` | 模型字段管理页面 |
+| `src/views/dev/schema-field/data/` | 组件 data 定义（含 `type` 字段），index.ts 导出 `componentData` + `formComponentData` |
 | `src/views/dev/schema-group/` | 分组管理页面 |
 | `src/components/dynamic-schema-form/` | 动态表单组件 |
 | `src/components/schema-table/` | 动态表格组件 |
+| `src/components/form-designer/` | 可视化设计器（引用 `formComponentData` + `schemaToFormOptionsAll`） |
 
 ---
 
@@ -456,3 +470,133 @@ schemaToSearchFormOptions(schema) → VbenFormProps
   }
 }
 ```
+
+---
+
+## 七、form-designer 可视化设计器
+
+**组件路径**: `src/components/form-designer/`
+**入口**: `src/views/dev/schema/schema-designer.vue`（全屏 Modal，加载 `devSchemaDetail` + 保存 `updateDesigner`）
+
+### 概述
+
+form-designer 是 Schema 数据的**可视化拖拽编辑器**，与 schema-field 管理页面的表单编辑器是**两套并行 UI，操作同一份 Schema 数据**。
+
+架构：
+```
+Schema 数据 (record → columns[])
+    │
+    ├── schema-field 表单编辑器 (schemas/index.ts)
+    │   完整配置：所有 ext 属性
+    │
+    └── form-designer 可视化设计器 (form-designer.vue)
+        左侧：组件面板（formComponentData，自动同步 ✅，已过滤 display 组件）
+        中间：实时表单预览（schemaToFormOptionsAll ✅，不过滤 addHide，索引对齐）
+        右侧：
+        ├── FormProps Tab → Schema 级 ext 配置
+        ├── ControlProps Tab → 当前选中字段基础属性 + ext 配置
+        └── ComponentProps Tab → 组件专属 ext 配置（自动同步 ✅）
+```
+
+### 三个 Tab 映射表
+
+#### FormProps Tab（form-props.vue）
+
+负责 Schema 级 `ext` 配置：
+
+| ext 字段 | 组件 | 状态 |
+|----------|------|------|
+| `ext.layout` | ApiRadioGroup | ✅ 已覆盖 |
+| `ext.searchLayout` | ApiRadioGroup | ✅ 已覆盖 |
+| `ext.labelWidth` | InputNumber | ✅ 已覆盖 |
+| `ext.labelAlign` | ApiRadioGroup | ✅ 已覆盖 |
+| `ext.searchLabelWidth` | InputNumber | ✅ 已覆盖 |
+| `ext.searchLabelAlign` | ApiRadioGroup | ✅ 已覆盖 |
+| `ext.dialogWidth` | Input | ✅ 已覆盖 |
+| `ext.title` | Input | ✅ 已覆盖 |
+| `ext.async` | ApiRadioGroup | ✅ 已覆盖 |
+| `ext.hideMenu` | ApiRadioGroup | ✅ 已覆盖 |
+| `ext.ignoreSync` | ApiRadioGroup | ✅ 已覆盖 |
+| `ext.isCreateRoute` | ApiRadioGroup | ✅ 已覆盖 |
+
+#### ControlProps Tab（control-props.vue）
+
+负责当前选中字段的**基础属性 + ext 配置**：
+
+| 字段 | 组件 | 状态 |
+|------|------|------|
+| `component` | Select | ✅ 已覆盖 |
+| `fieldName` | Input | ✅ 已覆盖 |
+| `remark` | Input | ✅ 已覆盖 |
+| `fieldSize` | InputNumber | ✅ 已覆盖 |
+| `dataType` | ApiDict | ✅ 已覆盖 |
+| `isPrimary` | ApiDict(yes_no) | ✅ 已覆盖 |
+| `nullable` | ApiDict(yes_no) | ✅ 已覆盖 |
+| `defaultValue` | Textarea | ✅ 已覆盖 |
+| `ext.required` | ApiDict(yes_no) | ✅ 已覆盖 |
+| `ext.help` | Textarea | ✅ 已覆盖 |
+| `ext.placeholder` | Input | ✅ 已覆盖 |
+| `ext.span` | ApiRadioGroup | ✅ 已覆盖 |
+| `ext.addHide` | ApiDict(yes_no) | ✅ 已覆盖 |
+| `ext.editHide` | ApiDict(yes_no) | ✅ 已覆盖 |
+| `ext.viewHide` | ApiDict(yes_no) | ✅ 已覆盖 |
+| `ext.listHide` | ApiDict(yes_no) | ✅ 已覆盖 |
+| `ext.addDisabled` | ApiDict(yes_no) | ✅ 已覆盖 |
+| `ext.editDisabled` | ApiDict(yes_no) | ✅ 已覆盖 |
+| `ext.search` | ApiDict(yes_no) | ✅ 已覆盖 |
+| `ext.searchType` | Select | ✅ 已覆盖 |
+| `ext.searchSpan` | InputNumber | ✅ 已覆盖 |
+| `ext.minWidth` | Input | ✅ 已覆盖 |
+| `ext.width` | Input | ✅ 已覆盖 |
+| `ext.labelWidth` | Input | ✅ 已覆盖 |
+| `ext.searchLabelWidth` | Input | ✅ 已覆盖 |
+| `ext.controlledFieldName` | Input | ✅ 已覆盖 |
+| `ext.controlledFieldValue` | Input | ✅ 已覆盖 |
+
+#### ComponentProps Tab（component-props.vue）
+
+动态从 `componentData[].props` 构建表单，**自动与 schema-field/data 同步**，无需手动维护 ✅。
+
+### 新增字段（handleAdd）
+
+handleAdd 已与 schema-field 表单 defaults 对齐，预设 ext 默认值：
+
+```typescript
+{
+  fieldName: `${item.value}_${columns.length}`,
+  remark: `${item.label}_${columns.length}`,
+  component: item.value,
+  schemaId: record.id,
+  ext: {
+    addHide: 0, editHide: 0, viewHide: 0, listHide: 0,
+    addDisabled: 0, editDisabled: 0,
+    required: 0, search: 0,
+    span: 12,
+  },
+}
+```
+
+### 同步治理规则
+
+当 schema-field 的 ext 配置新增或变更时，必须同步检查 form-designer：
+
+| ext 归属 | 同步目标 | 操作 |
+|----------|---------|------|
+| 组件专属 `{组件}_{属性}` | ComponentProps Tab | ✅ 自动同步 |
+| Schema 级全局属性（布局/路由/行为） | FormProps Tab | ⚠️ 手动追加到 form-props.vue |
+| 字段级渲染属性（显示/隐藏/禁用/必填等） | ControlProps Tab | ⚠️ 手动追加到 control-props.vue |
+| 字段级基础属性（fieldSize/dataType 等） | ControlProps Tab | ⚠️ 手动追加到 control-props.vue |
+
+> 详细同步操作流程见技能 `sync-form-designer`。
+
+### 相关文件索引
+
+| 文件 | 说明 |
+|------|------|
+| `src/components/form-designer/form-designer.vue` | 设计器主组件（三栏布局 + 拖拽） |
+| `src/components/form-designer/components/form-props.vue` | FormProps Tab |
+| `src/components/form-designer/components/control-props.vue` | ControlProps Tab |
+| `src/components/form-designer/components/component-props.vue` | ComponentProps Tab |
+| `src/components/form-designer/components/preview-form.vue` | 预览抽屉 |
+| `src/views/dev/schema/schema-designer.vue` | 入口（全屏 Modal + load/save） |
+| `src/views/dev/schema/index.vue` | Schema 列表页（调用入口） |

@@ -1,6 +1,7 @@
 export default {
   label: '数值输入框',
   value: 'InputNumber',
+  type: 'form',
   icon: 'ant-design:number-outlined',
   props: [
     {

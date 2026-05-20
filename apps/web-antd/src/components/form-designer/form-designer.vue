@@ -7,8 +7,8 @@ import { Card, Collapse, CollapsePanel, TabPane, Tabs } from 'ant-design-vue';
 import Sortable from 'sortablejs';
 
 import { Icon } from '#/components/icon';
-import { schemaToFormOptions } from '#/store/schema';
-import { componentData } from '#/views/dev/schema-field/data';
+import { schemaToFormOptionsAll } from '#/store/schema';
+import { formComponentData } from '#/views/dev/schema-field/data';
 
 import { TableAction } from '../table-action';
 import ComponentProps from './components/component-props.vue';
@@ -32,7 +32,7 @@ const domRef = ref();
 const PreviewFormRef = ref();
 const schema = computed({
   get() {
-    const res = schemaToFormOptions(props.record);
+    const res = schemaToFormOptionsAll(props.record);
     if (res.commonConfig) {
       res.commonConfig.formFieldProps = {
         validateOnBlur: false,
@@ -167,7 +167,17 @@ const handleAdd = (item: any) => {
     remark: `${item.label}_${props.record.columns.length}`,
     component: item.value,
     schemaId: props.record.id,
-    ext: {},
+    ext: {
+      addHide: 0,
+      editHide: 0,
+      viewHide: 0,
+      listHide: 0,
+      addDisabled: 0,
+      editDisabled: 0,
+      required: 0,
+      search: 0,
+      span: 12,
+    },
   });
 
   const res = {
@@ -194,7 +204,7 @@ const handleSave = () => {
         <CollapsePanel key="base" header="基础控件">
           <div class="grid grid-cols-2 gap-1">
             <div
-              v-for="item in componentData"
+              v-for="item in formComponentData"
               :key="item.value"
               class="col-span-1"
               @click="handleAdd(item)"

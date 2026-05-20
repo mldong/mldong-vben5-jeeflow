@@ -1,6 +1,7 @@
 export default {
   label: '复选组',
   value: 'CheckboxGroup',
+  type: 'form',
   icon: 'ant-design:check-circle-outlined',
   props: [
     {

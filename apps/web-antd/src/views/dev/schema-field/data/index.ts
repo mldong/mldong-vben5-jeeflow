@@ -1,5 +1,6 @@
 const modules: any = import.meta.glob('./**/*.ts', { eager: true });
 export const componentData: any[] = [];
+export const formComponentData: any[] = [];
 export const componentPropsData: any[] = [
   {
     fieldName: 'componentConfig',
@@ -30,6 +31,11 @@ Object.keys(modules).forEach((key) => {
     const mod = modules[key].default || {};
     const modList = Array.isArray(mod) ? [...mod] : [mod];
     componentData.push(...modList);
+    modList.forEach((item: any) => {
+      if (item.type !== 'display') {
+        formComponentData.push(item);
+      }
+    });
     modList.forEach((item) => {
       const props = item.props || [];
       props.forEach((itemm: any) => {

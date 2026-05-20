@@ -1,6 +1,7 @@
 export default {
   label: '图标选择器',
   value: 'IconPicker',
+  type: 'form',
   icon: 'ant-design:idcard-outlined',
   props: [
     {

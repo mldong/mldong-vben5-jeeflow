@@ -55,6 +55,8 @@ description: 新增数据模型字段组件类型到SchemaField系统。当需�
 export default {
   label: '组件显示名',           // 在下拉选项中显示的名称
   value: 'ComponentName',       // 组件标识（PascalCase），即 column.component 的值
+  type: 'form',                 // 'form' = 表单录入组件，'display' = 表格/详情回显组件
+  // icon: 'ant-design:xxx-outlined',  // 可选：调色板显示图标
   props: [
     // ext 专属配置项列表，每项为一个 VbenForm schema 对象
     {
@@ -72,16 +74,18 @@ export default {
 **关键规则**：
 
 1. **`fieldName` 必须以 `ext.` 开头**，在 `data/index.ts` 中会自动替换为 `ext.{组件名}_{属性名}`
-2. **`label` 和 `value`** 决定组件在下拉列表中的显示和选中值
-3. **每个 prop 项**本身就是一个简化版的 VbenForm schema 配置，用来在"模型字段编辑表单"中渲染该组件的专属配置区域
-4. **支持的 prop 字段**：`fieldName`, `label`, `component`, `formItemClass`, `detailSpan`, `componentProps`, `defaultValue`, `dependencies`, `hideLabel`, `renderComponentContent`, `help`, `helpMessage`
+2. **`type: 'form'`** 表示表单录入组件，会出现在 form-designer 调色板中；**`type: 'display'`** 表示纯回显组件（如 TableLink），只出现在 schema-field 管理页，不出现在 form-designer
+3. **`label` 和 `value`** 决定组件在下拉列表中的显示和选中值
+4. **每个 prop 项**本身就是一个简化版的 VbenForm schema 配置，用来在"模型字段编辑表单"中渲染该组件的专属配置区域
+5. **支持的 prop 字段**：`fieldName`, `label`, `component`, `formItemClass`, `detailSpan`, `componentProps`, `defaultValue`, `dependencies`, `hideLabel`, `renderComponentContent`, `help`, `helpMessage`
 
 ### 步骤 3：验证自动发现
 
 `src/views/dev/schema-field/data/index.ts` 使用 `import.meta.glob('./**/*.ts', { eager: true })` 自动扫描所有 `.ts` 文件。
 
 新文件无需手动注册，`data/index.ts` 会自动：
-- 将导出的对象推入 `componentData[]`（用于组件下拉选择列表）
+- 将导出的对象推入 `componentData[]`（用于 schema-field 组件下拉）
+- 若 `type !== 'display'`，同时推入 `formComponentData[]`（用于 form-designer）
 - 将 `props` 数组展开推入 `componentPropsData[]`，并自动：
   - 设置 `dependencies` 使它只在选中该组件时显示
   - 将 `fieldName` 中的 `ext.` 替换为 `ext.{组件名}_`
@@ -135,6 +139,7 @@ pnpm dev
 export default {
   label: '表情选择器',
   value: 'EmojiPicker',
+  type: 'form',
   props: [
     {
       fieldName: 'ext.size',
@@ -198,6 +203,7 @@ export default {
 - [ ] 文件名符合 `{序号}.{组件名}.ts` 规范
 - [ ] `label` 清晰描述组件用途
 - [ ] `value` 为 PascalCase 的组件标识
+- [ ] `type` 正确设置（`'form'` 或 `'display'`）
 - [ ] 所有 prop 的 `fieldName` 以 `ext.` 开头
 - [ ] 检查 `toComponentProps()` 是否需要特殊处理
 - [ ] 重启开发服务器验证

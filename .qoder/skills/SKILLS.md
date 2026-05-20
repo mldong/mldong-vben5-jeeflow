@@ -24,6 +24,7 @@
 | 4 | vben5-grid | `vben5-grid/` | Vben5 表格 | Vben5 表格组件使用指南 |
 | 5 | vben5-route | `vben5-route/` | Vben5 路由 | Vben5 路由配置使用指南 |
 | 6 | add-schema-component | `add-schema-component/` | 新增 Schema 组件 | 新增数据模型字段组件类型 |
+| 7 | sync-form-designer | `sync-form-designer/` | 同步 form-designer | 将 ext 配置同步到可视化设计器 |
 
 ### ⏳ 待开发的技能
 
@@ -56,6 +57,7 @@ AI 助手会自动加载对应的技能文件并按照规范执行。
 | 4    | vben5-grid           | 表格、useVbenVxeGrid、表格配置、搜索表单   |
 | 5    | vben5-route          | 路由、菜单配置、activePath、权限配置       |
 | 6    | add-schema-component | 新增组件、Schema组件扩展、ext配置注册       |
+| 7    | sync-form-designer   | 同步设计器、form-designer、可视化设计器同步  |
 
 ## 📖 技能详细说明
 
@@ -157,6 +159,22 @@ AI 助手会自动加载对应的技能文件并按照规范执行。
 - 组件 data 配置文件
 - ext 专属配置项注册
 - 转换层适配（如需要）
+
+### 7. sync-form-designer
+
+**功能**：将 schema-field 新增 ext 配置同步到 form-designer 可视化设计器
+
+**使用场景**：
+
+- schema-field 管理页新增 ext 配置项后
+- form-designer 缺少配置项需要补充
+- 保持两套编辑 UI 同步
+
+**输出**：
+
+- FormProps/ControlProps Tab 配置项更新
+- handleAdd 默认值对齐
+- 同步验证结果
 
 ## 🔧 多平台支持
 

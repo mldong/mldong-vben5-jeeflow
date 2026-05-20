@@ -1,6 +1,7 @@
 export default {
   label: '单选组',
   value: 'RadioGroup',
+  type: 'form',
   icon: 'ant-design:radius-setting-outlined',
   props: [
     {

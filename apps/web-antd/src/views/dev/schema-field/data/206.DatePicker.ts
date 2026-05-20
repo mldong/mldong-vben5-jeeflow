@@ -1,6 +1,7 @@
 export default {
   label: '日期',
   value: 'DatePicker',
+  type: 'form',
   icon: 'ant-design:field-time-outlined',
   props: [
     {

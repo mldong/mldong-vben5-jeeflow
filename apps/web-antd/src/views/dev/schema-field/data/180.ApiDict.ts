@@ -1,6 +1,7 @@
 export default {
   label: '字典',
   value: 'ApiDict',
+  type: 'form',
   icon: 'ant-design:disconnect-outlined',
   props: [
     {

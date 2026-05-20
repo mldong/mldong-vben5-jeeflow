@@ -4,7 +4,7 @@ import { computed, onMounted, watch } from 'vue';
 import { useVbenForm } from '@vben/common-ui';
 import { cloneDeep } from '@vben/utils';
 
-import { componentData } from '#/views/dev/schema-field/data';
+import { formComponentData } from '#/views/dev/schema-field/data';
 
 const props = defineProps({
   value: {
@@ -75,7 +75,7 @@ const formSchema = [
     componentProps: {
       class: 'w-full',
       placeholder: '请选择组件类型',
-      options: componentData,
+      options: formComponentData,
       disabled: true,
     },
     dependencies: {
@@ -92,7 +92,7 @@ const formSchema = [
   },
 ];
 const componentMapData: any = {};
-componentData.forEach((item) => {
+formComponentData.forEach((item) => {
   const cloneProps = cloneDeep(item.props);
   cloneProps.forEach((item: any) => {
     item.formItemClass = 'col-span-12';

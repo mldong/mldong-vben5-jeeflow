@@ -1,6 +1,7 @@
 export default {
   label: '开关',
   value: 'Switch',
+  type: 'form',
   icon: 'ant-design:switcher-outlined',
   props: [
     {

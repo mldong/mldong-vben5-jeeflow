@@ -1,6 +1,7 @@
 export default {
   label: '密码输入框',
   value: 'InputPassword',
+  type: 'form',
   icon: 'ant-design:lock-outlined',
   props: [
     {

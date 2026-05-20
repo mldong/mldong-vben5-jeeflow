@@ -53,6 +53,84 @@ const toComponentProps = (column: any) => {
   }
   return componentProps;
 };
+
+/**
+ * 将单个 SchemaField 转换为 VbenForm schema 项（公共映射逻辑）
+ */
+const buildFormFieldSchema = (item: any) => {
+  const componentProps = toComponentProps(item);
+  if (item.ext.span && Number(item.ext.span) > 24) {
+    item.ext.span = 24;
+  }
+  const res: any = {
+    fieldName: item.fieldCamelName || toCamelCase(item.fieldName),
+    label: item.remark,
+    component: item.component,
+    labelWidth: item?.ext?.labelWidth
+      ? Number.parseInt(item?.ext.labelWidth)
+      : undefined,
+    componentProps,
+    help: item.ext.help || undefined,
+    formItemClass: item.ext.span
+      ? `md:col-span-${Number(item.ext.span) / 2} sm:col-span-1`
+      : 'md:col-span-12 sm:col-span-1',
+    ifDetail() {
+      return !item.ext?.viewHide;
+    },
+  };
+  // 处理隐藏域
+  if (
+    item.fieldCamelName === 'id' ||
+    (item.component === 'Input' && componentProps.type === 'hidden')
+  ) {
+    res.dependencies = {
+      show: false,
+      triggerFields: [item.fieldCamelName],
+    };
+  }
+  // 处理必填校验
+  if (item.ext.required === 1) {
+    res.rules = 'required';
+  }
+  // 默认值处理
+  if (item.defaultValue) {
+    if (item.dataType === '12') {
+      res.defaultValue = Number(item.defaultValue);
+    } else if (item.dataType === '30') {
+      res.defaultValue = JSON.parse(item.defaultValue);
+    }
+  }
+  switch (res.component) {
+    case 'CustomComponent': {
+      res.component = item.ext.CustomComponent_componentName;
+      res.componentProps = {
+        ...res.componentProps,
+        ...JSON.parse(item.ext.CustomComponent_params || '{}'),
+      };
+      break;
+    }
+    case 'Divider': {
+      return {
+        ...res,
+        formItemClass: 'md:col-span-12 sm:col-span-1',
+        hideLabel: true,
+        renderComponentContent: () => ({
+          default: () => item.remark,
+        }),
+      };
+    }
+    case 'InputNumber': {
+      res.componentProps = {
+        ...res.componentProps,
+        class: 'w-full',
+      };
+      break;
+    }
+    // No default
+  }
+  return res;
+};
+
 export const schemaToFormOptions = (schema: any) => {
   if (Object.keys(schema).length === 0) {
     return schema;
@@ -67,92 +145,32 @@ export const schemaToFormOptions = (schema: any) => {
         : undefined,
     },
     schema: schema.columns
-      .filter((item: any) => item.ext.addHide !== true)
-      .map((item: any) => {
-        const componentProps = toComponentProps(item);
-        if (item.ext.span && Number(item.ext.span) > 24) {
-          item.ext.span = 24;
-        }
-        const res: any = {
-          fieldName: item.fieldCamelName || toCamelCase(item.fieldName),
-          label: item.remark,
-          component: item.component,
-          labelWidth: item?.ext?.labelWidth
-          ? Number.parseInt(item?.ext.labelWidth)
-          : undefined,
-          componentProps,
-          help: item.ext.help || undefined,
-          formItemClass: item.ext.span
-            ? `md:col-span-${Number(item.ext.span) / 2} sm:col-span-1`
-            : 'md:col-span-12 sm:col-span-1',
-          ifDetail() {
-            return !item.ext?.viewHide;
-          },
-        };
-        // 处理隐藏域
-        if (
-          item.fieldCamelName === 'id' ||
-          (item.component === 'Input' && componentProps.type === 'hidden')
-        ) {
-          res.dependencies = {
-            show: false,
-            triggerFields: [item.fieldCamelName],
-          };
-        }
-        // 处理必填校验
-        if (item.ext.required === 1) {
-          res.rules = 'required';
-        }
-        // 默认值处理
-        if (item.defaultValue) {
-          if (item.dataType === '12') {
-            // 整形
-            res.defaultValue = Number(item.defaultValue);
-          } else if (item.dataType === '30') {
-            // 对象
-            res.defaultValue = JSON.parse(item.defaultValue);
-          }
-        }
-        switch (res.component) {
-          case 'CustomComponent': {
-            // 如果为自定义组件，则读取配置
-            res.component = item.ext.CustomComponent_componentName;
-            res.componentProps = {
-              ...res.componentProps,
-              ...JSON.parse(item.ext.CustomComponent_params || '{}'),
-            };
-
-            break;
-          }
-          case 'Divider': {
-            // 分割线
-            return {
-              ...res,
-              formItemClass: 'md:col-span-12 sm:col-span-1',
-              hideLabel: true,
-              renderComponentContent: () => {
-                return {
-                  default: () => {
-                    return item.remark;
-                  },
-                };
-              },
-            };
-          }
-          case 'InputNumber': {
-            res.componentProps = {
-              ...res.componentProps,
-              class: 'w-full',
-            };
-
-            break;
-          }
-          // No default
-        }
-        return res;
-      }),
+      .filter((item: any) => item.ext.addHide !== 1)
+      .map((item: any) => buildFormFieldSchema(item)),
   };
 };
+
+/**
+ * schemaToFormOptions 的不过滤版本
+ * 用于 form-designer 可视化设计器，保持 columns[] 索引与预览 DOM 对齐
+ */
+export const schemaToFormOptionsAll = (schema: any) => {
+  if (Object.keys(schema).length === 0) {
+    return schema;
+  }
+  return {
+    wrapperClass: 'md:grid-cols-12 sm:grid-cols-1 m-drag-wrap',
+    layout: schema?.ext?.layout || 'horizontal',
+    commonConfig: {
+      formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0 m-drag-row',
+      labelWidth: schema?.ext?.labelWidth
+        ? Number.parseInt(schema?.ext.labelWidth)
+        : undefined,
+    },
+    schema: schema.columns.map((item: any) => buildFormFieldSchema(item)),
+  };
+};
+
 interface SchemaState {
   cache: any; // 元数据缓存
 }
@@ -280,8 +298,8 @@ export const schemaToSearchFormOptions = (schema: any) => {
         label: item.remark,
         component: item.component,
         labelWidth: item?.ext?.searchLabelWidth
-        ? Number.parseInt(item?.ext.searchLabelWidth)
-        : undefined,
+          ? Number.parseInt(item?.ext.searchLabelWidth)
+          : undefined,
         componentProps,
       };
 

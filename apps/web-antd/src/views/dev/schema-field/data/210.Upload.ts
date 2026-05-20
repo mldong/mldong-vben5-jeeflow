@@ -1,6 +1,7 @@
 export default {
   label: '附件上传',
   value: 'Upload',
+  type: 'form',
   icon: 'ant-design:upload-outlined',
   props: [
     {

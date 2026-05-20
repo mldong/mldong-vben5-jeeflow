@@ -1,6 +1,7 @@
 export default {
   label: '日期区间',
   value: 'RangePicker',
+  type: 'form',
   icon: 'ant-design:calculator-outlined',
   props: [
     {

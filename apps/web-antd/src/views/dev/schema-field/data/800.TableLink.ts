@@ -1,6 +1,7 @@
 export default {
   label: '路由跳转',
   value: 'TableLink',
+  type: 'display',
   props: [
     {
       fieldName: 'ext.routeName',
@@ -38,9 +39,7 @@ export default {
       component: 'KeyValueEditor',
       formItemClass: 'col-span-12',
       detailSpan: 12,
-      componentProps: {
-        
-      },
+      componentProps: {},
     },
   ],
 };
