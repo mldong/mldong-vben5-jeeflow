@@ -22,12 +22,28 @@ trigger: always_on
 
 ## 📚 规则列表
 
-### ✅ 已定义的规则
+### 🟢 始终生效（always_on）
 
-| # | 规则文件 | 说明 | 状态 |
+| # | 规则文件 | 说明 | 触发方式 |
 | --- | --- | --- | --- |
-| 1 | [coding-standards.md](coding-standards.md) | 编码规范（目录结构、命名、CRUD开发） | ✅ 已定义 |
-| 2 | [icon-usage.md](icon-usage.md) | 图标使用规范（Icon组件、Iconify图标） | ✅ 已定义 |
+| 1 | [coding-standards.md](coding-standards.md) | 编码规范（目录结构、命名、CRUD开发） | 全局生效 |
+| 2 | [naming-conventions.md](naming-conventions.md) | 命名规范（文件、目录、变量） | 全局生效 |
+| 3 | [component-usage.md](component-usage.md) | 组件使用规范（Modal、Drawer、TableAction） | 全局生效 |
+| 4 | [icon-usage.md](icon-usage.md) | 图标使用规范（Icon组件、Iconify图标） | 全局生效 |
+
+### 🟡 按文件匹配（glob）
+
+| # | 规则文件 | 说明 | 匹配模式 |
+| --- | --- | --- | --- |
+| 5 | [api-standards.md](api-standards.md) | API 接口编写规范 | `src/api/**/*.ts` |
+| 6 | [page-standards.md](page-standards.md) | 页面开发规范（列表/表单/详情） | `src/views/**/*.vue` |
+| 7 | [route-standards.md](route-standards.md) | 路由配置与菜单同步规范 | `src/router/**/*.ts` |
+
+### 🔵 AI 决策触发（model_decision）
+
+| # | 规则文件 | 说明 | 适用场景 |
+| --- | --- | --- | --- |
+| 8 | [extension-patterns/README.md](extension-patterns/README.md) | 7 种扩展功能开发模式 | 复杂业务场景 |
 
 ### 🔄 待定义的规则
 
