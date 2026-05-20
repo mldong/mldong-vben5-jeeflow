@@ -5,7 +5,7 @@ trigger: always_on
 # 规则索引 - mldong-vben5
 
 > **类型**: Rules（规则）- 始终生效  
-> **最后更新**: 2026-05-14
+> **最后更新**: 2026-05-20
 
 ## 📋 什么是规则？
 
@@ -44,6 +44,7 @@ trigger: always_on
 | # | 规则文件 | 说明 | 适用场景 |
 | --- | --- | --- | --- |
 | 8 | [extension-patterns/README.md](extension-patterns/README.md) | 7 种扩展功能开发模式 | 复杂业务场景 |
+| 9 | [schema-data-model.md](schema-data-model.md) | 数据模型三层数据结构与 ext 配置规范 | Schema 配置、表单/表格动态生成 |
 
 ### 🔄 待定义的规则
 
@@ -154,6 +155,6 @@ export async function sysRolePage(data: any) {
 
 ---
 
-**最后更新**: 2026-05-14  
+**最后更新**: 2026-05-20  
 **维护者**: AI Assistant  
 **反馈**: 如有问题或建议，请提交 Issue 或 PR

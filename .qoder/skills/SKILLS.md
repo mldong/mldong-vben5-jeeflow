@@ -23,15 +23,16 @@
 | 3 | vben5-form | `vben5-form/` | Vben5 表单 | Vben5 表单组件使用指南 |
 | 4 | vben5-grid | `vben5-grid/` | Vben5 表格 | Vben5 表格组件使用指南 |
 | 5 | vben5-route | `vben5-route/` | Vben5 路由 | Vben5 路由配置使用指南 |
+| 6 | add-schema-component | `add-schema-component/` | 新增 Schema 组件 | 新增数据模型字段组件类型 |
 
 ### ⏳ 待开发的技能
 
 | 序号 | 技能名称         | 对应文档       | 优先级 | 说明               |
 | ---- | ---------------- | -------------- | ------ | ------------------ |
-| 6    | api-generator    | API 接口       | P1     | API 接口生成规范   |
-| 7    | workflow         | 工作流设计器   | P2     | 工作流引擎使用指南 |
-| 8    | state-management | Pinia 状态管理 | P2     | 状态管理最佳实践   |
-| 9    | auth             | 认证授权       | P3     | 登录认证流程       |
+| 7    | api-generator    | API 接口       | P1     | API 接口生成规范   |
+| 8    | workflow         | 工作流设计器   | P2     | 工作流引擎使用指南 |
+| 9    | state-management | Pinia 状态管理 | P2     | 状态管理最佳实践   |
+| 10   | auth             | 认证授权       | P3     | 登录认证流程       |
 
 ## 🎯 使用方式
 
@@ -54,6 +55,7 @@ AI 助手会自动加载对应的技能文件并按照规范执行。
 | 3    | vben5-form           | 表单、useVbenForm、表单布局、表单验证      |
 | 4    | vben5-grid           | 表格、useVbenVxeGrid、表格配置、搜索表单   |
 | 5    | vben5-route          | 路由、菜单配置、activePath、权限配置       |
+| 6    | add-schema-component | 新增组件、Schema组件扩展、ext配置注册       |
 
 ## 📖 技能详细说明
 
@@ -139,6 +141,22 @@ AI 助手会自动加载对应的技能文件并按照规范执行。
 - 路由配置示例
 - 菜单同步指南
 - 权限配置示例
+
+### 6. add-schema-component
+
+**功能**：新增数据模型字段组件类型到 SchemaField 系统
+
+**使用场景**：
+
+- 为表单字段添加新组件类型（如富文本编辑器、颜色选择器）
+- 注册组件专属 ext 配置项
+- 扩展组件选择列表
+
+**输出**：
+
+- 组件 data 配置文件
+- ext 专属配置项注册
+- 转换层适配（如需要）
 
 ## 🔧 多平台支持
 
