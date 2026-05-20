@@ -3,14 +3,13 @@ import { computed, markRaw, nextTick, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
 
-import { Card, Collapse, CollapsePanel, TabPane, Tabs } from 'ant-design-vue';
+import { Button, Card, Collapse, CollapsePanel, Input, TabPane, Tabs } from 'ant-design-vue';
 import Sortable from 'sortablejs';
 
 import { Icon } from '#/components/icon';
 import { schemaToFormOptionsAll } from '#/store/schema';
 import { formComponentGroups } from '#/views/dev/schema-field/data';
 
-import { TableAction } from '../table-action';
 import ComponentProps from './components/component-props.vue';
 import ControlProps from './components/control-props.vue';
 import FormProps from './components/form-props.vue';
@@ -30,6 +29,8 @@ const tabActiveKey = ref('formProps');
 const activeKey = ref(formComponentGroups.slice(0, 3).map((g) => g.label));
 const domRef = ref();
 const PreviewFormRef = ref();
+const searchText = ref('');
+
 const schema = computed({
   get() {
     const res = schemaToFormOptionsAll(props.record);
@@ -51,7 +52,39 @@ const mRecord = computed({
   },
 });
 
-// 删除事件处理
+// ==================== 搜索过滤 ====================
+const filteredGroups = computed(() => {
+  if (!searchText.value) return formComponentGroups;
+  const keyword = searchText.value.toLowerCase();
+  return formComponentGroups
+    .map((g) => ({
+      ...g,
+      items: g.items.filter(
+        (item: any) =>
+          item.label.toLowerCase().includes(keyword) ||
+          item.value.toLowerCase().includes(keyword),
+      ),
+    }))
+    .filter((g) => g.items.length > 0);
+});
+
+// 搜索时自动展开匹配分组
+watch(searchText, (val) => {
+  if (val) {
+    activeKey.value = filteredGroups.value.map((g) => g.label);
+  } else {
+    activeKey.value = formComponentGroups.slice(0, 3).map((g) => g.label);
+  }
+});
+
+// ==================== 选中字段自动切 Tab ====================
+watch(currentIndex, (val) => {
+  if (val >= 0 && tabActiveKey.value === 'formProps') {
+    tabActiveKey.value = 'controlProps';
+  }
+});
+
+// ==================== 拖拽 & 选中 ====================
 const handleRemove = function (this: any) {
   const dataSource = props.record.columns;
   const rowIndex = Number(this.dataset.index);
@@ -67,13 +100,9 @@ const handleRemove = function (this: any) {
   }
 };
 
-// 拖拽结束事件处理
 const handleDragEnd = (e: any) => {
   let dataSource = props.record.columns;
-  // 交换位置
-  // 1. 先从数组中移除旧行位置的元素
   const [removed] = dataSource.splice(e.oldIndex, 1);
-  // 2. 然后将移除的元素插入到新行位置
   dataSource.splice(e.newIndex, 0, removed);
   dataSource = [...dataSource];
   emits('update:record', {
@@ -82,10 +111,9 @@ const handleDragEnd = (e: any) => {
   });
   currentIndex.value = e.newIndex;
 };
-// 初始化操作节点样式和事件
+
 const initOpDom = (dom: any, currentIndex: number) => {
   dom.querySelectorAll('.m-drag-row').forEach((item: any, index: number) => {
-    // 不存在删除节点，则创建
     if (!item.querySelector('.m-drag-row-remove')) {
       const div = document.createElement('div');
       div.className = 'm-drag-row-remove';
@@ -107,7 +135,7 @@ const initOpDom = (dom: any, currentIndex: number) => {
     }
   });
 };
-// 初始化拖拽
+
 const initSortable = () => {
   const dom = formDesignerRef.value.querySelector('.m-drag-wrap');
   if (dom) {
@@ -116,6 +144,9 @@ const initSortable = () => {
     }
     sortableRef.value = new Sortable(dom, {
       handle: '.m-drag-row',
+      ghostClass: 'm-drag-ghost',
+      dragClass: 'm-drag-dragging',
+      animation: 150,
       onChoose(e: any) {
         currentIndex.value = e.oldIndex;
         if (tabActiveKey.value === 'formProps') {
@@ -135,6 +166,7 @@ const initSortable = () => {
     }, 100);
   }
 };
+
 const formObj = computed(() => {
   const [Form, api] = useVbenForm({
     showDefaultActions: false,
@@ -145,6 +177,7 @@ const formObj = computed(() => {
     api,
   };
 });
+
 watch(
   () => schema.value,
   (n) => {
@@ -154,10 +187,9 @@ watch(
       });
     }
   },
-  {
-    deep: true,
-  },
+  { deep: true },
 );
+
 const handleAdd = (item: any) => {
   const columns = props.record?.columns || [];
   const indexToInsertAfter =
@@ -179,32 +211,39 @@ const handleAdd = (item: any) => {
       span: 12,
     },
   });
-
-  const res = {
-    ...props.record,
-    columns,
-  };
-  emits('update:record', res);
+  emits('update:record', { ...props.record, columns });
   currentIndex.value = indexToInsertAfter + 1;
 };
-const handlePreview = () => {
-  PreviewFormRef.value.setData({
-    record: mRecord.value,
-  });
-  PreviewFormRef.value.open();
-};
+
 const handleSave = () => {
   emits('save', mRecord.value);
+};
+
+// ==================== 预览模式 ====================
+const handlePreview = () => {
+  PreviewFormRef.value.setData({ record: mRecord.value });
+  PreviewFormRef.value.open();
 };
 </script>
 <template>
   <div ref="formDesignerRef" class="m-form-designer flex w-full">
-    <div class="w-[300px]">
+    <div class="w-[340px]">
+      <div class="mb-2">
+        <Input
+          v-model:value="searchText"
+          placeholder="搜索控件..."
+          allow-clear
+        >
+          <template #prefix>
+            <Icon icon="ant-design:search-outlined" />
+          </template>
+        </Input>
+      </div>
       <Collapse v-model:active-key="activeKey">
         <CollapsePanel
-          v-for="group in formComponentGroups"
+          v-for="group in filteredGroups"
           :key="group.label"
-          :header="group.label"
+          :header="`${group.label} (${group.items.length})`"
         >
           <div class="grid grid-cols-2 gap-1">
             <div
@@ -227,27 +266,19 @@ const handleSave = () => {
     <div class="flex-1 pl-2 pr-2">
       <Card title="设计区域">
         <template #extra>
-          <TableAction
-            :actions="[
-              {
-                type: 'primary',
-                label: '预览',
-                icon: 'ant-design:eye-outlined',
-                onClick: handlePreview.bind(null),
-              },
-              {
-                type: 'primary',
-                label: '保存',
-                icon: 'ant-design:save-outlined',
-                onClick: handleSave.bind(null),
-              },
-            ]"
-          />
+          <Button size="small" @click="handlePreview">
+            <Icon icon="ant-design:fullscreen-outlined" />
+            弹窗预览
+          </Button>
+          <Button type="primary" class="ml-2" size="small" @click="handleSave">
+            <Icon icon="ant-design:save-outlined" />
+            保存
+          </Button>
         </template>
         <component :is="markRaw(formObj?.form)" />
       </Card>
     </div>
-    <div class="w-[300px]">
+    <div class="w-[340px]">
       <Tabs v-model:active-key="tabActiveKey">
         <TabPane key="formProps" tab="表单属性">
           <FormProps v-model:value="mRecord" />
@@ -295,6 +326,14 @@ const handleSave = () => {
   }
   .m-drag-row-selected {
     border-top: 6px solid #1890ff;
+  }
+  .m-drag-ghost {
+    opacity: 0.4;
+    background: #e6f7ff;
+    border: 2px dashed #1890ff;
+  }
+  .m-drag-dragging {
+    opacity: 0.6;
   }
 }
 </style>
