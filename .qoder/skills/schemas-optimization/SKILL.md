@@ -1,3 +1,8 @@
+---
+name: schemas-optimization
+description: 智能优化CRUD代码生成器生成的Schemas配置，包括字段类型识别、组件规范统一、搜索表单优化等。当需要优化schemas/index.ts、调整表格列配置、统一表单字段组件时使用此技能。
+---
+
 # CRUD Schemas 优化技能
 
 ## 概述
