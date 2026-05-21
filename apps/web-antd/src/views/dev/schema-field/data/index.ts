@@ -29,7 +29,6 @@ const groupMap: Record<string, string> = {
   ApiCheckboxClassGroup: 'API数据',
   Divider: '布局',
   IconPicker: '布局',
-  CustomComponent: '布局',
   KeyValueEditor: '布局',
   LabelValueEditor: '布局',
 };
