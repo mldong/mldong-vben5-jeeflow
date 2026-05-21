@@ -83,7 +83,44 @@ const [Form, formApi] = useVbenForm({
 | commonConfig | FormCommonConfig | {} | 表单项通用配置 |
 | handleReset | Function | - | 重置回调 |
 | handleSubmit | Function | - | 提交回调 |
-| handleValuesChange | Function | - | 值变化回调 |
+| handleValuesChange | `(values, fieldsChanged) => void` | - | 值变化回调（第二个参数为变化的字段名数组） |
+
+#### handleValuesChange 详解
+
+当表单字段值发生变化时触发，回调签名：
+
+```typescript
+handleValuesChange: (values: Record<string, any>, fieldsChanged: string[]) => void
+```
+
+- `values`：表单当前全部值，其中嵌套字段（如 `ext.required`）会被解析为 `values.ext = { required: ... }`
+- `fieldsChanged`：本次变化的字段名数组，如 `['ext.required', 'remark']`
+
+**注意事项**：
+- `setValues()` 初始化时也会触发此回调，如需区分用户操作与程序设值，需用标志位跳过
+- 嵌套字段取值应从嵌套对象中取，如 `values.ext.required`（而非 `values['ext.required']`）
+
+```typescript
+// ✅ 正确：嵌套字段从 values.ext 中取
+handleValuesChange: (values, fieldsChanged) => {
+  fieldsChanged.forEach((field) => {
+    if (field.startsWith('ext.')) {
+      const extKey = field.slice(4);
+      // values.ext 已是 { required: 1, span: 12, ... } 的嵌套对象
+      console.log(values.ext[extKey]);
+    }
+  });
+},
+
+// ❌ 错误：嵌套字段不能从 values['ext.xxx'] 取（找不到）
+handleValuesChange: (values, fieldsChanged) => {
+  fieldsChanged.forEach((field) => {
+    if (field.startsWith('ext.')) {
+      console.log(values[field]); // undefined
+    }
+  });
+}
+```
 
 ### FormSchema 字段配置
 
