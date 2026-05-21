@@ -277,6 +277,49 @@ export async function grantDataScope(data: any) {
 }
 ```
 
+## 📦 后端响应规范
+
+### 统一响应包裹
+
+后端所有接口返回统一结构 `{ code, msg, data }`，`requestClient` 内置拦截器自动解包 `data`，因此 API 函数直接返回 `data` 内容。
+
+### 分页接口（解包后）
+
+```typescript
+{
+  rows: [              // 数据列表（注意不是 records/data/list）
+    { id: 1, name: 'xxx', ... }
+  ],
+  recordCount: 100,    // 总记录数（注意不是 total）
+  totalPage: 10,       // 总页数
+  pageSize: 10,        // 每页条数
+  pageNum: 1,          // 当前页
+}
+```
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `rows` | Array | 数据列表 |
+| `recordCount` | number | 总记录数 |
+| `totalPage` | number | 总页数 |
+| `pageSize` | number | 每页条数 |
+| `pageNum` | number | 当前页 |
+
+### 其他接口（解包后）
+
+```typescript
+// 提交类（新增/修改/删除）：返回空对象或含 id
+{}
+// 或
+{ id: 1 }
+
+// 单条记录：返回对象
+{ id: 1, name: 'xxx', ... }
+
+// 多条记录：返回数组
+[{ id: 1, ... }, { id: 2, ... }]
+```
+
 ## ✅ 检查清单
 
 编写 API 文件时，检查以下项：
@@ -289,3 +332,4 @@ export async function grantDataScope(data: any) {
 - [ ] 其他操作使用 `post`
 - [ ] 函数命名符合规范（PascalCase）
 - [ ] 接口地址符合规范
+- [ ] 消费分页接口时使用 `result.rows` 和 `result.recordCount`（非 `records`/`data`/`total`）

@@ -299,6 +299,17 @@ ant-design:table-outlined
 | 详情     | `/{module}/{entity}/detail`      | `/sys/role/detail`         |
 | 特殊操作 | `/{module}/{entity}/{camelCase}` | `/sys/role/grantDataScope` |
 
+### 分页接口响应（消费端）
+
+调用分页接口后返回的数据结构（`requestClient` 已解包 `{ code, msg, data }`）：
+
+```typescript
+// ⚠️ 字段名固定：rows（非 records/data/list）、recordCount（非 total）
+{ rows: [...], recordCount: 100, totalPage: 10, pageSize: 10, pageNum: 1 }
+```
+
+详细规范：[API 接口规范 - 后端响应规范](./api-standards.md)
+
 ---
 
 ## 📖 完整规范文档
