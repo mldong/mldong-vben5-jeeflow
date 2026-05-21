@@ -21,6 +21,7 @@ const toComponentProps = (column: any) => {
       'ApiCascader',
       'ApiDict',
       'ApiSelect',
+      'ApiSelectTable',
       'ApiTreeSelect',
       'AutoComplete',
       'Select',

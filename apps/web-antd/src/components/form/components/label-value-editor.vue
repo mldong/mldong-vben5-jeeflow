@@ -19,12 +19,15 @@ const list = ref<any[]>([]);
 watch(
   () => props.value,
   (val) => {
-    if (Array.isArray(val)) {
+    if (Array.isArray(val) && val.length > 0) {
       list.value = val.map((item) => ({ ...item }));
     }
   },
-  { immediate: true, deep: true },
+  { immediate: true },
 );
+
+// mount 时初始化空列表
+list.value = [];
 
 // 新增选项
 const addItem = () => {

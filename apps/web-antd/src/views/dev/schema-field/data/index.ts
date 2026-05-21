@@ -7,7 +7,7 @@ const groupMap: Record<string, string> = {
   Input: '基础输入',
   InputNumber: '基础输入',
   InputPassword: '基础输入',
-  TextArea: '基础输入',
+  Textarea: '基础输入',
   Switch: '基础输入',
   AiEditor: '基础输入',
   Select: '选择器',
@@ -27,10 +27,12 @@ const groupMap: Record<string, string> = {
   ApiCheckboxGroup: 'API数据',
   ApiRadioClassGroup: 'API数据',
   ApiCheckboxClassGroup: 'API数据',
+  ApiSelectTable: 'API数据',
   Divider: '布局',
   IconPicker: '布局',
   KeyValueEditor: '布局',
   LabelValueEditor: '布局',
+  EditTable: '布局',
 };
 
 /** 按分组整理后的控件列表，供 form-designer 左侧面板渲染 */

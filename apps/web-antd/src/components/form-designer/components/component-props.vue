@@ -4,7 +4,10 @@ import { computed, onMounted, watch } from 'vue';
 import { useVbenForm } from '@vben/common-ui';
 import { cloneDeep } from '@vben/utils';
 
-import { formComponentData } from '#/views/dev/schema-field/data';
+import {
+  formComponentData,
+  formComponentSelectOptions,
+} from '#/views/dev/schema-field/data';
 
 const props = defineProps({
   value: {
@@ -47,6 +50,7 @@ const formSchema = [
     fieldName: 'fieldName',
     label: '字段名称',
     component: 'Input',
+    formItemClass: 'col-span-12',
     componentProps: {
       placeholder: '请输入字段名称',
     },
@@ -59,6 +63,7 @@ const formSchema = [
     fieldName: 'remark',
     label: '字段注释',
     component: 'Input',
+    formItemClass: 'col-span-12',
     componentProps: {
       placeholder: '请输入字段注释',
     },
@@ -71,11 +76,12 @@ const formSchema = [
     fieldName: 'component',
     label: '组件类型',
     component: 'Select',
+    formItemClass: 'col-span-12',
     defaultValue: 'Input',
     componentProps: {
       class: 'w-full',
       placeholder: '请选择组件类型',
-      options: formComponentData,
+      options: formComponentSelectOptions,
       disabled: true,
     },
     dependencies: {
@@ -112,7 +118,7 @@ formComponentData.forEach((item) => {
 });
 onMounted(() => {
   if (props.currentIndex >= 0) {
-    const formApi = componentMapData[currentRow.value.component].formApi;
+    const formApi = componentMapData[currentRow.value.component]?.formApi;
     if (formApi) {
       formApi.resetForm();
       formApi.setValues(currentRow.value);
@@ -123,7 +129,19 @@ watch(
   () => props.currentIndex,
   () => {
     if (props.currentIndex >= 0) {
-      const formApi = componentMapData[currentRow.value.component].formApi;
+      const formApi = componentMapData[currentRow.value.component]?.formApi;
+      if (formApi) {
+        formApi.resetForm();
+        formApi.setValues(currentRow.value);
+      }
+    }
+  },
+);
+watch(
+  () => currentRow.value.component,
+  () => {
+    if (props.currentIndex >= 0) {
+      const formApi = componentMapData[currentRow.value.component]?.formApi;
       if (formApi) {
         formApi.resetForm();
         formApi.setValues(currentRow.value);
