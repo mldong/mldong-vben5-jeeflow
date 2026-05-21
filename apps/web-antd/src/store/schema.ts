@@ -133,8 +133,15 @@ const buildFormFieldSchema = (item: any) => {
 };
 
 export const schemaToFormOptions = (schema: any) => {
-  if (Object.keys(schema).length === 0) {
-    return schema;
+  if (!schema || Object.keys(schema).length === 0 || !schema.columns) {
+    return {
+      wrapperClass: 'md:grid-cols-12 sm:grid-cols-1 m-drag-wrap',
+      layout: 'horizontal',
+      commonConfig: {
+        formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0 m-drag-row',
+      },
+      schema: [],
+    };
   }
   return {
     wrapperClass: 'md:grid-cols-12 sm:grid-cols-1 m-drag-wrap', // 24栅格,
@@ -156,8 +163,15 @@ export const schemaToFormOptions = (schema: any) => {
  * 用于 form-designer 可视化设计器，保持 columns[] 索引与预览 DOM 对齐
  */
 export const schemaToFormOptionsAll = (schema: any) => {
-  if (Object.keys(schema).length === 0) {
-    return schema;
+  if (!schema || Object.keys(schema).length === 0 || !schema.columns) {
+    return {
+      wrapperClass: 'md:grid-cols-12 sm:grid-cols-1 m-drag-wrap',
+      layout: 'horizontal',
+      commonConfig: {
+        formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0 m-drag-row',
+      },
+      schema: [],
+    };
   }
   return {
     wrapperClass: 'md:grid-cols-12 sm:grid-cols-1 m-drag-wrap',

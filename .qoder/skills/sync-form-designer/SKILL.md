@@ -11,6 +11,8 @@ form-designer 与 schema-field 是**两套并行 UI，编辑同一份 Schema 数
 
 > 映射关系参考：`.qoder/rules/schema-data-model.md` 第七章
 
+**重要**：表单设计器的属性面板统一使用 `handleValuesChange` 方式处理属性变化，由公共函数 `createFormDesignerHandleValuesChange` 统一管理。
+
 ---
 
 ## 同步流程
@@ -20,8 +22,8 @@ form-designer 与 schema-field 是**两套并行 UI，编辑同一份 Schema 数
 根据新增 ext 的用途，判断应同步到哪个 Tab：
 
 | ext 类型 | 同步目标 | 示例 |
-|----------|---------|------|
-| Schema 级全局属性 | **FormProps Tab** | `ext.layout`, `ext.async`, `ext.dialogWidth` |
+| --- | --- | --- |
+| Schema 级全局属性 | **FormProps Tab** | `layout`, `async`, `dialogWidth` |
 | 字段级基础属性 | **ControlProps Tab** | `fieldSize`, `dataType`, `nullable`, `defaultValue` |
 | 字段级渲染控制 | **ControlProps Tab** | `ext.help`, `ext.placeholder`, `ext.addHide`, `ext.required` |
 | 字段级搜索/表格相关 | **ControlProps Tab** | `ext.search`, `ext.searchType`, `ext.minWidth`, `ext.width` |
@@ -35,7 +37,7 @@ form-designer 与 schema-field 是**两套并行 UI，编辑同一份 Schema 数
 
 ```typescript
 {
-  fieldName: 'ext字段名',     // 不带 ext. 前缀，如 'searchLayout'
+  fieldName: '字段名',       // 不带 ext. 前缀，如 'layout', 'async'
   label: '配置标签',
   component: '组件类型',
   defaultValue: 默认值,
@@ -44,26 +46,13 @@ form-designer 与 schema-field 是**两套并行 UI，编辑同一份 Schema 数
     placeholder: '请选择/请输入...',
     // ...其他组件属性
   },
-  dependencies: {
-    triggerFields: ['ext字段名'],
-    trigger(values: any) {
-      if (Object.keys(props.value || {}).length > 0) {
-        emits('update:value', {
-          ...props.value,
-          ext: {
-            ...props.value?.ext,
-            ...values,
-          },
-        });
-      }
-    },
-  },
 },
 ```
 
 **关键点**：
-- `fieldName` **不带** `ext.` 前缀（由 form-props.vue 在 trigger 中写入 `ext.xxx`）
-- `trigger` 中通过 `emits('update:value', { ext: { ...values } })` 回写到 `record.ext`
+
+- `fieldName` **不带** `ext.` 前缀
+- 属性变化由 `handleValuesChange` 统一处理，会自动将字段合并到 `record.ext`
 - 使用 `ApiRadioGroup` + `isBtn: true` 实现按钮组，`ApiDict` 实现字典选择
 
 ### 步骤 3：追加 ControlProps Tab（control-props.vue）
@@ -74,7 +63,7 @@ form-designer 与 schema-field 是**两套并行 UI，编辑同一份 Schema 数
 
 ```typescript
 {
-  fieldName: '字段名',        // 基础字段如 'fieldSize'，或 ext 字段如 'ext.help'
+  fieldName: '字段名',       // 基础字段如 'fieldSize'，或 ext 字段如 'ext.help'
   label: '配置标签',
   component: '组件类型',
   defaultValue: 默认值,
@@ -86,28 +75,22 @@ form-designer 与 schema-field 是**两套并行 UI，编辑同一份 Schema 数
     isBtn: true,
     renderType: 'RadioGroup',
   },
-  // 如果需要依赖联动
-  dependencies: {
-    triggerFields: ['字段名', 'ext'],
-    trigger(values: any) {
-      if (values.remark && values.fieldName) {
-        currentRow.value = {
-          ...currentRow.value,
-          ...values,
-        };
-      }
-    },
-  },
 },
 ```
 
 **关键点**：
+
 - `fieldName` 如果是 ext 属性，带 `ext.` 前缀（如 `ext.help`）
 - `fieldName` 如果是基础字段，不带前缀（如 `fieldSize`）
-- `trigger` 中将 values 合并回 `currentRow`，由 `currentRow` setter 负责写入 `record.columns[currentIndex]`
-- `ext` 对象采用**合并策略**（`{ ...columns[i].ext, ...val.ext }`），保持原有 ext 不丢失
+- 属性变化由 `handleValuesChange` 统一处理，会自动将 `ext.xxx` 字段合并到 `currentRow.ext`
 
-### 步骤 4：更新 handleAdd 默认值（form-designer.vue）
+### 步骤 4：追加 ComponentProps Tab（component-props.vue）
+
+文件：`src/components/form-designer/components/component-props.vue`
+
+在 `formSchema` 数组中追加配置项，格式同上。
+
+### 步骤 5：更新 handleAdd 默认值（form-designer.vue）
 
 文件：`src/components/form-designer/form-designer.vue`
 
@@ -138,7 +121,7 @@ const handleAdd = (item: any) => {
 };
 ```
 
-### 步骤 5：验证
+### 步骤 6：验证
 
 1. 进入 **在线开发 → 数据模型管理 → 行操作 → 表单设计**
 2. 在左侧面板点击组件，确认新增字段带上了默认 ext 值
@@ -165,17 +148,6 @@ const handleAdd = (item: any) => {
     placeholder: '请输入提示语',
     allowClear: true,
   },
-  dependencies: {
-    triggerFields: ['ext.help'],
-    trigger(values: any) {
-      if (values.remark && values.fieldName) {
-        currentRow.value = {
-          ...currentRow.value,
-          ...values,
-        };
-      }
-    },
-  },
 },
 ```
 
@@ -183,9 +155,9 @@ const handleAdd = (item: any) => {
 
 ---
 
-## 完整示例：同步 ext.async 到 FormProps
+## 完整示例：同步 async 到 FormProps
 
-**步骤 1**：`ext.async` 属于"Schema 级全局属性" → FormProps Tab
+**步骤 1**：`async` 属于"Schema 级全局属性" → FormProps Tab
 
 **步骤 2**：编辑 `form-props.vue`，在 `schema` 中追加：
 
@@ -205,20 +177,6 @@ const handleAdd = (item: any) => {
       ]);
     },
   },
-  dependencies: {
-    triggerFields: ['async'],
-    trigger(values: any) {
-      if (Object.keys(props.value || {}).length > 0) {
-        emits('update:value', {
-          ...props.value,
-          ext: {
-            ...props.value?.ext,
-            ...values,
-          },
-        });
-      }
-    },
-  },
 },
 ```
 
@@ -231,7 +189,7 @@ const handleAdd = (item: any) => {
 - [ ] 确认 ext 归属（FormProps / ControlProps / 自动同步）
 - [ ] FormProps Tab 中 `fieldName` 不带 `ext.` 前缀
 - [ ] ControlProps Tab 中 ext 字段的 `fieldName` 带 `ext.` 前缀
-- [ ] `trigger` 回写逻辑正确（FormProps 写 `record.ext`，ControlProps 写 `currentRow`）
+- [ ] 基础字段的 `fieldName` 不带前缀
 - [ ] 选择正确的表单组件（boolean 型用 ApiDict/ApiRadioGroup，文本用 Input/Textarea）
 - [ ] `defaultValue` 与 schema-field 表单一致
 - [ ] handleAdd 默认值与 schema-field 对齐

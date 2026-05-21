@@ -3,7 +3,15 @@ import { computed, markRaw, nextTick, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
 
-import { Button, Card, Collapse, CollapsePanel, Input, TabPane, Tabs } from 'ant-design-vue';
+import {
+  Button,
+  Card,
+  Collapse,
+  CollapsePanel,
+  Input,
+  TabPane,
+  Tabs,
+} from 'ant-design-vue';
 import Sortable from 'sortablejs';
 
 import { Icon } from '#/components/icon';
@@ -33,9 +41,9 @@ const searchText = ref('');
 
 const schema = computed({
   get() {
-    const res = schemaToFormOptionsAll(props.record);
+    const res = schemaToFormOptionsAll(props.record) as any;
     if (res.commonConfig) {
-      res.commonConfig.formFieldProps = {
+      (res.commonConfig as any).formFieldProps = {
         validateOnBlur: false,
       };
     }
@@ -70,11 +78,9 @@ const filteredGroups = computed(() => {
 
 // 搜索时自动展开匹配分组
 watch(searchText, (val) => {
-  if (val) {
-    activeKey.value = filteredGroups.value.map((g) => g.label);
-  } else {
-    activeKey.value = formComponentGroups.slice(0, 3).map((g) => g.label);
-  }
+  activeKey.value = val
+    ? filteredGroups.value.map((g) => g.label)
+    : formComponentGroups.slice(0, 3).map((g) => g.label);
 });
 
 // ==================== 选中字段自动切 Tab ====================
@@ -170,7 +176,7 @@ const initSortable = () => {
 const formObj = computed(() => {
   const [Form, api] = useVbenForm({
     showDefaultActions: false,
-    ...schema.value,
+    ...(schema.value as any),
   });
   return {
     form: Form,
@@ -229,11 +235,7 @@ const handlePreview = () => {
   <div ref="formDesignerRef" class="m-form-designer flex w-full">
     <div class="w-[340px]">
       <div class="mb-2">
-        <Input
-          v-model:value="searchText"
-          placeholder="搜索控件..."
-          allow-clear
-        >
+        <Input v-model:value="searchText" placeholder="搜索控件..." allow-clear>
           <template #prefix>
             <Icon icon="ant-design:search-outlined" />
           </template>

@@ -5,6 +5,8 @@ import { useVbenForm } from '@vben/common-ui';
 
 import { Collapse, CollapsePanel } from 'ant-design-vue';
 
+import { createFormDesignerHandleValuesChange } from '../utils/form-designer-props';
+
 const props = defineProps({
   value: {
     type: Object,
@@ -14,23 +16,22 @@ const props = defineProps({
 const emits = defineEmits(['update:value']);
 const activeKey = ref(['layout']);
 
-const triggerUpdate = (values: any) => {
-  if (Object.keys(props.value || {}).length > 0) {
-    emits('update:value', {
-      ...props.value,
-      ext: {
-        ...props.value?.ext,
-        ...values,
-      },
-    });
-  }
-};
+// 标记是否正在 setValues，防止 handleValuesChange 误触发
+const isSettingValues = ref(false);
+
+// 统一的 handleValuesChange 回调
+const handleValuesChange = createFormDesignerHandleValuesChange({
+  emit: emits as (event: string, ...args: any[]) => void,
+  props,
+  isSettingValues,
+});
 
 // ==================== 布局配置 ====================
 const [LayoutForm, layoutApi] = useVbenForm({
   showDefaultActions: false,
   layout: 'vertical',
   commonConfig: { formItemClass: 'p-2' },
+  handleValuesChange,
   schema: [
     {
       fieldName: 'layout',
@@ -40,13 +41,13 @@ const [LayoutForm, layoutApi] = useVbenForm({
       componentProps: {
         class: 'w-full',
         isBtn: true,
-        api: () => Promise.resolve([
-          { label: '水平', value: 'horizontal' },
-          { label: '垂直', value: 'vertical' },
-          { label: '内联', value: 'inline' },
-        ]),
+        api: () =>
+          Promise.resolve([
+            { label: '水平', value: 'horizontal' },
+            { label: '垂直', value: 'vertical' },
+            { label: '内联', value: 'inline' },
+          ]),
       },
-      dependencies: { triggerFields: ['layout'], trigger: triggerUpdate },
     },
     {
       fieldName: 'searchLayout',
@@ -56,20 +57,19 @@ const [LayoutForm, layoutApi] = useVbenForm({
       componentProps: {
         class: 'w-full',
         isBtn: true,
-        api: () => Promise.resolve([
-          { label: '水平', value: 'horizontal' },
-          { label: '垂直', value: 'vertical' },
-          { label: '内联', value: 'inline' },
-        ]),
+        api: () =>
+          Promise.resolve([
+            { label: '水平', value: 'horizontal' },
+            { label: '垂直', value: 'vertical' },
+            { label: '内联', value: 'inline' },
+          ]),
       },
-      dependencies: { triggerFields: ['searchLayout'], trigger: triggerUpdate },
     },
     {
       fieldName: 'labelWidth',
       label: '标签宽度(px)',
       component: 'InputNumber',
       componentProps: { class: 'w-full', placeholder: '请输入标签宽度' },
-      dependencies: { triggerFields: ['labelWidth'], trigger: triggerUpdate },
     },
     {
       fieldName: 'labelAlign',
@@ -79,19 +79,18 @@ const [LayoutForm, layoutApi] = useVbenForm({
       componentProps: {
         class: 'w-full',
         isBtn: true,
-        api: () => Promise.resolve([
-          { label: '左对齐', value: 'left' },
-          { label: '右对齐', value: 'right' },
-        ]),
+        api: () =>
+          Promise.resolve([
+            { label: '左对齐', value: 'left' },
+            { label: '右对齐', value: 'right' },
+          ]),
       },
-      dependencies: { triggerFields: ['labelAlign'], trigger: triggerUpdate },
     },
     {
       fieldName: 'searchLabelWidth',
       label: '搜索标签宽度(px)',
       component: 'InputNumber',
       componentProps: { class: 'w-full', placeholder: '请输入搜索标签宽度' },
-      dependencies: { triggerFields: ['searchLabelWidth'], trigger: triggerUpdate },
     },
     {
       fieldName: 'searchLabelAlign',
@@ -101,12 +100,12 @@ const [LayoutForm, layoutApi] = useVbenForm({
       componentProps: {
         class: 'w-full',
         isBtn: true,
-        api: () => Promise.resolve([
-          { label: '左对齐', value: 'left' },
-          { label: '右对齐', value: 'right' },
-        ]),
+        api: () =>
+          Promise.resolve([
+            { label: '左对齐', value: 'left' },
+            { label: '右对齐', value: 'right' },
+          ]),
       },
-      dependencies: { triggerFields: ['searchLabelAlign'], trigger: triggerUpdate },
     },
   ],
 });
@@ -116,22 +115,29 @@ const [MenuForm, menuApi] = useVbenForm({
   showDefaultActions: false,
   layout: 'vertical',
   commonConfig: { formItemClass: 'p-2' },
+  handleValuesChange,
   schema: [
     {
       fieldName: 'title',
       label: '菜单标题',
       component: 'Input',
       formItemClass: 'col-span-2 p-2',
-      componentProps: { class: 'w-full', placeholder: '请输入菜单标题', allowClear: true },
-      dependencies: { triggerFields: ['title'], trigger: triggerUpdate },
+      componentProps: {
+        class: 'w-full',
+        placeholder: '请输入菜单标题',
+        allowClear: true,
+      },
     },
     {
       fieldName: 'dialogWidth',
       label: '弹窗宽度',
       component: 'Input',
       help: '如：500px、50%',
-      componentProps: { class: 'w-full', placeholder: '请输入弹窗宽度', allowClear: true },
-      dependencies: { triggerFields: ['dialogWidth'], trigger: triggerUpdate },
+      componentProps: {
+        class: 'w-full',
+        placeholder: '请输入弹窗宽度',
+        allowClear: true,
+      },
     },
     {
       fieldName: 'hideMenu',
@@ -141,12 +147,12 @@ const [MenuForm, menuApi] = useVbenForm({
       componentProps: {
         class: 'w-full',
         isBtn: true,
-        api: () => Promise.resolve([
-          { label: '隐藏', value: true },
-          { label: '显示', value: false },
-        ]),
+        api: () =>
+          Promise.resolve([
+            { label: '隐藏', value: true },
+            { label: '显示', value: false },
+          ]),
       },
-      dependencies: { triggerFields: ['hideMenu'], trigger: triggerUpdate },
     },
     {
       fieldName: 'isCreateRoute',
@@ -156,12 +162,12 @@ const [MenuForm, menuApi] = useVbenForm({
       componentProps: {
         class: 'w-full',
         isBtn: true,
-        api: () => Promise.resolve([
-          { label: '是', value: true },
-          { label: '否', value: false },
-        ]),
+        api: () =>
+          Promise.resolve([
+            { label: '是', value: true },
+            { label: '否', value: false },
+          ]),
       },
-      dependencies: { triggerFields: ['isCreateRoute'], trigger: triggerUpdate },
     },
   ],
 });
@@ -171,6 +177,7 @@ const [AdvancedForm, advancedApi] = useVbenForm({
   showDefaultActions: false,
   layout: 'vertical',
   commonConfig: { formItemClass: 'p-2' },
+  handleValuesChange,
   schema: [
     {
       fieldName: 'async',
@@ -181,12 +188,12 @@ const [AdvancedForm, advancedApi] = useVbenForm({
       componentProps: {
         class: 'w-full',
         isBtn: true,
-        api: () => Promise.resolve([
-          { label: '异步', value: true },
-          { label: '同步', value: false },
-        ]),
+        api: () =>
+          Promise.resolve([
+            { label: '异步', value: true },
+            { label: '同步', value: false },
+          ]),
       },
-      dependencies: { triggerFields: ['async'], trigger: triggerUpdate },
     },
     {
       fieldName: 'ignoreSync',
@@ -196,12 +203,12 @@ const [AdvancedForm, advancedApi] = useVbenForm({
       componentProps: {
         class: 'w-full',
         isBtn: true,
-        api: () => Promise.resolve([
-          { label: '是', value: true },
-          { label: '否', value: false },
-        ]),
+        api: () =>
+          Promise.resolve([
+            { label: '是', value: true },
+            { label: '否', value: false },
+          ]),
       },
-      dependencies: { triggerFields: ['ignoreSync'], trigger: triggerUpdate },
     },
   ],
 });
@@ -210,9 +217,14 @@ const [AdvancedForm, advancedApi] = useVbenForm({
 const allFormApis = [layoutApi, menuApi, advancedApi];
 const refreshForms = () => {
   nextTick(() => {
+    isSettingValues.value = true;
     allFormApis.forEach((api) => {
       api.resetForm();
       api.setValues(props.value?.ext || {});
+    });
+    // 延迟重置标志，确保 setValues 的 handleValuesChange 先执行
+    nextTick(() => {
+      isSettingValues.value = false;
     });
   });
 };

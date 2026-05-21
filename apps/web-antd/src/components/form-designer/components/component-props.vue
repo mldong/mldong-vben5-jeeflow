@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
 import { cloneDeep } from '@vben/utils';
@@ -8,6 +8,8 @@ import {
   formComponentData,
   formComponentSelectOptions,
 } from '#/views/dev/schema-field/data';
+
+import { createFormDesignerHandleValuesChange } from '../utils/form-designer-props';
 
 const props = defineProps({
   value: {
@@ -20,22 +22,29 @@ const props = defineProps({
   },
 });
 const emits = defineEmits(['update:value']);
+
+// 标记是否正在 setValues，防止 handleValuesChange 误触发
+const isSettingValues = ref(false);
+
 const currentRow = computed({
   get() {
     if (props.value?.columns && props.currentIndex >= 0) {
-      return props.value.columns[props.currentIndex];
+      return props.value.columns[props.currentIndex] || {};
     }
     return {};
   },
   set(val: any) {
-    if (val && Object.keys(val).length > 0 && props.currentIndex >= 0) {
-      const columns = props.value.columns;
+    if (
+      val &&
+      Object.keys(val).length > 0 &&
+      props.currentIndex >= 0 &&
+      props.value?.columns
+    ) {
+      const oldRow = props.value.columns[props.currentIndex] || {};
+      const columns = [...props.value.columns];
       columns[props.currentIndex] = {
+        ...oldRow,
         ...val,
-        ext: {
-          ...columns[props.currentIndex].ext,
-          ...val.ext,
-        },
       };
       const newValue = {
         ...props.value,
@@ -45,6 +54,15 @@ const currentRow = computed({
     }
   },
 });
+
+// 统一的 handleValuesChange 回调
+const handleValuesChange = createFormDesignerHandleValuesChange({
+  emit: emits as (event: string, ...args: any[]) => void,
+  props,
+  currentRow,
+  isSettingValues,
+});
+
 const formSchema = [
   {
     fieldName: 'fieldName',
@@ -54,10 +72,6 @@ const formSchema = [
     componentProps: {
       placeholder: '请输入字段名称',
     },
-    dependencies: {
-      triggerFields: ['fieldName'],
-      show: false,
-    },
   },
   {
     fieldName: 'remark',
@@ -66,10 +80,6 @@ const formSchema = [
     formItemClass: 'col-span-12',
     componentProps: {
       placeholder: '请输入字段注释',
-    },
-    dependencies: {
-      triggerFields: ['remark'],
-      show: false,
     },
   },
   {
@@ -84,24 +94,13 @@ const formSchema = [
       options: formComponentSelectOptions,
       disabled: true,
     },
-    dependencies: {
-      triggerFields: ['component', 'ext'],
-      trigger(values: any) {
-        if (values.remark && values.fieldName) {
-          currentRow.value = {
-            ...currentRow.value,
-            ...values,
-          };
-        }
-      },
-    },
   },
 ];
-const componentMapData: any = {};
+const componentMapData: Record<string, any> = {};
 formComponentData.forEach((item) => {
   const cloneProps = cloneDeep(item.props);
-  cloneProps.forEach((item: any) => {
-    item.formItemClass = 'col-span-12';
+  cloneProps.forEach((p: any) => {
+    p.formItemClass = 'col-span-12';
   });
   const [Form, Api] = useVbenForm({
     showDefaultActions: false,
@@ -109,6 +108,7 @@ formComponentData.forEach((item) => {
     commonConfig: {
       formItemClass: 'p-2',
     },
+    handleValuesChange,
     schema: [...formSchema, ...cloneProps],
   });
   componentMapData[item.value] = {
@@ -116,37 +116,33 @@ formComponentData.forEach((item) => {
     formApi: Api,
   };
 });
-onMounted(() => {
+
+// 刷新表单
+const refreshForm = () => {
   if (props.currentIndex >= 0) {
     const formApi = componentMapData[currentRow.value.component]?.formApi;
     if (formApi) {
+      isSettingValues.value = true;
       formApi.resetForm();
       formApi.setValues(currentRow.value);
+      isSettingValues.value = false;
     }
   }
+};
+
+onMounted(() => {
+  refreshForm();
 });
 watch(
   () => props.currentIndex,
   () => {
-    if (props.currentIndex >= 0) {
-      const formApi = componentMapData[currentRow.value.component]?.formApi;
-      if (formApi) {
-        formApi.resetForm();
-        formApi.setValues(currentRow.value);
-      }
-    }
+    refreshForm();
   },
 );
 watch(
   () => currentRow.value.component,
   () => {
-    if (props.currentIndex >= 0) {
-      const formApi = componentMapData[currentRow.value.component]?.formApi;
-      if (formApi) {
-        formApi.resetForm();
-        formApi.setValues(currentRow.value);
-      }
-    }
+    refreshForm();
   },
 );
 </script>

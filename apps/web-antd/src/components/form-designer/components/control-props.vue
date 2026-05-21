@@ -7,6 +7,8 @@ import { Collapse } from 'ant-design-vue';
 
 import { formComponentSelectOptions } from '#/views/dev/schema-field/data';
 
+import { createFormDesignerHandleValuesChange } from '../utils/form-designer-props';
+
 const props = defineProps({
   value: {
     type: Object,
@@ -26,19 +28,22 @@ const isSettingValues = ref(false);
 const currentRow = computed({
   get() {
     if (props.value?.columns && props.currentIndex >= 0) {
-      return props.value.columns[props.currentIndex];
+      return props.value.columns[props.currentIndex] || {};
     }
     return {};
   },
   set(val: any) {
-    if (val && Object.keys(val).length > 0 && props.currentIndex >= 0) {
-      const columns = props.value.columns;
+    if (
+      val &&
+      Object.keys(val).length > 0 &&
+      props.currentIndex >= 0 &&
+      props.value?.columns
+    ) {
+      const oldRow = props.value.columns[props.currentIndex] || {};
+      const columns = [...props.value.columns];
       columns[props.currentIndex] = {
+        ...oldRow,
         ...val,
-        ext: {
-          ...columns[props.currentIndex].ext,
-          ...val.ext,
-        },
       };
       const newValue = {
         ...props.value,
@@ -304,27 +309,12 @@ const formBaseConfig = {
   showDefaultActions: false,
   layout: 'vertical' as const,
   commonConfig: { formItemClass: 'p-2' },
-  handleValuesChange: (
-    values: Record<string, any>,
-    fieldsChanged: string[],
-  ) => {
-    if (props.currentIndex >= 0 && !isSettingValues.value) {
-      const updates: any = {};
-      fieldsChanged.forEach((field) => {
-        if (field.startsWith('ext.')) {
-          // values.ext 已是嵌套对象 { required: 1, span: 12, ... }
-          const extKey = field.slice(4);
-          updates.ext = {
-            ...currentRow.value.ext,
-            [extKey]: values.ext[extKey],
-          };
-        } else {
-          updates[field] = values[field];
-        }
-      });
-      currentRow.value = { ...currentRow.value, ...updates };
-    }
-  },
+  handleValuesChange: createFormDesignerHandleValuesChange({
+    emit: emits as (event: string, ...args: any[]) => void,
+    props,
+    currentRow,
+    isSettingValues,
+  }),
 };
 const [BasicForm, basicFormApi] = useVbenForm({
   ...formBaseConfig,
