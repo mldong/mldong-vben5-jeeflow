@@ -6,7 +6,7 @@ import { computed } from 'vue';
 
 import { useAccess } from '@vben/access';
 
-import { componentData, componentPropsData } from '../data';
+import { componentPropsData, formComponentSelectOptions } from '../data';
 // 判断是否有拖拽权限
 const canRowDrag = computed(() => {
   const { hasAccessByCodes } = useAccess();
@@ -221,7 +221,9 @@ export const formSchamas: VbenFormProps = {
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         class: 'w-full',
-        options: componentData,
+        options: formComponentSelectOptions,
+        showSearch: true,
+        optionFilterProp: 'label',
         allowClear: true,
       },
       rules: 'selectRequired',

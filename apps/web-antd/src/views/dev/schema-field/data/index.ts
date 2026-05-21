@@ -36,6 +36,11 @@ const groupMap: Record<string, string> = {
 
 /** 按分组整理后的控件列表，供 form-designer 左侧面板渲染 */
 export const formComponentGroups: { items: any[]; label: string }[] = [];
+
+/** 按分组整理后的 Select options，供 schema-field 组件类型下拉使用 */
+export const formComponentSelectOptions: { label: string; options: any[] }[] =
+  [];
+
 export const componentPropsData: any[] = [
   {
     fieldName: 'componentConfig',
@@ -53,9 +58,9 @@ export const componentPropsData: any[] = [
     },
     dependencies: {
       triggerFields: ['component'],
-      if: (values: any) => {
+      show: (values: any) => {
         return componentData.some((item) =>
-          item?.props?.some((itemm: any) => itemm?.dependencies?.if(values)),
+          item?.props?.some((itemm: any) => itemm?.dependencies?.show(values)),
         );
       },
     },
@@ -74,10 +79,10 @@ Object.keys(modules).forEach((key) => {
     modList.forEach((item) => {
       const props = item.props || [];
       props.forEach((itemm: any) => {
-        // 子项追加ifShow控制是否显示
+        // 子项追加show控制是否显示（用show而非if，避免DOM移除触发vee-validate重注册死循环）
         itemm.dependencies = {
           triggerFields: ['component'],
-          if: (values: any) => {
+          show: (values: any) => {
             return values.component === item.value;
           },
           ...itemm.dependencies,
@@ -105,5 +110,12 @@ formComponentData.forEach((item: any) => {
 groupOrder.forEach((label) => {
   if (grouped[label]) {
     formComponentGroups.push({ items: grouped[label], label });
+    formComponentSelectOptions.push({
+      label,
+      options: grouped[label].map((item: any) => ({
+        label: `${item.label} | ${item.value}`,
+        value: item.value,
+      })),
+    });
   }
 });
