@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ApiSelectTableColumn, ApiSelectTableProps } from '../types';
+
 import { computed, nextTick, ref } from 'vue';
 
 import { useVbenDrawer, useVbenModal } from '@vben/common-ui';
@@ -9,53 +11,27 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { Icon } from '#/components/icon';
 import { createApiFunction } from '#/util/tool';
 
-// 支持三种格式：{ field, title } | { dataIndex, title } | { label, value }（LabelValueEditor）
-interface ColumnDef {
-  field?: string;
-  dataIndex?: string;
-  title?: string;
-  label?: string;
-  value?: string;
-  width?: number;
-}
-
-const props = withDefaults(
-  defineProps<{
-    api?: ((arg?: any) => Promise<any>) | string;
-    columns?: ColumnDef[];
-    labelField?: string;
-    modalType?: 'drawer' | 'modal';
-    multiple?: boolean;
-    params?: Record<string, any>;
-    placeholder?: string;
-    searchKeys?: { label: string; value: string }[];
-    showSearch?: boolean;
-    value?: any;
-    valueField?: string;
-    width?: number;
-  }>(),
-  {
-    api: '',
-    columns: () => [],
-    labelField: 'name',
-    modalType: 'modal',
-    multiple: false,
-    params: () => ({}),
-    placeholder: '',
-    searchKeys: () => [],
-    showSearch: true,
-    value: undefined,
-    valueField: 'id',
-    width: 800,
-  },
-);
+const props = withDefaults(defineProps<ApiSelectTableProps>(), {
+  api: '',
+  columns: () => [],
+  labelField: 'name',
+  modalType: 'modal',
+  multiple: false,
+  params: () => ({}),
+  placeholder: '',
+  searchKeys: () => [],
+  showSearch: true,
+  value: undefined,
+  valueField: 'id',
+  width: 800,
+});
 
 const emit = defineEmits<{
   (e: 'update:value', value: any): void;
 }>();
 
 // 列转换：统一转为 VXE 格式 { field, title, width }
-const resolveColumn = (col: ColumnDef) => ({
+const resolveColumn = (col: ApiSelectTableColumn) => ({
   field: col.field || (col as any).dataIndex || col.value || '',
   title: col.title || col.label || '',
   width: col.width,

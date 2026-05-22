@@ -12,9 +12,29 @@ description: 新增数据模型字段组件类型到SchemaField系统。当需�
 核心机制：
 - 组件数据文件放在 `src/views/dev/schema-field/data/`，由 `import.meta.glob` 自动发现
 - ext 配置遵循 `{组件名}_{属性名}` 命名约定，由 `toComponentProps()` 自动映射
-- 如果在转换时需要特殊逻辑（如 `CustomComponent`、`Divider`），需修改 `src/store/schema.ts`
+- 类型定义放在 `src/components/form/types/`，设计器配置和组件 props 复用同一套类型
 
 > 数据结构参考：`.qoder/rules/schema-data-model.md` 第三章 SchemaField
+
+---
+
+## 类型复用架构
+
+新增组件需要同时创建类型定义文件，实现**设计器配置**和**Vue组件props**的类型复用：
+
+```
+form/types/{ComponentName}.ts
+├── {ComponentName}ComponentConfig  ← 设计器 ext 配置格式
+└── {ComponentName}Props           ← Vue 组件 props 类型（继承 ComponentConfig）
+
+form/components/{ComponentName}.vue
+└── import type { {ComponentName}Props } from '../types'
+```
+
+**好处**：
+1. 类型一次定义，设计器和组件复用
+2. 便于 AI 理解组件配置结构
+3. 新增组件时有标准模板可参考
 
 ---
 
@@ -79,7 +99,70 @@ export default {
 4. **每个 prop 项**本身就是一个简化版的 VbenForm schema 配置，用来在"模型字段编辑表单"中渲染该组件的专属配置区域
 5. **支持的 prop 字段**：`fieldName`, `label`, `component`, `formItemClass`, `detailSpan`, `componentProps`, `defaultValue`, `dependencies`, `hideLabel`, `renderComponentContent`, `help`, `helpMessage`
 
-### 步骤 3：验证自动发现
+### 步骤 3：创建类型定义文件
+
+文件路径：`src/components/form/types/{component-name}.ts`
+
+```typescript
+/**
+ * {ComponentName} 组件类型定义
+ *
+ * 类型复用说明：
+ * - {ComponentName}ComponentConfig: 设计器 ext 配置格式
+ * - {ComponentName}Props: Vue 组件 props 类型
+ */
+
+import type { CommonComponentOptionsItem } from './common';
+
+/** {ComponentName} 组件配置（设计器 ext 存储格式） */
+export interface {ComponentName}ComponentConfig {
+  /** 属性1说明 */
+  propA?: string;
+  /** 属性2说明 */
+  propB?: number;
+  // ... 与 data 文件中 props 字段对应的配置
+}
+
+/** {ComponentName} Vue 组件 Props 类型 */
+export interface {ComponentName}Props extends {ComponentName}ComponentConfig {
+  /** 占位文本 */
+  placeholder?: string;
+  /** 当前值（v-model） */
+  value?: any;
+}
+```
+
+**然后在 `src/components/form/types/index.ts` 中添加导出**：
+
+```typescript
+export type { {ComponentName}ComponentConfig } from './{component-name}';
+export type { {ComponentName}Props } from './{component-name}';
+```
+
+### 步骤 4：创建 Vue 组件（高级组件）
+
+如果组件需要自定义实现，在 `src/components/form/components/` 下创建：
+
+```vue
+<script setup lang="ts">
+import type { {ComponentName}Props } from '../types';
+
+const props = withDefaults(defineProps<{ComponentName}Props>(), {
+  propA: 'default',
+  propB: 0,
+  placeholder: '',
+  value: undefined,
+});
+
+const emit = defineEmits<{
+  (e: 'update:value', value: any): void;
+}>();
+
+// 组件实现...
+</script>
+```
+
+### 步骤 5：验证自动发现
 
 `src/views/dev/schema-field/data/index.ts` 使用 `import.meta.glob('./**/*.ts', { eager: true })` 自动扫描所有 `.ts` 文件。
 
@@ -90,7 +173,7 @@ export default {
   - 设置 `dependencies` 使它只在选中该组件时显示
   - 将 `fieldName` 中的 `ext.` 替换为 `ext.{组件名}_`
 
-### 步骤 4：检查是否需要转换层特殊处理
+### 步骤 6：检查是否需要转换层特殊处理
 
 查看 `src/store/schema.ts` 的 `toComponentProps()` 函数，确认新组件是否需要特殊转换逻辑。
 
@@ -113,7 +196,7 @@ if (column.component === 'NewComponent') {
 }
 ```
 
-### 步骤 5：重启开发服务器验证
+### 步骤 7：重启开发服务器验证
 
 新文件依赖 `import.meta.glob`，该 API 在 Vite 编译时解析，因此**必须重启开发服务器**才能生效。
 
@@ -175,11 +258,27 @@ export default {
 
 **步骤 3**：无需手动注册，`import.meta.glob` 自动发现。
 
-**步骤 4**：检查 `toComponentProps()`——不需要特殊处理。此组件配置为：
+**步骤 4**：创建类型定义文件 `src/components/form/types/emoji-picker.ts`：
+
+```typescript
+export interface EmojiPickerComponentConfig {
+  size?: 'small' | 'medium' | 'large';
+  maxEmojis?: number;
+}
+
+export interface EmojiPickerProps extends EmojiPickerComponentConfig {
+  placeholder?: string;
+  value?: any;
+}
+```
+
+**步骤 5**：创建 Vue 组件 `src/components/form/components/EmojiPicker.vue`（如需自定义实现）。
+
+**步骤 6**：检查 `toComponentProps()`——不需要特殊处理。此组件配置为：
 - `ext.EmojiPicker_size` → 自动映射为 `componentProps.size`
 - `ext.EmojiPicker_maxEmojis` → 自动映射为 `componentProps.maxEmojis`
 
-**步骤 5**：重启开发服务器验证。
+**步骤 7**：重启开发服务器验证。
 
 ---
 
@@ -198,16 +297,57 @@ export default {
 
 ---
 
+## 参考示例：ApiSelectTable 类型定义
+
+完整的类型定义参考：`src/components/form/types/api-select-table.ts`
+
+```typescript
+export interface ApiSelectTableComponentConfig {
+  api?: string;
+  columns?: CommonComponentOptionsItem[];
+  labelField?: string;
+  valueField?: string;
+  modalType?: 'drawer' | 'modal';
+  searchKeys?: CommonComponentOptionsItem[];
+  width?: number;
+  multiple?: boolean;
+}
+
+export interface ApiSelectTableProps extends ApiSelectTableComponentConfig {
+  placeholder?: string;
+  showSearch?: boolean;
+  params?: Record<string, any>;
+  value?: any;
+}
+```
+
+对应的 Vue 组件参考：`src/components/form/components/api-select-table.vue`
+
+---
+
 ## 检查清单
 
+### data 文件
 - [ ] 文件名符合 `{序号}.{组件名}.ts` 规范
 - [ ] `label` 清晰描述组件用途
 - [ ] `value` 为 PascalCase 的组件标识
 - [ ] `type` 正确设置（`'form'` 或 `'display'`）
 - [ ] 所有 prop 的 `fieldName` 以 `ext.` 开头
+
+### 类型定义文件
+- [ ] 创建 `src/components/form/types/{component-name}.ts`
+- [ ] 定义 `{ComponentName}ComponentConfig` 接口
+- [ ] 定义 `{ComponentName}Props extends {ComponentName}ComponentConfig` 接口
+- [ ] 在 `src/components/form/types/index.ts` 中导出
+
+### Vue 组件（如需自定义实现）
+- [ ] 创建 `src/components/form/components/{ComponentName}.vue`
+- [ ] 使用 `import type { {ComponentName}Props } from '../types'`
+- [ ] 正确实现 `defineEmits<{ update:value }>()`
+
+### 验证
 - [ ] 检查 `toComponentProps()` 是否需要特殊处理
 - [ ] 重启开发服务器验证
 - [ ] 在模型字段编辑页确认组件可选
 - [ ] 确认专属配置项正确渲染
 - [ ] 预览 Tab 验证动态表单渲染正确
-- [ ] 如需自定义 form/view 组件，确认已创建
