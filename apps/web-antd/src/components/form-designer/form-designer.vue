@@ -37,6 +37,7 @@ const tabActiveKey = ref('formProps');
 const activeKey = ref(componentSelectGroups.slice(0, 3).map((g) => g.label));
 const PreviewFormRef = ref();
 const searchText = ref('');
+const isFullscreen = ref(false);
 
 // ==================== 拖拽状态 ====================
 const isDragging = ref(false); // SortableJS 是否正在拖拽
@@ -453,9 +454,18 @@ const handlePreview = () => {
   PreviewFormRef.value.setData({ record: mRecord.value });
   PreviewFormRef.value.open();
 };
+
+// ==================== 全屏切换 ====================
+const handleFullscreen = () => {
+  isFullscreen.value = !isFullscreen.value;
+};
 </script>
 <template>
-  <div ref="formDesignerRef" class="m-form-designer flex w-full">
+  <div
+    ref="formDesignerRef"
+    class="m-form-designer flex w-full"
+    :class="[{ 'm-form-designer-fullscreen': isFullscreen }]"
+  >
     <div class="w-[340px]">
       <div class="mb-2">
         <Input v-model:value="searchText" placeholder="搜索控件..." allow-clear>
@@ -494,8 +504,18 @@ const handlePreview = () => {
     <div class="flex-1 pl-2 pr-2">
       <Card title="设计区域" class="form-design-area">
         <template #extra>
-          <Button size="small" @click="handlePreview">
-            <Icon icon="ant-design:fullscreen-outlined" />
+          <Button size="small" @click="handleFullscreen">
+            <Icon
+              :icon="
+                isFullscreen
+                  ? 'ant-design:fullscreen-exit-outlined'
+                  : 'ant-design:fullscreen-outlined'
+              "
+            />
+            {{ isFullscreen ? '退出全屏' : '全屏' }}
+          </Button>
+          <Button size="small" class="ml-2" @click="handlePreview">
+            <Icon icon="ant-design:eye-outlined" />
             弹窗预览
           </Button>
           <Button type="primary" class="ml-2" size="small" @click="handleSave">
@@ -691,6 +711,23 @@ const handlePreview = () => {
       transform: scaleX(1);
     }
   }
+}
+
+// 全屏模式样式
+.m-form-designer-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: 8px;
+  background-color: #fff;
+  overflow: hidden;
 }
 </style>
 <style scoped lang="less">

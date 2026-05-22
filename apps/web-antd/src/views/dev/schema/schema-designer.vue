@@ -1,41 +1,67 @@
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
-import { useVbenModal } from '@vben/common-ui';
+import { Page } from '@vben/common-ui';
+import { preferencesManager } from '@vben/preferences';
 
-import { message } from 'ant-design-vue';
+import { Button, message } from 'ant-design-vue';
 
 import { devSchemaDetail, updateDesigner } from '#/api/dev/schema';
 import { FormDesigner } from '#/components/form-designer';
+import { Icon } from '#/components/icon';
 
+const route = useRoute();
+const router = useRouter();
 const record = ref({});
-const [Modal, ModalApi] = useVbenModal({
-  fullscreen: true,
-  footer: false,
-  fullscreenButton: false,
-  onOpenChange(isOpen) {
-    if (isOpen) {
-      devSchemaDetail({
-        id: ModalApi.getData()?.record?.id,
-      }).then((res) => {
+const loading = ref(false);
+// 记录原始侧边栏状态
+const originalCollapsed = ref(false);
+
+onMounted(() => {
+  const id = route.query.id as string;
+  if (id) {
+    loading.value = true;
+    devSchemaDetail({ id })
+      .then((res) => {
         record.value = res;
+      })
+      .finally(() => {
+        loading.value = false;
       });
-    }
-  },
+  }
+  // 收缩侧边栏
+  originalCollapsed.value =
+    preferencesManager.getPreferences().sidebar.collapsed;
+  preferencesManager.updatePreferences({ sidebar: { collapsed: true } });
 });
+
+onBeforeUnmount(() => {
+  // 恢复原始侧边栏状态
+  preferencesManager.updatePreferences({
+    sidebar: { collapsed: originalCollapsed.value },
+  });
+});
+
 const handleSave = (data: any) => {
   updateDesigner(data).then((res: any) => {
     message.success('保存成功');
     record.value = res;
   });
 };
-defineExpose(ModalApi);
+
+const handleBack = () => {
+  router.push('/dev/schema/index');
+};
 </script>
 <template>
-  <div>
-    <Modal title="表单设计">
-      <FormDesigner v-model:record="record" @save="handleSave" />
-    </Modal>
-  </div>
+  <Page auto-content-height title="表单设计">
+    <template #extra>
+      <Button @click="handleBack">
+        <Icon icon="ant-design:arrow-left-outlined" />
+        返回列表
+      </Button>
+    </template>
+    <FormDesigner v-model:record="record" @save="handleSave" />
+  </Page>
 </template>
-<style lang="less" scoped></style>

@@ -65,6 +65,17 @@ const routes: RouteRecordRaw[] = [
         path: '/dev/schema/index',
         component: () => import('#/views/dev/schema/index.vue'),
       },
+      {
+        meta: {
+          title: '表单设计',
+          hideInMenu: true,
+          activePath: '/dev/schema/index',
+          ignoreAccess: true,
+        },
+        name: 'dev:schema:designer',
+        path: '/dev/schema/designer',
+        component: () => import('#/views/dev/schema/schema-designer.vue'),
+      },
     ],
   },
 ];

@@ -3,6 +3,7 @@ import type { VbenFormProps } from '#/adapter/form';
 import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 
 import { Page } from '@vben/common-ui';
 
@@ -18,7 +19,6 @@ import DetailForm from './detail.vue';
 import SchemaForm from './form.vue';
 import ImportTable from './import-table.vue';
 import Preview from './preview.vue';
-import SchemaDesigner from './schema-designer.vue';
 import SchemaFieldWrap from './schema-field-wrap.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
@@ -28,7 +28,7 @@ const detailFormRef = ref();
 const importTableRef = ref();
 const schemaFieldWrapRef = ref();
 const PreviewRef = ref();
-const SchemaDesignerRef = ref();
+const router = useRouter();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
   collapsed: true,
@@ -153,10 +153,10 @@ const handlePreview = (record: any) => {
   PreviewRef.value.open();
 };
 const handleDesigner = (record: any) => {
-  SchemaDesignerRef.value.setData({
-    record,
+  router.push({
+    path: '/dev/schema/designer',
+    query: { id: record.id },
   });
-  SchemaDesignerRef.value.open();
 };
 </script>
 
@@ -263,6 +263,5 @@ const handleDesigner = (record: any) => {
     <ImportTable ref="importTableRef" />
     <SchemaFieldWrap ref="schemaFieldWrapRef" />
     <Preview ref="PreviewRef" />
-    <SchemaDesigner ref="SchemaDesignerRef" />
   </Page>
 </template>
