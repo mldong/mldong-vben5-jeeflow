@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, markRaw, nextTick, ref, watch } from 'vue';
+import { computed, markRaw, nextTick, onMounted, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
+import { usePreferences } from '@vben/preferences';
 
 import {
   Button,
@@ -39,6 +40,25 @@ const activeKey = ref(componentSelectGroups.slice(0, 3).map((g) => g.label));
 const PreviewFormRef = ref();
 const searchText = ref('');
 const isFullscreen = ref(false);
+
+// ==================== 主题适配 ====================
+const { isDark } = usePreferences();
+
+// 设置设计器背景色
+onMounted(() => {
+  document.documentElement.style.setProperty(
+    '--m-designer-bg',
+    isDark.value ? '220deg 13.06% 9%' : '#fff',
+  );
+});
+
+// 监听主题变化
+watch(isDark, (val) => {
+  document.documentElement.style.setProperty(
+    '--m-designer-bg',
+    val ? '220deg 13.06% 9%' : '#fff',
+  );
+});
 
 // ==================== 拖拽状态 ====================
 const isDragging = ref(false); // SortableJS 是否正在拖拽
@@ -471,9 +491,15 @@ const handleFullscreen = () => {
   <div
     ref="formDesignerRef"
     class="m-form-designer flex h-full w-full"
-    :class="[{ 'm-form-designer-fullscreen': isFullscreen }]"
+    :class="[
+      { 'm-form-designer-fullscreen': isFullscreen },
+      isDark ? 'is-dark-mode' : '',
+    ]"
   >
-    <div class="flex h-full w-[340px] flex-col overflow-hidden">
+    <div
+      class="flex h-full w-[340px] flex-col overflow-hidden"
+      style="background-color: var(--m-designer-bg)"
+    >
       <div class="mb-2 flex-shrink-0">
         <Input v-model:value="searchText" placeholder="搜索控件..." allow-clear>
           <template #prefix>
@@ -499,7 +525,7 @@ const handleFullscreen = () => {
                 @dragend="handleLeftDragEnd"
               >
                 <div
-                  class="flex cursor-pointer items-center justify-start divide-gray-400 border-2 border-solid pb-[4px] pl-2 pr-2 pt-[4px] hover:border-blue-400 hover:bg-blue-50"
+                  class="flex cursor-pointer items-center justify-start divide-gray-400 border-2 border-solid pb-[4px] pl-2 pr-2 pt-[4px] hover:border-blue-400 hover:bg-blue-50 dark:border-[#434343] dark:hover:border-blue-400"
                 >
                   <Icon :icon="item.icon || 'ant-design:appstore-outlined'" />
                   <span class="ml-2">{{ item.label }}</span>
@@ -574,7 +600,10 @@ const handleFullscreen = () => {
         </div>
       </Card>
     </div>
-    <div class="m-form-designer-tabs h-full w-[340px] overflow-hidden">
+    <div
+      class="m-form-designer-tabs h-full w-[340px] overflow-hidden"
+      style="background-color: var(--m-designer-bg)"
+    >
       <Tabs v-model:active-key="tabActiveKey" class="h-full">
         <TabPane key="formProps" tab="表单属性">
           <FormProps v-model:value="mRecord" />
@@ -608,7 +637,7 @@ const handleFullscreen = () => {
     transition: all 0.2s ease;
 
     &:hover {
-      background: #f5f5f5;
+      background: var(--m-designer-row-hover, #f5f5f5);
     }
 
     // 拖拽手柄
@@ -618,14 +647,14 @@ const handleFullscreen = () => {
       justify-content: center;
       width: 20px;
       height: 20px;
-      color: #999;
+      color: var(--m-designer-handle-color, #999);
       cursor: grab;
       flex-shrink: 0;
       border-radius: 2px;
       transition: all 0.2s ease;
 
       &:hover {
-        color: #1890ff;
+        color: var(--m-designer-handle-hover-color, #1890ff);
         background: rgba(24, 144, 255, 0.1);
       }
 
@@ -645,7 +674,7 @@ const handleFullscreen = () => {
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      color: #999;
+      color: var(--m-designer-remove-color, #999);
       font-size: 18px;
       font-weight: bold;
       z-index: 9999;
@@ -653,7 +682,7 @@ const handleFullscreen = () => {
       transition: all 0.2s ease;
 
       &:hover {
-        color: #ff4d4f;
+        color: var(--m-designer-remove-hover-color, #ff4d4f);
         background: rgba(255, 77, 79, 0.1);
       }
     }
@@ -663,9 +692,28 @@ const handleFullscreen = () => {
 
     // 选中状态
     &.m-drag-row-active {
-      border-top-color: #1890ff;
-      background: #e6f7ff;
-      box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+      border-top-color: var(--m-designer-active-border, #1890ff);
+      background: var(--m-designer-active-bg, #e6f7ff);
+      box-shadow: 0 2px 8px
+        var(--m-designer-active-shadow, rgba(24, 144, 255, 0.2));
+    }
+  }
+
+  // 暗黑模式适配
+  &.is-dark-mode {
+    .m-drag-row {
+      border-top-color: #2a2a2a !important;
+      background: #1f1f1f !important;
+
+      &:hover {
+        background: #2a2a2a !important;
+      }
+
+      &.m-drag-row-active {
+        border-top-color: #177ddc !important;
+        background: #003a70 !important;
+        box-shadow: 0 2px 8px rgba(23, 125, 220, 0.4) !important;
+      }
     }
   }
   .m-drag-ghost {
@@ -707,17 +755,17 @@ const handleFullscreen = () => {
       align-items: center;
       justify-content: center;
       height: 180px;
-      color: #999;
+      color: var(--m-designer-empty-color, #999);
       font-size: 14px;
-      border: 2px dashed #d9d9d9;
+      border: 2px dashed var(--m-designer-empty-border, #d9d9d9);
       border-radius: 4px;
-      background: #fafafa;
+      background: var(--m-designer-empty-bg, #fafafa);
     }
 
     // 拖拽悬停时
     &.drag-over {
-      background: #e6f7ff;
-      border-color: #1890ff;
+      background: var(--m-designer-drop-hover-bg, #e6f7ff);
+      border-color: var(--m-designer-drop-hover-border, #1890ff);
     }
   }
 
@@ -740,7 +788,12 @@ const handleFullscreen = () => {
   // 左侧拖拽放置指示器
   .drop-indicator {
     height: 4px;
-    background: linear-gradient(90deg, #1890ff, #40a9ff, #1890ff);
+    background: linear-gradient(
+      90deg,
+      var(--m-designer-indicator-color, #1890ff),
+      var(--m-designer-indicator-color-end, #40a9ff),
+      var(--m-designer-indicator-color, #1890ff)
+    );
     border-radius: 2px;
     margin: 4px 0;
     animation: drop-pulse 0.6s ease-in-out infinite;
@@ -796,8 +849,24 @@ const handleFullscreen = () => {
     }
 
     &:hover::-webkit-scrollbar-thumb {
-      background: rgba(0, 0, 0, 0.3);
+      background: var(--m-designer-scrollbar-thumb-hover, rgba(0, 0, 0, 0.3));
     }
+  }
+
+  // 暗黑模式样式变量
+  &.is-dark-mode {
+    --m-designer-handle-color: #666;
+    --m-designer-handle-hover-color: #40a9ff;
+    --m-designer-remove-color: #666;
+    --m-designer-remove-hover-color: #ff7875;
+    --m-designer-empty-color: #666;
+    --m-designer-empty-border: #434343;
+    --m-designer-empty-bg: #1f1f1f;
+    --m-designer-drop-hover-bg: rgba(64, 169, 255, 0.15);
+    --m-designer-drop-hover-border: #40a9ff;
+    --m-designer-indicator-color: #40a9ff;
+    --m-designer-indicator-color-end: #69c0ff;
+    --m-designer-scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
   }
 }
 
