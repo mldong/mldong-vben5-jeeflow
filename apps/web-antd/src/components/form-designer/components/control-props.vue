@@ -5,7 +5,7 @@ import { useVbenForm } from '@vben/common-ui';
 
 import { Collapse } from 'ant-design-vue';
 
-import { formComponentSelectOptions } from '#/views/dev/schema-field/data';
+import { componentSelectOptions } from '#/views/dev/schema-field/data';
 
 import { createFormDesignerHandleValuesChange } from '../utils/form-designer-props';
 
@@ -64,7 +64,7 @@ const basicFormSchema = [
     componentProps: {
       class: 'w-full',
       placeholder: '请选择组件类型',
-      options: formComponentSelectOptions,
+      options: componentSelectOptions,
       showSearch: true,
     },
   },

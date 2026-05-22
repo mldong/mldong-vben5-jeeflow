@@ -1,7 +1,10 @@
+import type { Ref } from 'vue';
+
+import { toRaw } from 'vue';
+
 /**
  * 表单设计器属性面板工具函数
  */
-import type { Ref } from 'vue';
 
 /**
  * 创建统一的 handleValuesChange 回调
@@ -49,9 +52,10 @@ export function createFormDesignerHandleValuesChange(options: {
       currentRow.value = { ...currentRow.value, ...updates };
     } else {
       // 表单属性：将字段合并到 ext 对象中
-      const record = props.value;
-      if (!record) return;
-      const baseValue = structuredClone(record);
+      // 注意：使用 toRaw + structuredClone 深拷贝，避免 Vue 响应式对象导致克隆失败
+      const rawRecord = toRaw(props.value);
+      if (!rawRecord) return;
+      const baseValue = structuredClone(rawRecord);
       const currentExt = baseValue?.ext || {};
       const newExt = { ...currentExt };
       fieldsChanged.forEach((field) => {

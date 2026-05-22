@@ -2,7 +2,10 @@ import { defineStore } from 'pinia';
 
 import { devSchemaGetByTableName } from '#/api/dev/schema';
 import { toCamelCase } from '#/util/tool';
-import { componentData } from '#/views/dev/schema-field/data';
+import {
+  componentData,
+  formComponentTypeMap,
+} from '#/views/dev/schema-field/data';
 
 // 从 schema-field 组件定义中提取组件专属 ext 默认值（如 ApiSelectTable_api 等）
 const componentExtDefaults: Record<string, Record<string, any>> = {};
@@ -91,6 +94,22 @@ const buildFormFieldSchema = (item: any) => {
   if (item.ext.span && Number(item.ext.span) > 24) {
     item.ext.span = 24;
   }
+
+  // display 类型组件（回显组件）在表单中渲染为占位符
+  // 根据组件定义中的 type 判断，而不是数据库字段的 type
+  const isDisplayComponent = formComponentTypeMap[item.component] === 'display';
+  if (isDisplayComponent) {
+    return {
+      fieldName: item.fieldCamelName || toCamelCase(item.fieldName),
+      label: item.remark,
+      component: 'Input', // 使用已注册的组件作为占位
+      componentProps: {
+        disabled: true,
+        placeholder: `[回显组件] ${item.component}`,
+      },
+    };
+  }
+
   const res: any = {
     fieldName: item.fieldCamelName || toCamelCase(item.fieldName),
     label: item.remark,
@@ -189,6 +208,7 @@ export const schemaToFormOptions = (schema: any) => {
 /**
  * schemaToFormOptions 的不过滤版本
  * 用于 form-designer 可视化设计器，保持 columns[] 索引与预览 DOM 对齐
+ * 注意：过滤掉 type === 'display' 的回显组件（这些组件用于 view/详情场景，不用于表单）
  */
 export const schemaToFormOptionsAll = (schema: any) => {
   if (!schema || Object.keys(schema).length === 0 || !schema.columns) {
@@ -210,6 +230,7 @@ export const schemaToFormOptionsAll = (schema: any) => {
         ? Number.parseInt(schema?.ext.labelWidth)
         : undefined,
     },
+    // buildFormFieldSchema 会处理 display 类型组件，返回占位符
     schema: schema.columns.map((item: any) => buildFormFieldSchema(item)),
   };
 };

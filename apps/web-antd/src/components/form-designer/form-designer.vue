@@ -16,7 +16,7 @@ import Sortable from 'sortablejs';
 
 import { Icon } from '#/components/icon';
 import { schemaToFormOptionsAll } from '#/store/schema';
-import { formComponentGroups } from '#/views/dev/schema-field/data';
+import { componentSelectGroups } from '#/views/dev/schema-field/data';
 
 import ComponentProps from './components/component-props.vue';
 import ControlProps from './components/control-props.vue';
@@ -34,23 +34,26 @@ const formDesignerRef = ref();
 const sortableRef = ref();
 const currentIndex = ref(-1);
 const tabActiveKey = ref('formProps');
-const activeKey = ref(formComponentGroups.slice(0, 3).map((g) => g.label));
+const activeKey = ref(componentSelectGroups.slice(0, 3).map((g) => g.label));
 const domRef = ref();
 const PreviewFormRef = ref();
 const searchText = ref('');
 
-const schema = computed({
-  get() {
-    const res = schemaToFormOptionsAll(props.record) as any;
-    if (res.commonConfig) {
-      (res.commonConfig as any).formFieldProps = {
-        validateOnBlur: false,
-      };
-    }
-    return res;
+// ==================== 单实例优化 ====================
+// 在 setup 阶段创建单实例，后续通过 setState 更新，而不是重新创建实例
+const [Form, formApi] = useVbenForm({
+  showDefaultActions: false,
+  wrapperClass: 'md:grid-cols-12 sm:grid-cols-1 m-drag-wrap',
+  layout: 'horizontal',
+  commonConfig: {
+    formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0 m-drag-row',
+    formFieldProps: {
+      validateOnBlur: false,
+    },
   },
-  set(_val: any) {},
+  schema: [],
 });
+
 const mRecord = computed({
   get() {
     return props.record;
@@ -60,11 +63,36 @@ const mRecord = computed({
   },
 });
 
+// schema 计算属性：将原始 record 转换为 vben5 form-schema
+const schema = computed(() => {
+  const res = schemaToFormOptionsAll(props.record) as any;
+  return res;
+});
+
+// ==================== 监听 schema 变化，通过 setState 更新（性能优化核心）====================
+watch(
+  () => schema.value,
+  (newSchema) => {
+    if (newSchema && Object.keys(newSchema).length > 0) {
+      // 通过 setState 更新，而不是重新创建实例
+      formApi.setState({
+        layout: newSchema.layout,
+        commonConfig: newSchema.commonConfig,
+        schema: newSchema.schema,
+      });
+      nextTick(() => {
+        initSortable();
+      });
+    }
+  },
+  { deep: true, immediate: true },
+);
+
 // ==================== 搜索过滤 ====================
 const filteredGroups = computed(() => {
-  if (!searchText.value) return formComponentGroups;
+  if (!searchText.value) return componentSelectGroups;
   const keyword = searchText.value.toLowerCase();
-  return formComponentGroups
+  return componentSelectGroups
     .map((g) => ({
       ...g,
       items: g.items.filter(
@@ -80,7 +108,7 @@ const filteredGroups = computed(() => {
 watch(searchText, (val) => {
   activeKey.value = val
     ? filteredGroups.value.map((g) => g.label)
-    : formComponentGroups.slice(0, 3).map((g) => g.label);
+    : componentSelectGroups.slice(0, 3).map((g) => g.label);
 });
 
 // ==================== 选中字段自动切 Tab ====================
@@ -172,29 +200,6 @@ const initSortable = () => {
     }, 100);
   }
 };
-
-const formObj = computed(() => {
-  const [Form, api] = useVbenForm({
-    showDefaultActions: false,
-    ...(schema.value as any),
-  });
-  return {
-    form: Form,
-    api,
-  };
-});
-
-watch(
-  () => schema.value,
-  (n) => {
-    if (Object.keys(n || {}).length > 0) {
-      nextTick(() => {
-        initSortable();
-      });
-    }
-  },
-  { deep: true },
-);
 
 const handleAdd = (item: any) => {
   const columns = props.record?.columns || [];
@@ -291,7 +296,7 @@ const handlePreview = () => {
             保存
           </Button>
         </template>
-        <component :is="markRaw(formObj?.form)" />
+        <component :is="markRaw(Form)" />
       </Card>
     </div>
     <div class="w-[340px]">

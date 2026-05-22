@@ -2,6 +2,9 @@ const modules: any = import.meta.glob('./**/*.ts', { eager: true });
 export const componentData: any[] = [];
 export const formComponentData: any[] = [];
 
+/** 组件类型映射（key 为组件 value，value 为 type：'form' | 'display'）*/
+export const formComponentTypeMap: Record<string, string> = {};
+
 /** 控件分组（key 为组件 value，值为分组名） */
 const groupMap: Record<string, string> = {
   Input: '基础输入',
@@ -35,12 +38,11 @@ const groupMap: Record<string, string> = {
   EditTable: '布局',
 };
 
-/** 按分组整理后的控件列表，供 form-designer 左侧面板渲染 */
-export const formComponentGroups: { items: any[]; label: string }[] = [];
+/** 按分组整理后的控件列表，供 form-designer 左侧面板和组件类型下拉使用 */
+export const componentSelectGroups: { items: any[]; label: string }[] = [];
 
-/** 按分组整理后的 Select options，供 schema-field 组件类型下拉使用 */
-export const formComponentSelectOptions: { label: string; options: any[] }[] =
-  [];
+/** 组件类型下拉选项（直接从 componentData 生成，包含所有组件） */
+export const componentSelectOptions: { label: string; options: any[] }[] = [];
 
 export const componentPropsData: any[] = [
   {
@@ -73,9 +75,10 @@ Object.keys(modules).forEach((key) => {
     const modList = Array.isArray(mod) ? [...mod] : [mod];
     componentData.push(...modList);
     modList.forEach((item: any) => {
-      if (item.type !== 'display') {
-        formComponentData.push(item);
-      }
+      // 记录组件类型映射
+      formComponentTypeMap[item.value] = item.type || 'form';
+      // display 类型组件也加入 formComponentData，用于构建 componentMapData
+      formComponentData.push(item);
     });
     modList.forEach((item) => {
       const props = item.props || [];
@@ -101,17 +104,17 @@ Object.keys(modules).forEach((key) => {
   }
 });
 
-// 按分组整理 formComponentData
+// 按分组整理所有组件（用于表单设计器的组件选择下拉，包含回显组件）
 const groupOrder = ['基础输入', 'API数据', '日期上传', '选择器', '布局'];
 const grouped: Record<string, any[]> = {};
-formComponentData.forEach((item: any) => {
+componentData.forEach((item: any) => {
   const group = groupMap[item.value] || '基础输入';
   (grouped[group] ||= []).push(item);
 });
 groupOrder.forEach((label) => {
   if (grouped[label]) {
-    formComponentGroups.push({ items: grouped[label], label });
-    formComponentSelectOptions.push({
+    componentSelectGroups.push({ items: grouped[label], label });
+    componentSelectOptions.push({
       label,
       options: grouped[label].map((item: any) => ({
         label: `${item.label} | ${item.value}`,

@@ -34,7 +34,7 @@ export default {
       },
     },
     {
-      fieldName: 'ext.label',
+      fieldName: 'ext.queryParams',
       label: '额外传递的query参数',
       component: 'KeyValueEditor',
       formItemClass: 'col-span-12',

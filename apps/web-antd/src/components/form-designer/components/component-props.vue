@@ -5,8 +5,8 @@ import { useVbenForm } from '@vben/common-ui';
 import { cloneDeep } from '@vben/utils';
 
 import {
+  componentSelectOptions,
   formComponentData,
-  formComponentSelectOptions,
 } from '#/views/dev/schema-field/data';
 
 import { createFormDesignerHandleValuesChange } from '../utils/form-designer-props';
@@ -21,6 +21,7 @@ const props = defineProps({
     default: -1,
   },
 });
+
 const emits = defineEmits(['update:value']);
 
 // 标记是否正在 setValues，防止 handleValuesChange 误触发
@@ -91,11 +92,15 @@ const formSchema = [
     componentProps: {
       class: 'w-full',
       placeholder: '请选择组件类型',
-      options: formComponentSelectOptions,
+      options: componentSelectOptions,
       disabled: true,
     },
   },
 ];
+
+// display 类型组件不再使用 DisplayForm，直接使用 componentMapData 中的表单
+// 删除 DisplayForm，统一使用 componentMapData
+
 const componentMapData: Record<string, any> = {};
 formComponentData.forEach((item) => {
   const cloneProps = cloneDeep(item.props);
@@ -120,7 +125,8 @@ formComponentData.forEach((item) => {
 // 刷新表单
 const refreshForm = () => {
   if (props.currentIndex >= 0) {
-    const formApi = componentMapData[currentRow.value.component]?.formApi;
+    const component = currentRow.value.component;
+    const formApi = componentMapData[component]?.formApi;
     if (formApi) {
       isSettingValues.value = true;
       formApi.resetForm();
@@ -135,19 +141,16 @@ onMounted(() => {
 });
 watch(
   () => props.currentIndex,
-  () => {
-    refreshForm();
-  },
+  () => refreshForm(),
 );
 watch(
   () => currentRow.value.component,
-  () => {
-    refreshForm();
-  },
+  () => refreshForm(),
 );
 </script>
 <template>
   <div v-if="currentIndex >= 0">
+    <!-- 所有组件类型统一使用 componentMapData 中的表单 -->
     <template v-for="(item, key) in componentMapData" :key="key">
       <component :is="item.form" v-if="currentRow.component === key" />
     </template>
