@@ -15,6 +15,7 @@ description: Vben5表单组件使用指南，包括useVbenForm创建表单、表
 - [表单验证](#表单验证)
 - [依赖控制](#依赖控制)
 - [表单 API](#表单-api)
+- [Schema 动态更新](#schema-动态更新) ⚠️
 - [常用场景](#常用场景)
 - [注意事项](#注意事项)
 
@@ -1509,6 +1510,219 @@ const store = formApi.useStore((state) => state.schema);
 watch(store, (newSchema) => {
   console.log('Schema changed:', newSchema);
 });
+```
+
+---
+
+## Schema 动态更新
+
+> ⚠️ **重要约束**：schema 更新必须通过 `formApi.setState()` 方法，不能直接修改传入的 schema ref。
+
+### 核心规则
+
+**必须使用 `formApi.setState()` 更新 schema**，否则会导致 ref 状态与 formApi 内部状态不一致，新字段无法正确渲染。
+
+### 问题根因
+
+- `useVbenForm` 初始化后，schema 的状态存储在 formApi 内部 Store 中
+- 直接替换 ref（如 `schemaRef.value = [...]`）只会更新本地 ref
+- formApi 内部状态不会同步，导致新字段无法渲染
+
+### 正确方式
+
+#### 1. 添加字段
+
+```typescript
+const handleAdd = () => {
+  const newField = {
+    fieldName: `field_${Date.now()}`,
+    label: '新字段',
+    component: 'Input',
+    defaultValue: '',
+    componentProps: { placeholder: '请输入' },
+  };
+
+  // 从 formApi 获取当前 schema
+  const currentSchema = formApi.getState()?.schema ?? [];
+
+  // 通过 setState 更新
+  formApi.setState({
+    schema: [...currentSchema, newField],
+  });
+
+  // 同步本地 ref（如果有）
+  schemaRef.value = formApi.getState()?.schema ?? [];
+};
+```
+
+#### 2. 更新字段（方式一：setState）
+
+```typescript
+const handleUpdate = () => {
+  const currentSchema = formApi.getState()?.schema ?? [];
+
+  formApi.setState({
+    schema: currentSchema.map((item) => {
+      if (item.fieldName === 'fieldName') {
+        return {
+          ...item,
+          label: '新标签',
+          defaultValue: '新默认值',
+          componentProps: { ...item.componentProps, placeholder: '新占位符' },
+        };
+      }
+      return item;
+    }),
+  });
+
+  schemaRef.value = formApi.getState()?.schema ?? [];
+};
+```
+
+#### 3. 更新字段（方式二：updateSchema）⭐ 推荐
+
+```typescript
+// updateSchema 是更推荐的更新方式，用于更新指定字段
+formApi.updateSchema([
+  {
+    fieldName: 'fieldName',
+    label: '新标签',
+    defaultValue: '新默认值',
+    componentProps: { placeholder: '新占位符' },
+  },
+]);
+```
+
+#### 4. 删除字段
+
+```typescript
+const handleDelete = () => {
+  const currentSchema = formApi.getState()?.schema ?? [];
+
+  formApi.setState({
+    schema: currentSchema.filter((item) => item.fieldName !== 'fieldToDelete'),
+  });
+
+  schemaRef.value = formApi.getState()?.schema ?? [];
+};
+```
+
+#### 5. 显隐控制
+
+```typescript
+const handleToggleVisibility = () => {
+  const currentSchema = formApi.getState()?.schema ?? [];
+
+  formApi.setState({
+    schema: currentSchema.map((item) => {
+      if (item.fieldName === 'fieldName') {
+        return { ...item, hide: !item.hide };
+      }
+      return item;
+    }),
+  });
+
+  schemaRef.value = formApi.getState()?.schema ?? [];
+};
+```
+
+#### 6. 批量操作
+
+```typescript
+const handleBatchUpdate = () => {
+  const currentSchema = formApi.getState()?.schema ?? [];
+
+  formApi.setState({
+    schema: currentSchema.map((item) => {
+      // 多个字段的更新逻辑
+      if (item.fieldName === 'field1') {
+        return { ...item, label: '更新1' };
+      }
+      if (item.fieldName === 'field2') {
+        return { ...item, hide: true };
+      }
+      return item;
+    }),
+  });
+
+  schemaRef.value = formApi.getState()?.schema ?? [];
+};
+```
+
+### 错误方式
+
+```typescript
+// ❌ 直接替换 ref（不会更新 formApi！）
+schemaRef.value = [...schemaRef.value, newField];
+
+// ❌ 使用 push（同样不会更新 formApi！）
+schemaRef.value.push(newField);
+
+// ❌ 在 handleValuesChange 中直接修改 schema
+handleValuesChange: (values, fieldsChanged) => {
+  if (fieldsChanged.includes('xxx')) {
+    schemaRef.value = [...schemaRef.value, newField]; // 错误！
+  }
+}
+```
+
+### 配合 useStore 监听
+
+```typescript
+const [Form, formApi] = useVbenForm({...});
+
+// 监听 schema 变化
+const schemaStore = formApi.useStore((state) => state.schema);
+watch(schemaStore, (newSchema) => {
+  console.log('Schema updated:', newSchema);
+  // 可以在这里同步更新本地 ref
+  schemaRef.value = newSchema ?? [];
+});
+```
+
+### 完整示例
+
+```typescript
+import { nextTick, ref } from 'vue';
+import { useVbenForm } from '#/adapter/form';
+
+// 本地 schema ref
+const schemaRef = ref([...]);
+
+// 创建表单
+const [Form, formApi] = useVbenForm({
+  schema: schemaRef.value,
+  // ...
+});
+
+// 添加字段
+async function handleAdd() {
+  const currentSchema = formApi.getState()?.schema ?? [];
+  formApi.setState({
+    schema: [...currentSchema, { fieldName: 'new', label: '新字段', component: 'Input' }],
+  });
+  schemaRef.value = formApi.getState()?.schema ?? [];
+  await nextTick();
+}
+
+// 更新字段（推荐方式）
+async function handleUpdate() {
+  formApi.updateSchema([
+    { fieldName: 'name', label: '姓名(已更新)', defaultValue: '张三' },
+  ]);
+  schemaRef.value = formApi.getState()?.schema ?? [];
+  await nextTick();
+}
+
+// 删除字段
+async function handleDelete() {
+  const currentSchema = formApi.getState()?.schema ?? [];
+  formApi.setState({
+    schema: currentSchema.filter((s) => !s.fieldName.startsWith('new_')),
+  });
+  schemaRef.value = formApi.getState()?.schema ?? [];
+  await nextTick();
+}
 ```
 
 ---
