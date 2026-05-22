@@ -127,14 +127,21 @@ const buildFormFieldSchema = (item: any) => {
   if (item?.ext?.labelWidth) {
     res.labelWidth = Number.parseInt(item.ext.labelWidth);
   }
-  // 处理隐藏域
-  if (
-    item.fieldCamelName === 'id' ||
-    (item.component === 'Input' && componentProps.type === 'hidden')
-  ) {
-    res.dependencies = {
-      show: false,
-      triggerFields: [item.fieldCamelName],
+  // 处理隐藏域（ext.Input_type == hidden）
+  // 使用 dependencies.show = false 隐藏整个 form-item，但值仍然可以提交
+  if (item.component === 'Input' && item.ext?.Input_type === 'hidden') {
+    return {
+      fieldName: item.fieldCamelName || toCamelCase(item.fieldName),
+      label: item.remark,
+      component: 'Input',
+      componentProps: {
+        disabled: true,
+        placeholder: `[隐藏字段] ${item.remark}`,
+      },
+      dependencies: {
+        show: false,
+        triggerFields: [item.fieldCamelName || toCamelCase(item.fieldName)],
+      },
     };
   }
   // 处理必填校验
@@ -231,7 +238,7 @@ export const schemaToFormOptionsAll = (schema: any) => {
         ? Number.parseInt(schema?.ext.labelWidth)
         : undefined,
     },
-    // buildFormFieldSchema 会处理 display 类型组件，返回占位符
+    // buildFormFieldSchema 会处理 display 类型组件和 hidden 字段
     schema: schema.columns.map((item: any) => buildFormFieldSchema(item)),
   };
 };
