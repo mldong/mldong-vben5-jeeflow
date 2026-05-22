@@ -3,6 +3,15 @@
  * 每个组件的类型定义在其同名文件中
  */
 
+/** 自定义组件类型（仅包含需要特殊处理的组件） */
+export type CustomComponentType =
+  | 'ApiCheckboxGroup'
+  | 'ApiDict'
+  | 'ApiRadioGroup'
+  | 'ApiSelect'
+  | 'ApiTreeSelect'
+  | 'IconPicker';
+
 // 组件配置类型（按字母顺序）
 export type { AiEditorComponentConfig } from './ai-editor';
 export type { ApiCascaderComponentConfig } from './api-cascader';
