@@ -2,17 +2,45 @@ import { defineStore } from 'pinia';
 
 import { devSchemaGetByTableName } from '#/api/dev/schema';
 import { toCamelCase } from '#/util/tool';
+import { componentData } from '#/views/dev/schema-field/data';
+
+// 从 schema-field 组件定义中提取组件专属 ext 默认值（如 ApiSelectTable_api 等）
+const componentExtDefaults: Record<string, Record<string, any>> = {};
+let _defaultsBuilt = false;
+function ensureComponentExtDefaults() {
+  if (_defaultsBuilt) return;
+  _defaultsBuilt = true;
+  componentData.forEach((comp: any) => {
+    const defaults: Record<string, any> = {};
+    (comp.props || []).forEach((prop: any) => {
+      if (
+        prop.fieldName.startsWith('ext.') &&
+        prop.defaultValue !== undefined
+      ) {
+        // prop.fieldName 格式: ext.ApiSelectTable_api → key: ApiSelectTable_api
+        defaults[prop.fieldName.slice(4)] = prop.defaultValue;
+      }
+    });
+    if (Object.keys(defaults).length > 0) {
+      componentExtDefaults[comp.value] = defaults;
+    }
+  });
+}
 
 const toComponentProps = (column: any) => {
+  ensureComponentExtDefaults();
+  // 先从组件定义取默认值（低优先级），再叠加 column.ext 实际值（高优先级）
+  const defaultExt = componentExtDefaults[column.component] || {};
+  const mergedExt = { ...defaultExt, ...column.ext };
   const componentProps = {} as any;
   // 组件属性的配置规则为 组件名_属性名
-  Object.keys(column.ext)
+  Object.keys(mergedExt)
     .filter((item) => {
       return item.startsWith(`${column.component}_`);
     })
     .forEach((item) => {
       componentProps[item.replace(`${column.component}_`, '')] =
-        column.ext[item];
+        mergedExt[item];
     });
   componentProps.placeholder =
     column.ext?.placeholder || `请输入${column.remark}`;

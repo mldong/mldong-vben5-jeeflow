@@ -200,22 +200,36 @@ const handleAdd = (item: any) => {
   const columns = props.record?.columns || [];
   const indexToInsertAfter =
     currentIndex.value === -1 ? columns.length - 1 : currentIndex.value;
+  // 基础 ext 字段
+  const ext: any = {
+    addHide: 0,
+    editHide: 0,
+    viewHide: 0,
+    listHide: 0,
+    addDisabled: 0,
+    editDisabled: 0,
+    required: 0,
+    search: 0,
+    span: 12,
+  };
+  // 初始化组件专属 ext 默认值（从 schema-field 的 props defaultValue 提取）
+  if (item.props) {
+    item.props.forEach((prop: any) => {
+      if (
+        prop.defaultValue !== undefined &&
+        prop.fieldName?.startsWith('ext.')
+      ) {
+        const extKey = prop.fieldName.slice(4); // 去掉 'ext.' 前缀
+        ext[extKey] = prop.defaultValue;
+      }
+    });
+  }
   columns.splice(indexToInsertAfter + 1, 0, {
     fieldName: `${item.value}_${props.record.columns.length}`,
     remark: `${item.label}_${props.record.columns.length}`,
     component: item.value,
     schemaId: props.record.id,
-    ext: {
-      addHide: 0,
-      editHide: 0,
-      viewHide: 0,
-      listHide: 0,
-      addDisabled: 0,
-      editDisabled: 0,
-      required: 0,
-      search: 0,
-      span: 12,
-    },
+    ext,
   });
   emits('update:record', { ...props.record, columns });
   currentIndex.value = indexToInsertAfter + 1;

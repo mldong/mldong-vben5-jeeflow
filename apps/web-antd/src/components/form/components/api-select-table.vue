@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ApiSelectTableColumn, ApiSelectTableProps } from '../types';
 
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick, ref, toRaw, watch } from 'vue';
 
 import { useVbenDrawer, useVbenModal } from '@vben/common-ui';
 
@@ -95,6 +95,22 @@ const makeColumns = computed(() => {
   return [selCol, ...dataCols];
 });
 
+// 搜索表单 schema（响应式占位符）
+const searchFormSchema = computed(() => [
+  {
+    component: 'Input',
+    fieldName: 'keywords',
+    hideLabel: true,
+    componentProps: {
+      placeholder:
+        resolvedSearchKeys.value.length > 0
+          ? `可搜索：${resolvedSearchKeys.value.map((s) => s.label).join('/')}`
+          : '请输入关键字',
+      allowClear: true,
+    },
+  },
+]);
+
 // VXE Grid
 const [Grid, gridApi] = useVbenVxeGrid({
   formOptions: {
@@ -104,21 +120,7 @@ const [Grid, gridApi] = useVbenVxeGrid({
     },
     showCollapseButton: false,
     showDefaultActions: true,
-    schema: [
-      {
-        component: 'Input',
-        fieldName: 'keywords',
-        hideLabel: true,
-        formItemClass: 'col-span-1',
-        componentProps: {
-          placeholder:
-            resolvedSearchKeys.value.length > 0
-              ? `可搜索：${resolvedSearchKeys.value.map((s) => s.label).join('/')}`
-              : '请输入关键字',
-          allowClear: true,
-        },
-      },
-    ],
+    schema: searchFormSchema.value,
   },
   gridOptions: {
     columns: makeColumns.value,
@@ -126,20 +128,20 @@ const [Grid, gridApi] = useVbenVxeGrid({
     height: 400,
     keepSource: true,
     pagerConfig: {},
-    // @ts-ignore
     toolbarConfig: { refresh: false, custom: false, zoom: false },
     proxyConfig: {
       ajax: {
-        query: async ({ page }: any) => {
-          if (!props.api) return { rows: [], recordCount: 0 };
-          const formValues = await gridApi.formApi.getValues();
+        query: async ({ page }: any, formValues: any) => {
+          if (!props.api) {
+            return { rows: [], recordCount: 0 };
+          }
           const apiFn = createApiFunction(props.api, 'post');
           const params: any = {
             pageNum: page.currentPage,
             pageSize: page.pageSize,
             ...props.params,
           };
-          if (formValues.keywords && resolvedSearchKeys.value.length > 0) {
+          if (formValues?.keywords && resolvedSearchKeys.value.length > 0) {
             params.keywords = formValues.keywords;
             params.searchKeys = resolvedSearchKeys.value
               .map((s: any) => s.value)
@@ -172,6 +174,21 @@ const [Grid, gridApi] = useVbenVxeGrid({
   },
 });
 
+// 响应 props 变更：更新 Grid 列（columns / multiple 变化时）
+watch(makeColumns, (newColumns) => {
+  gridApi.setGridOptions({ columns: toRaw(newColumns) });
+  // 如果 Grid 已挂载（弹窗已打开），立即刷新列
+  if (gridApi.grid && typeof gridApi.grid.loadColumn === 'function') {
+    gridApi.grid.loadColumn(newColumns);
+  }
+});
+
+// 响应 searchKeys 变更：更新搜索表单 schema
+// 使用 gridApi.setState 更新 formOptions 状态（gridApi.formApi 在 Grid 挂载前不可用）
+watch(searchFormSchema, (newSchema) => {
+  gridApi.setState({ formOptions: { schema: toRaw(newSchema) } });
+});
+
 // 确认选择
 const handleConfirm = () => {
   value.value = props.multiple
@@ -182,6 +199,26 @@ const handleConfirm = () => {
   });
   modalApi.close();
   drawerApi.close();
+};
+
+// 打开弹窗后加载数据
+const loadGridData = async () => {
+  // 重试等待 Grid 组件挂载和 init() 完成
+  // onMounted 中 api.mount() 是同步的，但 init() 内部有 await nextTick()
+  // 弹窗的 onOpenChange 可能和 Grid 的 onMounted 在同一轮 flush，
+  // 需要用 nextTick 等待 Grid 生命周期完成
+  for (let i = 0; i < 5; i++) {
+    await nextTick();
+    if (gridApi.grid && typeof gridApi.grid.loadColumn === 'function') {
+      gridApi.setGridOptions({ columns: toRaw(makeColumns.value) });
+      gridApi.grid.loadColumn(makeColumns.value);
+      gridApi.query();
+      return;
+    }
+  }
+  console.warn(
+    '[ApiSelectTable] loadGridData: grid not ready after max retries',
+  );
 };
 
 // 打开弹窗
@@ -208,13 +245,6 @@ const handleOpen = () => {
   } else {
     modalApi.open();
   }
-  // 等 Grid 挂载后查询并设置列配置
-  nextTick(() => {
-    nextTick(() => {
-      gridApi.setGridOptions({ columns: makeColumns.value });
-      gridApi.query();
-    });
-  });
 };
 
 // 显示文本
@@ -244,6 +274,11 @@ const [ModalWindow, modalApi] = useVbenModal({
   closeOnClickModal: false,
   showCancelButton: true,
   showConfirmButton: true,
+  onOpenChange(isOpen) {
+    if (isOpen) {
+      loadGridData();
+    }
+  },
   onConfirm: handleConfirm,
 });
 
@@ -253,6 +288,11 @@ const [DrawerWindow, drawerApi] = useVbenDrawer({
   class: 'w-[800px]',
   showCancelButton: true,
   showConfirmButton: true,
+  onOpenChange(isOpen) {
+    if (isOpen) {
+      loadGridData();
+    }
+  },
   onConfirm: handleConfirm,
 });
 </script>

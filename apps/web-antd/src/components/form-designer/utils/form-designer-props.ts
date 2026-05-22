@@ -39,6 +39,13 @@ export function createFormDesignerHandleValuesChange(options: {
           updates[field] = values[field];
         }
       });
+      // 深层合并 ext，避免覆盖丢失已有的 ext 键（如 ApiSelectTable_xxx）
+      if (updates.ext) {
+        updates.ext = {
+          ...currentRow.value.ext,
+          ...updates.ext,
+        };
+      }
       currentRow.value = { ...currentRow.value, ...updates };
     } else {
       // 表单属性：将字段合并到 ext 对象中
