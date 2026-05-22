@@ -470,46 +470,48 @@ const handleFullscreen = () => {
 <template>
   <div
     ref="formDesignerRef"
-    class="m-form-designer flex w-full"
+    class="m-form-designer flex h-full w-full"
     :class="[{ 'm-form-designer-fullscreen': isFullscreen }]"
   >
-    <div class="w-[340px]">
-      <div class="mb-2">
+    <div class="flex h-full w-[340px] flex-col overflow-hidden">
+      <div class="mb-2 flex-shrink-0">
         <Input v-model:value="searchText" placeholder="搜索控件..." allow-clear>
           <template #prefix>
             <Icon icon="ant-design:search-outlined" />
           </template>
         </Input>
       </div>
-      <Collapse v-model:active-key="activeKey">
-        <CollapsePanel
-          v-for="group in filteredGroups"
-          :key="group.label"
-          :header="`${group.label} (${group.items.length})`"
-        >
-          <div class="grid grid-cols-2 gap-1">
-            <div
-              v-for="item in group.items"
-              :key="item.value"
-              class="col-span-1"
-              draggable="true"
-              @click="handleAdd(item)"
-              @dragstart="handleDragStart($event, item)"
-              @dragend="handleLeftDragEnd"
-            >
+      <div class="m-custom-scrollbar flex-1 overflow-y-auto">
+        <Collapse v-model:active-key="activeKey">
+          <CollapsePanel
+            v-for="group in filteredGroups"
+            :key="group.label"
+            :header="`${group.label} (${group.items.length})`"
+          >
+            <div class="grid grid-cols-2 gap-1">
               <div
-                class="flex cursor-pointer items-center justify-start divide-gray-400 border-2 border-solid pb-[4px] pl-2 pr-2 pt-[4px] hover:border-blue-400 hover:bg-blue-50"
+                v-for="item in group.items"
+                :key="item.value"
+                class="col-span-1"
+                draggable="true"
+                @click="handleAdd(item)"
+                @dragstart="handleDragStart($event, item)"
+                @dragend="handleLeftDragEnd"
               >
-                <Icon :icon="item.icon || 'ant-design:appstore-outlined'" />
-                <span class="ml-2">{{ item.label }}</span>
+                <div
+                  class="flex cursor-pointer items-center justify-start divide-gray-400 border-2 border-solid pb-[4px] pl-2 pr-2 pt-[4px] hover:border-blue-400 hover:bg-blue-50"
+                >
+                  <Icon :icon="item.icon || 'ant-design:appstore-outlined'" />
+                  <span class="ml-2">{{ item.label }}</span>
+                </div>
               </div>
             </div>
-          </div>
-        </CollapsePanel>
-      </Collapse>
+          </CollapsePanel>
+        </Collapse>
+      </div>
     </div>
-    <div class="flex-1 pl-2 pr-2">
-      <Card class="form-design-area">
+    <div class="h-full flex-1 overflow-hidden pl-2 pr-2">
+      <Card class="form-design-area h-full">
         <template #title>
           <Tooltip
             placement="bottomLeft"
@@ -563,7 +565,7 @@ const handleFullscreen = () => {
           </Button>
         </template>
         <div
-          class="design-drop-zone min-h-[200px]"
+          class="design-drop-zone h-full min-h-[200px] overflow-y-auto"
           @dragover="handleDragOver"
           @dragleave="handleDragLeave"
           @drop="handleDropOnForm"
@@ -572,8 +574,8 @@ const handleFullscreen = () => {
         </div>
       </Card>
     </div>
-    <div class="w-[340px]">
-      <Tabs v-model:active-key="tabActiveKey">
+    <div class="m-form-designer-tabs h-full w-[340px] overflow-hidden">
+      <Tabs v-model:active-key="tabActiveKey" class="h-full">
         <TabPane key="formProps" tab="表单属性">
           <FormProps v-model:value="mRecord" />
         </TabPane>
@@ -685,7 +687,12 @@ const handleFullscreen = () => {
 
   // 设计区域拖拽样式
   .form-design-area {
-    :deep(.ant-card-body) {
+    display: flex;
+    flex-direction: column;
+
+    .ant-card-body {
+      flex: 1;
+      overflow: hidden;
       padding: 12px;
     }
   }
@@ -748,6 +755,48 @@ const handleFullscreen = () => {
     50% {
       opacity: 1;
       transform: scaleX(1);
+    }
+  }
+
+  // 右侧 Tabs 独立滚动
+  .m-form-designer-tabs {
+    .ant-tabs {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+
+      .ant-tabs-content-holder {
+        flex: 1;
+        overflow-y: auto;
+      }
+    }
+  }
+
+  // 滚动条美化
+  .m-custom-scrollbar,
+  .design-drop-zone,
+  .m-form-designer-tabs .ant-tabs-content-holder {
+    &::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 2px;
+      transition: background 0.3s;
+    }
+
+    &::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    &:hover::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.3);
     }
   }
 }

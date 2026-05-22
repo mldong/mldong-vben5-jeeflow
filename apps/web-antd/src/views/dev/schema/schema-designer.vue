@@ -55,7 +55,7 @@ const handleBack = () => {
 };
 </script>
 <template>
-  <Page auto-content-height title="表单设计">
+  <Page auto-content-height content-class="overflow-hidden" title="表单设计">
     <template #extra>
       <Button @click="handleBack">
         <Icon icon="ant-design:arrow-left-outlined" />
