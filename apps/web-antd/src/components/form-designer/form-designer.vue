@@ -35,9 +35,11 @@ const sortableRef = ref();
 const currentIndex = ref(-1);
 const tabActiveKey = ref('formProps');
 const activeKey = ref(componentSelectGroups.slice(0, 3).map((g) => g.label));
-const domRef = ref();
 const PreviewFormRef = ref();
 const searchText = ref('');
+
+// ==================== 拖拽状态 ====================
+const isDragging = ref(false); // SortableJS 是否正在拖拽
 
 // ==================== 单实例优化 ====================
 // 在 setup 阶段创建单实例，后续通过 setState 更新，而不是重新创建实例
@@ -88,6 +90,151 @@ watch(
   { deep: true, immediate: true },
 );
 
+// ==================== 拖拽处理 ====================
+
+// 开始拖拽左侧控件
+const handleDragStart = (e: DragEvent, item: any) => {
+  if (e.dataTransfer) {
+    e.dataTransfer.effectAllowed = 'copy';
+    e.dataTransfer.setData('componentType', item.value);
+    e.dataTransfer.setData('componentLabel', item.label);
+  }
+};
+
+// 拖拽悬停在设计区域
+const handleDragOver = (e: DragEvent) => {
+  e.preventDefault();
+  if (e.dataTransfer) {
+    e.dataTransfer.dropEffect = 'copy';
+  }
+  const dropZone = e.currentTarget as HTMLElement;
+  const targetIndex = calculateDropIndex(e, dropZone);
+  updateDropIndicator(dropZone, targetIndex);
+};
+
+// 根据鼠标位置计算插入索引
+const calculateDropIndex = (e: DragEvent, dropZone: HTMLElement) => {
+  const rows = [...dropZone.querySelectorAll('.m-drag-row')] as HTMLElement[];
+  if (rows.length === 0) return 0;
+
+  const mouseY = e.clientY;
+  let insertIndex = rows.length; // 默认插入到最后
+
+  for (const [i, row_] of rows.entries()) {
+    const row = row_!;
+    const rect = row.getBoundingClientRect();
+    const midY = rect.top + rect.height / 2;
+
+    if (mouseY < midY) {
+      insertIndex = i;
+      break;
+    }
+  }
+
+  return insertIndex;
+};
+
+// 更新放置指示器样式
+const updateDropIndicator = (dropZone: HTMLElement, targetIndex: number) => {
+  // 移除所有现有的指示器
+  dropZone.querySelectorAll('.drop-indicator').forEach((el) => el.remove());
+
+  if (targetIndex < 0) return;
+
+  const rows = [...dropZone.querySelectorAll('.m-drag-row')] as HTMLElement[];
+  const indicator = document.createElement('div');
+  indicator.className = 'drop-indicator';
+
+  if (rows.length === 0) {
+    // 空状态，在 dropZone 开头插入
+    dropZone.insertBefore(indicator, dropZone.firstChild);
+  } else if (targetIndex >= rows.length) {
+    // 插入到最后一行之后
+    dropZone.insertBefore(indicator, rows[rows.length - 1]!.nextSibling);
+  } else {
+    // 插入到指定行之前
+    dropZone.insertBefore(indicator, rows[targetIndex]!);
+  }
+};
+
+// 离开设计区域
+const handleDragLeave = (e: DragEvent) => {
+  const relatedTarget = e.relatedTarget as HTMLElement | null;
+  const dropZone = e.currentTarget as HTMLElement;
+  if (!relatedTarget || !dropZone.contains(relatedTarget)) {
+    dropZone.querySelectorAll('.drop-indicator').forEach((el) => el.remove());
+  }
+};
+
+// 在设计区域释放（新增字段）
+const handleDropOnForm = (e: DragEvent) => {
+  e.preventDefault();
+  const dropZone = e.currentTarget as HTMLElement;
+  const componentType = e.dataTransfer?.getData('componentType');
+  const componentLabel = e.dataTransfer?.getData('componentLabel') ?? '';
+  if (componentType) {
+    const insertIndex = calculateDropIndex(e, dropZone);
+    addFieldToForm(componentType, componentLabel, insertIndex);
+  }
+  dropZone.querySelectorAll('.drop-indicator').forEach((el) => el.remove());
+};
+
+// 左侧拖拽结束
+const handleLeftDragEnd = () => {
+  document.querySelectorAll('.drop-indicator').forEach((el) => el.remove());
+};
+
+// 添加字段到设计区域
+const addFieldToForm = (
+  componentType: string,
+  componentLabel: string,
+  insertIndex: number = -1,
+) => {
+  const columns = props.record?.columns || [];
+  // 确定插入位置：如果有 dropIndicator，使用指示器位置；否则使用当前选中位置或末尾
+  const targetIndex = insertIndex >= 0 ? insertIndex : columns.length;
+
+  // 基础 ext 字段
+  const ext: any = {
+    addHide: 0,
+    editHide: 0,
+    viewHide: 0,
+    listHide: 0,
+    addDisabled: 0,
+    editDisabled: 0,
+    required: 0,
+    search: 0,
+    span: 12,
+  };
+
+  // 初始化组件专属 ext 默认值
+  const item = componentSelectGroups
+    .flatMap((g) => g.items)
+    .find((i) => i.value === componentType);
+  if (item?.props) {
+    item.props.forEach((prop: any) => {
+      if (
+        prop.defaultValue !== undefined &&
+        prop.fieldName?.startsWith('ext.')
+      ) {
+        const extKey = prop.fieldName.slice(4);
+        ext[extKey] = prop.defaultValue;
+      }
+    });
+  }
+
+  columns.splice(targetIndex, 0, {
+    fieldName: `${componentType}_${columns.length}`,
+    remark: `${componentLabel}_${columns.length}`,
+    component: componentType,
+    schemaId: props.record.id,
+    ext,
+  });
+
+  emits('update:record', { ...props.record, columns });
+  currentIndex.value = targetIndex;
+};
+
 // ==================== 搜索过滤 ====================
 const filteredGroups = computed(() => {
   if (!searchText.value) return componentSelectGroups;
@@ -107,7 +254,7 @@ const filteredGroups = computed(() => {
 // 搜索时自动展开匹配分组
 watch(searchText, (val) => {
   activeKey.value = val
-    ? filteredGroups.value.map((g) => g.label)
+    ? filteredGroups.value.map((g: any) => g.label)
     : componentSelectGroups.slice(0, 3).map((g) => g.label);
 });
 
@@ -120,54 +267,110 @@ watch(currentIndex, (val) => {
 
 // ==================== 拖拽 & 选中 ====================
 const handleRemove = function (this: any) {
-  const dataSource = props.record.columns;
+  const dataSource = [...props.record.columns];
   const rowIndex = Number(this.dataset.index);
-  const res = dataSource.filter(
-    (_item: any, index: number) => index !== rowIndex,
-  );
+  dataSource.splice(rowIndex, 1);
   emits('update:record', {
     ...props.record,
-    columns: res,
+    columns: dataSource,
   });
-  if (currentIndex.value > 0) {
+  // 更新选中状态
+  if (dataSource.length === 0) {
+    currentIndex.value = -1;
+  } else if (rowIndex < currentIndex.value) {
     currentIndex.value = currentIndex.value - 1;
+  } else if (rowIndex === currentIndex.value) {
+    currentIndex.value = Math.min(rowIndex, dataSource.length - 1);
   }
+  // 立即更新 UI
+  nextTick(() => {
+    const domElement = formDesignerRef.value?.querySelector('.m-drag-wrap');
+    if (domElement) {
+      initOpDom(domElement, currentIndex.value);
+    }
+  });
 };
 
-const handleDragEnd = (e: any) => {
-  let dataSource = props.record.columns;
+// SortableJS 拖拽排序结束
+const handleSortableEnd = (e: any) => {
+  const dataSource = [...props.record.columns];
   const [removed] = dataSource.splice(e.oldIndex, 1);
   dataSource.splice(e.newIndex, 0, removed);
-  dataSource = [...dataSource];
   emits('update:record', {
     ...props.record,
     columns: dataSource,
   });
   currentIndex.value = e.newIndex;
-};
-
-const initOpDom = (dom: any, currentIndex: number) => {
-  dom.querySelectorAll('.m-drag-row').forEach((item: any, index: number) => {
-    if (!item.querySelector('.m-drag-row-remove')) {
-      const div = document.createElement('div');
-      div.className = 'm-drag-row-remove';
-      div.innerHTML = '删除';
-      div.dataset.index = `${index}`;
-      div.addEventListener('click', handleRemove);
-      item.append(div);
-    }
-    if (currentIndex === index) {
-      item.style = 'border-top: 6px solid #1890ff;';
-      item
-        .querySelector('.m-drag-row-remove')
-        ?.classList.add('m-drag-row-remove-selected');
-    } else {
-      item.style = '';
-      item
-        .querySelector('.m-drag-row-remove')
-        ?.classList.remove('m-drag-row-remove-selected');
+  // 立即更新 UI
+  nextTick(() => {
+    const domElement = formDesignerRef.value?.querySelector('.m-drag-wrap');
+    if (domElement) {
+      initOpDom(domElement, e.newIndex);
     }
   });
+};
+
+const initOpDom = (dom: any, selectedIndex: number) => {
+  dom.querySelectorAll('.m-drag-row').forEach((item: any, index: number) => {
+    // 添加拖拽手柄
+    if (!item.querySelector('.m-drag-handle')) {
+      const handle = document.createElement('div');
+      handle.className = 'm-drag-handle';
+      handle.innerHTML =
+        '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm8-16a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>';
+      handle.title = '拖拽排序';
+      item.insertBefore(handle, item.firstChild);
+    }
+    // 添加删除按钮
+    let removeBtn = item.querySelector('.m-drag-row-remove');
+    if (!removeBtn) {
+      removeBtn = document.createElement('div');
+      removeBtn.className = 'm-drag-row-remove';
+      removeBtn.innerHTML = '×';
+      removeBtn.title = '删除';
+      removeBtn.addEventListener('click', handleRemove);
+      item.append(removeBtn);
+    }
+    removeBtn.dataset.index = `${index}`;
+    // 点击行选中
+    let clickHandler = item.querySelector('.m-drag-row-click-handler');
+    if (!clickHandler) {
+      clickHandler = document.createElement('div');
+      clickHandler.className = 'm-drag-row-click-handler';
+      clickHandler.style.cssText =
+        'position: absolute; top: 0; left: 32px; right: 32px; bottom: 0; cursor: pointer; z-index: 0;';
+      clickHandler.addEventListener('click', handleRowClick);
+      item.append(clickHandler);
+    }
+    clickHandler.dataset.index = `${index}`;
+    // 更新选中状态
+    if (selectedIndex === index) {
+      item.classList.add('m-drag-row-active');
+      removeBtn?.classList.add('m-drag-row-remove-selected');
+    } else {
+      item.classList.remove('m-drag-row-active');
+      removeBtn?.classList.remove('m-drag-row-remove-selected');
+    }
+  });
+};
+
+// 点击行选中（使用事件委托，避免闭包问题）
+const handleRowClick = (e: Event) => {
+  if (isDragging.value) {
+    return;
+  }
+  e.stopPropagation();
+  const target = e.currentTarget as HTMLElement;
+  const rowIndex = Number(target.dataset.index);
+  currentIndex.value = rowIndex;
+  if (tabActiveKey.value === 'formProps') {
+    tabActiveKey.value = 'controlProps';
+  }
+  // 立即更新 UI
+  const domElement = formDesignerRef.value?.querySelector('.m-drag-wrap');
+  if (domElement) {
+    initOpDom(domElement, rowIndex);
+  }
 };
 
 const initSortable = () => {
@@ -177,22 +380,18 @@ const initSortable = () => {
       sortableRef.value.destroy();
     }
     sortableRef.value = new Sortable(dom, {
-      handle: '.m-drag-row',
+      animation: 150,
+      chosenClass: 'm-drag-chosen',
       ghostClass: 'm-drag-ghost',
       dragClass: 'm-drag-dragging',
-      animation: 150,
-      onChoose(e: any) {
-        currentIndex.value = e.oldIndex;
-        if (tabActiveKey.value === 'formProps') {
-          tabActiveKey.value = 'controlProps';
-        }
-        initOpDom(dom, currentIndex.value);
+      onStart() {
+        isDragging.value = true;
       },
       onEnd(e: any) {
-        handleDragEnd(e);
+        isDragging.value = false;
+        handleSortableEnd(e);
       },
     });
-    domRef.value = dom;
     initOpDom(dom, currentIndex.value);
   } else {
     setTimeout(() => {
@@ -202,9 +401,13 @@ const initSortable = () => {
 };
 
 const handleAdd = (item: any) => {
-  const columns = props.record?.columns || [];
-  const indexToInsertAfter =
-    currentIndex.value === -1 ? columns.length - 1 : currentIndex.value;
+  const columns = [...(props.record?.columns || [])];
+  // 计算插入位置：选中项之后，或末尾
+  const insertIndex =
+    currentIndex.value >= 0 && currentIndex.value < columns.length
+      ? currentIndex.value + 1
+      : columns.length;
+
   // 基础 ext 字段
   const ext: any = {
     addHide: 0,
@@ -229,15 +432,16 @@ const handleAdd = (item: any) => {
       }
     });
   }
-  columns.splice(indexToInsertAfter + 1, 0, {
-    fieldName: `${item.value}_${props.record.columns.length}`,
-    remark: `${item.label}_${props.record.columns.length}`,
+  columns.splice(insertIndex, 0, {
+    fieldName: `${item.value}_${columns.length}`,
+    remark: `${item.label}_${columns.length}`,
     component: item.value,
     schemaId: props.record.id,
     ext,
   });
   emits('update:record', { ...props.record, columns });
-  currentIndex.value = indexToInsertAfter + 1;
+  // 新增后，选中新增的项
+  currentIndex.value = insertIndex;
 };
 
 const handleSave = () => {
@@ -271,10 +475,13 @@ const handlePreview = () => {
               v-for="item in group.items"
               :key="item.value"
               class="col-span-1"
+              draggable="true"
               @click="handleAdd(item)"
+              @dragstart="handleDragStart($event, item)"
+              @dragend="handleLeftDragEnd"
             >
               <div
-                class="flex cursor-pointer items-center justify-start divide-gray-400 border-2 border-solid pb-[4px] pl-2 pr-2 pt-[4px]"
+                class="flex cursor-pointer items-center justify-start divide-gray-400 border-2 border-solid pb-[4px] pl-2 pr-2 pt-[4px] hover:border-blue-400 hover:bg-blue-50"
               >
                 <Icon :icon="item.icon || 'ant-design:appstore-outlined'" />
                 <span class="ml-2">{{ item.label }}</span>
@@ -285,7 +492,7 @@ const handlePreview = () => {
       </Collapse>
     </div>
     <div class="flex-1 pl-2 pr-2">
-      <Card title="设计区域">
+      <Card title="设计区域" class="form-design-area">
         <template #extra>
           <Button size="small" @click="handlePreview">
             <Icon icon="ant-design:fullscreen-outlined" />
@@ -296,7 +503,14 @@ const handlePreview = () => {
             保存
           </Button>
         </template>
-        <component :is="markRaw(Form)" />
+        <div
+          class="design-drop-zone min-h-[200px]"
+          @dragover="handleDragOver"
+          @dragleave="handleDragLeave"
+          @drop="handleDropOnForm"
+        >
+          <component :is="markRaw(Form)" />
+        </div>
       </Card>
     </div>
     <div class="w-[340px]">
@@ -327,26 +541,71 @@ const handlePreview = () => {
     border-top: 6px solid white;
     padding-top: 6px;
     position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease;
 
+    &:hover {
+      background: #f5f5f5;
+    }
+
+    // 拖拽手柄
+    .m-drag-handle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      color: #999;
+      cursor: grab;
+      flex-shrink: 0;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        color: #1890ff;
+        background: rgba(24, 144, 255, 0.1);
+      }
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+
+    // 删除按钮
     .m-drag-row-remove {
-      width: 64px;
-      height: 24px;
-      top: 0;
-      right: 0;
+      width: 20px;
+      height: 20px;
       position: absolute;
-      background-color: #1890ff;
+      right: 4px;
+      top: -3px;
       display: none;
       justify-content: center;
+      align-items: center;
       cursor: pointer;
-      color: white;
+      color: #999;
+      font-size: 18px;
+      font-weight: bold;
       z-index: 9999;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        color: #ff4d4f;
+        background: rgba(255, 77, 79, 0.1);
+      }
     }
     .m-drag-row-remove-selected {
       display: flex;
     }
-  }
-  .m-drag-row-selected {
-    border-top: 6px solid #1890ff;
+
+    // 选中状态
+    &.m-drag-row-active {
+      border-top-color: #1890ff;
+      background: #e6f7ff;
+      box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+    }
   }
   .m-drag-ghost {
     opacity: 0.4;
@@ -355,6 +614,82 @@ const handlePreview = () => {
   }
   .m-drag-dragging {
     opacity: 0.6;
+  }
+
+  // 左侧控件拖拽样式
+  :deep(.component-item) {
+    cursor: grab;
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  // 设计区域拖拽样式
+  .form-design-area {
+    :deep(.ant-card-body) {
+      padding: 12px;
+    }
+  }
+
+  .design-drop-zone {
+    transition: all 0.2s ease;
+
+    // 空状态提示
+    &:empty::before {
+      content: '从左侧拖拽控件到这里，或点击添加';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 180px;
+      color: #999;
+      font-size: 14px;
+      border: 2px dashed #d9d9d9;
+      border-radius: 4px;
+      background: #fafafa;
+    }
+
+    // 拖拽悬停时
+    &.drag-over {
+      background: #e6f7ff;
+      border-color: #1890ff;
+    }
+  }
+
+  // SortableJS 拖拽占位符
+  .sortable-ghost {
+    opacity: 0.4;
+    background: #e6f7ff !important;
+  }
+
+  .sortable-chosen {
+    background: #f0f9ff;
+  }
+
+  .sortable-drag {
+    opacity: 0.8;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  // 左侧拖拽放置指示器
+  .drop-indicator {
+    height: 4px;
+    background: linear-gradient(90deg, #1890ff, #40a9ff, #1890ff);
+    border-radius: 2px;
+    margin: 4px 0;
+    animation: drop-pulse 0.6s ease-in-out infinite;
+  }
+
+  @keyframes drop-pulse {
+    0%,
+    100% {
+      opacity: 0.6;
+      transform: scaleX(0.95);
+    }
+    50% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
   }
 }
 </style>
