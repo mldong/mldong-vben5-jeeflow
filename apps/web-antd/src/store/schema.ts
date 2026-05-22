@@ -114,9 +114,6 @@ const buildFormFieldSchema = (item: any) => {
     fieldName: item.fieldCamelName || toCamelCase(item.fieldName),
     label: item.remark,
     component: item.component,
-    labelWidth: item?.ext?.labelWidth
-      ? Number.parseInt(item?.ext.labelWidth)
-      : undefined,
     componentProps,
     help: item.ext.help || undefined,
     formItemClass: item.ext.span
@@ -126,6 +123,10 @@ const buildFormFieldSchema = (item: any) => {
       return !item.ext?.viewHide;
     },
   };
+  // 只有当字段有单独的 labelWidth 时才设置，否则使用 commonConfig 的值
+  if (item?.ext?.labelWidth) {
+    res.labelWidth = Number.parseInt(item.ext.labelWidth);
+  }
   // 处理隐藏域
   if (
     item.fieldCamelName === 'id' ||
