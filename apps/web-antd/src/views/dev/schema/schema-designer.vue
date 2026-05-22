@@ -15,8 +15,6 @@ const route = useRoute();
 const router = useRouter();
 const record = ref({});
 const loading = ref(false);
-// 记录原始侧边栏状态
-const originalCollapsed = ref(false);
 
 onMounted(() => {
   const id = route.query.id as string;
@@ -31,16 +29,12 @@ onMounted(() => {
       });
   }
   // 收缩侧边栏
-  originalCollapsed.value =
-    preferencesManager.getPreferences().sidebar.collapsed;
   preferencesManager.updatePreferences({ sidebar: { collapsed: true } });
 });
 
 onBeforeUnmount(() => {
-  // 恢复原始侧边栏状态
-  preferencesManager.updatePreferences({
-    sidebar: { collapsed: originalCollapsed.value },
-  });
+  // 离开时展开侧边栏
+  preferencesManager.updatePreferences({ sidebar: { collapsed: false } });
 });
 
 const handleSave = (data: any) => {
