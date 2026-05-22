@@ -11,6 +11,7 @@ import {
   Input,
   TabPane,
   Tabs,
+  Tooltip,
 } from 'ant-design-vue';
 import Sortable from 'sortablejs';
 
@@ -65,6 +66,12 @@ const mRecord = computed({
     emits('update:record', val);
   },
 });
+
+// 表信息计算属性
+const tableInfo = computed(() => ({
+  tableName: props.record?.tableName || '-',
+  remark: props.record?.remark || '-',
+}));
 
 // schema 计算属性：将原始 record 转换为 vben5 form-schema
 const schema = computed(() => {
@@ -502,7 +509,39 @@ const handleFullscreen = () => {
       </Collapse>
     </div>
     <div class="flex-1 pl-2 pr-2">
-      <Card title="设计区域" class="form-design-area">
+      <Card class="form-design-area">
+        <template #title>
+          <Tooltip
+            placement="bottomLeft"
+            :overlay-style="{ maxWidth: '400px' }"
+          >
+            <template #title>
+              <div class="py-1">
+                <div class="mb-2 flex items-center gap-2 text-sm">
+                  <Icon
+                    icon="ant-design:database-outlined"
+                    class="text-gray-400"
+                  />
+                  <span class="font-medium">表名称：</span>
+                  <span>{{ tableInfo.tableName }}</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm">
+                  <Icon
+                    icon="ant-design:file-text-outlined"
+                    class="text-gray-400"
+                  />
+                  <span class="font-medium">表注释：</span>
+                  <span>{{ tableInfo.remark }}</span>
+                </div>
+              </div>
+            </template>
+            <span
+              class="cursor-help border-b border-dashed border-gray-400 text-base font-medium"
+            >
+              设计区域
+            </span>
+          </Tooltip>
+        </template>
         <template #extra>
           <Button size="small" @click="handleFullscreen">
             <Icon

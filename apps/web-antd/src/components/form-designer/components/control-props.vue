@@ -81,16 +81,6 @@ const basicFormSchema = [
     componentProps: { placeholder: '请输入字段注释' },
   },
   {
-    fieldName: 'fieldSize',
-    label: '字段长度',
-    component: 'InputNumber',
-    componentProps: {
-      class: 'w-full',
-      placeholder: '请输入字段长度',
-      allowClear: true,
-    },
-  },
-  {
     fieldName: 'dataType',
     label: '数据类型',
     component: 'ApiDict',
@@ -102,10 +92,21 @@ const basicFormSchema = [
     },
   },
   {
+    fieldName: 'fieldSize',
+    label: '字段长度',
+    component: 'InputNumber',
+    componentProps: {
+      class: 'w-full',
+      placeholder: '请输入字段长度',
+      allowClear: true,
+    },
+  },
+  {
     fieldName: 'isPrimary',
     label: '是否主键',
     component: 'ApiDict',
     defaultValue: 0,
+    formItemClass: 'col-span-1',
     componentProps: { isBtn: true, code: 'yes_no', renderType: 'RadioGroup' },
   },
   {
@@ -113,29 +114,42 @@ const basicFormSchema = [
     label: '允许为空',
     component: 'ApiDict',
     defaultValue: 1,
+    formItemClass: 'col-span-1',
     componentProps: { isBtn: true, code: 'yes_no', renderType: 'RadioGroup' },
   },
+];
+
+const defaultValueFormSchema = [
   {
     fieldName: 'defaultValue',
     label: '默认值',
     component: 'Textarea',
+    formItemClass: 'col-span-1',
     componentProps: { placeholder: '请输入默认值', allowClear: true },
+  },
+  {
+    fieldName: 'ext.placeholder',
+    label: '占位文本',
+    component: 'Input',
+    formItemClass: 'col-span-1',
+    componentProps: { placeholder: '请输入占位文本', allowClear: true },
   },
 ];
 
-const behaviorFormSchema = [
+const displayFormSchema = [
   {
     fieldName: 'ext.required',
     label: '必填',
     component: 'ApiDict',
     defaultValue: 0,
-    formItemClass: 'col-span-1 p-2',
+    formItemClass: 'col-span-1',
     componentProps: { isBtn: true, code: 'yes_no', renderType: 'RadioGroup' },
   },
   {
     fieldName: 'ext.span',
     label: '栅格数',
     component: 'ApiRadioGroup',
+    formItemClass: 'col-span-2',
     help: '原始数据是24栅格，转为tailwind后，只能是12栅格',
     componentProps: {
       class: 'w-full',
@@ -153,23 +167,11 @@ const behaviorFormSchema = [
     },
   },
   {
-    fieldName: 'ext.help',
-    label: '提示语',
-    component: 'Textarea',
-    componentProps: { placeholder: '请输入提示语', allowClear: true },
-  },
-  {
-    fieldName: 'ext.placeholder',
-    label: '占位文本',
-    component: 'Input',
-    componentProps: { placeholder: '请输入占位文本', allowClear: true },
-  },
-  {
     fieldName: 'ext.addHide',
     label: '新增隐藏',
     component: 'ApiDict',
     defaultValue: 0,
-    formItemClass: 'col-span-1 p-2',
+    formItemClass: 'col-span-1',
     componentProps: { isBtn: true, code: 'yes_no', renderType: 'RadioGroup' },
   },
   {
@@ -177,7 +179,7 @@ const behaviorFormSchema = [
     label: '编辑隐藏',
     component: 'ApiDict',
     defaultValue: 0,
-    formItemClass: 'col-span-1 p-2',
+    formItemClass: 'col-span-1',
     componentProps: { isBtn: true, code: 'yes_no', renderType: 'RadioGroup' },
   },
   {
@@ -185,7 +187,7 @@ const behaviorFormSchema = [
     label: '详情隐藏',
     component: 'ApiDict',
     defaultValue: 0,
-    formItemClass: 'col-span-1 p-2',
+    formItemClass: 'col-span-1',
     componentProps: { isBtn: true, code: 'yes_no', renderType: 'RadioGroup' },
   },
   {
@@ -193,7 +195,7 @@ const behaviorFormSchema = [
     label: '列表隐藏',
     component: 'ApiDict',
     defaultValue: 0,
-    formItemClass: 'col-span-1 p-2',
+    formItemClass: 'col-span-1',
     componentProps: { isBtn: true, code: 'yes_no', renderType: 'RadioGroup' },
   },
   {
@@ -201,7 +203,7 @@ const behaviorFormSchema = [
     label: '新增禁用',
     component: 'ApiDict',
     defaultValue: 0,
-    formItemClass: 'col-span-1 p-2',
+    formItemClass: 'col-span-1',
     componentProps: { isBtn: true, code: 'yes_no', renderType: 'RadioGroup' },
   },
   {
@@ -209,7 +211,7 @@ const behaviorFormSchema = [
     label: '编辑禁用',
     component: 'ApiDict',
     defaultValue: 0,
-    formItemClass: 'col-span-1 p-2',
+    formItemClass: 'col-span-1',
     componentProps: { isBtn: true, code: 'yes_no', renderType: 'RadioGroup' },
   },
 ];
@@ -264,18 +266,12 @@ const searchFormSchema = [
   },
 ];
 
-const layoutFormSchema = [
+const styleFormSchema = [
   {
-    fieldName: 'ext.minWidth',
-    label: '表格列最小宽度',
-    component: 'Input',
-    componentProps: { placeholder: '请输入表格列最小宽度', allowClear: true },
-  },
-  {
-    fieldName: 'ext.width',
-    label: '表格列宽度',
-    component: 'Input',
-    componentProps: { placeholder: '请输入表格列宽度', allowClear: true },
+    fieldName: 'ext.help',
+    label: '提示语',
+    component: 'Textarea',
+    componentProps: { placeholder: '请输入提示语', allowClear: true },
   },
   {
     fieldName: 'ext.labelWidth',
@@ -290,18 +286,67 @@ const layoutFormSchema = [
     componentProps: { placeholder: '请输入搜索标签宽度', allowClear: true },
   },
   {
-    fieldName: 'ext.controlledFieldName',
-    label: '受控字段名',
+    fieldName: 'ext.width',
+    label: '表格列宽度',
     component: 'Input',
-    help: '该字段显示/隐藏受哪个字段控制',
-    componentProps: { placeholder: '请输入受控字段名', allowClear: true },
+    componentProps: { placeholder: '请输入表格列宽度', allowClear: true },
+  },
+  {
+    fieldName: 'ext.minWidth',
+    label: '表格列最小宽度',
+    component: 'Input',
+    componentProps: { placeholder: '请输入表格列最小宽度', allowClear: true },
+  },
+];
+
+const advancedFormSchema = [
+  {
+    fieldName: 'ext.memorandum',
+    label: '备忘录',
+    component: 'Textarea',
+    help: '方便配置人员对特殊情况做备忘',
+    componentProps: { placeholder: '请输入备忘录', allowClear: true },
+  },
+  {
+    fieldName: 'ext.tableAlias',
+    label: '表别名',
+    component: 'Input',
+    help: '有些自定义查询需要追加表别名',
+    componentProps: { placeholder: '请输入表别名', allowClear: true },
+  },
+  {
+    fieldName: 'ext.controlledFieldName',
+    label: '被字段控制名',
+    component: 'Input',
+    help: '该字段被控制的表单字段名',
+    componentProps: { placeholder: '请输入被字段控制名', allowClear: true },
   },
   {
     fieldName: 'ext.controlledFieldValue',
-    label: '受控字段值',
+    label: '被字段控制值',
     component: 'Input',
-    help: '受控字段为何值时显示，多个用英文逗号分割',
-    componentProps: { placeholder: '请输入受控字段值', allowClear: true },
+    help: '被字段控制的表单字段值为该值时，才显示，多个则使用英文逗号分割',
+    componentProps: { placeholder: '请输入被字段控制值', allowClear: true },
+  },
+  {
+    fieldName: 'ext.storageType',
+    label: '存储类型',
+    component: 'ApiDict',
+    componentProps: {
+      code: 'dev_schema_field_storage_type',
+      placeholder: '请选择存储类型',
+      allowClear: true,
+    },
+  },
+  {
+    fieldName: 'ext.excelColumnHandlerType',
+    label: 'excel列处理类型',
+    component: 'ApiDict',
+    componentProps: {
+      code: 'excel_column_handler',
+      placeholder: '请选择excel列处理类型',
+      allowClear: true,
+    },
   },
 ];
 
@@ -318,29 +363,42 @@ const formBaseConfig = {
 };
 const [BasicForm, basicFormApi] = useVbenForm({
   ...formBaseConfig,
-  wrapperClass: 'grid grid-cols-1',
+  wrapperClass: 'grid grid-cols-2 gap-2',
+  commonConfig: { formItemClass: 'col-span-2' },
   schema: basicFormSchema,
 });
-const [BehaviorForm, behaviorFormApi] = useVbenForm({
+const [DefaultValueForm, defaultValueFormApi] = useVbenForm({
+  ...formBaseConfig,
+  wrapperClass: 'grid grid-cols-2 gap-2',
+  commonConfig: { formItemClass: 'col-span-2' },
+  schema: defaultValueFormSchema,
+});
+const [DisplayForm, displayFormApi] = useVbenForm({
   ...formBaseConfig,
   wrapperClass: 'grid grid-cols-2 gap-2',
   commonConfig: { formItemClass: 'col-span-2 p-2' },
-  schema: behaviorFormSchema,
+  schema: displayFormSchema,
 });
 const [SearchForm, searchFormApi] = useVbenForm({
   ...formBaseConfig,
   schema: searchFormSchema,
 });
-const [LayoutForm, layoutFormApi] = useVbenForm({
+const [StyleForm, styleFormApi] = useVbenForm({
   ...formBaseConfig,
-  schema: layoutFormSchema,
+  schema: styleFormSchema,
+});
+const [AdvancedForm, advancedFormApi] = useVbenForm({
+  ...formBaseConfig,
+  schema: advancedFormSchema,
 });
 
 const allFormApis = [
   basicFormApi,
-  behaviorFormApi,
+  defaultValueFormApi,
+  displayFormApi,
   searchFormApi,
-  layoutFormApi,
+  styleFormApi,
+  advancedFormApi,
 ];
 const refreshForms = () => {
   isSettingValues.value = true;
@@ -369,17 +427,23 @@ watch(
 <template>
   <div v-if="props.currentIndex >= 0" class="control-props-wrap">
     <Collapse v-model:active-key="activeKeys" :bordered="false">
-      <Collapse.Panel key="basic" header="基础信息">
+      <Collapse.Panel key="basic" header="基础配置">
         <BasicForm />
       </Collapse.Panel>
-      <Collapse.Panel key="behavior" header="表单行为">
-        <BehaviorForm />
+      <Collapse.Panel key="defaultValue" header="默认值">
+        <DefaultValueForm />
       </Collapse.Panel>
-      <Collapse.Panel key="search" header="搜索">
+      <Collapse.Panel key="display" header="显示控制">
+        <DisplayForm />
+      </Collapse.Panel>
+      <Collapse.Panel key="search" header="搜索配置">
         <SearchForm />
       </Collapse.Panel>
-      <Collapse.Panel key="layout" header="布局与高级">
-        <LayoutForm />
+      <Collapse.Panel key="style" header="样式配置">
+        <StyleForm />
+      </Collapse.Panel>
+      <Collapse.Panel key="advanced" header="高级配置">
+        <AdvancedForm />
       </Collapse.Panel>
     </Collapse>
   </div>

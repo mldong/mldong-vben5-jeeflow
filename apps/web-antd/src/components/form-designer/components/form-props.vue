@@ -5,7 +5,10 @@ import { useVbenForm } from '@vben/common-ui';
 
 import { Collapse, CollapsePanel } from 'ant-design-vue';
 
-import { createFormDesignerHandleValuesChange } from '../utils/form-designer-props';
+import {
+  createFormDesignerHandleValuesChange,
+  FORM_DESIGNER_TOP_LEVEL_FIELDS,
+} from '../utils/form-designer-props';
 
 const props = defineProps({
   value: {
@@ -26,11 +29,75 @@ const handleValuesChange = createFormDesignerHandleValuesChange({
   isSettingValues,
 });
 
+// ==================== 基础信息 ====================
+const [BaseInfoForm, baseInfoApi] = useVbenForm({
+  showDefaultActions: false,
+  layout: 'vertical',
+  wrapperClass: 'grid grid-cols-2 gap-2',
+  commonConfig: { formItemClass: 'col-span-2 p-2' },
+  handleValuesChange,
+  schema: [
+    {
+      fieldName: 'icon',
+      label: '图标',
+      component: 'IconPicker',
+      componentProps: {
+        placeholder: '请选择图标',
+      },
+    },
+    {
+      fieldName: 'formType',
+      label: '表单类型',
+      component: 'ApiDict',
+      componentProps: {
+        code: 'dev_schema_form_type',
+        placeholder: '请选择表单类型',
+        allowClear: true,
+      },
+    },
+    {
+      fieldName: 'isTree',
+      label: '是否树表',
+      component: 'ApiDict',
+      defaultValue: 0,
+      formItemClass: 'col-span-1',
+      componentProps: {
+        isBtn: true,
+        code: 'yes_no',
+        renderType: 'RadioGroup',
+      },
+    },
+    {
+      fieldName: 'sort',
+      label: '排序',
+      component: 'InputNumber',
+      formItemClass: 'col-span-1',
+      componentProps: {
+        class: 'w-full',
+        placeholder: '请输入排序',
+        allowClear: true,
+      },
+    },
+    {
+      fieldName: 'otherRemark',
+      label: '额外说明',
+      component: 'Textarea',
+      formItemClass: 'col-span-2',
+      componentProps: {
+        class: 'w-full',
+        placeholder: '请输入额外说明',
+        allowClear: true,
+      },
+    },
+  ],
+});
+
 // ==================== 布局配置 ====================
 const [LayoutForm, layoutApi] = useVbenForm({
   showDefaultActions: false,
   layout: 'vertical',
-  commonConfig: { formItemClass: 'p-2' },
+  wrapperClass: 'grid grid-cols-1 gap-2',
+  commonConfig: { formItemClass: 'col-span-1 p-2' },
   handleValuesChange,
   schema: [
     {
@@ -46,6 +113,31 @@ const [LayoutForm, layoutApi] = useVbenForm({
             { label: '水平', value: 'horizontal' },
             { label: '垂直', value: 'vertical' },
             { label: '内联', value: 'inline' },
+          ]),
+      },
+    },
+    {
+      fieldName: 'labelWidth',
+      label: '标签宽度(px)',
+      component: 'InputNumber',
+      componentProps: {
+        class: 'w-full',
+        placeholder: '请输入标签宽度',
+        allowClear: true,
+      },
+    },
+    {
+      fieldName: 'labelAlign',
+      label: '标签对齐',
+      component: 'ApiRadioGroup',
+      defaultValue: 'right',
+      componentProps: {
+        class: 'w-full',
+        isBtn: true,
+        api: () =>
+          Promise.resolve([
+            { label: '左对齐', value: 'left' },
+            { label: '右对齐', value: 'right' },
           ]),
       },
     },
@@ -66,31 +158,14 @@ const [LayoutForm, layoutApi] = useVbenForm({
       },
     },
     {
-      fieldName: 'labelWidth',
-      label: '标签宽度(px)',
-      component: 'InputNumber',
-      componentProps: { class: 'w-full', placeholder: '请输入标签宽度' },
-    },
-    {
-      fieldName: 'labelAlign',
-      label: '标签对齐',
-      component: 'ApiRadioGroup',
-      defaultValue: 'right',
-      componentProps: {
-        class: 'w-full',
-        isBtn: true,
-        api: () =>
-          Promise.resolve([
-            { label: '左对齐', value: 'left' },
-            { label: '右对齐', value: 'right' },
-          ]),
-      },
-    },
-    {
       fieldName: 'searchLabelWidth',
       label: '搜索标签宽度(px)',
       component: 'InputNumber',
-      componentProps: { class: 'w-full', placeholder: '请输入搜索标签宽度' },
+      componentProps: {
+        class: 'w-full',
+        placeholder: '请输入搜索标签宽度',
+        allowClear: true,
+      },
     },
     {
       fieldName: 'searchLabelAlign',
@@ -114,14 +189,14 @@ const [LayoutForm, layoutApi] = useVbenForm({
 const [MenuForm, menuApi] = useVbenForm({
   showDefaultActions: false,
   layout: 'vertical',
-  commonConfig: { formItemClass: 'p-2' },
+  wrapperClass: 'grid grid-cols-2 gap-2',
+  commonConfig: { formItemClass: 'col-span-2 p-2' },
   handleValuesChange,
   schema: [
     {
       fieldName: 'title',
       label: '菜单标题',
       component: 'Input',
-      formItemClass: 'col-span-2 p-2',
       componentProps: {
         class: 'w-full',
         placeholder: '请输入菜单标题',
@@ -144,6 +219,7 @@ const [MenuForm, menuApi] = useVbenForm({
       label: '隐藏菜单',
       component: 'ApiRadioGroup',
       defaultValue: false,
+      formItemClass: 'col-span-1',
       componentProps: {
         class: 'w-full',
         isBtn: true,
@@ -159,6 +235,7 @@ const [MenuForm, menuApi] = useVbenForm({
       label: '生成路由',
       component: 'ApiRadioGroup',
       defaultValue: true,
+      formItemClass: 'col-span-1',
       componentProps: {
         class: 'w-full',
         isBtn: true,
@@ -176,7 +253,8 @@ const [MenuForm, menuApi] = useVbenForm({
 const [AdvancedForm, advancedApi] = useVbenForm({
   showDefaultActions: false,
   layout: 'vertical',
-  commonConfig: { formItemClass: 'p-2' },
+  wrapperClass: 'grid grid-cols-2 gap-2',
+  commonConfig: { formItemClass: 'col-span-2 p-2' },
   handleValuesChange,
   schema: [
     {
@@ -184,6 +262,7 @@ const [AdvancedForm, advancedApi] = useVbenForm({
       label: '异步元数据',
       component: 'ApiRadioGroup',
       defaultValue: true,
+      formItemClass: 'col-span-1',
       help: '异步：进入页面通过接口获取元数据\n同步：只使用本地元数据',
       componentProps: {
         class: 'w-full',
@@ -200,6 +279,7 @@ const [AdvancedForm, advancedApi] = useVbenForm({
       label: '忽略同步',
       component: 'ApiRadioGroup',
       defaultValue: true,
+      formItemClass: 'col-span-1',
       componentProps: {
         class: 'w-full',
         isBtn: true,
@@ -214,15 +294,34 @@ const [AdvancedForm, advancedApi] = useVbenForm({
 });
 
 // 刷新所有表单
-const allFormApis = [layoutApi, menuApi, advancedApi];
 const refreshForms = () => {
   nextTick(() => {
     isSettingValues.value = true;
-    allFormApis.forEach((api) => {
-      api.resetForm();
-      api.setValues(props.value?.ext || {});
+
+    // 基础信息表单：需要同时设置顶层字段和 ext 字段
+    const baseInfoValues: Record<string, any> = {};
+    FORM_DESIGNER_TOP_LEVEL_FIELDS.forEach((field) => {
+      baseInfoValues[field] = props.value?.[field];
     });
-    // 延迟重置标志，确保 setValues 的 handleValuesChange 先执行
+    // 合并 ext 字段
+    const ext = props.value?.ext || {};
+    Object.keys(ext).forEach((key) => {
+      if (FORM_DESIGNER_TOP_LEVEL_FIELDS.includes(key)) {
+        // 这个 key 在 ext 中也可能有值，但优先使用顶层
+      }
+    });
+    baseInfoApi.setValues(baseInfoValues);
+
+    // 布局配置表单：设置 ext 字段
+    layoutApi.setValues(ext);
+
+    // 菜单与弹窗表单：设置 ext 字段
+    menuApi.setValues(ext);
+
+    // 高级设置表单：设置 ext 字段
+    advancedApi.setValues(ext);
+
+    // 延迟重置标志
     nextTick(() => {
       isSettingValues.value = false;
     });
@@ -233,6 +332,9 @@ watch(() => props.value, refreshForms, { immediate: true });
 <template>
   <div>
     <Collapse v-model:active-key="activeKey">
+      <CollapsePanel key="baseinfo" header="基础信息">
+        <BaseInfoForm />
+      </CollapsePanel>
       <CollapsePanel key="layout" header="布局配置">
         <LayoutForm />
       </CollapsePanel>

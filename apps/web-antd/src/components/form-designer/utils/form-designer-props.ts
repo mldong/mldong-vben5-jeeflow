@@ -3,8 +3,16 @@ import type { Ref } from 'vue';
 import { toRaw } from 'vue';
 
 /**
- * 表单设计器属性面板工具函数
+ * 表单设计器属性面板非 ext 顶层字段列表
+ * 这些字段存储在 record 顶层，而非 ext 对象中
  */
+export const FORM_DESIGNER_TOP_LEVEL_FIELDS = [
+  'isTree',
+  'sort',
+  'formType',
+  'icon',
+  'otherRemark',
+];
 
 /**
  * 创建统一的 handleValuesChange 回调
@@ -51,22 +59,32 @@ export function createFormDesignerHandleValuesChange(options: {
       }
       currentRow.value = { ...currentRow.value, ...updates };
     } else {
-      // 表单属性：将字段合并到 ext 对象中
+      // 表单属性：区分 ext 字段和顶层字段
       // 注意：使用 toRaw + structuredClone 深拷贝，避免 Vue 响应式对象导致克隆失败
       const rawRecord = toRaw(props.value);
       if (!rawRecord) return;
       const baseValue = structuredClone(rawRecord);
       const currentExt = baseValue?.ext || {};
       const newExt = { ...currentExt };
+      const topLevelUpdates: Record<string, any> = {};
+
       fieldsChanged.forEach((field) => {
         if (field.startsWith('ext.')) {
+          // ext.xxx 字段，存到 ext 对象
           const extKey = field.slice(4);
           newExt[extKey] = values.ext?.[extKey];
+        } else if (FORM_DESIGNER_TOP_LEVEL_FIELDS.includes(field)) {
+          // 非 ext 顶层字段，存到 record 顶层
+          topLevelUpdates[field] = values[field];
         } else {
+          // 其他字段，存到 ext 对象（兼容旧逻辑）
           newExt[field] = values[field];
         }
       });
+
       baseValue.ext = newExt;
+      // 合并顶层字段更新
+      Object.assign(baseValue, topLevelUpdates);
       emit('update:value', baseValue);
     }
   };
