@@ -187,7 +187,15 @@ const buildFormFieldSchema = (item: any) => {
   return res;
 };
 
-export const schemaToFormOptions = (schema: any) => {
+/**
+ * 将 schema 转换为表单配置
+ * @param schema - schema 数据
+ * @param mode - 表单模式：'add' 新增模式（过滤 addHide）、'edit' 编辑模式（过滤 editHide）
+ */
+export const schemaToFormOptions = (
+  schema: any,
+  mode: 'add' | 'edit' = 'add',
+) => {
   if (!schema || Object.keys(schema).length === 0 || !schema.columns) {
     return {
       wrapperClass: 'md:grid-cols-12 sm:grid-cols-1 m-drag-wrap',
@@ -198,6 +206,8 @@ export const schemaToFormOptions = (schema: any) => {
       schema: [],
     };
   }
+  // 根据 mode 过滤字段
+  const hideField = mode === 'add' ? 'addHide' : 'editHide';
   return {
     wrapperClass: 'md:grid-cols-12 sm:grid-cols-1 m-drag-wrap', // 24栅格,
     layout: schema?.ext?.layout || 'horizontal',
@@ -208,7 +218,7 @@ export const schemaToFormOptions = (schema: any) => {
         : undefined,
     },
     schema: schema.columns
-      .filter((item: any) => item.ext.addHide !== 1)
+      .filter((item: any) => item.ext[hideField] !== 1)
       .map((item: any) => buildFormFieldSchema(item)),
   };
 };
