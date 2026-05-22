@@ -19,7 +19,8 @@ import {
 } from '#/store/schema';
 
 interface Props {
-  tableName: string;
+  tableName?: string;
+  schemaData?: any;
   api?: string;
   pageSize?: number;
   showActions?: boolean;
@@ -31,6 +32,8 @@ const props = withDefaults(defineProps<Props>(), {
   showActions: false,
   api: undefined,
   actionColumn: {},
+  tableName: undefined,
+  schemaData: undefined,
 });
 
 const schemaStore = useSchemaStore();
@@ -57,17 +60,38 @@ const [DrawerDrawer, DrawerApi] = useVbenDrawer({
     }
   },
 });
-// schema 相关
+// schema 相关（支持直接传入 schemaData 或通过 tableName 从缓存获取）
 const schema = computed(() => {
+  // 优先使用直接传入的 schemaData
+  if (props.schemaData && Object.keys(props.schemaData).length > 0) {
+    return props.schemaData;
+  }
+  // 否则从缓存获取
   if (!props.tableName) return null;
   return schemaStore.cache[props.tableName] ?? null;
 });
 
-const detailFormOptions = computed(() => {
-  return schemaToFormOptions(schema.value || {});
+// 有效的 tableName（兼容 schemaData 方式和 tableName 方式）
+const effectiveTableName = computed(() => {
+  // 优先使用 props.tableName
+  if (props.tableName) return props.tableName;
+  // 其次从 schemaData 中获取
+  if (props.schemaData?.tableName) return props.schemaData.tableName;
+  return '';
 });
 
+// 详情表单配置（添加类型断言避免 TS 泛型推断过深）
+const detailFormOptions = computed(() => {
+  return schemaToFormOptions(schema.value || {}) as any;
+});
+
+// schemaLoaded：直接传入 schemaData 或从缓存加载完成
 const schemaLoaded = computed(() => {
+  // 直接传入 schemaData 时，直接可用
+  if (props.schemaData && Object.keys(props.schemaData).length > 0) {
+    return true;
+  }
+  // 从缓存获取时，需要等待加载
   return !!schema.value && Object.keys(schema.value).length > 0;
 });
 
@@ -88,7 +112,7 @@ const gridOptions = computed<VxeGridProps>(() => {
     });
   }
 
-  const apiUrl = props.api || `/lowCode/${props.tableName}/page`;
+  const apiUrl = props.api || `/lowCode/${effectiveTableName.value}/page`;
   return {
     border: false,
     height: 'auto',
@@ -126,7 +150,7 @@ const gridEvents = computed<VxeGridListeners>(() => ({
     try {
       // 改为 POST 请求，id 放请求体
       const res = await requestClient.post(
-        `/lowCode/${props.tableName}/detail`,
+        `/lowCode/${effectiveTableName.value}/detail`,
         {
           id: row.id,
         },
@@ -144,24 +168,31 @@ const gridEvents = computed<VxeGridListeners>(() => ({
   },
 }));
 
-// 搜索表单
-const formOptions = computed(() =>
-  schemaToSearchFormOptions(schema.value || {}),
+// 搜索表单配置（添加类型断言避免 TS 泛型推断过深）
+const formOptions = computed(
+  () => schemaToSearchFormOptions(schema.value || {}) as any,
 );
 const dialogClass = computed(() => {
   return `w-[${schema.value?.ext?.dialogWidth || '60%'}]`;
 });
 
+// 使用 computed + any 断言避免类型推断过深的 TS 错误
+// 类型推断过深是 vben5 框架的类型定义问题
 const gridObj = computed(() => {
   const [Grid, gridApi] = useVbenVxeGrid({
-    formOptions: formOptions.value,
-    gridOptions: gridOptions.value,
-    gridEvents: gridEvents.value,
+    // 使用 any 简化参数类型，避免泛型推断过深
+    formOptions: formOptions.value as any,
+    gridOptions: gridOptions.value as any,
+    gridEvents: gridEvents.value as any,
   });
-  return { Grid, gridApi };
+  return { Grid, gridApi } as any;
 });
-// 加载 schema
+// 加载 schema（仅在未直接传入 schemaData 时需要加载）
 const loadSchema = async () => {
+  // 如果已直接传入 schemaData，不需要加载
+  if (props.schemaData && Object.keys(props.schemaData).length > 0) {
+    return;
+  }
   if (!props.tableName) return;
   tableNotExist.value = false;
   try {
@@ -172,7 +203,7 @@ const loadSchema = async () => {
 };
 
 watch(
-  () => props.tableName,
+  () => [props.tableName, props.schemaData],
   () => loadSchema(),
   { immediate: true },
 );
