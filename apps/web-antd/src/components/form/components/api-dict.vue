@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { PropType } from 'vue';
 
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
+
+import { useDebounceFn } from '@vueuse/core';
 
 import { useDictStore } from '#/store/dict';
 
@@ -45,10 +47,26 @@ const DictComponent = computed(() => {
 });
 const dictStore = useDictStore();
 
+// 用于触发组件重新渲染的 key
+const componentKey = ref(0);
+
+// 防抖更新 key，避免频繁切换时重复创建组件
+const debouncedUpdateKey = useDebounceFn(() => {
+  componentKey.value++;
+}, 300);
+
+// 监听 code 变化，当 code 变化时防抖触发组件重新创建
+watch(
+  () => props.code,
+  () => {
+    debouncedUpdateKey();
+  },
+);
+
 const fetch: any = () => {
   return dictStore.requestData(props.code as string);
 };
 </script>
 <template>
-  <DictComponent :api="props.code ? fetch : props.api" />
+  <DictComponent :key="componentKey" :api="props.code ? fetch : props.api" />
 </template>

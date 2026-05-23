@@ -4,11 +4,12 @@ import type {
   CascaderProps,
 } from 'ant-design-vue/es/cascader';
 
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import { ApiComponent } from '@vben/common-ui';
 import { cloneDeep, get, isFunction } from '@vben/utils';
 
+import { useDebounceFn } from '@vueuse/core';
 import { Cascader } from 'ant-design-vue';
 
 import { createApiFunction } from '#/util/tool';
@@ -60,13 +61,31 @@ const value = computed({
 // 使用配置的初始父ID
 const parentId = ref(String(props.defaultParentId));
 
-// 重构params：使用配置的lazyParentKey
+// 用于触发 ApiComponent 重新请求的版本号
+const apiVersion = ref(0);
+
+// 防抖更新版本号，避免频繁切换时重复请求
+const debouncedUpdateVersion = useDebounceFn(() => {
+  apiVersion.value++;
+}, 300);
+
+// 监听 api 变化，当 api 变化时防抖触发 ApiComponent 重新请求
+watch(
+  () => props.api,
+  () => {
+    debouncedUpdateVersion();
+  },
+);
+
+// 重构params：使用配置的lazyParentKey，并添加apiVersion触发重新请求
 const finalParams = computed(() => {
   const baseParams = { ...props.params };
   if (props.lazy) {
     // 动态设置请求key，替代硬编码的m_EQ_parentId
     baseParams[props.lazyParentKey] = parentId.value;
   }
+  // 添加版本号，当 api 变化时触发重新请求
+  baseParams._apiVersion = apiVersion.value;
   return baseParams;
 });
 

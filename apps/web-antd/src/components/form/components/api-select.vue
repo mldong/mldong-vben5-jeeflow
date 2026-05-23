@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { SelectValue } from 'ant-design-vue/es/select';
 
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import { ApiComponent } from '@vben/common-ui';
 
 import { useQuery } from '@tanstack/vue-query';
+import { useDebounceFn } from '@vueuse/core';
 import { Select } from 'ant-design-vue';
 
 import { createApiFunction } from '#/util/tool';
@@ -55,6 +56,23 @@ const searchValue = ref('');
 const handleSearch = (value: string) => {
   searchValue.value = value;
 };
+
+// 用于触发 ApiComponent 重新请求的版本号
+const apiVersion = ref(0);
+
+// 防抖更新版本号，避免频繁切换时重复请求
+const debouncedUpdateVersion = useDebounceFn(() => {
+  apiVersion.value++;
+}, 300);
+
+// 监听 api 变化，当 api 变化时防抖触发 ApiComponent 重新请求
+watch(
+  () => props.api,
+  () => {
+    debouncedUpdateVersion();
+  },
+);
+
 const fetchQueryFn = () => {
   const params = {
     ...props.params,
@@ -100,6 +118,8 @@ async function fetchOptions() {
       ...params,
       keywords: searchValue,
       searchKeys,
+      // 添加版本号，当 api 变化时触发重新请求
+      _apiVersion: apiVersion,
     }"
     :filter-option="showSearch ? false : undefined"
     :component="Select"
