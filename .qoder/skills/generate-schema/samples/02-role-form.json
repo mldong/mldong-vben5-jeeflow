@@ -1,0 +1,90 @@
+{
+  "name": "角色信息",
+  "tableName": "sys_role",
+  "remark": "系统角色管理",
+  "ext": {
+    "layout": "horizontal"
+  },
+  "columns": [
+    {
+      "fieldName": "id",
+      "remark": "角色ID",
+      "component": "Input",
+      "ext": {
+        "addHide": 1,
+        "editHide": 0,
+        "viewHide": 1,
+        "listHide": 1
+      }
+    },
+    {
+      "fieldName": "app_code",
+      "remark": "应用编码",
+      "component": "Input",
+      "ext": {
+        "addHide": 1,
+        "editHide": 0,
+        "viewHide": 1,
+        "listHide": 1
+      }
+    },
+    {
+      "fieldName": "name",
+      "remark": "角色名称",
+      "component": "Input",
+      "ext": {
+        "span": 12,
+        "required": 1
+      }
+    },
+    {
+      "fieldName": "code",
+      "remark": "唯一编码",
+      "component": "Input",
+      "ext": {
+        "span": 12,
+        "required": 1
+      }
+    },
+    {
+      "fieldName": "role_type",
+      "remark": "角色类型",
+      "component": "ApiDict",
+      "ext": {
+        "span": 12,
+        "required": 1,
+        "ApiDict_code": "sys_role_role_type"
+      }
+    },
+    {
+      "fieldName": "sort",
+      "remark": "排序",
+      "component": "InputNumber",
+      "ext": {
+        "span": 12,
+        "required": 1,
+        "InputNumber_min": 0
+      }
+    },
+    {
+      "fieldName": "enabled",
+      "remark": "是否启用",
+      "component": "ApiDict",
+      "ext": {
+        "span": 12,
+        "required": 1,
+        "defaultValue": 1,
+        "ApiDict_code": "yes_no",
+        "ApiDict_renderType": "RadioGroup"
+      }
+    },
+    {
+      "fieldName": "remark",
+      "remark": "备注",
+      "component": "Textarea",
+      "ext": {
+        "span": 24
+      }
+    }
+  ]
+}

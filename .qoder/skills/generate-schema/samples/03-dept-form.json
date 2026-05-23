@@ -1,0 +1,101 @@
+{
+  "name": "部门信息",
+  "tableName": "sys_dept",
+  "remark": "系统部门管理",
+  "ext": {
+    "layout": "horizontal"
+  },
+  "columns": [
+    {
+      "fieldName": "id",
+      "remark": "部门ID",
+      "component": "Input",
+      "ext": {
+        "addHide": 1,
+        "editHide": 0,
+        "viewHide": 1,
+        "listHide": 1
+      }
+    },
+    {
+      "fieldName": "parent_id",
+      "remark": "所属上级",
+      "component": "ApiTreeSelect",
+      "ext": {
+        "span": 12,
+        "ApiTreeSelect_api": "/sys/dept/tree",
+        "ApiTreeSelect_labelField": "name",
+        "ApiTreeSelect_valueField": "id"
+      }
+    },
+    {
+      "fieldName": "name",
+      "remark": "部门名称",
+      "component": "Input",
+      "ext": {
+        "span": 12,
+        "required": 1
+      }
+    },
+    {
+      "fieldName": "code",
+      "remark": "唯一编码",
+      "component": "Input",
+      "ext": {
+        "span": 12,
+        "required": 1
+      }
+    },
+    {
+      "fieldName": "enabled",
+      "remark": "是否启用",
+      "component": "ApiDict",
+      "ext": {
+        "span": 12,
+        "required": 1,
+        "defaultValue": 1,
+        "ApiDict_code": "yes_no",
+        "ApiDict_renderType": "RadioGroup"
+      }
+    },
+    {
+      "fieldName": "sort",
+      "remark": "排序",
+      "component": "InputNumber",
+      "ext": {
+        "span": 12,
+        "required": 1,
+        "InputNumber_min": 0
+      }
+    },
+    {
+      "fieldName": "leader_id_list",
+      "remark": "部门负责人",
+      "component": "ApiSelect",
+      "ext": {
+        "span": 12,
+        "ApiSelect_api": "/sys/user/select",
+        "ApiSelect_mode": "multiple",
+        "ApiSelect_showSearch": true
+      }
+    },
+    {
+      "fieldName": "main_leader_id",
+      "remark": "分管领导",
+      "component": "ApiSelect",
+      "ext": {
+        "span": 12,
+        "ApiSelect_api": "/sys/user/select",
+        "ApiSelect_showSearch": true
+      }
+    },
+    {
+      "fieldName": "remark",
+      "remark": "备注",
+      "component": "Textarea",
+      "ext": {
+        "span": 24
+      }
+    }
+  ]
+}

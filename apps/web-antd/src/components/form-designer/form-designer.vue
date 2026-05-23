@@ -23,6 +23,7 @@ import { componentSelectGroups } from '#/views/dev/schema-field/data';
 import ComponentProps from './components/component-props.vue';
 import ControlProps from './components/control-props.vue';
 import FormProps from './components/form-props.vue';
+import ImportJson from './components/import-json.vue';
 import PreviewForm from './components/preview-form.vue';
 
 const props = defineProps({
@@ -38,6 +39,7 @@ const currentIndex = ref(-1);
 const tabActiveKey = ref('formProps');
 const activeKey = ref(componentSelectGroups.slice(0, 3).map((g) => g.label));
 const PreviewFormRef = ref();
+const ImportJsonRef = ref();
 const searchText = ref('');
 const isFullscreen = ref(false);
 
@@ -482,6 +484,39 @@ const handlePreview = () => {
   PreviewFormRef.value.open();
 };
 
+// ==================== 导入 JSON ====================
+const handleImportJson = () => {
+  ImportJsonRef.value.open();
+};
+
+const handleImportConfirm = (jsonData: any) => {
+  // 合并导入的数据
+  const newColumns = (jsonData.columns || []).map((col: any) => {
+    // 确保 ext 存在
+    const ext = col.ext || {};
+    // 补充默认值
+    if (ext.addHide === undefined) ext.addHide = 0;
+    if (ext.editHide === undefined) ext.editHide = 0;
+    if (ext.viewHide === undefined) ext.viewHide = 0;
+    if (ext.listHide === undefined) ext.listHide = 0;
+    if (ext.required === undefined) ext.required = 0;
+    if (ext.search === undefined) ext.search = 0;
+    if (ext.span === undefined) ext.span = 12;
+
+    return {
+      ...col,
+      schemaId: props.record.id,
+      ext,
+    };
+  });
+
+  emits('update:record', {
+    ...props.record,
+    columns: newColumns,
+  });
+  currentIndex.value = -1;
+};
+
 // ==================== 全屏切换 ====================
 const handleFullscreen = () => {
   isFullscreen.value = !isFullscreen.value;
@@ -581,6 +616,10 @@ const handleFullscreen = () => {
             />
             {{ isFullscreen ? '退出全屏' : '全屏' }}
           </Button>
+          <Button size="small" class="ml-2" @click="handleImportJson">
+            <Icon icon="ant-design:upload-outlined" />
+            导入 JSON
+          </Button>
           <Button size="small" class="ml-2" @click="handlePreview">
             <Icon icon="ant-design:eye-outlined" />
             弹窗预览
@@ -620,6 +659,7 @@ const handleFullscreen = () => {
       </Tabs>
     </div>
     <PreviewForm ref="PreviewFormRef" />
+    <ImportJson ref="ImportJsonRef" @confirm="handleImportConfirm" />
   </div>
 </template>
 <style lang="less">

@@ -1,0 +1,102 @@
+{
+  "name": "菜单信息",
+  "tableName": "sys_menu",
+  "remark": "系统菜单管理",
+  "ext": {
+    "layout": "horizontal",
+    "labelWidth": 110
+  },
+  "columns": [
+    {
+      "fieldName": "id",
+      "remark": "菜单ID",
+      "component": "Input",
+      "ext": {
+        "addHide": 1,
+        "editHide": 0,
+        "viewHide": 1,
+        "listHide": 1
+      }
+    },
+    {
+      "fieldName": "type",
+      "remark": "菜单类型",
+      "component": "ApiDict",
+      "ext": {
+        "span": 6,
+        "required": 1,
+        "defaultValue": 1,
+        "ApiDict_code": "sys_menu_type",
+        "ApiDict_renderType": "RadioGroup"
+      }
+    },
+    {
+      "fieldName": "parent_id",
+      "remark": "所属上级",
+      "component": "ApiTreeSelect",
+      "ext": {
+        "span": 6,
+        "ApiTreeSelect_api": "/sys/menu/tree",
+        "ApiTreeSelect_labelField": "name",
+        "ApiTreeSelect_valueField": "id"
+      }
+    },
+    {
+      "fieldName": "name",
+      "remark": "菜单名称",
+      "component": "Input",
+      "ext": {
+        "span": 12,
+        "required": 1
+      }
+    },
+    {
+      "fieldName": "code",
+      "remark": "唯一编码",
+      "component": "Input",
+      "ext": {
+        "span": 12,
+        "required": 1
+      }
+    },
+    {
+      "fieldName": "path",
+      "remark": "路由/接口地址",
+      "component": "Input",
+      "ext": {
+        "span": 12,
+        "help": "route.path"
+      }
+    },
+    {
+      "fieldName": "icon",
+      "remark": "图标",
+      "component": "IconPicker",
+      "ext": {
+        "span": 12
+      }
+    },
+    {
+      "fieldName": "sort",
+      "remark": "排序",
+      "component": "InputNumber",
+      "ext": {
+        "span": 6,
+        "required": 1,
+        "InputNumber_min": 0
+      }
+    },
+    {
+      "fieldName": "enabled",
+      "remark": "是否启用",
+      "component": "ApiDict",
+      "ext": {
+        "span": 6,
+        "required": 1,
+        "defaultValue": 1,
+        "ApiDict_code": "yes_no",
+        "ApiDict_renderType": "RadioGroup"
+      }
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "name": "用户信息",
+  "tableName": "sys_user",
+  "remark": "系统用户管理",
+  "ext": {
+    "layout": "horizontal"
+  },
+  "columns": [
+    {
+      "fieldName": "id",
+      "remark": "用户ID",
+      "component": "Input",
+      "ext": {
+        "addHide": 1,
+        "editHide": 0,
+        "viewHide": 1,
+        "listHide": 1
+      }
+    },
+    {
+      "fieldName": "user_name",
+      "remark": "用户名",
+      "component": "Input",
+      "ext": {
+        "span": 12,
+        "required": 1,
+        "help": "用于登录系统"
+      }
+    },
+    {
+      "fieldName": "real_name",
+      "remark": "姓名",
+      "component": "Input",
+      "ext": {
+        "span": 12,
+        "required": 1
+      }
+    },
+    {
+      "fieldName": "password",
+      "remark": "密码",
+      "component": "InputPassword",
+      "ext": {
+        "span": 12,
+        "addHide": 0,
+        "editHide": 1,
+        "viewHide": 1,
+        "listHide": 1,
+        "help": "5-18位数字、字母、特殊字符组成"
+      }
+    },
+    {
+      "fieldName": "nick_name",
+      "remark": "昵称",
+      "component": "Input",
+      "ext": {
+        "span": 12
+      }
+    },
+    {
+      "fieldName": "sex",
+      "remark": "性别",
+      "component": "ApiDict",
+      "ext": {
+        "span": 12,
+        "ApiDict_code": "sex",
+        "ApiDict_renderType": "RadioGroup"
+      }
+    },
+    {
+      "fieldName": "email",
+      "remark": "邮箱",
+      "component": "Input",
+      "ext": {
+        "span": 12
+      }
+    },
+    {
+      "fieldName": "mobile_phone",
+      "remark": "手机号码",
+      "component": "Input",
+      "ext": {
+        "span": 12,
+        "required": 1
+      }
+    },
+    {
+      "fieldName": "dept_id",
+      "remark": "所属部门",
+      "component": "ApiTreeSelect",
+      "ext": {
+        "span": 12,
+        "required": 1,
+        "ApiTreeSelect_api": "/sys/dept/tree",
+        "ApiTreeSelect_labelField": "name",
+        "ApiTreeSelect_valueField": "id"
+      }
+    },
+    {
+      "fieldName": "post_id",
+      "remark": "所属岗位",
+      "component": "ApiSelect",
+      "ext": {
+        "span": 12,
+        "required": 1,
+        "ApiSelect_api": "/sys/post/select",
+        "ApiSelect_cache": true
+      }
+    },
+    {
+      "fieldName": "role_id_list",
+      "remark": "所属角色",
+      "component": "ApiCheckboxClassGroup",
+      "ext": {
+        "span": 24,
+        "required": 1,
+        "ApiCheckboxClassGroup_api": "/sys/role/select"
+      }
+    },
+    {
+      "fieldName": "tel",
+      "remark": "联系电话",
+      "component": "Input",
+      "ext": {
+        "span": 12
+      }
+    },
+    {
+      "fieldName": "avatar",
+      "remark": "头像",
+      "component": "Avatar",
+      "ext": {
+        "span": 24
+      }
+    },
+    {
+      "fieldName": "remark",
+      "remark": "备注",
+      "component": "Textarea",
+      "ext": {
+        "span": 24
+      }
+    }
+  ]
+}
