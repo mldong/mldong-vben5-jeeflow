@@ -25,6 +25,7 @@
 | 5 | vben5-route | `vben5-route/` | Vben5 路由 | Vben5 路由配置使用指南 |
 | 6 | add-schema-component | `add-schema-component/` | 新增 Schema 组件 | 新增数据模型字段组件类型 |
 | 7 | sync-form-designer | `sync-form-designer/` | 同步 form-designer | 将 ext 配置同步到可视化设计器 |
+| 8 | vben5-modal-drawer | `vben5-modal-drawer/` | Modal/Drawer | Vben5 弹窗和抽屉组件使用指南 |
 
 ### ⏳ 待开发的技能
 
@@ -49,15 +50,16 @@ AI 助手会自动加载对应的技能文件并按照规范执行。
 
 ### 技能触发关键词
 
-| 序号 | 技能名称             | 触发关键词                                 |
-| ---- | -------------------- | ------------------------------------------ |
-| 1    | crud                 | CRUD、生成代码、增删改查、列表页、详情页   |
-| 2    | schemas-optimization | Schemas 优化、表单优化、表格优化、字段识别 |
-| 3    | vben5-form           | 表单、useVbenForm、表单布局、表单验证      |
-| 4    | vben5-grid           | 表格、useVbenVxeGrid、表格配置、搜索表单   |
-| 5    | vben5-route          | 路由、菜单配置、activePath、权限配置       |
-| 6    | add-schema-component | 新增组件、Schema组件扩展、ext配置注册       |
-| 7    | sync-form-designer   | 同步设计器、form-designer、可视化设计器同步  |
+| 序号 | 技能名称 | 触发关键词 |
+| --- | --- | --- |
+| 1 | crud | CRUD、生成代码、增删改查、列表页、详情页 |
+| 2 | schemas-optimization | Schemas 优化、表单优化、表格优化、字段识别 |
+| 3 | vben5-form | 表单、useVbenForm、表单布局、表单验证 |
+| 4 | vben5-grid | 表格、useVbenVxeGrid、表格配置、搜索表单 |
+| 5 | vben5-route | 路由、菜单配置、activePath、权限配置 |
+| 6 | add-schema-component | 新增组件、Schema组件扩展、ext配置注册 |
+| 7 | sync-form-designer | 同步设计器、form-designer、可视化设计器同步 |
+| 8 | vben5-modal-drawer | 弹窗、抽屉、Modal、Drawer、useVbenModal、useVbenDrawer |
 
 ## 📖 技能详细说明
 
@@ -175,6 +177,25 @@ AI 助手会自动加载对应的技能文件并按照规范执行。
 - FormProps/ControlProps Tab 配置项更新
 - handleAdd 默认值对齐
 - 同步验证结果
+
+### 8. vben5-modal-drawer
+
+**功能**：Vben5 Modal 和 Drawer 组件使用指南
+
+**使用场景**：
+
+- 使用 useVbenModal 创建弹窗
+- 使用 useVbenDrawer 创建抽屉
+- 表单弹窗、表单抽屉开发
+- 弹窗与抽屉的 API 方法和回调钩子
+
+**输出**：
+
+- Modal 使用模式
+- Drawer 使用模式
+- API 方法详解
+- 回调钩子说明
+- 真实场景示例
 
 ## 🔧 多平台支持
 
