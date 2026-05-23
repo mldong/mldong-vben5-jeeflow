@@ -23,6 +23,68 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 4. **符合项目惯例**：参考项目中已有的优质样例（如 sys/config，sys/dept，sys/dict，sys/dict-item，sys/menu，sys/post，sys/role，sys/user,dev/schema，dev/schema-field，dev/schema-group）
 5. **默认生成 Input**：代码生成器默认所有字段为 Input，需要 AI 智能优化
 
+## 组件配置参考
+
+> 完整的组件 ext 配置和转换规则请参考 [.qoder/rules/schema-data-model.md](../rules/schema-data-model.md)。
+
+### 常用组件速查
+
+| 组件                 | ext 前缀                          | 关键配置 |
+| -------------------- | --------------------------------- | -------- |
+| **ApiDict**          | `code`, `renderType`, `isBtn`     |
+| **ApiSelect**        | `api`, `params`, `mode`, `cache`  |
+| **ApiTreeSelect**    | `api`, `viewLabelKey`             |
+| **ApiRadioGroup**    | `api`, `immediate`                |
+| **ApiCheckboxGroup** | `api`, `immediate`                |
+| **ApiCascader**      | `api`, `isLoadData`, `showSearch` |
+| **ApiSelectTable**   | `api`, `columns`, `modalType`     |
+| **DatePicker**       | `mode`, `format`, `valueFormat`   |
+
+### 组件类型对照表
+
+#### 基础输入组件
+
+| 组件          | 说明     | 适用场景         |
+| ------------- | -------- | ---------------- |
+| Input         | 单行文本 | 姓名、账号、地址 |
+| InputNumber   | 数字输入 | 年龄、数量、金额 |
+| Textarea      | 多行文本 | 备注、描述       |
+| InputPassword | 密码输入 | 密码字段         |
+
+#### 选择组件
+
+| 组件             | 说明         | 适用场景         |
+| ---------------- | ------------ | ---------------- |
+| Select           | 静态下拉     | 少量固定选项     |
+| RadioGroup       | 单选按钮组   | 少量选项         |
+| CheckboxGroup    | 多选按钮组   | 标签选择         |
+| Switch           | 开关         | 是否启用         |
+| ApiSelect        | 远程下拉     | 动态数据（通用） |
+| ApiTreeSelect    | 远程树选择   | 部门、分类       |
+| ApiDict          | 字典选择     | 枚举类型         |
+| ApiRadioGroup    | 远程单选组   | 远程选项（单选） |
+| ApiCheckboxGroup | 远程多选组   | 远程选项（多选） |
+| ApiCascader      | 远程级联选择 | 省市联动         |
+| ApiSelectTable   | 表格选择器   | 选择后查看详情   |
+
+#### 日期时间组件
+
+| 组件        | 说明     | 适用场景   |
+| ----------- | -------- | ---------- |
+| DatePicker  | 日期选择 | 生日、日期 |
+| RangePicker | 日期范围 | 时间区间   |
+
+#### 其他组件
+
+| 组件       | 说明     | 适用场景   |
+| ---------- | -------- | ---------- |
+| Upload     | 文件上传 | 头像、附件 |
+| Divider    | 分割线   | 分组分隔   |
+| IconPicker | 图标选择 | 图标配置   |
+| AiEditor   | AI编辑器 | 富文本编辑 |
+| EditTable  | 编辑表格 | 键值对编辑 |
+| TableLink  | 路由跳转 | 表格列跳转 |
+
 ## 优化步骤
 
 ### 第零步：智能字段识别（核心）
@@ -32,7 +94,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 #### 字段类型识别规则
 
 | 字段名特征 | 标题关键词 | 组件类型 | 说明 |
-|-----------|----------|---------|------|
+| --- | --- | --- | --- |
 | 包含 `Type`, `Status`, `Gender`, `Category`, `Level` 等 | 包含"类型", "状态", "性别", "分类", "级别"等 | **ApiDict** | 字典字段 |
 | **`is` 开头** | **包含"是否"** | **ApiDict** | **通用字典 `yes_no`** |
 | 包含 `Time`, `Date`, `At` 等 | 包含"时间", "日期"等 | **DatePicker** | 日期字段 |
@@ -65,6 +127,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 ```
 
 **字典字段命名规律**：
+
 - `roleType` → 角色类型 → ApiDict → `sys_role_role_type`
 - `status` → 状态 → ApiDict → `表名_status`
 - `gender` → 性别 → ApiDict → `表名_gender`
@@ -98,6 +161,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 #### 1.2 枚举字段使用 cellRender + ApiDict
 
 **AI 识别逻辑**：
+
 1. 看到字段名包含 `Type`, `Status`, `Gender` 等 → 判断为字典字段
 2. **看到字段名以 `is` 开头 + 标题包含“是否” → 判断为通用字典 `yes_no`**
 3. 看到标题包含“类型”, “状态”, “性别”等 → 确认是字典字段
@@ -126,6 +190,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 ```
 
 **更多字典字段示例**：
+
 ```typescript
 // status → 状态
 { field: 'status', title: '状态', cellRender: { name: 'ApiDict', props: { code: '表名_status' } } }
@@ -147,6 +212,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 ```
 
 **说明**：
+
 - 表格列中的枚举字段保留 `cellRender`
 - 使用 `ApiDict` 组件，通过后端字典管理
 - 字典编码规范：`表名_字段名`（如：`sys_role_role_type`）
@@ -154,6 +220,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 #### 1.3 日期字段使用 cellRender + DatePicker
 
 **重要说明**：
+
 - ✅ **不使用 formatter**
 - ✅ 每个表单组件都有对应的回显组件
 - ✅ DatePicker 的回显组件也是 DatePicker
@@ -183,35 +250,36 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 ```
 
 **更多日期字段示例**：
+
 ```typescript
 // birthday → 出生日期
-{ 
-  field: 'birthday', 
-  title: '出生日期', 
-  cellRender: { 
-    name: 'DatePicker', 
-    props: { format: 'YYYY-MM-DD', valueFormat: 'YYYY-MM-DD' } 
-  } 
+{
+  field: 'birthday',
+  title: '出生日期',
+  cellRender: {
+    name: 'DatePicker',
+    props: { format: 'YYYY-MM-DD', valueFormat: 'YYYY-MM-DD' }
+  }
 }
 
 // startTime → 开始时间
-{ 
-  field: 'startTime', 
-  title: '开始时间', 
-  cellRender: { 
-    name: 'DatePicker', 
-    props: { format: 'YYYY-MM-DD HH:mm:ss', valueFormat: 'YYYY-MM-DD HH:mm:ss' } 
-  } 
+{
+  field: 'startTime',
+  title: '开始时间',
+  cellRender: {
+    name: 'DatePicker',
+    props: { format: 'YYYY-MM-DD HH:mm:ss', valueFormat: 'YYYY-MM-DD HH:mm:ss' }
+  }
 }
 
 // expiredAt → 过期时间
-{ 
-  field: 'expiredAt', 
-  title: '过期时间', 
-  cellRender: { 
-    name: 'DatePicker', 
-    props: { format: 'YYYY-MM-DD', valueFormat: 'YYYY-MM-DD' } 
-  } 
+{
+  field: 'expiredAt',
+  title: '过期时间',
+  cellRender: {
+    name: 'DatePicker',
+    props: { format: 'YYYY-MM-DD', valueFormat: 'YYYY-MM-DD' }
+  }
 }
 ```
 
@@ -232,6 +300,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 #### 2.1 搜索表单规范
 
 **⚠️ 重要约束**（来自 vben5-form 技能）：
+
 - ❌ **不要配置 `formItemClass`** - 搜索表单父容器有自己的布局
 - ❌ **不要配置 `rules`** - 搜索表单不需要验证
 - ❌ **不要配置 `defaultValue`** - 搜索表单通常不需要默认值
@@ -251,6 +320,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 ```
 
 **搜索字段命名规范**：
+
 - `m_LIKE_字段名`：模糊搜索（文本字段）
 - `m_EQ_字段名`：精确匹配（**仅 `yes_no` 字典**）
 - `m_IN_字段名`：包含匹配（**其他所有字典字段，多选**）
@@ -259,6 +329,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 #### 2.3 枚举字段搜索（使用 ApiDict）
 
 **AI 识别逻辑**：
+
 1. 识别搜索字段中的枚举字段（字段名包含 Type, Status, Gender 等）
 2. 将默认的 Input 改为 ApiDict
 3. **根据字典类型决定搜索方式**：
@@ -295,6 +366,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 ```
 
 **yes_no 特殊处理**：
+
 ```typescript
 // yes_no 使用 m_EQ_ 单选
 {
@@ -335,6 +407,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 #### 3.2 字典字段使用 ApiDict
 
 **AI 识别逻辑**：
+
 1. 遍历表单字段，根据字段名和标题判断是否为字典字段
 2. 将默认的 Input 改为 ApiDict
 3. 配置完整的 ApiDict 属性（code, renderType, placeholder）
@@ -369,6 +442,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 ```
 
 **更多字典字段识别示例**：
+
 ```typescript
 // gender → 性别 → ApiDict
 {
@@ -430,6 +504,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 ```
 
 **ApiDict 完整配置**：
+
 ```typescript
 {
   component: 'ApiDict',
@@ -448,6 +523,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 **框架提供通用下拉接口规范**：
 
 **接口路径规则**：`/{module}/{entity}/select`，如：
+
 - `/biz/student/select` - 学生下拉列表
 - `/biz/clazz/select` - 班级下拉列表
 - `/sys/user/select` - 用户下拉列表
@@ -455,16 +531,18 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 - `/dev/schemaGroup/select` - 元数据分组下拉列表
 
 **后端返回格式**：
+
 ```typescript
 // 通用下拉接口已返回标准格式：[{ label: 'xxx', value: 'xxx' }]
 // 无需配置 labelField 和 valueField
 [
   { label: '张三', value: '1' },
-  { label: '李四', value: '2' }
-]
+  { label: '李四', value: '2' },
+];
 ```
 
 **使用方式**：
+
 ```typescript
 // ✅ 推荐：直接使用字符串路径，无需 labelField/valueField
 {
@@ -498,6 +576,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 ```
 
 **ApiSelect 完整配置**：
+
 ```typescript
 {
   component: 'ApiSelect',
@@ -520,11 +599,12 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 **关联字段识别规则**：
 
 | 字段名特征 | 标题关键词 | 组件类型 | API路径示例 |
-|-----------|----------|---------|----------|
+| --- | --- | --- | --- |
 | 包含 `Id` 结尾 | 包含"用户", "学生", "班级", "部门", "岗位", "角色"等 | **ApiSelect** | `/biz/{entity}/select` |
 | 包含 `IdList`, `Ids` 结尾 | 包含"列表", "多个"等 | **ApiSelect + mode: multiple** | `/biz/{entity}/select` |
 
 **关联字段示例**：
+
 ```typescript
 // classId → 班级 → ApiSelect
 {
@@ -595,6 +675,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 ```
 
 **说明**：
+
 - ✅ 使用字符串 API 路径，框架自动处理数据加载
 - ✅ 使用 `params.labelKey` 和 `params.valueKey` 告诉后端如何转换数据
 - ✅ 后端返回标准格式 `[{ label, value }]`，前端直接使用
@@ -603,7 +684,87 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 - ✅ 支持搜索功能（`showSearch: true` + `searchKeys`）
 - ✅ 支持多选模式（`mode: 'multiple'`）
 
-#### 3.4 开关字段（使用按钮样式）
+#### 3.4 其他远程 API 组件
+
+除了 ApiSelect，还有其他远程 API 组件可用：
+
+**ApiRadioGroup（远程单选组）**：
+
+```typescript
+{
+  fieldName: 'region',
+  label: '所属区域',
+  component: 'ApiRadioGroup',
+  componentProps: {
+    api: '/sys/region/select',
+    immediate: true,
+    numberToString: true,
+  },
+  formItemClass: 'md:col-span-12 sm:col-span-1',
+}
+```
+
+**ApiCheckboxGroup（远程多选组）**：
+
+```typescript
+{
+  fieldName: 'tags',
+  label: '标签',
+  component: 'ApiCheckboxGroup',
+  componentProps: {
+    api: '/biz/tag/select',
+    immediate: true,
+    numberToString: true,
+  },
+  formItemClass: 'md:col-span-12 sm:col-span-1',
+}
+```
+
+**ApiCascader（远程级联选择）**：
+
+```typescript
+{
+  fieldName: 'area',
+  label: '所在地区',
+  component: 'ApiCascader',
+  componentProps: {
+    api: '/sys/area/tree',
+    isLoadData: true,           // 动态加载
+    showSearch: true,           // 支持搜索
+    asyncFetchParamKey: 'parentCode',  // 懒加载参数
+  },
+  formItemClass: 'md:col-span-12 sm:col-span-1',
+}
+```
+
+**ApiSelectTable（表格选择器）** ⭐：
+
+```typescript
+{
+  fieldName: 'userId',
+  label: '选择用户',
+  component: 'ApiSelectTable',
+  componentProps: {
+    api: '/sys/user/page',       // 分页接口
+    modalType: 'modal',          // 或 'drawer'
+    width: 800,
+    labelField: 'realName',      // 回显字段
+    valueField: 'id',            // 值字段
+    columns: [                   // 表格列定义
+      { label: '姓名', value: 'realName' },
+      { label: '手机号', value: 'mobilePhone' },
+    ],
+    searchKeys: [               // 搜索字段
+      { label: '姓名', value: 'realName' },
+      { label: '手机号', value: 'mobilePhone' },
+    ],
+    multiple: false,            // 单选
+  },
+  formItemClass: 'md:col-span-12 sm:col-span-1',
+}
+```
+
+#### 3.5 开关字段（使用按钮样式）
 
 ```typescript
 {
@@ -622,7 +783,7 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 }
 ```
 
-#### 3.5 表单布局规范
+#### 3.6 表单布局规范
 
 **根据 vben5-form 技能**：
 
@@ -646,17 +807,17 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 }
 ```
 
-#### 3.6 验证规则
+#### 3.7 验证规则
 
 ```typescript
 // 文本字段
-rules: 'required'
+rules: 'required';
 
 // 下拉选择字段
-rules: 'selectRequired'
+rules: 'selectRequired';
 
 // 数字字段
-rules: 'required'
+rules: 'required';
 ```
 
 ## 优化示例对照
@@ -664,6 +825,7 @@ rules: 'required'
 ### 完整示例：角色管理
 
 **生成后（默认全是Input）**：
+
 ```typescript
 // 表格列：全是Input
 columns: [
@@ -690,6 +852,7 @@ searchFormSchemas: {
 ```
 
 **AI 优化后**：
+
 ```typescript
 // 表格列：智能识别字典字段和日期字段
 columns: [
@@ -715,7 +878,7 @@ columns: [
     },
   },
   { field: 'sort', title: '排序', width: 80 },
-  { 
+  {
     field: 'createTime',
     title: '创建时间',
     minWidth: 160,
@@ -735,10 +898,10 @@ searchFormSchemas: {
       component: 'ApiDict',  // AI 识别 enabled 为 yes_no 字典
       fieldName: 'm_EQ_enabled',  // yes_no 使用 m_EQ_ 单选
       label: '是否启用',
-      componentProps: { 
-        placeholder: '请选择', 
-        allowClear: true, 
-        code: 'yes_no', 
+      componentProps: {
+        placeholder: '请选择',
+        allowClear: true,
+        code: 'yes_no',
         renderType: 'Select',  // 统一使用 Select
         // 不需要 mode: 'multiple'
       },
@@ -747,10 +910,10 @@ searchFormSchemas: {
       component: 'ApiDict',  // AI 识别 roleType 为非 yes_no 字典
       fieldName: 'm_IN_roleType',  // 其他字典使用 m_IN_ 多选
       label: '角色类型',
-      componentProps: { 
-        placeholder: '请选择', 
-        allowClear: true, 
-        code: 'sys_role_role_type', 
+      componentProps: {
+        placeholder: '请选择',
+        allowClear: true,
+        code: 'sys_role_role_type',
         renderType: 'Select',  // 统一使用 Select
         mode: 'multiple',  // 多选模式
       },
@@ -797,6 +960,7 @@ searchFormSchemas: {
 完成优化后，检查以下项目：
 
 ### 表格列
+
 - [ ] 移除了 id 字段
 - [ ] 移除了 createUser, updateUser 系统字段
 - [ ] 枚举字段使用 cellRender + ApiDict
@@ -804,13 +968,15 @@ searchFormSchemas: {
 - [ ] 操作列固定在右侧
 
 ### 搜索表单
+
 - [ ] 配置了 2-4 个搜索字段
 - [ ] 没有配置 formItemClass
 - [ ] 没有配置 rules
-- [ ] 枚举字段使用 ApiDict + m_EQ_
-- [ ] 文本字段使用 m_LIKE_
+- [ ] 枚举字段使用 ApiDict + m*EQ*
+- [ ] 文本字段使用 m*LIKE*
 
 ### 表单字段
+
 - [ ] 系统字段设置了 dependencies.show: false
 - [ ] 字典字段使用 ApiDict
 - [ ] ApiDict 配置完整（code, renderType, placeholder）
@@ -825,6 +991,9 @@ searchFormSchemas: {
 - [Vben5 表格使用技能](../vben5-grid/SKILL.md)
 - [CRUD 技能文档](../crud/SKILL.md)
 - [元数据配置文档](../crud/metadata-config.md)
+- [新增 Schema 组件技能](../add-schema-component/SKILL.md)
+- [同步表单设计器技能](../sync-form-designer/SKILL.md)
+- [生成 Schema 技能](../generate-schema/SKILL.md)
 
 ## 项目参考样例
 

@@ -137,7 +137,7 @@ description: 根据用户需求生成 Schema 数据模型 JSON，可直接导入
 
 | 配置项 | 类型 | 说明 | 示例 |
 | --- | --- | --- | --- |
-| span | number | 栅格宽度（6=半宽, 12=整宽） | 6, 12 |
+| span | number | 栅格宽度（24栅格，12=两列，24=整宽） | 6, 12 |
 | required | number | 是否必填（1=是, 0=否） | 1 |
 | addHide | number | 新增时隐藏 | 0, 1 |
 | editHide | number | 编辑时隐藏 | 0, 1 |
@@ -203,7 +203,36 @@ ID 字段需要特殊处理：
 }
 ```
 
-#### 4. 分割线（分组）
+#### 4. defaultValue 默认值配置 ⭐ 重要
+
+以下字段建议设置 `defaultValue`，确保新增时有合理的默认值：
+
+| 字段场景                   | defaultValue | 说明           |
+| -------------------------- | ------------ | -------------- |
+| `enabled`（是否启用）      | `1`          | 默认启用       |
+| `type`（类型，如菜单类型） | `1`          | 默认第一种类型 |
+| `sex`（性别）              | `3`          | 默认未知       |
+| `isShow`（是否显示）       | `1`          | 默认显示       |
+| `isCache`（是否缓存）      | `0`          | 默认不缓存     |
+| `isSync`（是否同步）       | `0`          | 默认不同步     |
+| `isLocked`（是否锁定）     | `0`          | 默认不锁定     |
+
+**示例**：
+
+```json
+{
+  "fieldName": "enabled",
+  "defaultValue": 1,
+  "component": "ApiDict",
+  "ext": {
+    "ApiDict_code": "yes_no",
+    "ApiDict_renderType": "RadioGroup",
+    "ApiDict_isBtn": true
+  }
+}
+```
+
+#### 5. 分割线（分组）
 
 使用 `Divider` 组件进行字段分组：
 
@@ -215,7 +244,7 @@ ID 字段需要特殊处理：
 }
 ```
 
-#### 5. 搜索字段配置 ⭐
+#### 6. 搜索字段配置 ⭐
 
 搜索字段必须同时配置 `search: 1` 和 `searchType`：
 
@@ -250,23 +279,50 @@ ID 字段需要特殊处理：
 }
 ```
 
-### 组件专属配置
+---
 
-组件专属配置使用 `组件名_配置名` 格式：
+## 组件配置参考
 
-| 组件              | 配置项                | 说明       | 示例                |
-| ----------------- | --------------------- | ---------- | ------------------- |
-| **Input**         | Input_type            | 输入框类型 | 'text', 'hidden'    |
-| **Select**        | Select_options        | 选项数据   | [{label, value}]    |
-| **ApiDict**       | ApiDict_code          | 字典编码   | 'yes_no', 'sex'     |
-| **ApiSelect**     | ApiSelect_api         | API 地址   | '/sys/post/select'  |
-| **ApiTreeSelect** | ApiTreeSelect_api     | 树形 API   | '/sys/dept/tree'    |
-| **DatePicker**    | DatePicker_format     | 日期格式   | 'YYYY-MM-DD'        |
-| **RangePicker**   | RangePicker_format    | 范围格式   | 'YYYY-MM-DD'        |
-| **Upload**        | Upload_action         | 上传地址   | '/upload'           |
-| **Switch**        | Switch_checkedValue   | 选中值     | 1                   |
-|                   | Switch_unCheckedValue | 未选中值   | 0                   |
-|                   | Switch_dataType       | 数据类型   | 'number', 'boolean' |
+> 完整的组件 ext 配置清单请参考 [.qoder/rules/schema-data-model.md](../rules/schema-data-model.md) 第三章 SchemaField 的"组件专属 ext 配置"部分。
+
+### 常用组件速查
+
+| 组件 | ext 前缀 | 关键配置 |
+| --- | --- | --- |
+| **ApiDict** | `ApiDict_` | `code`, `renderType`, `isBtn` |
+| **ApiSelect** | `ApiSelect_` | `api`, `params`, `mode`, `cache` |
+| **ApiTreeSelect** | `ApiTreeSelect_` | `api`, `viewLabelKey` |
+| **ApiRadioGroup** | `ApiRadioGroup_` | `api`, `immediate` |
+| **ApiCheckboxGroup** | `ApiCheckboxGroup_` | `api`, `immediate` |
+| **ApiCascader** | `ApiCascader_` | `api`, `isLoadData`, `showSearch` |
+| **ApiSelectTable** | `ApiSelectTable_` | `api`, `columns`, `modalType` |
+| **DatePicker** | `DatePicker_` | `mode`, `format`, `valueFormat` |
+| **Input** | `Input_` | `type`, `maxlength` |
+| **InputPassword** | `InputPassword_` | `visibilityToggle` |
+| **Switch** | `Switch_` | `dataType`, `checkedValue` |
+
+### 常用字典编码
+
+```json
+"yes_no"               // 是否
+"sex"                  // 性别
+"sys_menu_type"         // 菜单类型
+"sys_role_role_type"   // 角色类型
+```
+
+### 常用 API 路径
+
+| 关联类型 | API 路径           | 说明     |
+| -------- | ------------------ | -------- |
+| 部门     | `/sys/dept/tree`   | 树形接口 |
+| 菜单     | `/sys/menu/tree`   | 树形接口 |
+| 用户     | `/sys/user/select` | 用户下拉 |
+| 岗位     | `/sys/post/select` | 岗位下拉 |
+| 角色     | `/sys/role/select` | 角色下拉 |
+
+---
+
+## 组件类型对照表
 
 ---
 
@@ -283,15 +339,19 @@ ID 字段需要特殊处理：
 
 ### 选择组件
 
-| 组件          | 说明       | 适用场景   |
-| ------------- | ---------- | ---------- |
-| Select        | 下拉选择   | 状态、类型 |
-| RadioGroup    | 单选按钮组 | 少量选项   |
-| CheckboxGroup | 多选按钮组 | 标签选择   |
-| Switch        | 开关       | 是否启用   |
-| ApiSelect     | 远程下拉   | 动态数据   |
-| ApiTreeSelect | 远程树选择 | 部门、分类 |
-| ApiDict       | 字典选择   | 枚举类型   |
+| 组件                  | 说明         | 适用场景     |
+| --------------------- | ------------ | ------------ |
+| Select                | 静态下拉     | 少量固定选项 |
+| RadioGroup            | 单选按钮组   | 少量选项     |
+| CheckboxGroup         | 多选按钮组   | 标签选择     |
+| Switch                | 开关         | 是否启用     |
+| ApiSelect             | 远程下拉     | 动态数据     |
+| ApiTreeSelect         | 远程树选择   | 部门、分类   |
+| ApiDict               | 字典选择     | 枚举类型     |
+| ApiRadioGroup         | 远程单选组   | 远程选项     |
+| ApiCheckboxGroup      | 远程多选组   | 远程多选     |
+| ApiRadioClassGroup    | 远程分组单选 | 按分类选项   |
+| ApiCheckboxClassGroup | 远程分组多选 | 按分类多选   |
 
 ### 日期时间组件
 
@@ -299,15 +359,20 @@ ID 字段需要特殊处理：
 | ----------- | -------- | ---------- |
 | DatePicker  | 日期选择 | 生日、日期 |
 | RangePicker | 日期范围 | 时间区间   |
-| TimePicker  | 时间选择 | 几点几分   |
+
+> 💡 **提示**：如需时间选择，将 `DatePicker_mode` 设置为 `'time'` 即可。
 
 ### 其他组件
 
-| 组件     | 说明     | 适用场景   |
-| -------- | -------- | ---------- |
-| Upload   | 文件上传 | 头像、附件 |
-| Divider  | 分割线   | 分组分隔   |
-| Cascader | 级联选择 | 省市联动   |
+| 组件           | 说明         | 适用场景       |
+| -------------- | ------------ | -------------- |
+| Upload         | 文件上传     | 头像、附件     |
+| Divider        | 分割线       | 分组分隔       |
+| IconPicker     | 图标选择     | 图标配置       |
+| ApiCascader    | 远程级联选择 | 省市联动       |
+| ApiSelectTable | 表格选择器   | 选择后查看详情 |
+| EditTable      | 编辑表格     | 键值对编辑     |
+| AiEditor       | AI编辑器     | 富文本编辑     |
 
 ---
 
@@ -605,7 +670,31 @@ ID 字段需要特殊处理：
 
 ## 参考示例 samples/
 
-基于 `views/sys/` 模块真实配置生成的 Schema 示例，可直接参考：
+### samples 定位
+
+samples 是参考示例文件，位于 `generate-schema/samples/` 目录下，用于帮助 AI 理解如何生成符合 schema.ts 转换规则的 JSON。
+
+**AI 生成时应该**：
+
+1. 参考 samples 中的字段配置和 ext 格式
+2. 根据字段语义选择合适的组件类型
+3. 根据组件类型从 `schema-field/data/` 中选择合适的 ext 配置
+
+### 能力边界
+
+- ✅ 表单布局（span、layout）
+- ✅ 字段配置（required、help、hide）
+- ✅ 组件属性（ApiDict_code、ApiSelect_api 等）
+- ✅ 默认值（defaultValue）
+
+- ❌ 复杂依赖逻辑（dependencies.disabled/if/rules 函数）
+- ❌ 确认密码一致性验证
+- ❌ 权限控制逻辑
+- ❌ 动态组件属性（componentProps 函数）
+
+> 💡 **提示**：复杂交互场景需要在表单设计器中手动补充。
+
+### 文件说明
 
 | 文件 | 场景 | 特点 |
 | --- | --- | --- |
@@ -615,19 +704,24 @@ ID 字段需要特殊处理：
 | `04-post-form.json` | 岗位管理 | 简洁表单示例 |
 | `05-menu-form.json` | 菜单管理 | 包含 labelWidth、自定义 help |
 
+### 常用配置模板
+
 **API 组件使用规范**：
 
-- **字典字段** → `ApiDict` + `ApiDict_code: "字典编码"`
+- **字典字段** → `ApiDict` + `ApiDict_code: "字典编码"` + `ApiDict_renderType: "RadioGroup"` + `ApiDict_isBtn: true`
 - **树形数据** → `ApiTreeSelect` + `ApiTreeSelect_api: "/接口地址"`
 - **列表数据** → `ApiSelect` + `ApiSelect_api: "/接口地址"`
 - **多选数据** → `ApiSelect` + `ApiSelect_mode: "multiple"`
+- **分组多选** → `ApiCheckboxClassGroup` + `ApiCheckboxClassGroup_api`
 
 **常用字典 Code**：
 
-- `yes_no` - 是否
-- `sex` - 性别
-- `sys_menu_type` - 菜单类型
-- `sys_role_role_type` - 角色类型
+| 字典编码             | 说明     |
+| -------------------- | -------- |
+| `yes_no`             | 是否     |
+| `sex`                | 性别     |
+| `sys_menu_type`      | 菜单类型 |
+| `sys_role_role_type` | 角色类型 |
 
 ---
 
@@ -704,12 +798,28 @@ ID 字段需要特殊处理：
 
 ## 注意事项
 
-1. **fieldName** 使用英文下划线命名，如 `user_name`、`order_no`、`customer_name`，与数据库表字段名保持一致
+1. **fieldName** 使用英文下划线命名，如 `user_name`、`order_no`，与数据库表字段名保持一致
 2. **remark** 使用中文描述，如 `用户名`、`订单号`
-3. **span** 控制布局：6=两列、12=单列、24=占满整行
+3. **span 控制布局**：框架栅格为 24，span 值会自动除以 2 转换为 Tailwind 栅格
+   - `span: 12` → `md:col-span-6`（两列布局）
+   - `span: 24` → `md:col-span-12`（单列布局）
 4. **required** 值为数字：1=必填、0=非必填
-5. **组件专属配置** 使用 `组件名_配置名` 格式
+5. **组件专属配置** 使用 `组件名_配置名` 格式，如 `ApiDict_code`、`ApiSelect_api`
+6. **RadioGroup 按钮样式** 需要同时配置 `ApiDict_renderType: "RadioGroup"` 和 `ApiDict_isBtn: true`
+7. **默认值** 对于 `enabled`、`type`、`sex` 等字段建议设置 `defaultValue`
+8. **fieldName 重复** 在同一个 schema 中不能有相同的 fieldName
+9. **ext 字段** 不能省略，即使为空也要写 `ext: {}`
 
----
+## schema.ts 转换说明
+
+生成的 JSON 会通过 `src/store/schema.ts` 中的转换函数处理：
+
+| JSON 配置                | 转换结果                              |
+| ------------------------ | ------------------------------------- |
+| `fieldName: "user_name"` | `fieldName: "userName"`（自动转驼峰） |
+| `span: 12`               | `formItemClass: "md:col-span-6"`      |
+| `required: 1`            | `rules: "required"`                   |
+| `viewHide: 1`            | `ifDetail: false`                     |
+| `ApiDict_code: "yes_no"` | `componentProps.code: "yes_no"`       |
 
 > 💡 **提示**：生成的 Schema 可直接粘贴到表单设计器的"导入 JSON"功能中使用。

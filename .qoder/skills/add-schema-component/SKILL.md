@@ -10,9 +10,15 @@ description: 新增数据模型字段组件类型到SchemaField系统。当需�
 在数据模型系统中为 SchemaField 新增一种可选的组件类型（如 `RichTextEditor`、`ColorPicker` 等）。
 
 核心机制：
+
 - 组件数据文件放在 `src/views/dev/schema-field/data/`，由 `import.meta.glob` 自动发现
 - ext 配置遵循 `{组件名}_{属性名}` 命名约定，由 `toComponentProps()` 自动映射
 - 类型定义放在 `src/components/form/types/`，设计器配置和组件 props 复用同一套类型
+
+> ⚠️ **重要提醒**：新增组件后，需要同步更新以下技能文档：
+>
+> - [generate-schema 技能](../generate-schema/SKILL.md) - 在"组件专属配置（完整清单）"章节添加新组件的 ext 配置表
+> - [schemas-optimization 技能](../schemas-optimization/SKILL.md) - 在"组件序号区间约定"和"组件类型对照表"章节添加新组件
 
 > 数据结构参考：`.qoder/rules/schema-data-model.md` 第三章 SchemaField
 
@@ -32,6 +38,7 @@ form/components/{ComponentName}.vue
 ```
 
 **好处**：
+
 1. 类型一次定义，设计器和组件复用
 2. 便于 AI 理解组件配置结构
 3. 新增组件时有标准模板可参考
@@ -56,13 +63,13 @@ form/components/{ComponentName}.vue
 
 **序号区间约定**：
 
-| 区间 | 分类 | 示例 |
-|------|------|------|
-| 100-170 | 基础表单控件 | Input, Select, RadioGroup, Switch |
-| 175-204 | API 远程数据组件 | ApiDict, ApiSelect, ApiCascader |
-| 205-210 | 日期组件 | DatePicker, RangePicker |
-| 210+ | 高级/扩展组件 | Upload, TableLink |
-| 900+ | 自定义/特殊组件 | CustomComponent |
+| 区间    | 分类             | 示例                              |
+| ------- | ---------------- | --------------------------------- |
+| 100-170 | 基础表单控件     | Input, Select, RadioGroup, Switch |
+| 175-204 | API 远程数据组件 | ApiDict, ApiSelect, ApiCascader   |
+| 205-210 | 日期组件         | DatePicker, RangePicker           |
+| 210+    | 高级/扩展组件    | Upload, TableLink                 |
+| 900+    | 自定义/特殊组件  | CustomComponent                   |
 
 在现有同类组件序号基础上递增即可，如新增一个 API 类组件放在 `205`。
 
@@ -73,16 +80,16 @@ form/components/{ComponentName}.vue
 ```typescript
 // 文件模板
 export default {
-  label: '组件显示名',           // 在下拉选项中显示的名称
-  value: 'ComponentName',       // 组件标识（PascalCase），即 column.component 的值
-  type: 'form',                 // 'form' = 表单录入组件，'display' = 表格/详情回显组件
+  label: '组件显示名', // 在下拉选项中显示的名称
+  value: 'ComponentName', // 组件标识（PascalCase），即 column.component 的值
+  type: 'form', // 'form' = 表单录入组件，'display' = 表格/详情回显组件
   // icon: 'ant-design:xxx-outlined',  // 可选：调色板显示图标
   props: [
     // ext 专属配置项列表，每项为一个 VbenForm schema 对象
     {
       fieldName: 'ext.{属性名}',
       label: '配置标签',
-      component: 'Input',       // 在配置表单中用什么组件来编辑这个属性
+      component: 'Input', // 在配置表单中用什么组件来编辑这个属性
       formItemClass: 'col-span-6',
       detailSpan: 6,
     },
@@ -167,6 +174,7 @@ const emit = defineEmits<{
 `src/views/dev/schema-field/data/index.ts` 使用 `import.meta.glob('./**/*.ts', { eager: true })` 自动扫描所有 `.ts` 文件。
 
 新文件无需手动注册，`data/index.ts` 会自动：
+
 - 将导出的对象推入 `componentData[]`（用于 schema-field 组件下拉）
 - 若 `type !== 'display'`，同时推入 `formComponentData[]`（用于 form-designer）
 - 将 `props` 数组展开推入 `componentPropsData[]`，并自动：
@@ -178,10 +186,12 @@ const emit = defineEmits<{
 查看 `src/store/schema.ts` 的 `toComponentProps()` 函数，确认新组件是否需要特殊转换逻辑。
 
 **不需要处理的情况**（绝大多数）：
+
 - 组件的 ext 属性直接映射到 componentProps，`{组件名}_` 前缀自动剥离
 - 不需要在 `toComponentProps()` 中加任何代码
 
 **需要处理的情况**（少数）：
+
 - 组件名需要动态替换（如 `CustomComponent` → 读取 `componentName`）
 - 组件需要特殊 placeholder 生成规则
 - 组件需要追加固定属性（如 `InputNumber` → `class: 'w-full'`）
@@ -205,6 +215,7 @@ pnpm dev
 ```
 
 验证方式：
+
 1. 进入 **在线开发 → 数据模型管理 → 模型字段 → 新增/编辑**
 2. 在**组件类型**下拉中确认新组件出现
 3. 选中新组件，确认专属配置项正确显示
@@ -275,6 +286,7 @@ export interface EmojiPickerProps extends EmojiPickerComponentConfig {
 **步骤 5**：创建 Vue 组件 `src/components/form/components/EmojiPicker.vue`（如需自定义实现）。
 
 **步骤 6**：检查 `toComponentProps()`——不需要特殊处理。此组件配置为：
+
 - `ext.EmojiPicker_size` → 自动映射为 `componentProps.size`
 - `ext.EmojiPicker_maxEmojis` → 自动映射为 `componentProps.maxEmojis`
 
@@ -328,6 +340,7 @@ export interface ApiSelectTableProps extends ApiSelectTableComponentConfig {
 ## 检查清单
 
 ### data 文件
+
 - [ ] 文件名符合 `{序号}.{组件名}.ts` 规范
 - [ ] `label` 清晰描述组件用途
 - [ ] `value` 为 PascalCase 的组件标识
@@ -335,17 +348,20 @@ export interface ApiSelectTableProps extends ApiSelectTableComponentConfig {
 - [ ] 所有 prop 的 `fieldName` 以 `ext.` 开头
 
 ### 类型定义文件
+
 - [ ] 创建 `src/components/form/types/{component-name}.ts`
 - [ ] 定义 `{ComponentName}ComponentConfig` 接口
 - [ ] 定义 `{ComponentName}Props extends {ComponentName}ComponentConfig` 接口
 - [ ] 在 `src/components/form/types/index.ts` 中导出
 
 ### Vue 组件（如需自定义实现）
+
 - [ ] 创建 `src/components/form/components/{ComponentName}.vue`
 - [ ] 使用 `import type { {ComponentName}Props } from '../types'`
 - [ ] 正确实现 `defineEmits<{ update:value }>()`
 
 ### 验证
+
 - [ ] 检查 `toComponentProps()` 是否需要特殊处理
 - [ ] 重启开发服务器验证
 - [ ] 在模型字段编辑页确认组件可选
