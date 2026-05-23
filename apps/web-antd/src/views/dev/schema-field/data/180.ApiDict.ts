@@ -7,9 +7,13 @@ export default {
     {
       fieldName: 'ext.code',
       label: '字典编码',
-      component: 'Input',
+      component: 'DictCodeSelect',
       formItemClass: 'col-span-6',
       detailSpan: 6,
+      defaultValue: 'yes_no',
+      componentProps: {
+        showSearch: true,
+      },
     },
     {
       fieldName: 'ext.dataType',
