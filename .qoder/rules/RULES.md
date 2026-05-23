@@ -46,7 +46,72 @@ trigger: always_on
 | 8 | [extension-patterns/README.md](extension-patterns/README.md) | 7 种扩展功能开发模式 | 复杂业务场景 |
 | 9 | [schema-data-model.md](schema-data-model.md) | 数据模型三层数据结构与 ext 配置规范 | Schema 配置、表单/表格动态生成 |
 
-### 🔄 待定义的规则
+---
+
+## 🎯 技能优先级映射
+
+> **⚠️ AI 必读**：处理以下场景时，必须先调用 Skill 工具加载对应技能，再进行开发
+
+### 自动识别机制
+
+AI 在**分析开发任务时**，应自动识别需要的组件类型，并加载对应技能：
+
+| 任务分析              | 自动识别         | 加载技能           |
+| --------------------- | ---------------- | ------------------ |
+| 任务包含列表/表格     | 需要 Grid 组件   | vben5-grid         |
+| 任务包含表单/输入     | 需要 Form 组件   | vben5-form         |
+| 任务包含新增/编辑弹窗 | 需要 Modal 组件  | vben5-modal-drawer |
+| 任务包含侧边面板      | 需要 Drawer 组件 | vben5-modal-drawer |
+| 任务涉及菜单/权限     | 需要路由配置     | vben5-route        |
+| 任务涉及 CRUD         | 需要代码生成     | crud               |
+
+### 技能映射表
+
+| 场景类型 | 优先查看技能 | 触发关键词 |
+| --- | --- | --- |
+| **表单开发** | vben5-form | useVbenForm、表单验证、表单联动、表单布局 |
+| **表格开发** | vben5-grid | useVbenVxeGrid、表格配置、搜索表单、分页排序 |
+| **路由配置** | vben5-route | 路由、菜单、权限、perms、btns、前端路由 |
+| **弹窗开发** | vben5-modal-drawer | useVbenModal、Modal、弹窗 |
+| **抽屉开发** | vben5-modal-drawer | useVbenDrawer、Drawer、抽屉 |
+| **CRUD生成** | crud | 代码生成、CRUD、生成列表页/表单页 |
+| **Schema优化** | schemas-optimization | schemas配置、表单字段、表格列 |
+| **组件类型扩展** | add-schema-component | 新增组件类型、ext配置 |
+| **设计器同步** | sync-form-designer | form-designer、设计器 |
+
+### 开发流程（AI 必执行）
+
+```
+1. 分析任务
+   ├─ 识别需要的组件类型（表单/表格/弹窗/抽屉/路由）
+   └─ 识别需要的技能（CRUD/Schema优化/扩展模式）
+
+2. 加载技能
+   └─ 调用 Skill 工具加载对应技能文档
+
+3. 执行开发
+   └─ 按照技能文档 + 规则进行开发
+
+4. 复杂场景
+   └─ 同时加载多个技能（如：Modal + Form）
+```
+
+### 优先级规则
+
+1. **必须先看技能**：动手开发前，先调用 `Skill` 工具加载对应技能
+2. **技能 + 规则结合**：技能文档 + rules 中的基础规范一起使用
+3. **技能优先于示例**：如果技能与规则中的代码示例冲突，以技能为准
+4. **复杂场景多技能**：复杂场景可组合多个技能（如：Modal + Form）
+
+### 使用示例
+
+```
+用户：帮我配置一个表单验证
+AI：
+1. 先调用 Skill('vben5-form') 加载表单技能
+2. 按照技能文档中的验证规则进行配置
+3. 结合 rules 中的 naming-conventions 命名
+```
 
 | #   | 规则文件        | 说明                            | 状态      |
 | --- | --------------- | ------------------------------- | --------- |

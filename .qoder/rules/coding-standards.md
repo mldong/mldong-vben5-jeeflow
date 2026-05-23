@@ -103,6 +103,12 @@ resetPassword; // 重置密码
 
 ## 🧩 组件使用规范（核心）
 
+> ⚠️ **技能优先**：涉及表单/表格/弹窗/抽屉时，必须先加载对应技能
+>
+> - 表单开发 → `Skill('vben5-form')`
+> - 表格开发 → `Skill('vben5-grid')`
+> - 弹窗抽屉 → `Skill('vben5-modal-drawer')`
+
 ### 按需引入
 
 ```vue
@@ -162,6 +168,11 @@ defineExpose(DrawerApi);
 
 ## 📄 页面开发规范（核心）
 
+> ⚠️ **技能优先**：开发列表页/表单页时，必须先加载对应技能
+>
+> - 列表页 → `Skill('vben5-grid')` + `Skill('crud')`
+> - 表单页 → `Skill('vben5-form')`
+
 ### 列表页骨架
 
 ```vue
@@ -206,6 +217,8 @@ const [Grid, gridApi] = useVbenVxeGrid({
 ---
 
 ## 🔀 路由配置规范（核心）
+
+> ⚠️ **技能优先**：配置路由时，必须先加载对应技能 → `Skill('vben5-route')`
 
 ### 路由结构
 
