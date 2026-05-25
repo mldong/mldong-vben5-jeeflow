@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onActivated, onMounted, ref, watch } from 'vue';
 
 import { Page, useVbenDrawer, useVbenModal } from '@vben/common-ui';
 
@@ -208,6 +208,14 @@ watch(
   { immediate: true },
 );
 onMounted(() => loadSchema());
+
+// 处理 keepAlive 缓存恢复时的场景
+onActivated(() => {
+  // 缓存恢复时，如果 schema 未加载则重新加载
+  if (!schema.value && props.tableName) {
+    loadSchema();
+  }
+});
 </script>
 
 <template>
