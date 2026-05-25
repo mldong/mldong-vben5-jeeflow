@@ -81,8 +81,8 @@ watch(
   () => props.tableName,
   () => {
     tableNotExist.value = false;
-    // 仅在有 tableName 时才请求数据（schemaData 模式不需要请求后端）
-    if (props.tableName) {
+    // schemaData 模式优先，有 schemaData 时不请求后端
+    if (props.tableName && Object.keys(props.schemaData || {}).length === 0) {
       schemaStore.requestData(props.tableName).catch(() => {
         tableNotExist.value = true;
       });
@@ -91,8 +91,8 @@ watch(
 );
 onMounted(() => {
   tableNotExist.value = false;
-  // 仅在有 tableName 时才请求数据（schemaData 模式不需要请求后端）
-  if (props.tableName) {
+  // schemaData 模式优先，有 schemaData 时不请求后端
+  if (props.tableName && Object.keys(props.schemaData || {}).length === 0) {
     schemaStore.requestData(props.tableName).catch(() => {
       tableNotExist.value = true;
     });
