@@ -474,8 +474,49 @@ const handleAdd = (item: any) => {
   currentIndex.value = insertIndex;
 };
 
+/**
+ * 清洗 ext 配置：过滤掉不属于当前组件的配置项
+ * 保留规则：
+ * 1. 不包含下划线的 key（如 addHide、editDisabled、required）
+ * 2. 以当前组件名开头的 key（如 Input_password、Select_options）
+ * 过滤规则：
+ * 3. 以其他组件名开头的 key（如 Select_dataType、ApiDict_isBtn）
+ */
+const cleanSchema = (record: any) => {
+  const result = { ...record };
+  if (result.columns && Array.isArray(result.columns)) {
+    result.columns = result.columns.map((col: any) => {
+      const cleanedExt: Record<string, any> = {};
+      const componentName = col.component || '';
+
+      if (col.ext && typeof col.ext === 'object') {
+        for (const [key, value] of Object.entries(col.ext)) {
+          // 规则1：不包含下划线的 key，保留
+          if (!key.includes('_')) {
+            cleanedExt[key] = value;
+            continue;
+          }
+
+          // 规则2：以当前组件名开头的 key，保留
+          if (componentName && key.startsWith(`${componentName}_`)) {
+            cleanedExt[key] = value;
+            continue;
+          }
+
+          // 规则3：以其他组件名开头的 key，过滤
+          // 不做任何处理
+        }
+      }
+
+      return { ...col, ext: cleanedExt };
+    });
+  }
+  return result;
+};
+
 const handleSave = () => {
-  emits('save', mRecord.value);
+  const cleanedRecord = cleanSchema(props.record);
+  emits('save', cleanedRecord);
 };
 
 // ==================== 预览模式 ====================
@@ -643,7 +684,11 @@ const handleFullscreen = () => {
       class="m-form-designer-tabs h-full w-[340px] overflow-hidden"
       style="background-color: var(--m-designer-bg)"
     >
-      <Tabs v-model:active-key="tabActiveKey" class="h-full">
+      <Tabs
+        v-model:active-key="tabActiveKey"
+        class="h-full"
+        :destroy-inactive-tab-pane="false"
+      >
         <TabPane key="formProps" tab="表单属性">
           <FormProps v-model:value="mRecord" />
         </TabPane>
@@ -917,7 +962,7 @@ const handleFullscreen = () => {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 9999;
+  z-index: 999;
   width: 100vw;
   height: 100vh;
   max-width: none;
@@ -925,6 +970,13 @@ const handleFullscreen = () => {
   padding: 8px;
   background-color: #fff;
   overflow: hidden;
+}
+</style>
+<style lang="less">
+// 全局样式：全屏时 Select 下拉菜单使用更高 z-index
+.m-form-designer-fullscreen .ant-select-dropdown {
+  position: fixed !important;
+  z-index: 1000 !important;
 }
 </style>
 <style scoped lang="less">
