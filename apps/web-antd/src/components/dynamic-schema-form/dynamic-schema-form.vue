@@ -34,12 +34,15 @@ const props = defineProps({
 });
 const schemaStore = useSchemaStore();
 const schema = computed(() => {
+  // 模式1：直接传入 schemaData（流程内嵌表单），优先级最高
+  if (Object.keys(props.schemaData || {}).length > 0) {
+    return schemaToFormOptions(props.schemaData);
+  }
+  // 模式2：通过 tableName 异步获取（传统数据模型）
   if (props.tableName) {
     return schemaStore.getSchema(props.tableName);
   }
-  if (Object.keys(props.schemaData).length > 0) {
-    return schemaToFormOptions(props.schemaData);
-  }
+  // 兜底：返回空配置
   return {};
 });
 
@@ -78,16 +81,22 @@ watch(
   () => props.tableName,
   () => {
     tableNotExist.value = false;
-    schemaStore.requestData(props.tableName).catch(() => {
-      tableNotExist.value = true;
-    });
+    // 仅在有 tableName 时才请求数据（schemaData 模式不需要请求后端）
+    if (props.tableName) {
+      schemaStore.requestData(props.tableName).catch(() => {
+        tableNotExist.value = true;
+      });
+    }
   },
 );
 onMounted(() => {
   tableNotExist.value = false;
-  schemaStore.requestData(props.tableName).catch(() => {
-    tableNotExist.value = true;
-  });
+  // 仅在有 tableName 时才请求数据（schemaData 模式不需要请求后端）
+  if (props.tableName) {
+    schemaStore.requestData(props.tableName).catch(() => {
+      tableNotExist.value = true;
+    });
+  }
 });
 defineExpose({
   getForm() {
@@ -99,6 +108,10 @@ defineExpose({
 });
 const spinning = computed(() => {
   if (tableNotExist.value) {
+    return false;
+  }
+  // schemaData 模式无需等待后端，直接不转圈
+  if (Object.keys(props.schemaData || {}).length > 0) {
     return false;
   }
   return Object.keys(schema.value).length === 0;
