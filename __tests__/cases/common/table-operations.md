@@ -10,18 +10,18 @@ Vben5 表格的操作列通常包含两种类型的按钮：
 
 直接可见的按钮，如：详情、编辑、授权菜单、成员管理
 
-```
-- button "详情"
-- button "编辑"
-- button "授权菜单"
+```javascript
+button "详情"
+button "编辑"
+button "授权菜单"
 ```
 
 ### 1.2 图标按钮（更多操作）
 
 隐藏在操作列末尾的图标按钮，需要 hover 才能显示下拉菜单
 
-```
-- button [空图标]  ← 更多操作按钮
+```javascript
+button [空图标]  // 更多操作按钮
 ```
 
 ## 2. 图标按钮交互流程
@@ -47,7 +47,7 @@ Vben5 表格的操作列通常包含两种类型的按钮：
   for (const row of tableRows) {
     if (row.textContent?.includes('目标关键词')) {
       const buttons = row.querySelectorAll('button');
-      const lastBtn = buttons[buttons.length - 1]; // 最后一个是更多图标
+      const lastBtn = buttons[buttons.length - 1];
       if (lastBtn) {
         lastBtn.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
         return 'Hovered';
@@ -86,7 +86,7 @@ Vben5 表格的操作列通常包含两种类型的按钮：
 #### Step 4: 处理确认对话框
 
 ```javascript
-// 点击确认按钮
+// 点击确认按钮（注意空格）
 () => {
   const buttons = document.querySelectorAll('button');
   for (const btn of buttons) {
@@ -119,14 +119,6 @@ Vben5 表格的操作列通常包含两种类型的按钮：
 4. 填写表单并提交
 ```
 
-### 3.3 批量删除
-
-```
-1. 勾选多个行的复选框
-2. 点击批量操作按钮（如批量删除）
-3. 在确认对话框中点击"确认"
-```
-
 ## 4. 注意事项
 
 ### 4.1 必须先 Hover
@@ -139,6 +131,7 @@ Vben5 表格的操作列通常包含两种类型的按钮：
 
 - 删除操作必须确认，防止误删
 - 确认对话框通常包含"取消"和"确认"两个按钮
+- **注意**：Vben Modal 确认按钮文本含空格 `"确 认"`
 
 ### 4.3 验证操作结果
 
@@ -178,9 +171,3 @@ Vben5 表格的操作列通常包含两种类型的按钮：
   return 'OK';
 };
 ```
-
-## 6. 相关文档
-
-- [RBAC 权限流程测试](./sys/flows/rbac-permission.md) - 完整的权限配置测试示例
-- [用户管理测试](./sys/user/user-management.md) - 用户相关操作
-- [角色管理测试](./sys/role/role-management.md) - 角色相关操作

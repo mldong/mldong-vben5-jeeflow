@@ -38,6 +38,7 @@ trigger: always_on
 | 5 | [api-standards.md](api-standards.md) | API 接口编写规范 | `src/api/**/*.ts` |
 | 6 | [page-standards.md](page-standards.md) | 页面开发规范（列表/表单/详情） | `src/views/**/*.vue` |
 | 7 | [route-standards.md](route-standards.md) | 路由配置与菜单同步规范 | `src/router/**/*.ts` |
+| 8 | [testing.md](testing.md) | E2E 测试用例规范 | `__tests__/**/*.{md,ts}` |
 
 ### 🔵 AI 决策触发（model_decision）
 
@@ -117,7 +118,6 @@ AI：
 | --- | --------------- | ------------------------------- | --------- |
 | 3   | architecture.md | 架构规范（路由、状态管理、API） | 🔄 待定义 |
 | 4   | git-commit.md   | Git 提交规范                    | 🔄 待定义 |
-| 5   | testing.md      | 测试规范                        | 🔄 待定义 |
 | 6   | performance.md  | 性能优化规范                    | 🔄 待定义 |
 | 7   | security.md     | 安全规范                        | 🔄 待定义 |
 
