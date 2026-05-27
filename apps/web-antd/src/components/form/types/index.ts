@@ -47,3 +47,5 @@ export type { SwitchComponentConfig } from './switch';
 export type { TableLinkComponentConfig } from './table-link';
 export type { TextareaComponentConfig } from './textarea';
 export type { UploadComponentConfig } from './upload';
+export type { UserSelectComponentConfig } from './user-select';
+export type { UserSelectProps } from './user-select';

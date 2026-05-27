@@ -1,0 +1,141 @@
+<script setup lang="ts">
+import { onMounted, ref, watch } from 'vue';
+
+import { Tree } from 'ant-design-vue';
+
+import { sysDeptTree } from '#/api/sys/dept';
+
+const props = defineProps({
+  value: {
+    type: Array,
+    default() {
+      return [];
+    },
+  },
+});
+
+const emit = defineEmits(['update:value', 'check']);
+
+const treeData = ref([]);
+const expandedKeys = ref<(number | string)[]>([]);
+const checkedKeys = ref<(number | string)[]>([]);
+const autoExpandParent = ref<boolean>(true);
+const searchValue = ref('');
+const listData = ref<any[]>([]);
+
+const flattenTree = (tree: Array<any>): any[] => {
+  const result: any[] = [];
+
+  const traverse = (nodes: Array<any>, parentKey?: number | string) => {
+    nodes.forEach((node) => {
+      const { children, ...rest } = node;
+      result.push({ ...rest, parentKey });
+      if (children && children.length > 0) {
+        traverse(children, node.id);
+      }
+    });
+  };
+
+  traverse(tree);
+  return result;
+};
+
+onMounted(() => {
+  sysDeptTree({}).then((res) => {
+    treeData.value = res;
+    listData.value = flattenTree(res);
+    // 默认展开第一层
+    if (res && res.length > 0) {
+      expandedKeys.value = [res[0].id];
+    }
+  });
+});
+
+const getParentKey = (
+  key: number | string,
+  tree: Array<any>,
+): number | string | undefined => {
+  if (!tree || tree.length === 0) return undefined;
+
+  for (const node of tree) {
+    if (node.children && node.children.some((item: any) => item.id === key)) {
+      return node.id;
+    }
+    if (node.children) {
+      const parentKey = getParentKey(key, node.children);
+      if (parentKey !== undefined) {
+        return parentKey;
+      }
+    }
+  }
+  return undefined;
+};
+
+const onExpand = (keys: any) => {
+  expandedKeys.value = keys;
+  autoExpandParent.value = false;
+};
+
+const onCheck = (mCheckedKeys: any) => {
+  checkedKeys.value = mCheckedKeys;
+  emit('update:value', mCheckedKeys);
+  emit('check', mCheckedKeys);
+};
+
+watch(
+  () => props.value,
+  (value) => {
+    if (value) {
+      checkedKeys.value = value as any;
+    }
+  },
+  {
+    immediate: true,
+  },
+);
+
+watch(searchValue, (value) => {
+  if (!value) {
+    expandedKeys.value = treeData.value.map((node: any) => node.id);
+    return;
+  }
+  const expanded = listData.value
+    .map((item: any) => {
+      if (item.name && item.name.includes(value)) {
+        return getParentKey(item.id, treeData.value);
+      }
+      return null;
+    })
+    .filter((item, i, self) => item && self.indexOf(item) === i);
+  expandedKeys.value = expanded as any;
+  searchValue.value = value;
+  autoExpandParent.value = true;
+});
+
+watch(treeData, (newTreeData) => {
+  listData.value = flattenTree(newTreeData);
+});
+</script>
+<template>
+  <Tree
+    checkable
+    :tree-data="treeData"
+    :show-line="true"
+    @expand="onExpand"
+    @check="onCheck"
+    :selectable="false"
+    :expanded-keys="expandedKeys"
+    :checked-keys="checkedKeys"
+    :auto-expand-parent="autoExpandParent"
+    :field-names="{ title: 'name', key: 'id' }"
+  >
+    <template #title="{ name: title }">
+      <span v-if="title && title.includes(searchValue)">
+        {{ title.substring(0, title.indexOf(searchValue)) }}
+        <span style="color: #f50">{{ searchValue }}</span>
+        {{ title.substring(title.indexOf(searchValue) + searchValue.length) }}
+      </span>
+      <span v-else>{{ title }}</span>
+    </template>
+  </Tree>
+</template>

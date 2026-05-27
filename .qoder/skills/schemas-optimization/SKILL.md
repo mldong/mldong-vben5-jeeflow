@@ -76,14 +76,15 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
 
 #### 其他组件
 
-| 组件       | 说明     | 适用场景   |
-| ---------- | -------- | ---------- |
-| Upload     | 文件上传 | 头像、附件 |
-| Divider    | 分割线   | 分组分隔   |
-| IconPicker | 图标选择 | 图标配置   |
-| AiEditor   | AI编辑器 | 富文本编辑 |
-| EditTable  | 编辑表格 | 键值对编辑 |
-| TableLink  | 路由跳转 | 表格列跳转 |
+| 组件       | 说明     | 适用场景             |
+| ---------- | -------- | -------------------- |
+| Upload     | 文件上传 | 头像、附件           |
+| Divider    | 分割线   | 分组分隔             |
+| IconPicker | 图标选择 | 图标配置             |
+| AiEditor   | AI编辑器 | 富文本编辑           |
+| EditTable  | 编辑表格 | 键值对编辑           |
+| TableLink  | 路由跳转 | 表格列跳转           |
+| UserSelect | 用户选择 | 部门负责人、分管领导 |
 
 ## 优化步骤
 
@@ -759,6 +760,23 @@ description: 智能优化CRUD代码生成器生成的Schemas配置，包括字�
       { label: '手机号', value: 'mobilePhone' },
     ],
     multiple: false,            // 单选
+  },
+  formItemClass: 'md:col-span-12 sm:col-span-1',
+}
+```
+
+**UserSelect（用户选择器）** - 支持左树右表选择用户：
+
+```typescript
+{
+  fieldName: 'leaderIdList',
+  label: '部门负责人',
+  component: 'UserSelect',
+  componentProps: {
+    openType: 'drawer',      // 打开方式：drawer 或 modal
+    width: '600px',          // 弹窗/抽屉宽度
+    multiple: true,         // true=多选，false=单选
+    title: '选择部门负责人',  // 弹窗/抽屉标题
   },
   formItemClass: 'md:col-span-12 sm:col-span-1',
 }
