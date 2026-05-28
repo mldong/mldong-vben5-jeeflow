@@ -13,33 +13,9 @@ import { Icon } from '#/components/icon';
 
 import UserSelectTree from './user-select-tree.vue';
 
-interface Props {
-  multiple: boolean;
-  title: string;
-  // 宽度（具体值如 100px, 60%）
-  width?: string;
-  // CSS 类名
-  className?: string;
-  // 用户范围模式：all=所有用户，current=当前部门，currentAndParent=当前及上级部门
-  scope?: 'all' | 'current' | 'currentAndParent';
-  // 默认选中的部门ID（编辑时使用）
-  defaultDeptId?: number | string;
-  // 父部门ID（新增时使用）
-  defaultParentDeptId?: number | string;
-  // 自定义用户列表接口（后端需按 sysUserPage 规范返回）
-  api?: string;
-  // 自定义接口的静态参数
-  params?: Record<string, any>;
-  // 自定义接口的请求方法，默认 get
-  requestMethod?: 'get' | 'post';
-}
-
 const props = withDefaults(defineProps<Props>(), {
   width: undefined,
   className: '',
-  scope: 'all',
-  defaultDeptId: undefined,
-  defaultParentDeptId: undefined,
   api: undefined,
   params: undefined,
   requestMethod: 'get',
@@ -48,6 +24,45 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{
   (e: 'confirm', users: any[]): void;
 }>();
+
+// 部门列表和映射
+const deptList = ref<any[]>([]);
+
+// 部门扁平化映射（deptId → deptName）
+const deptIdMap = computed(() => {
+  const map = new Map<string, string>();
+  const flatten = (depts: any[]) => {
+    for (const dept of depts) {
+      map.set(dept.id, dept.name);
+      if (dept.children?.length) {
+        flatten(dept.children);
+      }
+    }
+  };
+  flatten(deptList.value);
+  return map;
+});
+
+// 加载部门列表
+const loadDeptList = async () => {
+  const res = await sysDeptTree({});
+  deptList.value = res || [];
+};
+
+interface Props {
+  multiple: boolean;
+  title: string;
+  // 宽度（具体值如 100px, 60%）
+  width?: string;
+  // CSS 类名
+  className?: string;
+  // 自定义用户列表接口（后端需按 sysUserPage 规范返回）
+  api?: string;
+  // 自定义接口的静态参数
+  params?: Record<string, any>;
+  // 自定义接口的请求方法，默认 get
+  requestMethod?: 'get' | 'post';
+}
 
 // 权限判断：超管或page权限
 const { hasAccessByCodes } = useAccess();
@@ -68,78 +83,6 @@ const drawerClass = computed(() => {
   // 没有自定义 class，使用默认 width
   return widthClass;
 });
-
-// 部门列表和映射
-const deptList = ref<any[]>([]);
-
-// 部门扁平化映射（deptId → deptName）
-const deptIdMap = computed(() => {
-  const map = new Map<string, string>();
-  const flatten = (depts: any[]) => {
-    for (const dept of depts) {
-      map.set(dept.id, dept.name);
-      if (dept.children?.length) {
-        flatten(dept.children);
-      }
-    }
-  };
-  flatten(deptList.value);
-  return map;
-});
-
-// 部门树加载状态
-const isDeptListLoading = ref(false);
-
-// 加载部门列表
-const loadDeptList = async () => {
-  if (isDeptListLoading.value) return;
-  isDeptListLoading.value = true;
-  try {
-    const res = await sysDeptTree({});
-    deptList.value = res || [];
-  } finally {
-    isDeptListLoading.value = false;
-  }
-};
-
-// 从部门树中找出指定部门及其所有上级部门的ID列表
-const getDeptAndParentIds = (
-  deptId: number | string,
-  depts: any[],
-  parentIds: (number | string)[] = [],
-): (number | string)[] | null => {
-  for (const dept of depts) {
-    if (dept.id === deptId) {
-      // 找到目标部门，返回当前部门及其所有上级部门
-      return [...parentIds, dept.id];
-    }
-    if (dept.children?.length) {
-      const result = getDeptAndParentIds(deptId, dept.children, [
-        ...parentIds,
-        dept.id,
-      ]);
-      if (result) {
-        return result;
-      }
-    }
-  }
-  return null;
-};
-
-// 根据 scope 计算默认选中的部门ID列表
-const getDefaultDeptIds = (): (number | string)[] => {
-  if (props.scope === 'all') {
-    return [];
-  }
-  // 优先使用 defaultDeptId（编辑模式），其次使用 defaultParentDeptId（新增模式）
-  const targetId = props.defaultDeptId || props.defaultParentDeptId;
-  if (!targetId) {
-    return [];
-  }
-  // 从部门树中找到目标部门及其所有上级部门
-  const deptIds = getDeptAndParentIds(targetId, deptList.value);
-  return deptIds || [];
-};
 
 // 内部选中状态
 const selectedRowKeys = ref<(number | string)[]>([]);
@@ -382,15 +325,6 @@ const [Drawer, drawerApi] = useVbenDrawer({
       if (data?.selectedUsers) {
         selectedRows.value = [...data.selectedUsers];
         selectedRowKeys.value = data.selectedUsers.map((u) => u.id);
-      }
-      // 确保部门树加载完成后再设置默认选中的部门
-      if (deptList.value.length === 0) {
-        await loadDeptList();
-      }
-      // 根据 scope 设置默认选中的部门
-      const defaultDeptIds = getDefaultDeptIds();
-      if (defaultDeptIds.length > 0) {
-        selectedDeptIdList.value = defaultDeptIds;
       }
       // 打开时加载用户列表
       loadUsers();

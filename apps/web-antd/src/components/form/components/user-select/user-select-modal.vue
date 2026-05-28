@@ -20,12 +20,6 @@ interface Props {
   width?: string;
   // CSS 类名
   className?: string;
-  // 用户范围模式：all=所有用户，current=当前部门，currentAndParent=当前及上级部门
-  scope?: 'all' | 'current' | 'currentAndParent';
-  // 默认选中的部门ID（编辑时使用）
-  defaultDeptId?: number | string;
-  // 父部门ID（新增时使用）
-  defaultParentDeptId?: number | string;
   // 自定义用户列表接口（后端需按 sysUserPage 规范返回）
   api?: string;
   // 自定义接口的静态参数
@@ -37,9 +31,6 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   width: undefined,
   className: '',
-  scope: 'all',
-  defaultDeptId: undefined,
-  defaultParentDeptId: undefined,
   api: undefined,
   params: undefined,
   requestMethod: 'get',
@@ -86,44 +77,6 @@ const loadDeptList = async () => {
   } finally {
     isDeptListLoading.value = false;
   }
-};
-
-// 从部门树中找出指定部门及其所有上级部门的ID列表
-const getDeptAndParentIds = (
-  deptId: number | string,
-  depts: any[],
-  parentIds: (number | string)[] = [],
-): (number | string)[] | null => {
-  for (const dept of depts) {
-    if (dept.id === deptId) {
-      return [...parentIds, dept.id];
-    }
-    if (dept.children?.length) {
-      const result = getDeptAndParentIds(deptId, dept.children, [
-        ...parentIds,
-        dept.id,
-      ]);
-      if (result) {
-        return result;
-      }
-    }
-  }
-  return null;
-};
-
-// 根据 scope 计算默认选中的部门ID列表
-const getDefaultDeptIds = (): (number | string)[] => {
-  if (props.scope === 'all') {
-    return [];
-  }
-  // 优先使用 defaultDeptId（编辑模式），其次使用 defaultParentDeptId（新增模式）
-  const targetId = props.defaultDeptId || props.defaultParentDeptId;
-  if (!targetId) {
-    return [];
-  }
-  // 从部门树中找到目标部门及其所有上级部门
-  const deptIds = getDeptAndParentIds(targetId, deptList.value);
-  return deptIds || [];
 };
 
 // 内部选中状态
@@ -367,15 +320,6 @@ const [Modal, modalApi] = useVbenModal({
       if (data?.selectedUsers) {
         selectedRows.value = [...data.selectedUsers];
         selectedRowKeys.value = data.selectedUsers.map((u) => u.id);
-      }
-      // 确保部门树加载完成后再设置默认选中的部门
-      if (deptList.value.length === 0) {
-        await loadDeptList();
-      }
-      // 根据 scope 设置默认选中的部门
-      const defaultDeptIds = getDefaultDeptIds();
-      if (defaultDeptIds.length > 0) {
-        selectedDeptIdList.value = defaultDeptIds;
       }
       // 打开时加载用户列表
       loadUsers();

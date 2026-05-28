@@ -71,7 +71,7 @@ export default {
       component: 'Select',
       formItemClass: 'col-span-6',
       detailSpan: 6,
-      defaultValue: 'get',
+      defaultValue: 'post',
       componentProps: {
         class: 'w-full',
         options: [

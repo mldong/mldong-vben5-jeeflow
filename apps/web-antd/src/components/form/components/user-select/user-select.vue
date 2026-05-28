@@ -16,9 +16,6 @@ const props = withDefaults(defineProps<Props>(), {
   title: '选择用户',
   placeholder: '请选择',
   value: undefined,
-  scope: 'all',
-  defaultDeptId: undefined,
-  defaultParentDeptId: undefined,
   api: undefined,
   params: undefined,
   requestMethod: 'get',
@@ -45,12 +42,6 @@ interface Props {
   placeholder?: string;
   // 当前值（v-model）
   value?: any;
-  // 用户范围模式：all=所有用户，current=当前部门，currentAndParent=当前及上级部门
-  scope?: 'all' | 'current' | 'currentAndParent';
-  // 默认选中的部门ID（编辑时使用）
-  defaultDeptId?: number | string;
-  // 父部门ID（新增时使用）
-  defaultParentDeptId?: number | string;
   // 自定义用户列表接口（后端需按 sysUserPage 规范返回）
   api?: string;
   // 自定义接口的静态参数
@@ -188,9 +179,6 @@ const handleConfirm = (users: any[]) => {
       :title="title"
       :width="width"
       :class-name="className"
-      :scope="scope"
-      :default-dept-id="defaultDeptId"
-      :default-parent-dept-id="defaultParentDeptId"
       :api="api"
       :params="params"
       :request-method="requestMethod"
@@ -204,9 +192,6 @@ const handleConfirm = (users: any[]) => {
       :title="title"
       :width="width"
       :class-name="className"
-      :scope="scope"
-      :default-dept-id="defaultDeptId"
-      :default-parent-dept-id="defaultParentDeptId"
       :api="api"
       :params="params"
       :request-method="requestMethod"

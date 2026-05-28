@@ -19,11 +19,11 @@ UserSelect 组件支持两种数据加载方式，根据用户权限自动选择
 
 ### 两种模式的接口参数
 
-| 参数 | 抽屉模式 (`/sys/user/page`) | 下拉模式 (`/sys/user/select`) |
-| --- | --- | --- |
-| 部门筛选 | `m_t_IN_deptId`（关联查询） | `m_IN_deptId`（单表查询） |
-| 关键字搜索 | `keywords` + `searchKeys` | `keywords` + `searchKeys` |
-| 分页返回 | ✅ 返回 `recordCount` | ❌ 不返回分页字段 |
+| 参数       | 抽屉模式 (`/sys/user/page`) | 下拉模式 (`/sys/user/select`) |
+| ---------- | --------------------------- | ----------------------------- |
+| 部门筛选   | `m_t_IN_deptId`（关联查询） | `m_IN_deptId`（单表查询）     |
+| 关键字搜索 | `keywords` + `searchKeys`   | `keywords` + `searchKeys`     |
+| 分页返回   | ✅ 返回 `recordCount`       | ❌ 不返回分页字段             |
 
 ### `/sys/user/select` 接口返回格式
 
@@ -50,22 +50,8 @@ UserSelect 组件支持两种数据加载方式，根据用户权限自动选择
 {
   fieldName: 'leaderIdList',
   component: 'UserSelect',
-  dependencies: {
-    triggerFields: ['id'],
-    componentProps(values: any) {
-      if (values.id) {
-        return {
-          multiple: true,
-          scope: 'currentAndParent',
-          defaultDeptId: values.id,
-        };
-      }
-      return {
-        multiple: true,
-        scope: 'currentAndParent',
-        defaultParentDeptId: values.parentId,
-      };
-    },
+  componentProps: {
+    multiple: true,
   },
 }
 
@@ -73,22 +59,8 @@ UserSelect 组件支持两种数据加载方式，根据用户权限自动选择
 {
   fieldName: 'mainLeaderId',
   component: 'UserSelect',
-  dependencies: {
-    triggerFields: ['id'],
-    componentProps(values: any) {
-      if (values.id) {
-        return {
-          multiple: false,
-          scope: 'currentAndParent',
-          defaultDeptId: values.id,
-        };
-      }
-      return {
-        multiple: false,
-        scope: 'currentAndParent',
-        defaultParentDeptId: values.parentId,
-      };
-    },
+  componentProps: {
+    multiple: false,
   },
 }
 ```
@@ -96,6 +68,7 @@ UserSelect 组件支持两种数据加载方式，根据用户权限自动选择
 ### 下拉模式 deptName 映射
 
 下拉模式下获取 deptName 的流程：
+
 1. 加载 `/sys/dept/tree` 接口获取部门树
 2. 扁平化处理生成 `deptIdMap`（id → name）
 3. 从接口返回的 `ext.deptId` 映射获取 `deptName`
@@ -103,6 +76,7 @@ UserSelect 组件支持两种数据加载方式，根据用户权限自动选择
 ### 下拉模式末页检测
 
 由于下拉接口不返回分页总数，使用「双空响应法」检测末页：
+
 - 连续两次请求返回空数据，认为已到最后一页
 - 隐藏分页器（`hideOnSinglePage: true`）
 
@@ -126,9 +100,9 @@ UserSelect 组件支持两种数据加载方式，根据用户权限自动选择
 
 **前置条件**：确保用户表有足够测试数据
 
-| 数据量 | 用途 |
-|--------|------|
-| >= 10 条 | 测试分页功能 |
+| 数据量                | 用途         |
+| --------------------- | ------------ |
+| >= 10 条              | 测试分页功能 |
 | >= 2 页（每页 10 条） | 测试分页切换 |
 
 如数据不足，需要先创建测试用户。
@@ -422,24 +396,21 @@ UserSelect 组件支持两种数据加载方式，根据用户权限自动选择
 
 ## 表单字段（从源码提取）
 
-| 字段名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| name | Input | 是 | 部门名称 |
-| code | Input | 是 | 唯一编码 |
-| sort | InputNumber | 是 | 排序 |
-| enabled | RadioGroup | 是 | 是否启用 |
-| parentId | ApiTreeSelect | 否 | 所属上级 |
-| leaderIdList | UserSelect | 否 | 部门负责人（多选，支持默认部门勾选） |
-| mainLeaderId | UserSelect | 否 | 分管领导（单选，支持默认部门勾选） |
-| remark | Textarea | 否 | 备注 |
+| 字段名       | 类型          | 必填 | 说明               |
+| ------------ | ------------- | ---- | ------------------ |
+| name         | Input         | 是   | 部门名称           |
+| code         | Input         | 是   | 唯一编码           |
+| sort         | InputNumber   | 是   | 排序               |
+| enabled      | RadioGroup    | 是   | 是否启用           |
+| parentId     | ApiTreeSelect | 否   | 所属上级           |
+| leaderIdList | UserSelect    | 否   | 部门负责人（多选） |
+| mainLeaderId | UserSelect    | 否   | 分管领导（单选）   |
+| remark       | Textarea      | 否   | 备注               |
 
 ## UserSelect 组件 Props
 
 | Prop | 类型 | 说明 |
-|------|------|------|
-| `scope` | `'all' \| 'current' \| 'currentAndParent'` | 用户范围模式 |
-| `defaultDeptId` | `number \| string` | 默认选中的部门ID（编辑模式） |
-| `defaultParentDeptId` | `number \| string` | 父部门ID（新增模式） |
+| --- | --- | --- |
 | `multiple` | `boolean` | 是否多选 |
 | `api` | `string` | 自定义用户列表接口（后端按 sysUserPage 规范返回） |
 | `params` | `Record<string, any>` | 自定义接口的静态参数 |
@@ -464,11 +435,10 @@ UserSelect 组件支持两种数据加载方式，根据用户权限自动选择
 ```
 
 **后端接口规范：**
+
 ```json
 {
-  "rows": [
-    { "id": 1, "userName": "admin", "realName": "管理员" }
-  ],
+  "rows": [{ "id": 1, "userName": "admin", "realName": "管理员" }],
   "recordCount": 1
 }
 ```
@@ -491,5 +461,5 @@ UserSelect 组件支持两种数据加载方式，根据用户权限自动选择
 ## 更新记录
 
 | 时间 | 更新内容 |
-|------|---------|
+| --- | --- |
 | 2025-01-20 | 字段类型更新为 UserSelect；新增 TC10-TC13 测试用例覆盖默认部门勾选、部门树宽度等功能；添加 UserSelect Props 说明；部门树宽度调整为 260px |
