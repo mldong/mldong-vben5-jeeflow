@@ -3,30 +3,40 @@ import { computed, ref, watch } from 'vue';
 
 import { Select } from 'ant-design-vue';
 
-import { sysUserPage } from '#/api/sys/user';
+import { requestClient } from '#/api/request';
 
 import UserSelectDrawer from './user-select-drawer.vue';
 import UserSelectModal from './user-select-modal.vue';
 
 const props = withDefaults(defineProps<Props>(), {
+  width: '60%',
   openType: 'drawer',
-  width: '600px',
+  className: '',
   multiple: false,
   title: '选择用户',
   placeholder: '请选择',
   value: undefined,
+  scope: 'all',
+  defaultDeptId: undefined,
+  defaultParentDeptId: undefined,
+  api: undefined,
+  params: undefined,
+  requestMethod: 'get',
 });
 const emit = defineEmits<{
   (e: 'update:value', value: any): void;
 }>();
+
 const ASelect = Select;
 const ASelectOption = Select.Option;
 
 interface Props {
   // 打开方式
   openType?: 'drawer' | 'modal';
-  // 宽度
+  // 宽度（具体值如 100px, 60%）
   width?: string;
+  // CSS 类名
+  className?: string;
   // 是否多选
   multiple?: boolean;
   // 标题
@@ -35,6 +45,18 @@ interface Props {
   placeholder?: string;
   // 当前值（v-model）
   value?: any;
+  // 用户范围模式：all=所有用户，current=当前部门，currentAndParent=当前及上级部门
+  scope?: 'all' | 'current' | 'currentAndParent';
+  // 默认选中的部门ID（编辑时使用）
+  defaultDeptId?: number | string;
+  // 父部门ID（新增时使用）
+  defaultParentDeptId?: number | string;
+  // 自定义用户列表接口（后端需按 sysUserPage 规范返回）
+  api?: string;
+  // 自定义接口的静态参数
+  params?: Record<string, any>;
+  // 自定义接口的请求方法，默认 get
+  requestMethod?: 'get' | 'post';
 }
 
 // 抽屉/弹窗实例
@@ -52,7 +74,7 @@ const currentValue = computed({
   },
 });
 
-// 加载用户详情用于回显（使用分页接口 m_t_IN_id 一次查询）
+// 加载用户详情用于回显（使用 select 接口）
 const loadUserDetails = async (ids: string | string[]) => {
   if (!ids || (Array.isArray(ids) && ids.length === 0)) {
     selectedUsers.value = [];
@@ -61,25 +83,31 @@ const loadUserDetails = async (ids: string | string[]) => {
   const idList = Array.isArray(ids) ? ids : [ids];
 
   try {
-    const res = await sysUserPage({
+    const res = await requestClient.post('/sys/user/select', {
       pageNum: 1,
       pageSize: idList.length,
-      m_t_IN_id: idList,
+      m_IN_id: idList,
+      extFieldNames: 'userName,deptId,mobilePhone',
     });
-    if (res?.rows) {
-      selectedUsers.value = res.rows;
+    if (res) {
+      // 转换 select 接口格式为通用格式
+      selectedUsers.value = res.map((item: any) => ({
+        id: item.value,
+        userName: item.ext?.userName || '',
+        realName: item.label,
+        nickName: item.label,
+        deptId: item.ext?.deptId,
+        mobilePhone: item.ext?.mobilePhone,
+      }));
       // 如果返回的用户数量少于请求的数量，说明有些用户不存在
-      if (res.rows.length < idList.length) {
-        // 找出存在的用户ID
-        const existIds = res.rows.map((u: any) => u.id);
-        // 从值中移除不存在的用户
+      if (res.length < idList.length) {
+        const existIds = res.map((item: any) => item.value);
         currentValue.value = props.multiple ? existIds : undefined;
       }
     } else {
       selectedUsers.value = [];
     }
   } catch {
-    // 接口调用失败
     selectedUsers.value = [];
   }
 };
@@ -95,12 +123,12 @@ watch(
 
 // 打开抽屉/弹窗
 const handleOpen = () => {
-  if (props.openType === 'drawer') {
-    drawerRef.value?.setData({ selectedUsers: selectedUsers.value });
-    drawerRef.value?.open();
-  } else {
+  if (props.openType === 'modal') {
     modalRef.value?.setData({ selectedUsers: selectedUsers.value });
     modalRef.value?.open();
+  } else {
+    drawerRef.value?.setData({ selectedUsers: selectedUsers.value });
+    drawerRef.value?.open();
   }
 };
 
@@ -113,24 +141,17 @@ const handleConfirm = (users: any[]) => {
     currentValue.value = users.length > 0 ? users[0].id : undefined;
   }
 };
-
-// 清除选择
-const handleClear = () => {
-  selectedUsers.value = [];
-  currentValue.value = props.multiple ? [] : undefined;
-};
 </script>
 
 <template>
-  <div class="w-full">
+  <div class="w-full cursor-pointer" @click="handleOpen">
     <!-- 单选模式 -->
     <ASelect
       v-if="!multiple"
       :value="currentValue"
       :placeholder="placeholder"
-      disabled
-      class="w-full"
-      @click="handleOpen"
+      :open="false"
+      class="pointer-events-none w-full"
     >
       <ASelectOption
         v-for="user in selectedUsers"
@@ -147,11 +168,8 @@ const handleClear = () => {
       :value="selectedUsers.map((u) => u.id)"
       :placeholder="placeholder"
       mode="multiple"
-      :show-arrow="true"
-      disabled
-      class="w-full"
-      @click="handleOpen"
-      @clear="handleClear"
+      :open="false"
+      class="pointer-events-none w-full"
     >
       <ASelectOption
         v-for="user in selectedUsers"
@@ -162,23 +180,36 @@ const handleClear = () => {
       </ASelectOption>
     </ASelect>
 
-    <!-- 抽屉模式 -->
+    <!-- 抽屉/弹窗模式 -->
     <UserSelectDrawer
       v-if="openType === 'drawer'"
       ref="drawerRef"
       :multiple="multiple"
       :title="title"
       :width="width"
+      :class-name="className"
+      :scope="scope"
+      :default-dept-id="defaultDeptId"
+      :default-parent-dept-id="defaultParentDeptId"
+      :api="api"
+      :params="params"
+      :request-method="requestMethod"
       @confirm="handleConfirm"
     />
 
-    <!-- 弹窗模式 -->
     <UserSelectModal
       v-if="openType === 'modal'"
       ref="modalRef"
       :multiple="multiple"
       :title="title"
       :width="width"
+      :class-name="className"
+      :scope="scope"
+      :default-dept-id="defaultDeptId"
+      :default-parent-dept-id="defaultParentDeptId"
+      :api="api"
+      :params="params"
+      :request-method="requestMethod"
       @confirm="handleConfirm"
     />
   </div>

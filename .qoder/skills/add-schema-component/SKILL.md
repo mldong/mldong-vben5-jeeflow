@@ -223,6 +223,82 @@ pnpm dev
 
 ---
 
+## View 回显组件规范
+
+### 组件命名与目录
+
+所有 view 回显组件放在 `src/components/view/components/` 目录，文件名使用 kebab-case：
+
+```
+src/components/view/components/
+├── user-select.vue    # 对应 UserSelect（form组件）
+├── table-link.vue     # 纯展示组件（display类型）
+├── api-select.vue     # 对应 ApiSelect（form组件）
+└── ...
+```
+
+### type="form" 组件的 View 配套
+
+**重要规则**：如果组件 `type="form"`（需要用户录入数据），**必须**同时创建对应的 view 回显组件，文件名与 form 组件同名：
+
+| form 组件 | view 组件 | 说明 |
+|-----------|-----------|------|
+| `form/components/user-select.vue` | `view/components/user-select.vue` | 用户选择 → 回显用户名 |
+| `form/components/api-select.vue` | `view/components/api-select.vue` | API选择 → 回显标签 |
+| `form/components/upload.vue` | `view/components/upload.vue` | 上传 → 回显图片/文件 |
+
+**示例：UserSelect 组件配套**
+
+```vue
+<!-- form 组件: src/components/form/components/user-select.vue -->
+<!-- 用于表单录入，用户点击后打开抽屉/弹窗选择用户 -->
+
+<!-- view 组件: src/components/view/components/user-select.vue -->
+<!-- 用于详情页，根据用户ID回显用户名标签 -->
+<template>
+  <span>
+    <Tag v-for="(name, index) in userNames" :key="index" color="blue">
+      {{ name }}
+    </Tag>
+  </span>
+</template>
+```
+
+### type="display" 组件
+
+`type="display"` 表示**纯回显组件**，只用于表格列或详情展示，不需要对应的 form 组件：
+
+| 组件 | 说明 |
+|------|------|
+| `TableLink` | 表格链接，纯展示 |
+| `Default` | 默认回显，空值显示 `-` |
+
+### View 组件的自动发现
+
+`src/components/view/component-map.ts` 使用 `import.meta.glob` 自动扫描：
+
+```typescript
+const modules = import.meta.glob([
+  './components/**/*.vue',                    // view/components/*.vue
+  '../../views/**/components/view/*.vue',    // views/*/components/view/*.vue
+], { eager: true });
+```
+
+**无需手动注册**，文件名自动转换为 PascalCase 作为组件标识。
+
+### View 组件 Props 约定
+
+```typescript
+interface Props {
+  // 当前值（v-model）
+  value?: any;
+  // 分隔符（用于多值回显）
+  separator?: string;
+}
+```
+
+---
+
 ## 完整示例：新增 EmojiPicker 组件
 
 **步骤 1**：确定序号。这属于高级扩展组件，放在 `215`。
@@ -283,7 +359,41 @@ export interface EmojiPickerProps extends EmojiPickerComponentConfig {
 }
 ```
 
-**步骤 5**：创建 Vue 组件 `src/components/form/components/EmojiPicker.vue`（如需自定义实现）。
+**步骤 5**：创建 Vue 组件（如需自定义实现）。
+
+**步骤 5.1**：Form 组件 `src/components/form/components/EmojiPicker.vue`（如需）。
+
+**步骤 5.2**：View 回显组件 `src/components/view/components/emoji-picker.vue`（必须）：
+
+```vue
+<script setup lang="ts">
+import { ref, watch } from 'vue';
+import { Tag } from 'ant-design-vue';
+
+interface Props {
+  value?: string | string[];
+}
+const props = withDefaults(defineProps<Props>(), {
+  value: undefined,
+});
+
+const emojis = ref<string[]>([]);
+watch(
+  () => props.value,
+  (val) => {
+    emojis.value = val ? (Array.isArray(val) ? val : [val]) : [];
+  },
+  { immediate: true },
+);
+</script>
+
+<template>
+  <span>
+    <Tag v-for="(emoji, index) in emojis" :key="index">{{ emoji }}</Tag>
+    <template v-if="emojis.length === 0">-</template>
+  </span>
+</template>
+```
 
 **步骤 6**：检查 `toComponentProps()`——不需要特殊处理。此组件配置为：
 
@@ -356,9 +466,17 @@ export interface ApiSelectTableProps extends ApiSelectTableComponentConfig {
 
 ### Vue 组件（如需自定义实现）
 
+**Form 组件**（`type="form"`）：
+
 - [ ] 创建 `src/components/form/components/{ComponentName}.vue`
 - [ ] 使用 `import type { {ComponentName}Props } from '../types'`
 - [ ] 正确实现 `defineEmits<{ update:value }>()`
+
+**View 回显组件**（必须配套创建）：
+
+- [ ] 创建 `src/components/view/components/{component-name}.vue`（同名）
+- [ ] 接收 `value` prop，根据值回显展示
+- [ ] 多选时使用 `Tag` 组件展示多个标签
 
 ### 验证
 
@@ -367,3 +485,4 @@ export interface ApiSelectTableProps extends ApiSelectTableComponentConfig {
 - [ ] 在模型字段编辑页确认组件可选
 - [ ] 确认专属配置项正确渲染
 - [ ] 预览 Tab 验证动态表单渲染正确
+- [ ] 详情页验证 view 组件正确回显

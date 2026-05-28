@@ -83,3 +83,34 @@ browser_click: target=text=确 认
 | `sys:dept:update` | 编辑 |
 | `sys:dept:updateSort` | 上移/下移 |
 | `sys:dept:remove` | 删除 |
+
+---
+
+## UserSelect 组件测试命令
+
+```bash
+# TC10/TC11: 分管领导/部门负责人默认部门勾选
+# 1. 导航到部门管理并编辑部门
+browser_navigate: http://localhost:5666/sys/dept/index
+browser_click: target=table tbody tr:first-child .vxe-table-icon-caret-right  # 展开树
+browser_hover: target=table tbody tr:first-child button.ant-btn-icon-only
+browser_evaluate: function=() => { const items = document.querySelectorAll('.ant-dropdown-menu-item'); for(const item of items) { if(item.textContent?.includes('编辑')) { item.click(); return 'clicked'; } } return 'not found'; }
+
+# 2. 点击分管领导输入框打开 UserSelect 抽屉
+browser_click: target=[role="dialog"] input[placeholder="请选择分管领导"]
+
+# 3. 验证部门树默认勾选（通过 DOM 检查）
+browser_snapshot: 
+# 验证：
+# - 左侧部门树宽度为 260px
+# - 当前部门及上级部门的 checkbox 已勾选（.ant-tree-checkbox-checked）
+
+# 4. 检查控制台无 Tree warning
+browser_console_messages: 
+
+# TC12: 新增部门时默认父部门勾选
+browser_click: target=text=添加下级
+browser_click: target=[role="dialog"] input[placeholder="请选择分管领导"]
+browser_snapshot: 
+# 验证：父部门及其上级部门已默认勾选
+```

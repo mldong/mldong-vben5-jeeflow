@@ -3,7 +3,7 @@ import { ref, watch } from 'vue';
 
 import { Tag } from 'ant-design-vue';
 
-import { sysUserDetail } from '#/api/sys/user';
+import { requestClient } from '#/api/request';
 
 interface Props {
   // 值：单选为用户ID，多选为用户ID数组
@@ -27,22 +27,35 @@ const loadUserDetails = async () => {
   }
 
   const ids = Array.isArray(props.value) ? props.value : [props.value];
-  const names: string[] = [];
 
-  for (const id of ids) {
-    if (id) {
-      try {
-        const detail = await sysUserDetail({ id });
-        if (detail) {
-          names.push(detail.realName || detail.nickName || detail.userName);
-        }
-      } catch {
-        // 忽略错误
-      }
-    }
+  if (ids.length === 0) {
+    userNames.value = [];
+    return;
   }
 
-  userNames.value = names;
+  try {
+    // 使用 select 接口批量查询
+    const res = await requestClient.post('/sys/user/select', {
+      pageNum: 1,
+      pageSize: ids.length,
+      m_IN_id: ids,
+      extFieldNames: 'userName',
+    });
+
+    if (res && res.length > 0) {
+      // 按原顺序排列
+      const nameMap = new Map<string, string>(
+        res.map((item: any) => [item.value, item.label as string]),
+      );
+      userNames.value = ids
+        .map((id) => nameMap.get(id as string))
+        .filter((name): name is string => name !== undefined);
+    } else {
+      userNames.value = [];
+    }
+  } catch {
+    userNames.value = [];
+  }
 };
 
 watch(

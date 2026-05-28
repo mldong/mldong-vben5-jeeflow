@@ -109,25 +109,54 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'leaderIdList',
       label: '部门负责人',
-      component: 'ApiSelect',
-      componentProps: {
-        placeholder: '请选择部门负责人',
-        allowClear: true,
-        api: '/sys/user/select',
-        mode: 'multiple',
-        showSearch: true,
+      component: 'UserSelect',
+      dependencies: {
+        triggerFields: ['id'],
+        componentProps(values: any) {
+          // 编辑模式：限制当前部门及上级部门
+          if (values.id) {
+            return {
+              placeholder: '请选择部门负责人',
+              multiple: true,
+              scope: 'currentAndParent',
+              defaultDeptId: values.id,
+            };
+          }
+          // 新增模式：限制父部门及上级部门
+          return {
+            placeholder: '请选择部门负责人',
+            multiple: true,
+            scope: 'currentAndParent',
+            defaultParentDeptId: values.parentId,
+          };
+        },
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'mainLeaderId',
       label: '分管领导',
-      component: 'ApiSelect',
-      componentProps: {
-        placeholder: '请选择分管领导',
-        allowClear: true,
-        api: '/sys/user/select',
-        showSearch: true,
+      component: 'UserSelect',
+      dependencies: {
+        triggerFields: ['id'],
+        componentProps(values: any) {
+          // 编辑模式：限制当前部门及上级部门
+          if (values.id) {
+            return {
+              placeholder: '请选择分管领导',
+              multiple: false,
+              scope: 'currentAndParent',
+              defaultDeptId: values.id,
+            };
+          }
+          // 新增模式：限制父部门及上级部门
+          return {
+            placeholder: '请选择分管领导',
+            multiple: false,
+            scope: 'currentAndParent',
+            defaultParentDeptId: values.parentId,
+          };
+        },
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },

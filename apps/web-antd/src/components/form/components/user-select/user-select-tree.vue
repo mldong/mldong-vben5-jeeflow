@@ -12,6 +12,11 @@ const props = defineProps({
       return [];
     },
   },
+  // 外部传入的搜索值
+  searchValue: {
+    type: String,
+    default: '',
+  },
 });
 
 const emit = defineEmits(['update:value', 'check']);
@@ -20,7 +25,6 @@ const treeData = ref([]);
 const expandedKeys = ref<(number | string)[]>([]);
 const checkedKeys = ref<(number | string)[]>([]);
 const autoExpandParent = ref<boolean>(true);
-const searchValue = ref('');
 const listData = ref<any[]>([]);
 
 const flattenTree = (tree: Array<any>): any[] => {
@@ -94,26 +98,44 @@ watch(
   },
 );
 
-watch(searchValue, (value) => {
-  if (!value) {
-    expandedKeys.value = treeData.value.map((node: any) => node.id);
-    return;
-  }
-  const expanded = listData.value
-    .map((item: any) => {
-      if (item.name && item.name.includes(value)) {
-        return getParentKey(item.id, treeData.value);
-      }
-      return null;
-    })
-    .filter((item, i, self) => item && self.indexOf(item) === i);
-  expandedKeys.value = expanded as any;
-  searchValue.value = value;
-  autoExpandParent.value = true;
-});
+// 监听外部传入的搜索值
+watch(
+  () => props.searchValue,
+  (value) => {
+    if (!value) {
+      expandedKeys.value = treeData.value.map((node: any) => node.id);
+      return;
+    }
+    const expanded = listData.value
+      .map((item: any) => {
+        if (item.name && item.name.includes(value)) {
+          return getParentKey(item.id, treeData.value);
+        }
+        return null;
+      })
+      .filter((item, i, self) => item && self.indexOf(item) === i);
+    expandedKeys.value = expanded as any;
+    autoExpandParent.value = true;
+  },
+);
 
 watch(treeData, (newTreeData) => {
   listData.value = flattenTree(newTreeData);
+  // 当树数据更新时，过滤掉无效的 checkedKeys
+  if (checkedKeys.value.length > 0) {
+    const validKeys: any[] = [];
+    const collectKeys = (nodes: any[]) => {
+      for (const node of nodes) {
+        validKeys.push(node.id);
+        if (node.children?.length) {
+          collectKeys(node.children);
+        }
+      }
+    };
+    collectKeys(newTreeData);
+    const validSet = new Set(validKeys);
+    checkedKeys.value = checkedKeys.value.filter((key) => validSet.has(key));
+  }
 });
 </script>
 <template>
