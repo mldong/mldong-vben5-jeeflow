@@ -4,3 +4,7 @@ __tests__
 coverage
 apps/*/src/assets/styles/common-detail.less
 apps/*/src/assets/styles/common-form.less
+.codex
+.claude
+.agent
+.agents

@@ -12,12 +12,14 @@
       content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=0"
     />
     <!-- 由 vite 注入 VITE_APP_TITLE 变量，在 .env 文件内配置 -->
-    <title><%= VITE_APP_TITLE %></title>
+    <title>%VITE_APP_TITLE%</title>
     <link rel="icon" href="/favicon.ico" />
-    <% if(VITE_USE_BAIDU_STATISTICS=='true') { %>
     <script>
-      // 生产环境下注入百度统计
-      if (window._VBEN_ADMIN_PRO_APP_CONF_) {
+      // 生产环境下按需注入百度统计（由 vite 在 transformIndexHtml 阶段替换 %VITE_USE_BAIDU_STATISTICS%）
+      if (
+        '%VITE_USE_BAIDU_STATISTICS%' === 'true' &&
+        window._VBEN_ADMIN_PRO_APP_CONF_
+      ) {
         var _hmt = _hmt || [];
         (function () {
           var hm = document.createElement('script');
@@ -28,7 +30,6 @@
         })();
       }
     </script>
-    <% } %>
   </head>
   <body>
     <div id="app"></div>

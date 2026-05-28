@@ -7,5 +7,5 @@
     "noImplicitAny": true,
     "noEmit": false
   },
-  "include": ["vite.config.mts"]
+  "include": ["vite.config.ts"]
 }
