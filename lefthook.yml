@@ -57,7 +57,10 @@ pre-commit:
     stylelint:
       glob: "*.{vue,css,less,scss}"
       run: pnpm exec stylelint {staged_files} --cache
+    # typecheck is full turbo, but glob filters so it skips when no staged code files
+    # (staged .json / .md / etc. — typecheck result is unchanged)
     checkType:
+      glob: "*.{ts,tsx,vue}"
       run: pnpm check:type
 
 post-merge:
