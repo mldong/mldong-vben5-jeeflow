@@ -17,7 +17,7 @@
   "type": "module",
   "scripts": {
     "build": "pnpm vite build --mode production",
-    "build:mock": "cross-env NODE_ENV=mock pnpm vite build --mode mock",
+    "build:mock": "cross-env NODE_ENV=production pnpm vite build --mode mock",
     "build:analyze": "pnpm vite build --mode analyze",
     "dev": "pnpm vite --mode development",
     "preview": "vite preview",

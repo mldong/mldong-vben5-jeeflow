@@ -44,8 +44,19 @@
 pre-commit:
   parallel: true
   commands:
-    lint:
-      run: pnpm lint
+    # oxfmt only checks staged code files (skip md/json/yaml — checked manually)
+    oxfmt:
+      glob: "*.{vue,ts,tsx,js,jsx,css,less,scss,svelte,astro}"
+      run: pnpm exec oxfmt --check {staged_files} --threads=2
+    oxlint:
+      glob: "*.{ts,tsx,js,jsx}"
+      run: pnpm exec oxlint {staged_files} --threads=2
+    eslint:
+      glob: "*.{ts,tsx,js,jsx,vue}"
+      run: pnpm exec eslint {staged_files} --cache
+    stylelint:
+      glob: "*.{vue,css,less,scss}"
+      run: pnpm exec stylelint {staged_files} --cache
     checkType:
       run: pnpm check:type
 
