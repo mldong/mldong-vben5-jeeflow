@@ -73,9 +73,13 @@ pre-commit:
       # 不带 --force:让 turbo 命中本地缓存。
       #   缓存命中:< 5s
       #   缓存失效(改了 packages/ 或 styles):~70s,合理代价
+      # playground 不归本仓维护 --filter=![2] 排除,不过渡触发它的 typecheck。
+      #   [1] --filter=...[HEAD]   依赖图扩散到所有 app
+      #   [2] --filter='!@vben/playground' 排除 playground 包本身
+      # 单引号包 ! 避免 shell (bash interactive) history expansion,lefthook 自身用 sh 不受影响。
       # 不要缩成 --filter=@vben/web-antd —— 那样其他 4 个 apps 改 packages/ 时不会触发 typecheck,
       # 下游业务用 ele/naive/tdesign 的时候会炸。
-      run: pnpm exec turbo run typecheck --filter=...[HEAD] --continue
+      run: pnpm exec turbo run typecheck --filter=...[HEAD] --filter='!@vben/playground' --continue
 
 post-merge:
   commands:
