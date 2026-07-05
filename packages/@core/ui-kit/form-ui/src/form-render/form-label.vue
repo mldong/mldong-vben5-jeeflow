@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import type { CustomRenderType } from '../types';
+import type {
+  CustomParamsRenderType,
+  CustomRenderType,
+} from '../types';
 
 import {
   FormLabel,
@@ -11,7 +14,7 @@ import { cn } from '@vben-core/shared/utils';
 interface Props {
   class?: string;
   colon?: boolean;
-  help?: CustomRenderType;
+  help?: CustomParamsRenderType;
   label?: CustomRenderType;
   required?: boolean;
 }

@@ -101,7 +101,12 @@ async function generateRoutes(
     }
     case 'mixed': {
       const [frontend_resultRoutes, backend_resultRoutes] = await Promise.all([
-        generateRoutesByFrontend(routes, roles || [], forbiddenComponent),
+        generateRoutesByFrontend(
+          routes,
+          roles || [],
+          accessCodes || [],
+          forbiddenComponent,
+        ),
         generateRoutesByBackend(options),
       ]);
       resultRoutes = mergeRoutesByName(

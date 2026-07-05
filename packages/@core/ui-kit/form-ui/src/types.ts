@@ -261,14 +261,23 @@ interface FormSchemaBody extends Omit<FormCommonConfig, 'componentProps'> {
   dependencies?: FormItemDependencies;
   /** 描述 */
   description?: CustomRenderType;
+  /** 详情span */
+  detailSpan?: number;
   /** 字段名 */
   fieldName: string;
   /** 帮助信息 */
   help?: CustomParamsRenderType;
   /** 是否隐藏表单项 */
   hide?: boolean;
+  /**
+   * 是否详情字段（删除dom）
+   * @returns 是否渲染
+   */
+  ifDetail?: boolean | FormItemDependenciesCondition;
   /** 表单项 */
   label?: CustomRenderType;
+  /** 渲染详情 */
+  render?: (val: any, data: any) => any;
   // 自定义组件内部渲染
   renderComponentContent?: RenderComponentContentType;
   /** 字段规则 */
@@ -345,23 +354,14 @@ export interface FormFieldProps<
   dependencies?: FormItemDependencies;
   /** 描述 */
   description?: CustomRenderType;
-  /** 详情span */
-  detailSpan?: number;
   /** 字段名 */
   fieldName: string;
   /** 帮助信息 */
-  help?: CustomRenderType;
+  help?: CustomParamsRenderType;
   /** 是否隐藏表单项 */
   hide?: boolean;
-  /**
-   * 是否详情字段（删除dom）
-   * @returns 是否渲染
-   */
-  ifDetail?: boolean | FormItemDependenciesCondition;
   /** 表单项 */
   label?: CustomRenderType;
-  // 渲染详情
-  render?: (val: any, data: any) => any;
   // 自定义组件内部渲染
   renderComponentContent?: RenderComponentContentType;
   /** 字段规则 */
