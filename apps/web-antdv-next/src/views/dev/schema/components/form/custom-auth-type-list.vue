@@ -22,7 +22,7 @@ const props = defineProps({
   },
 });
 const emits = defineEmits(['update:value']);
-const dataSource = computed({
+const dataSource = computed<any[]>({
   get() {
     return props.value || [];
   },

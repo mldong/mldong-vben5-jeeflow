@@ -152,8 +152,6 @@ function handleViewAll() {
   });
 }
 
-const viewAll = () => {};
-
 const handleClick = (item: NotificationItem) => {
   // 如果通知项有链接，点击时跳转
   if (item.link) {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 
-import { Button, Form, Input } from 'antdv-next';
+import { Button, FormItem, Input } from 'antdv-next';
 
 import { Icon } from '#/components/icon';
 
@@ -54,21 +54,21 @@ const emitUpdate = () => {
 
     <div class="space-y-2">
       <div v-for="(item, index) in list" :key="index" class="flex items-center">
-        <Form.Item class="mb-0 mr-2 flex-1">
+        <FormItem class="mb-0 mr-2 flex-1">
           <Input
             v-model:value="item.label"
             placeholder="请输入标签"
             @change="emitUpdate"
           />
-        </Form.Item>
+        </FormItem>
 
-        <Form.Item class="mb-0 mr-2 flex-1">
+        <FormItem class="mb-0 mr-2 flex-1">
           <Input
             v-model:value="item.value"
             placeholder="请输入值"
             @change="emitUpdate"
           />
-        </Form.Item>
+        </FormItem>
 
         <Button type="text" danger @click="removeItem(index)" class="w-10">
           <Icon icon="ant-design:delete-outlined" />

@@ -17,7 +17,6 @@ const props = defineProps({
   },
 });
 const record = ref();
-const treeRef = ref();
 const treeData = ref([]);
 const isExpand = ref(false);
 
@@ -127,7 +126,7 @@ defineExpose(DrawerApi);
         {{ isExpand ? '折叠' : '展开' }}
       </Button>
       <Tree
-        ref="treeRef"
+
         v-model:checked-keys="checkedKeys"
         :expanded-keys="currentExpandedKeys"
         :field-names="{
@@ -140,7 +139,7 @@ defineExpose(DrawerApi);
         @check="handleCheck"
         @expand="handleExpand"
       >
-        <template #title="{ name, code }">
+        <template #titleRender="{ name, code }">
           {{ $t(name) }}&nbsp;&nbsp;|&nbsp;&nbsp;{{ code }}
         </template>
       </Tree>

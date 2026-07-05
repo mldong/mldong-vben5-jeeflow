@@ -16,7 +16,6 @@ import OpLogForm from './form.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
 const hasTopTableDropDownActions = ref(false);
-const opLogFormRef = ref();
 const detailFormRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
@@ -89,7 +88,7 @@ const handleDetail = (record: any) => {
         </Button>
       </template>
     </Grid>
-    <OpLogForm ref="opLogFormRef" />
+    <OpLogForm />
     <DetailForm ref="detailFormRef" />
   </Page>
 </template>

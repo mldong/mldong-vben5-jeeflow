@@ -83,7 +83,7 @@ const dropdownMenu = computed(() => {
       icon: action.icon ? () => h(Icon, { icon: action.icon }) : undefined,
       disabled: action.disabled,
     })),
-    onClick: ({ key }) => {
+    onClick: ({ key }: { key: string }) => {
       const action = realDropdownActions.value[Number(key)];
       if (!action) return;
 
@@ -96,7 +96,7 @@ const dropdownMenu = computed(() => {
           beforeClose: ({ isConfirm }) => {
             if (isConfirm) {
               action.onClick?.(action);
-              action.popConfirm.confirm?.();
+              action.popConfirm?.confirm?.();
             }
             return true;
           },
@@ -126,7 +126,7 @@ const getButtonProps = (action: ActionItem) => {
               : action.tooltip
           "
         >
-          <Button v-bind="getButtonProps(action)" @click="action.onClick">
+          <Button v-bind="getButtonProps(action) as any" @click="action.onClick">
             <template #icon v-if="action.icon">
               <Icon :icon="action.icon" />
             </template>
