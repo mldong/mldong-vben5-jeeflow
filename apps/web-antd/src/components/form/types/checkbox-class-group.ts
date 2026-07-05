@@ -2,12 +2,12 @@
  * CheckboxClassGroup 组件配置类型（分组多选组）
  */
 
-import type { ComponentOptionsItem } from './common';
+import type { CommonComponentOptionsItem } from './common';
 
 /** CheckboxClassGroup 组件配置 */
 export interface CheckboxClassGroupComponentConfig {
   /** 选项配置 */
-  options?: ComponentOptionsItem[];
+  options?: CommonComponentOptionsItem[];
   /** 分组列数 */
   groupColumns?: number;
   /** 分组字段 */

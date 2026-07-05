@@ -16,7 +16,6 @@ import VisLogForm from './form.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
 const hasTopTableDropDownActions = ref(false);
-const visLogFormRef = ref();
 const detailFormRef = ref();
 const formOptions: VbenFormProps = {
   ...searchFormSchemas,
@@ -89,7 +88,7 @@ const handleDetail = (record: any) => {
         </Button>
       </template>
     </Grid>
-    <VisLogForm ref="visLogFormRef" />
+    <VisLogForm />
     <DetailForm ref="detailFormRef" />
   </Page>
 </template>

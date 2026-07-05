@@ -2,8 +2,6 @@
  * ApiTreeSelect 组件配置类型（远程树）
  */
 
-import type { ComponentOptionsItem } from './common';
-
 /** ApiTreeSelect 组件配置 */
 export interface ApiTreeSelectComponentConfig {
   /** 接口地址 */

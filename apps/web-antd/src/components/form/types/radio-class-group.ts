@@ -2,12 +2,12 @@
  * RadioClassGroup 组件配置类型（分组单选组）
  */
 
-import type { ComponentOptionsItem } from './common';
+import type { CommonComponentOptionsItem } from './common';
 
 /** RadioClassGroup 组件配置 */
 export interface RadioClassGroupComponentConfig {
   /** 选项配置 */
-  options?: ComponentOptionsItem[];
+  options?: CommonComponentOptionsItem[];
   /** 分组列数 */
   groupColumns?: number;
   /** 分组字段 */

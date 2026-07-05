@@ -357,7 +357,7 @@ const handleMoveRowTo = (row: any, offset: number) => {
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:dept:updateSort'],
-              disabled: handleDisabled(row, seq, 'up'),
+              disabled: handleDisabled(row, String(seq), 'up'),
               onClick: handleMoveRowTo.bind(null, row, -1),
             },
             {
@@ -365,7 +365,7 @@ const handleMoveRowTo = (row: any, offset: number) => {
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:dept:updateSort'],
-              disabled: handleDisabled(row, seq, 'down'),
+              disabled: handleDisabled(row, String(seq), 'down'),
               onClick: handleMoveRowTo.bind(null, row, 1),
             },
           ]"

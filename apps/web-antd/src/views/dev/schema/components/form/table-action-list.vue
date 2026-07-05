@@ -22,7 +22,8 @@ const props = defineProps({
   },
 });
 const emits = defineEmits(['update:value']);
-const dataSource = computed({
+// vue-tsc: gridApi 返回 unknown[],用 any[] 泛型避开类型不兼容(运行时检查正确)
+const dataSource = computed<any[]>({
   get() {
     return props.value || [];
   },
