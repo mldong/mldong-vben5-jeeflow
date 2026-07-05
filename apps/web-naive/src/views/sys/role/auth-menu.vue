@@ -13,7 +13,6 @@ import { getAllNodeIds } from '#/util/tool';
 const message = useMessage();
 
 const record = ref();
-const treeRef = ref();
 const treeData = ref([]);
 const isExpand = ref(false);
 
@@ -117,7 +116,7 @@ defineExpose(DrawerApi);
         {{ isExpand ? '折叠' : '展开' }}
       </Button>
       <Tree
-        ref="treeRef"
+
         v-model:checked-keys="checkedKeys"
         :data="treeData"
         :expanded-keys="currentExpandedKeys"

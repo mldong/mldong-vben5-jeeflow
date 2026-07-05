@@ -7,7 +7,6 @@ import { useVModel } from '@vueuse/core';
 import { NTreeSelect as TreeSelect } from 'naive-ui';
 
 import { requestClient } from '#/api/request';
-import { Icon } from '#/components/icon';
 import { get } from '#/util/tool';
 
 const props = defineProps({
@@ -118,14 +117,16 @@ watch(
     :key-field="props.valueField"
     :label-field="props.labelField"
     :options="getTreeData"
+    :loading="loading"
     class="w-full"
     @dropdown-visible-change="handleFetch"
   >
     <template v-for="item in Object.keys($slots)" #[item]="data">
       <slot :name="item" v-bind="data || {}"></slot>
     </template>
-    <template v-if="loading" #suffixIcon>
-      <Icon icon="ant-design:loading-outlined" spin />
-    </template>
+    <!--
+      原 antd #suffixIcon slot 在 naive-ui NTreeSelect 上不存在,
+      naive-ui 用 :loading prop 自动展示。
+    -->
   </TreeSelect>
 </template>

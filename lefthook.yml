@@ -68,12 +68,14 @@ pre-commit:
     checkType:
       glob: "*.{ts,tsx,vue}"
       exclude: ".qoder/**"
-      # master 单 dev app = web-antd;
-      # --filter=...[HEAD] 会按依赖图扩散到所有 apps(web-ele/web-naive/web-tdesign 等),
-      # 导致 71s。当前 commit/verify 只针对 web-antd,精准过滤。
-      # 其他 4 个 app 的 typecheck 走各自 CI。
-      # 缓存优先:不加 --force 让 turbo 命中本地缓存,重跑增量
-      run: pnpm exec turbo run typecheck --filter=@vben/web-antd
+      # mldong-vben5 是基础仓,同时维护 5 个 apps(antd/ele/naive/tdesign/antdv-next)+ playground。
+      # packages/ 或共用代码改动需要按依赖图扩散 typecheck,保证所有 apps 契约一致。
+      # 不带 --force:让 turbo 命中本地缓存。
+      #   缓存命中:< 5s
+      #   缓存失效(改了 packages/ 或 styles):~70s,合理代价
+      # 不要缩成 --filter=@vben/web-antd —— 那样其他 4 个 apps 改 packages/ 时不会触发 typecheck,
+      # 下游业务用 ele/naive/tdesign 的时候会炸。
+      run: pnpm exec turbo run typecheck --filter=...[HEAD] --continue
 
 post-merge:
   commands:

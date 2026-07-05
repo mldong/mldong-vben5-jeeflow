@@ -7,7 +7,6 @@ import { useVModel } from '@vueuse/core';
 import { NSelect as Select } from 'naive-ui';
 
 import { requestClient } from '#/api/request';
-import { Icon } from '#/components/icon';
 import { get, omit } from '#/util/tool';
 
 type OptionsItem = { disabled?: boolean; label: string; value: string };
@@ -128,20 +127,16 @@ watch(
   <Select
     v-model:value="mValue"
     :options="getOptions"
+    :loading="loading"
     class="w-full"
     @dropdown-visible-change="handleFetch"
   >
     <template v-for="item in Object.keys($slots)" #[item]="data">
       <slot :name="item" v-bind="data || {}"></slot>
     </template>
-    <template v-if="loading" #suffixIcon>
-      <Icon icon="ant-design:loading-outlined" spin />
-    </template>
-    <template v-if="loading" #notFoundContent>
-      <span>
-        <Icon class="mr-1" icon="ant-design:loading-outlined" spin />
-        请等待数据加载完成
-      </span>
-    </template>
+    <!--
+      原 antd #suffixIcon / #notFoundContent slot 在 naive-ui 上不存在,
+      naive-ui 用 :loading prop 自动展示 spinner,这里仅保留 empty / arrow slot 传透。
+    -->
   </Select>
 </template>
