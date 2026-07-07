@@ -200,6 +200,7 @@ defineExpose({
     :children-field="childrenField"
     :api="finalApi"
     class="w-full"
+    :style="{ width: '100%' }"
   />
 </template>
 
