@@ -1,8 +1,6 @@
-/* eslint-disable prettier/prettier */
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
-
 
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
@@ -22,7 +20,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入任务名称",
+          placeholder: '请输入任务名称',
         },
       },
     },
@@ -42,7 +40,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'ApiDict',
         props: {
-          code: 'sys_task_execution_queue_state'
+          code: 'sys_task_execution_queue_state',
         },
       },
     },
@@ -53,7 +51,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入最新执行时间",
+          placeholder: '请输入最新执行时间',
         },
       },
     },
@@ -64,7 +62,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入允许最大失败次数",
+          placeholder: '请输入允许最大失败次数',
         },
       },
     },
@@ -75,7 +73,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入运行失败次数",
+          placeholder: '请输入运行失败次数',
         },
       },
     },
@@ -86,7 +84,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入最近运行错误原因",
+          placeholder: '请输入最近运行错误原因',
         },
       },
     },
@@ -97,7 +95,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入更新时间",
+          placeholder: '请输入更新时间',
         },
       },
     },
@@ -118,7 +116,7 @@ export const searchFormSchemas: VbenFormProps = {
       label: '任务名称',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入任务名称",
+        placeholder: '请输入任务名称',
       } as any,
     },
     {
@@ -128,7 +126,7 @@ export const searchFormSchemas: VbenFormProps = {
       componentProps: {
         mode: 'multiple',
         code: 'sys_task_execution_queue_state',
-        placeholder: "请选择任务状态",
+        placeholder: '请选择任务状态',
       } as any,
     },
   ],
@@ -146,7 +144,7 @@ export const formSchamas: VbenFormProps = {
       component: 'Input',
       hide: true,
       componentProps: {
-        placeholder: "请输入主键",
+        placeholder: '请输入主键',
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
@@ -155,7 +153,7 @@ export const formSchamas: VbenFormProps = {
       label: '任务名称',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入任务名称",
+        placeholder: '请输入任务名称',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -164,7 +162,7 @@ export const formSchamas: VbenFormProps = {
       label: '类名称',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入springbean名称",
+        placeholder: '请输入springbean名称',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -173,7 +171,7 @@ export const formSchamas: VbenFormProps = {
       label: '业务ID',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入业务ID",
+        placeholder: '请输入业务ID',
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
@@ -191,7 +189,7 @@ export const formSchamas: VbenFormProps = {
       label: '最新执行时间',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入最新执行时间",
+        placeholder: '请输入最新执行时间',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -202,7 +200,7 @@ export const formSchamas: VbenFormProps = {
       labelWidth: 180,
       defaultValue: 1000,
       componentProps: {
-        placeholder: "请输入允许最大失败次数",
+        placeholder: '请输入允许最大失败次数',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -212,7 +210,7 @@ export const formSchamas: VbenFormProps = {
       component: 'Input',
       defaultValue: 0,
       componentProps: {
-        placeholder: "请输入运行失败次数",
+        placeholder: '请输入运行失败次数',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -222,7 +220,7 @@ export const formSchamas: VbenFormProps = {
       labelWidth: 180,
       component: 'Input',
       componentProps: {
-        placeholder: "请输入最近运行错误原因",
+        placeholder: '请输入最近运行错误原因',
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
@@ -231,7 +229,7 @@ export const formSchamas: VbenFormProps = {
       label: '扩展属性JSON',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入扩展属性JSON",
+        placeholder: '请输入扩展属性JSON',
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
@@ -240,7 +238,7 @@ export const formSchamas: VbenFormProps = {
       label: '创建时间',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入创建时间",
+        placeholder: '请输入创建时间',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -249,13 +247,12 @@ export const formSchamas: VbenFormProps = {
       label: '更新时间',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入更新时间",
+        placeholder: '请输入更新时间',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
   ],
 };
-
 
 export const historyGridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -273,7 +270,7 @@ export const historyGridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入任务名称",
+          placeholder: '请输入任务名称',
         },
       },
     },
@@ -293,7 +290,7 @@ export const historyGridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'ApiDict',
         props: {
-          code: 'sys_task_execution_history_state'
+          code: 'sys_task_execution_history_state',
         },
       },
     },
@@ -304,7 +301,7 @@ export const historyGridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入完成时间",
+          placeholder: '请输入完成时间',
         },
       },
     },
@@ -315,7 +312,7 @@ export const historyGridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入允许最大失败次数",
+          placeholder: '请输入允许最大失败次数',
         },
       },
     },
@@ -326,7 +323,7 @@ export const historyGridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入运行失败次数",
+          placeholder: '请输入运行失败次数',
         },
       },
     },
@@ -337,7 +334,7 @@ export const historyGridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入最近运行错误原因",
+          placeholder: '请输入最近运行错误原因',
         },
       },
     },
@@ -348,7 +345,7 @@ export const historyGridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入更新时间",
+          placeholder: '请输入更新时间',
         },
       },
     },
@@ -370,7 +367,7 @@ export const historySearchFormSchemas: VbenFormProps = {
       label: '任务名称',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入任务名称",
+        placeholder: '请输入任务名称',
       } as any,
     },
     {
@@ -380,7 +377,7 @@ export const historySearchFormSchemas: VbenFormProps = {
       componentProps: {
         mode: 'multiple',
         code: 'sys_task_execution_history_state',
-        placeholder: "请选择任务状态",
+        placeholder: '请选择任务状态',
       } as any,
     },
   ],
@@ -398,7 +395,7 @@ export const historyFormSchamas: VbenFormProps = {
       component: 'Input',
       hide: true,
       componentProps: {
-        placeholder: "请输入主键",
+        placeholder: '请输入主键',
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
@@ -407,7 +404,7 @@ export const historyFormSchamas: VbenFormProps = {
       label: '任务名称',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入任务名称",
+        placeholder: '请输入任务名称',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -416,7 +413,7 @@ export const historyFormSchamas: VbenFormProps = {
       label: '类名称',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入springbean名称",
+        placeholder: '请输入springbean名称',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -425,7 +422,7 @@ export const historyFormSchamas: VbenFormProps = {
       label: '业务ID',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入业务ID",
+        placeholder: '请输入业务ID',
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
@@ -443,7 +440,7 @@ export const historyFormSchamas: VbenFormProps = {
       label: '完成时间',
       component: 'Input',
       componentProps: {
-        placeholder: "",
+        placeholder: '',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -454,7 +451,7 @@ export const historyFormSchamas: VbenFormProps = {
       labelWidth: 180,
       defaultValue: 1000,
       componentProps: {
-        placeholder: "请输入允许最大失败次数",
+        placeholder: '请输入允许最大失败次数',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -464,7 +461,7 @@ export const historyFormSchamas: VbenFormProps = {
       component: 'Input',
       defaultValue: 0,
       componentProps: {
-        placeholder: "请输入运行失败次数",
+        placeholder: '请输入运行失败次数',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -474,7 +471,7 @@ export const historyFormSchamas: VbenFormProps = {
       labelWidth: 180,
       component: 'Input',
       componentProps: {
-        placeholder: "请输入最近运行错误原因",
+        placeholder: '请输入最近运行错误原因',
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
@@ -483,7 +480,7 @@ export const historyFormSchamas: VbenFormProps = {
       label: '扩展属性JSON',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入扩展属性JSON",
+        placeholder: '请输入扩展属性JSON',
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
@@ -492,7 +489,7 @@ export const historyFormSchamas: VbenFormProps = {
       label: '创建时间',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入创建时间",
+        placeholder: '请输入创建时间',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -501,7 +498,7 @@ export const historyFormSchamas: VbenFormProps = {
       label: '更新时间',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入更新时间",
+        placeholder: '请输入更新时间',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },

@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
@@ -22,8 +21,8 @@ export const gridSchemas: VxeGridProps<any> = {
       title: '名称',
       width: 80,
       slots: {
-        default: 'vis_log_name'
-      }
+        default: 'vis_log_name',
+      },
     },
     {
       field: 'account',
@@ -32,7 +31,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入访问账号",
+          placeholder: '请输入访问账号',
         },
       },
     },
@@ -43,7 +42,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入具体消息",
+          placeholder: '请输入具体消息',
         },
       },
     },
@@ -54,7 +53,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入ip",
+          placeholder: '请输入ip',
         },
       },
     },
@@ -76,7 +75,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入浏览器",
+          placeholder: '请输入浏览器',
         },
       },
     },
@@ -87,7 +86,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入操作系统",
+          placeholder: '请输入操作系统',
         },
       },
     },
@@ -98,7 +97,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'ApiDict',
         props: {
-          code: "sys_vis_log_vis_type",
+          code: 'sys_vis_log_vis_type',
         },
       },
     },
@@ -106,19 +105,23 @@ export const gridSchemas: VxeGridProps<any> = {
       field: 'success',
       title: '是否成功',
       width: 80,
-      slots:{
-        default(e){
-          return h(Tag, {
-            size: 'small',
-            color: e.row.success ==='Y'?'success':'error',
-            bordered: false,
-          }, {
-            default(){
-              return e.row.success ==='Y'?'是':'否'
-            }
-          })
-        }
-      }
+      slots: {
+        default(e) {
+          return h(
+            Tag,
+            {
+              size: 'small',
+              color: e.row.success === 'Y' ? 'success' : 'error',
+              bordered: false,
+            },
+            {
+              default() {
+                return e.row.success === 'Y' ? '是' : '否';
+              },
+            },
+          );
+        },
+      },
     },
     {
       field: 'visTime',
@@ -127,7 +130,7 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: "请输入访问时间",
+          placeholder: '请输入访问时间',
         },
       },
     },
@@ -141,7 +144,7 @@ export const searchFormSchemas: VbenFormProps = {
       label: '访问时间',
       component: 'RangePicker',
       componentProps: {
-        placeholder: ["请选择开始时间", "请选择结束时间"],
+        placeholder: ['请选择开始时间', '请选择结束时间'],
         valueFormat: 'YYYY-MM-DD',
       } as any,
     },
@@ -150,7 +153,7 @@ export const searchFormSchemas: VbenFormProps = {
       label: '登录账号',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入登录账号",
+        placeholder: '请输入登录账号',
       } as any,
     },
     {
@@ -158,9 +161,9 @@ export const searchFormSchemas: VbenFormProps = {
       label: '访问类型',
       component: 'ApiDict',
       componentProps: {
-        placeholder: "请选择访问类型",
+        placeholder: '请选择访问类型',
         code: 'sys_vis_log_vis_type',
-        mode: 'multiple'
+        mode: 'multiple',
       } as any,
     },
     {
@@ -168,9 +171,9 @@ export const searchFormSchemas: VbenFormProps = {
       label: '名称',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入名称",
+        placeholder: '请输入名称',
       } as any,
-    }
+    },
   ],
 };
 // 表单参数定义
@@ -185,7 +188,7 @@ export const formSchamas: VbenFormProps = {
       label: '名称',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入名称",
+        placeholder: '请输入名称',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -194,7 +197,7 @@ export const formSchamas: VbenFormProps = {
       label: '访问账号',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入访问账号",
+        placeholder: '请输入访问账号',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -203,7 +206,7 @@ export const formSchamas: VbenFormProps = {
       label: 'ip',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入ip",
+        placeholder: '请输入ip',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -212,7 +215,7 @@ export const formSchamas: VbenFormProps = {
       label: '地址',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入地址",
+        placeholder: '请输入地址',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -221,7 +224,7 @@ export const formSchamas: VbenFormProps = {
       label: '浏览器',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入浏览器",
+        placeholder: '请输入浏览器',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -230,7 +233,7 @@ export const formSchamas: VbenFormProps = {
       label: '操作系统',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入操作系统",
+        placeholder: '请输入操作系统',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -239,7 +242,7 @@ export const formSchamas: VbenFormProps = {
       label: '访问类型',
       component: 'ApiDict',
       componentProps: {
-        placeholder: "请输入访问类型",
+        placeholder: '请输入访问类型',
         code: 'sys_vis_log_vis_type',
       } as any,
       formItemClass: 'md:col-span-3 sm:col-span-1',
@@ -249,37 +252,41 @@ export const formSchamas: VbenFormProps = {
       label: '是否成功',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入是否成功",
+        placeholder: '请输入是否成功',
       } as any,
       formItemClass: 'md:col-span-3 sm:col-span-1',
-      render(value){
-        return h(Tag, {
+      render(value) {
+        return h(
+          Tag,
+          {
             size: 'small',
-            color: value ==='Y'?'success':'error',
+            color: value === 'Y' ? 'success' : 'error',
             bordered: false,
-          }, {
-            default(){
-              return value ==='Y'?'是':'否'
-            }
-          })
-      }
+          },
+          {
+            default() {
+              return value === 'Y' ? '是' : '否';
+            },
+          },
+        );
+      },
     },
     {
       fieldName: 'visTime',
       label: '访问时间',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入访问时间",
+        placeholder: '请输入访问时间',
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
-    
+
     {
       fieldName: 'message',
       label: '具体消息',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入具体消息",
+        placeholder: '请输入具体消息',
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
@@ -288,7 +295,7 @@ export const formSchamas: VbenFormProps = {
       label: '签名数据',
       component: 'Input',
       componentProps: {
-        placeholder: "请输入签名数据",
+        placeholder: '请输入签名数据',
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
