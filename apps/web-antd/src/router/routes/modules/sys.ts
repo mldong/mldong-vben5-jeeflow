@@ -258,6 +258,43 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
+          icon: 'ant-design:message-outlined',
+          title: '短信模板',
+          order: 80,
+          perms: ['admin', 'sys:smsTemplate'],
+          component: '/sys/sms-template/index',
+          btns: {
+            'sys:smsTemplate:page': '分页查询短信模板',
+            'sys:smsTemplate:detail': '查看短信模板详情',
+            'sys:smsTemplate:save': '添加短信模板',
+            'sys:smsTemplate:update': '修改短信模板',
+            'sys:smsTemplate:remove': '删除短信模板',
+            'sys:sms:sendNotification': '发送通知短信',
+            'sys:sms:batchSendNotification': '批量发送通知短信',
+          },
+        },
+        name: 'sys:smsTemplate',
+        path: '/sys/sms-template/index',
+        component: () => import('#/views/sys/sms-template/index.vue'),
+      },
+      {
+        meta: {
+          icon: 'ant-design:file-text-outlined',
+          title: '短信发送日志',
+          order: 81,
+          perms: ['admin', 'sys:smsLog'],
+          component: '/sys/sms-log/index',
+          btns: {
+            'sys:smsLog:page': '分页查询短信发送日志',
+            'sys:smsLog:detail': '查看短信发送日志详情',
+          },
+        },
+        name: 'sys:smsLog',
+        path: '/sys/sms-log/index',
+        component: () => import('#/views/sys/sms-log/index.vue'),
+      },
+      {
+        meta: {
           icon: 'ant-design:alert-outlined',
           title: '日志管理',
           order: 100,
