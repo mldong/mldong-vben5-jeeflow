@@ -268,10 +268,17 @@ const searchFormSchema = [
 
 const styleFormSchema = [
   {
+    fieldName: 'ext.description',
+    label: '底部描述',
+    component: 'Input',
+    formItemClass: 'col-span-1',
+    componentProps: { placeholder: '请输入底部描述', allowClear: true },
+  },
+  {
     fieldName: 'ext.help',
-    label: '提示语',
-    component: 'Textarea',
-    componentProps: { placeholder: '请输入提示语', allowClear: true },
+    label: '帮助提示',
+    component: 'Input',
+    componentProps: { placeholder: '请输入帮助提示', allowClear: true },
   },
   {
     fieldName: 'ext.labelWidth',
