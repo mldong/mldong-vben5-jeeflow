@@ -9,9 +9,9 @@ import { Page } from '@vben/common-ui';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { sysSmsLogPage } from '#/api/sys/sms-log';
 import { TableAction } from '#/components/table-action';
+import TaskDetailForm from '#/views/sys/task-execution-queue/detail.vue';
 
 import DetailForm from './detail.vue';
-import TaskDetailForm from '#/views/sys/task-execution-queue/detail.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
 
 const detailFormRef = ref();

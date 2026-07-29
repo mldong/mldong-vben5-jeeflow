@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';

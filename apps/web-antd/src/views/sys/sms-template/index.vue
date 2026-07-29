@@ -18,9 +18,9 @@ import { TableAction } from '#/components/table-action';
 import { gridRefreshRemove } from '#/util/tool';
 
 import DetailForm from './detail.vue';
-import SmsSendForm from './sms-send-form.vue';
 import SmsTemplateForm from './form.vue';
 import { gridSchemas, searchFormSchemas } from './schemas';
+import SmsSendForm from './sms-send-form.vue';
 
 const hasTopTableDropDownActions = ref(false);
 const smsTemplateFormRef = ref();

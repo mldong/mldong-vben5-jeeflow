@@ -5,7 +5,7 @@ import { requestClient } from '#/api/request';
  * @param data.phone 手机号
  * @param data.bizType 业务类型
  */
-export async function sysSmsSendCode(data: { phone: string; bizType: number }) {
+export async function sysSmsSendCode(data: { bizType: number; phone: string }) {
   return requestClient.post<{ taskId: string }>('/sys/sms/sendCode', data);
 }
 
@@ -16,9 +16,9 @@ export async function sysSmsSendCode(data: { phone: string; bizType: number }) {
  * @param data.code 验证码
  */
 export async function sysSmsVerifyCode(data: {
-  phone: string;
   bizType: number;
   code: string;
+  phone: string;
 }) {
   return requestClient.post<boolean>('/sys/sms/verifyCode', data);
 }
@@ -30,14 +30,14 @@ export async function sysSmsVerifyCode(data: {
  * @param data.params 模板参数
  */
 export async function sysSmsSendNotification(data: {
-  phone: string;
   bizType: number;
   params: Record<string, string>;
+  phone: string;
 }) {
   return requestClient.post<{
-    success: boolean;
-    messageId?: string;
     errorMsg?: string;
+    messageId?: string;
+    success: boolean;
     taskId?: string;
   }>('/sys/sms/sendNotification', data);
 }
@@ -49,16 +49,16 @@ export async function sysSmsSendNotification(data: {
  * @param data.params 模板参数
  */
 export async function sysSmsBatchSendNotification(data: {
-  phones: string[];
   bizType: number;
   params: Record<string, string>;
+  phones: string[];
 }) {
   return requestClient.post<
     Array<{
+      errorMsg?: string;
+      messageId?: string;
       phone: string;
       success: boolean;
-      messageId?: string;
-      errorMsg?: string;
     }>
   >('/sys/sms/batchSendNotification', data);
 }
