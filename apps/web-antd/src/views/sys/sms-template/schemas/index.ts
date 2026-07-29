@@ -1,7 +1,9 @@
-/* eslint-disable prettier/prettier */
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
+
+// 占位符示例文本
+const codePlaceholder = '$' + '{code}';
 
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
@@ -197,7 +199,7 @@ export const formSchamas: VbenFormProps = {
       component: 'Textarea',
       rules: 'required',
       componentProps: {
-        placeholder: '请输入模板内容(含 ${code} 等占位符)',
+        placeholder: `请输入模板内容(含 ${codePlaceholder} 等占位符)`,
         rows: 4,
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',

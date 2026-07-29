@@ -1,13 +1,13 @@
 <script lang="ts" setup>
 import type { VbenFormProps } from '#/adapter/form';
 
-import { reactive, ref } from 'vue';
+import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
 import {
-  Input,
   Button,
+  Input,
   message,
   Radio,
   RadioGroup,
@@ -16,12 +16,12 @@ import {
 
 import { useVbenForm } from '#/adapter/form';
 import {
-  sysSmsSendNotification,
   sysSmsBatchSendNotification,
+  sysSmsSendNotification,
 } from '#/api/sys/sms';
 
 // 当前模式: 'single' 单条 / 'batch' 批量
-const mode = ref<'single' | 'batch'>('single');
+const mode = ref<'batch' | 'single'>('single');
 
 // 动态 params 行
 const paramRows = ref<Array<{ key: string; value: string }>>([
@@ -132,8 +132,8 @@ const [Modal, modalApi] = useVbenModal({
           );
           modalApi.close();
         }
-      } catch (err: any) {
-        message.error(`请求异常:${err?.message ?? err}`);
+      } catch (error: any) {
+        message.error(`请求异常:${error?.message ?? error}`);
       } finally {
         modalApi.setState({ loading: false, confirmLoading: false });
       }
@@ -147,8 +147,6 @@ function addParamRow() {
 function removeParamRow(idx: number) {
   paramRows.value.splice(idx, 1);
 }
-
-const customState = reactive({ mode: 'single' });
 
 defineExpose(modalApi);
 </script>

@@ -83,7 +83,7 @@ const routes: RouteRecordRaw[] = [
         },
         name: 'sys:role',
         path: '/sys/role/index',
-        // @ts-ignore - vue-tsc 无法解析 #/ 别名下的 .vue 模块声明(运行时正常)
+        // @ts-expect-error - vue-tsc 无法解析 #/ 别名下的 .vue 模块声明(运行时正常)
         component: () => import('#/views/sys/role/index.vue'),
       },
       {
@@ -104,7 +104,7 @@ const routes: RouteRecordRaw[] = [
         },
         name: 'sys:menu',
         path: '/sys/menu/index',
-        // @ts-ignore - vue-tsc 无法解析 #/ 别名下的 .vue 模块声明(运行时正常)
+        // @ts-expect-error - vue-tsc 无法解析 #/ 别名下的 .vue 模块声明(运行时正常)
         component: () => import('#/views/sys/menu/index.vue'),
       },
       {
@@ -253,7 +253,7 @@ const routes: RouteRecordRaw[] = [
         },
         name: 'sys:task-execution-queue',
         path: '/sys/task-execution-queue/index',
-        // @ts-ignore - vue-tsc 无法解析 #/ 别名下的 .vue 模块声明(运行时正常)
+        // @ts-expect-error - vue-tsc 无法解析 #/ 别名下的 .vue 模块声明(运行时正常)
         component: () => import('#/views/sys/task-execution-queue/index.vue'),
       },
       {
