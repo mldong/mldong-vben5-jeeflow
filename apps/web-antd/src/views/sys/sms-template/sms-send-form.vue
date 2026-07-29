@@ -171,7 +171,7 @@ defineExpose(modalApi);
         <Space
           v-for="(item, idx) in paramRows"
           :key="idx"
-          style="margin-bottom: 6px; width: 100%"
+          style="width: 100%; margin-bottom: 6px"
         >
           <Input
             v-model:value="item.key"
