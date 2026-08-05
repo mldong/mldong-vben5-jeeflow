@@ -19,6 +19,12 @@ const props = withDefaults(defineProps<Props>(), {
   api: undefined,
   params: undefined,
   requestMethod: 'get',
+  valueField: 'id',
+  labelField: 'realName',
+  showDeptTree: true,
+  columns: undefined,
+  deptField: 'm_t_IN_deptId',
+  searchKeys: 'userName,realName',
 });
 const emit = defineEmits<{
   (e: 'update:value', value: any): void;
@@ -48,6 +54,18 @@ interface Props {
   params?: Record<string, any>;
   // 自定义接口的请求方法，默认 get
   requestMethod?: 'get' | 'post';
+  // 值字段（默认 id；候选接口返回 userId 时传 userId）
+  valueField?: string;
+  // 显示字段（默认 realName，用于回显/已选标签）
+  labelField?: string;
+  // 是否显示左侧部门树（默认 true；候选接口无部门数据可关）
+  showDeptTree?: boolean;
+  // 表格列（默认 用户名/姓名/所属部门）
+  columns?: Array<{ dataIndex?: string; key?: string; title?: string }>;
+  // 部门过滤参数名（默认 m_t_IN_deptId）
+  deptField?: string;
+  // 搜索字段（逗号分隔，默认 userName,realName）
+  searchKeys?: string;
 }
 
 // 抽屉/弹窗实例
@@ -81,9 +99,9 @@ const loadUserDetails = async (ids: string | string[]) => {
       extFieldNames: 'userName,deptId,mobilePhone',
     });
     if (res) {
-      // 转换 select 接口格式为通用格式
+      // 转换 select 接口格式为通用格式（值挂到 valueField 键上）
       selectedUsers.value = res.map((item: any) => ({
-        id: item.value,
+        [props.valueField]: item.value,
         userName: item.ext?.userName || '',
         realName: item.label,
         nickName: item.label,
@@ -127,9 +145,10 @@ const handleOpen = () => {
 const handleConfirm = (users: any[]) => {
   selectedUsers.value = users;
   if (props.multiple) {
-    currentValue.value = users.map((u) => u.id);
+    currentValue.value = users.map((u) => u[props.valueField]);
   } else {
-    currentValue.value = users.length > 0 ? users[0].id : undefined;
+    currentValue.value =
+      users.length > 0 ? users[0][props.valueField] : undefined;
   }
 };
 </script>
@@ -146,17 +165,17 @@ const handleConfirm = (users: any[]) => {
     >
       <ASelectOption
         v-for="user in selectedUsers"
-        :key="user.id"
-        :value="user.id"
+        :key="user[valueField]"
+        :value="user[valueField]"
       >
-        {{ user.realName || user.nickName }}
+        {{ user[labelField] || user.realName || user.nickName }}
       </ASelectOption>
     </ASelect>
 
     <!-- 多选模式 -->
     <ASelect
       v-else
-      :value="selectedUsers.map((u) => u.id)"
+      :value="selectedUsers.map((u) => u[valueField])"
       :placeholder="placeholder"
       mode="multiple"
       :open="false"
@@ -164,10 +183,10 @@ const handleConfirm = (users: any[]) => {
     >
       <ASelectOption
         v-for="user in selectedUsers"
-        :key="user.id"
-        :value="user.id"
+        :key="user[valueField]"
+        :value="user[valueField]"
       >
-        {{ user.realName || user.nickName }}
+        {{ user[labelField] || user.realName || user.nickName }}
       </ASelectOption>
     </ASelect>
 
@@ -182,6 +201,12 @@ const handleConfirm = (users: any[]) => {
       :api="api"
       :params="params"
       :request-method="requestMethod"
+      :value-field="valueField"
+      :label-field="labelField"
+      :show-dept-tree="showDeptTree"
+      :columns="columns"
+      :dept-field="deptField"
+      :search-keys="searchKeys"
       @confirm="handleConfirm"
     />
 
@@ -195,6 +220,12 @@ const handleConfirm = (users: any[]) => {
       :api="api"
       :params="params"
       :request-method="requestMethod"
+      :value-field="valueField"
+      :label-field="labelField"
+      :show-dept-tree="showDeptTree"
+      :columns="columns"
+      :dept-field="deptField"
+      :search-keys="searchKeys"
       @confirm="handleConfirm"
     />
   </div>

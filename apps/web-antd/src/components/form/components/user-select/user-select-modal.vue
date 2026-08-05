@@ -26,6 +26,18 @@ interface Props {
   params?: Record<string, any>;
   // 自定义接口的请求方法，默认 get
   requestMethod?: 'get' | 'post';
+  // 值字段（默认 id；候选接口返回 userId 时传 userId）
+  valueField?: string;
+  // 显示字段（默认 realName，用于回显/已选标签）
+  labelField?: string;
+  // 是否显示左侧部门树（默认 true；候选接口无部门数据可关）
+  showDeptTree?: boolean;
+  // 表格列（默认 用户名/姓名/所属部门）
+  columns?: Array<{ dataIndex?: string; key?: string; title?: string }>;
+  // 部门过滤参数名（默认 m_t_IN_deptId）
+  deptField?: string;
+  // 搜索字段（逗号分隔，默认 userName,realName）
+  searchKeys?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -34,6 +46,12 @@ const props = withDefaults(defineProps<Props>(), {
   api: undefined,
   params: undefined,
   requestMethod: 'get',
+  valueField: 'id',
+  labelField: 'realName',
+  showDeptTree: true,
+  columns: undefined,
+  deptField: 'm_t_IN_deptId',
+  searchKeys: 'userName,realName',
 });
 
 const emit = defineEmits<{
@@ -134,13 +152,13 @@ const loadUsers = async () => {
   try {
     const searchParams = {
       keywords: userSearchValue.value || undefined,
-      searchKeys: 'userName,realName',
+      searchKeys: props.searchKeys,
     };
 
     // 构建部门筛选参数
     const deptFilterParam =
       selectedDeptIdList.value.length > 0
-        ? { m_t_IN_deptId: selectedDeptIdList.value }
+        ? { [props.deptField]: selectedDeptIdList.value }
         : {};
 
     // 自定义 API 优先
@@ -256,12 +274,13 @@ const handleDeptCheck = (deptIds: (number | string)[]) => {
 
 // 表格选中变化
 const handleTableSelectChange = (keys: any[], rows: any[]) => {
+  const keyOf = (row: any) => row[props.valueField];
   if (props.multiple) {
     // 多选模式：累加选择
     const newKeys = [...new Set([...keys, ...selectedRowKeys.value])];
     const newRows = [
       ...new Map(
-        [...selectedRows.value, ...rows].map((v) => [v.id, v]),
+        [...selectedRows.value, ...rows].map((v) => [keyOf(v), v]),
       ).values(),
     ];
     selectedRowKeys.value = newKeys;
@@ -270,7 +289,7 @@ const handleTableSelectChange = (keys: any[], rows: any[]) => {
     // 单选模式：只保留最后一个
     if (keys.length > 0) {
       const lastKey = keys[keys.length - 1];
-      const lastRow = rows.find((r) => r.id === lastKey);
+      const lastRow = rows.find((r) => keyOf(r) === lastKey);
       selectedRowKeys.value = [lastKey];
       selectedRows.value = lastRow ? [lastRow] : [];
     } else {
@@ -280,12 +299,17 @@ const handleTableSelectChange = (keys: any[], rows: any[]) => {
   }
 };
 
-// 表格列定义（不设置固定宽度，由内容自适应）
-const columns = [
-  { title: '用户名', dataIndex: 'userName', key: 'userName' },
-  { title: '姓名', dataIndex: 'realName', key: 'realName' },
-  { title: '所属部门', dataIndex: 'deptName', key: 'deptName' },
-];
+// 表格列定义（默认 用户名/姓名/所属部门，可自定义——候选场景只传姓名列）
+const columns = computed(() => {
+  if (props.columns && props.columns.length > 0) {
+    return props.columns;
+  }
+  return [
+    { title: '用户名', dataIndex: 'userName', key: 'userName' },
+    { title: '姓名', dataIndex: 'realName', key: 'realName' },
+    { title: '所属部门', dataIndex: 'deptName', key: 'deptName' },
+  ];
+});
 
 // 分页变化
 const handleTableChange = (pag: any) => {
@@ -302,8 +326,12 @@ const handleUserSearch = () => {
 
 // 移除已选
 const handleRemoveSelected = (user: any) => {
-  selectedRowKeys.value = selectedRowKeys.value.filter((k) => k !== user.id);
-  selectedRows.value = selectedRows.value.filter((r) => r.id !== user.id);
+  selectedRowKeys.value = selectedRowKeys.value.filter(
+    (k) => k !== user[props.valueField],
+  );
+  selectedRows.value = selectedRows.value.filter(
+    (r) => r[props.valueField] !== user[props.valueField],
+  );
 };
 
 // 清空所有已选
@@ -319,7 +347,9 @@ const [Modal, modalApi] = useVbenModal({
       const data = modalApi.getData<{ selectedUsers?: any[] }>();
       if (data?.selectedUsers) {
         selectedRows.value = [...data.selectedUsers];
-        selectedRowKeys.value = data.selectedUsers.map((u) => u.id);
+        selectedRowKeys.value = data.selectedUsers.map(
+          (u) => u[props.valueField],
+        );
       }
       // 打开时加载用户列表
       loadUsers();
@@ -357,8 +387,8 @@ onMounted(() => {
 <template>
   <Modal :title="title" :class="containerClass" :destroy-on-close="true">
     <div class="flex h-full gap-2">
-      <!-- 左侧部门树 -->
-      <div class="w-[260px] min-w-[260px] border-r pr-2">
+      <!-- 左侧部门树（候选接口无部门数据时可关） -->
+      <div v-if="showDeptTree" class="w-[260px] min-w-[260px] border-r pr-2">
         <div class="mb-2">
           <InputSearch
             v-model:value="deptSearchValue"
@@ -395,10 +425,10 @@ onMounted(() => {
           <span class="mr-1 text-sm text-gray-500">已选:</span>
           <span
             v-for="user in selectedRows"
-            :key="user.id"
+            :key="user[valueField]"
             class="inline-flex items-center gap-1 rounded bg-blue-50 px-2 py-0.5 text-xs text-blue-600"
           >
-            {{ user.realName || user.nickName }}
+            {{ user[labelField] || user.realName || user.nickName }}
             <Icon
               icon="ant-design:close-outlined"
               class="cursor-pointer hover:text-red-500"
@@ -415,7 +445,7 @@ onMounted(() => {
           :data-source="userList"
           :columns="columns"
           :loading="loading"
-          :row-key="(record: any) => record.id"
+          :row-key="(record: any) => record[valueField]"
           :pagination="tablePagination"
           :row-selection="
             multiple
