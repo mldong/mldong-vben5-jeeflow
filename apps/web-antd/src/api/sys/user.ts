@@ -125,19 +125,19 @@ export async function onlineUserList(data: any) {
  * @param data 参数
  */
 export async function logoutByLoginId(data: any) {
-  return requestClient.post('/sys/user/logoutByLoginId ', data);
+  return requestClient.post('/sys/user/logoutByLoginId', data);
 }
 /**
  * 踢用户下线
  * @param data 参数
  */
 export async function kickoutByLoginId(data: any) {
-  return requestClient.post('/sys/user/kickoutByLoginId ', data);
+  return requestClient.post('/sys/user/kickoutByLoginId', data);
 }
 /**
  * 踢用户下线
  * @param data 参数
  */
 export async function logoutByTokenValue(data: any) {
-  return requestClient.post('/sys/user/logoutByTokenValue ', data);
+  return requestClient.post('/sys/user/logoutByTokenValue', data);
 }
