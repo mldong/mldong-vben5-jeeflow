@@ -165,6 +165,16 @@ const buildFormFieldSchema = (item: any) => {
       };
       break;
     }
+    // 日期类组件（DatePicker/RangePicker）同样需要占满 form-item 控件区
+    // 否则 ant-picker 默认内容自适应宽度，视觉上不平铺
+    case 'DatePicker':
+    case 'RangePicker': {
+      res.componentProps = {
+        ...res.componentProps,
+        class: 'w-full',
+      };
+      break;
+    }
     case 'Divider': {
       return {
         ...res,
@@ -386,7 +396,9 @@ export const schemaToSearchFormOptions = (schema: any) => {
       };
 
       // 特殊处理某些组件类型
-      if (['InputNumber'].includes(item.component)) {
+      if (
+        ['DatePicker', 'InputNumber', 'RangePicker'].includes(item.component)
+      ) {
         res.componentProps = {
           ...res.componentProps,
           class: 'w-full',
