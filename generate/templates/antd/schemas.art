@@ -44,7 +44,7 @@ export const gridSchemas: VxeGridProps<any> = {
 export const searchFormSchemas: VbenFormProps = {
   schema: [<{each columns.filter(item=>item.ext.search==1&&item.ext.searchType)}>
     {
-      component: '<{$value.component}>',
+      component: '<{$value.searchComponent || $value.component}>',
       fieldName: 'm_<{$value.ext.tableAlias?$value.ext.tableAlias+'_':''}><{$value.ext.searchType}>_<{$value.fieldCamelName}>',
       label: '<{$value.remark}>',
       componentProps: {<{each $value.searchComponentProps val,index}><{if index=='api'}>

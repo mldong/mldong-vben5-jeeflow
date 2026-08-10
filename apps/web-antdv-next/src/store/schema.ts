@@ -239,6 +239,162 @@ export const schemaToTableColumns = (schema: any) => {
     });
 };
 
+/** 下拉类：IN 搜索需多选 */
+const SEARCH_SELECT_COMPONENTS = new Set([
+  'ApiDict',
+  'ApiSelect',
+  'ApiSelectTable',
+  'AutoComplete',
+  'Select',
+  'UserSelect',
+]);
+/** 树选择：IN 搜索开多选/勾选 */
+const SEARCH_TREE_COMPONENTS = new Set(['ApiTreeSelect']);
+/** 级联：IN 搜索开多选 */
+const SEARCH_CASCADER_COMPONENTS = new Set(['ApiCascader']);
+/** 单选形态：IN 搜索改为 Select 多选 */
+const SEARCH_RADIO_COMPONENTS = new Set([
+  'ApiRadioClassGroup',
+  'ApiRadioGroup',
+  'RadioClassGroup',
+  'RadioGroup',
+]);
+
+const DATE_ONLY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * 解析搜索场景下的实际组件（表单组件与搜索形态不一致时在此收敛）
+ * - BT + DatePicker/RangePicker → RangePicker
+ * - IN + Radio* → Select（支持多选）
+ */
+const resolveSearchComponent = (item: any) => {
+  const { component } = item;
+  const searchType = item.ext?.searchType;
+
+  if (
+    searchType === 'BT' &&
+    (component === 'DatePicker' || component === 'RangePicker')
+  ) {
+    return 'RangePicker';
+  }
+  if (searchType === 'IN' && SEARCH_RADIO_COMPONENTS.has(component)) {
+    return 'Select';
+  }
+  return component;
+};
+
+/**
+ * 按 searchType / 搜索组件调整 props（不改动表单侧 toComponentProps）
+ */
+const adaptSearchComponentProps = (
+  item: any,
+  searchComponent: string,
+  componentProps: Record<string, any>,
+) => {
+  const searchType = item.ext?.searchType;
+  const remark = item.remark || '';
+
+  if (
+    ['Input', 'InputNumber', 'InputPassword', 'Textarea'].includes(
+      searchComponent,
+    )
+  ) {
+    componentProps.placeholder = `请输入${remark}`;
+  }
+
+  // 下拉类 + IN → 多选
+  if (SEARCH_SELECT_COMPONENTS.has(searchComponent)) {
+    componentProps.placeholder = item.ext?.placeholder || `请选择${remark}`;
+    componentProps.allowClear = true;
+    if (searchType === 'IN') {
+      componentProps.mode = 'multiple';
+      if (
+        item.component === 'ApiDict' &&
+        componentProps.renderType === 'RadioGroup'
+      ) {
+        componentProps.renderType = 'Select';
+      }
+    }
+  }
+
+  if (
+    searchComponent === 'Select' &&
+    SEARCH_RADIO_COMPONENTS.has(item.component) &&
+    searchType === 'IN'
+  ) {
+    componentProps.placeholder = item.ext?.placeholder || `请选择${remark}`;
+    componentProps.allowClear = true;
+    componentProps.mode = 'multiple';
+    componentProps.class = 'w-full';
+  }
+
+  if (SEARCH_TREE_COMPONENTS.has(searchComponent) && searchType === 'IN') {
+    componentProps.placeholder = item.ext?.placeholder || `请选择${remark}`;
+    componentProps.allowClear = true;
+    componentProps.multiple = true;
+    componentProps.treeCheckable = true;
+  }
+  if (SEARCH_CASCADER_COMPONENTS.has(searchComponent) && searchType === 'IN') {
+    componentProps.placeholder = item.ext?.placeholder || `请选择${remark}`;
+    componentProps.allowClear = true;
+    componentProps.multiple = true;
+  }
+
+  if (searchComponent === 'RangePicker') {
+    componentProps.placeholder =
+      Array.isArray(componentProps.placeholder) &&
+      componentProps.placeholder.length === 2
+        ? componentProps.placeholder
+        : ['开始日期', '结束日期'];
+    componentProps.allowClear = true;
+    if (!componentProps.valueFormat) {
+      componentProps.valueFormat =
+        item.ext?.DatePicker_valueFormat ||
+        item.ext?.RangePicker_valueFormat ||
+        item.ext?.valueFormat ||
+        'YYYY-MM-DD';
+    }
+    if (!componentProps.format) {
+      componentProps.format =
+        item.ext?.DatePicker_format ||
+        item.ext?.RangePicker_format ||
+        item.ext?.format ||
+        componentProps.valueFormat;
+    }
+  } else if (searchComponent === 'DatePicker') {
+    componentProps.placeholder = item.ext?.placeholder || `请选择${remark}`;
+    componentProps.allowClear = true;
+  }
+
+  return componentProps;
+};
+
+/**
+ * 规范化低代码 / schema-table 搜索入参：
+ * m_BT_ 且值为纯日期 [YYYY-MM-DD, YYYY-MM-DD] 时补 00:00:00 / 23:59:59。
+ */
+export const normalizeSearchFormValues = (
+  formValues: Record<string, any> = {},
+) => {
+  const result: Record<string, any> = { ...formValues };
+  for (const [key, val] of Object.entries(result)) {
+    if (!key.startsWith('m_BT_') || !Array.isArray(val) || val.length < 2) {
+      continue;
+    }
+    const start = val[0];
+    const end = val[1];
+    result[key] = [
+      typeof start === 'string' && DATE_ONLY_RE.test(start)
+        ? `${start} 00:00:00`
+        : start,
+      typeof end === 'string' && DATE_ONLY_RE.test(end)
+        ? `${end} 23:59:59`
+        : end,
+    ];
+  }
+  return result;
+};
+
 // 新增：将schema转换为搜索表单定义
 export const schemaToSearchFormOptions = (schema: any) => {
   if (Object.keys(schema).length === 0) {
@@ -252,33 +408,20 @@ export const schemaToSearchFormOptions = (schema: any) => {
     })
     .map((item: any) => {
       const componentProps = toComponentProps(item);
-
-      // 为搜索表单调整组件属性
-      if (item.component === 'Input') {
-        componentProps.placeholder = `请输入${item.remark}`;
-      } else if (
-        ['ApiDict', 'ApiSelect', 'AutoComplete', 'Select'].includes(
-          item.component,
-        )
-      ) {
-        componentProps.placeholder = `请选择${item.remark}`;
-        componentProps.allowClear = true;
-        if (item.ext?.searchType === 'IN') {
-          componentProps.mode = 'multiple';
-        }
-      } else if (['DatePicker', 'RangePicker'].includes(item.component)) {
-        componentProps.placeholder = ['开始日期', '结束日期'];
-      }
+      const searchComponent = resolveSearchComponent(item);
+      adaptSearchComponentProps(item, searchComponent, componentProps);
 
       const res: any = {
         fieldName: `m_${item.ext?.searchType}_${item.fieldCamelName || toCamelCase(item.fieldName)}`,
         label: item.remark,
-        component: item.component,
+        component: searchComponent,
         componentProps,
       };
 
       // 特殊处理某些组件类型
-      if (['InputNumber'].includes(item.component)) {
+      if (
+        ['DatePicker', 'InputNumber', 'RangePicker'].includes(searchComponent)
+      ) {
         res.componentProps = {
           ...res.componentProps,
           class: 'w-full',

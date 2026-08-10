@@ -12,6 +12,7 @@ import { requestClient } from '#/api/request';
 import { FormDescription } from '#/components/form-description';
 import { Icon } from '#/components/icon';
 import {
+  normalizeSearchFormValues,
   schemaToFormOptions,
   schemaToSearchFormOptions,
   schemaToTableColumns,
@@ -102,7 +103,7 @@ const gridOptions = computed<VxeGridProps>(() => {
           return requestClient.post(apiUrl, {
             pageNum: page.currentPage,
             pageSize: page.pageSize,
-            ...formValues,
+            ...normalizeSearchFormValues(formValues),
           });
         },
       },

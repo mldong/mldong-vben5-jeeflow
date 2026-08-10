@@ -328,16 +328,62 @@ const appendComponentProps = (data) => {
         column.componentProps.checkedValue || 1,
       );
     }
-    column.searchComponentProps = column.componentProps;
+    column.searchComponentProps = { ...column.componentProps };
+    column.searchComponent = column.component;
+
+    // BT + 日期 → 搜索用 RangePicker
+    if (
+      column.ext?.searchType === 'BT' &&
+      (column.component === 'DatePicker' || column.component === 'RangePicker')
+    ) {
+      column.searchComponent = 'RangePicker';
+      column.searchComponentProps.placeholder = ['开始日期', '结束日期'];
+      column.searchComponentProps.allowClear = true;
+      if (!column.searchComponentProps.valueFormat) {
+        column.searchComponentProps.valueFormat =
+          column.ext?.DatePicker_valueFormat ||
+          column.ext?.RangePicker_valueFormat ||
+          column.ext?.valueFormat ||
+          'YYYY-MM-DD';
+      }
+      if (!column.searchComponentProps.format) {
+        column.searchComponentProps.format =
+          column.ext?.DatePicker_format ||
+          column.ext?.RangePicker_format ||
+          column.ext?.format ||
+          column.searchComponentProps.valueFormat;
+      }
+    }
 
     if (
       (column.component === 'ApiSelect' && column.ext.searchType === 'IN') ||
       (column.component === 'ApiDict' &&
         column.componentProps.renderType === 'Select' &&
-        column.ext.searchType === 'IN')
+        column.ext.searchType === 'IN') ||
+      (column.component === 'ApiDict' &&
+        column.componentProps.renderType === 'RadioGroup' &&
+        column.ext.searchType === 'IN') ||
+      (column.component === 'Select' && column.ext.searchType === 'IN') ||
+      (column.component === 'AutoComplete' && column.ext.searchType === 'IN') ||
+      (column.component === 'ApiSelectTable' &&
+        column.ext.searchType === 'IN') ||
+      (column.component === 'UserSelect' && column.ext.searchType === 'IN')
     ) {
       // 设置为多选
       column.searchComponentProps.mode = 'multiple';
+      if (column.componentProps.renderType === 'RadioGroup') {
+        column.searchComponentProps.renderType = 'Select';
+      }
+    }
+    if (
+      column.component === 'ApiTreeSelect' &&
+      column.ext.searchType === 'IN'
+    ) {
+      column.searchComponentProps.multiple = true;
+      column.searchComponentProps.treeCheckable = true;
+    }
+    if (column.component === 'ApiCascader' && column.ext.searchType === 'IN') {
+      column.searchComponentProps.multiple = true;
     }
   });
 };
