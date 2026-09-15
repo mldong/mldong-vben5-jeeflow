@@ -60,8 +60,10 @@ export const authenticateResponseInterceptor = ({
   return {
     rejected: async (error) => {
       const { config, response } = error;
-      // 如果不是 401 错误，直接抛出异常
-      if (response?.status !== 401) {
+      // mldong 13 栈契约：后端 access 失效统一 HTTP 200 + 业务码 99990403（token 不存在/过期），
+      // 旧 mock 走 HTTP 401。两者任一命中即触发刷新，否则直接抛出异常。
+      const bodyCode = response?.data?.code;
+      if (response?.status !== 401 && bodyCode !== 99_990_403) {
         throw error;
       }
       // 判断是否启用了 refreshToken 功能

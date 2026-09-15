@@ -1,3 +1,5 @@
+import { useAccessStore } from '@vben/stores';
+
 import { requestClient } from '#/api/request';
 
 export namespace AuthApi {
@@ -7,15 +9,19 @@ export namespace AuthApi {
     userName?: string;
   }
 
-  /** 登录接口返回值 */
-  export interface LoginResult {
+  /**
+   * 登录/刷新接口返回值（UC-0113 全量轮转，登录与 refresh 同结构）
+   */
+  export interface TokenResult {
+    refreshToken: string;
     token: string;
+    userId?: number | string;
   }
 
-  export interface RefreshTokenResult {
-    data: string;
-    status: number;
-  }
+  /** 登录接口返回值 */
+  export type LoginResult = TokenResult;
+
+  export type RefreshTokenResult = TokenResult;
 }
 
 /**
@@ -26,10 +32,13 @@ export async function loginApi(data: AuthApi.LoginParams) {
 }
 
 /**
- * 刷新accessToken
+ * 刷新token（UC-0113 全量轮转：带当前 refreshToken 换新 (token, refreshToken) 对）
  */
 export async function refreshTokenApi() {
-  return requestClient.post<AuthApi.RefreshTokenResult>('/sys/refreshToken');
+  const accessStore = useAccessStore();
+  return requestClient.post<AuthApi.RefreshTokenResult>('/sys/refreshToken', {
+    refreshToken: accessStore.refreshToken,
+  });
 }
 
 /**

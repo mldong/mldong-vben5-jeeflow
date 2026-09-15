@@ -51,8 +51,10 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
   async function doRefreshToken() {
     const accessStore = useAccessStore();
     const resp = await refreshTokenApi();
-    const newToken = resp.data;
+    // UC-0113 全量轮转：返回全新 (token, refreshToken) 对，旧 access+旧 refresh 已同时失效
+    const newToken = resp.token;
     accessStore.setAccessToken(newToken);
+    accessStore.setRefreshToken(resp.refreshToken);
     return newToken;
   }
 

@@ -33,11 +33,13 @@ export const useAuthStore = defineStore('auth', () => {
     let userInfo: null | UserInfo = null;
     try {
       loginLoading.value = true;
-      const { token } = await loginApi(params);
+      const { token, refreshToken } = await loginApi(params);
       const accessToken = token;
       // 如果成功获取到 accessToken
       if (accessToken) {
         accessStore.setAccessToken(accessToken);
+        // UC-0113：登录即签发 refresh 凭证，落库供后续 /sys/refreshToken 全量轮转
+        accessStore.setRefreshToken(refreshToken);
 
         // 获取用户信息并存储到 accessStore 中
         const [fetchUserInfoResult, accessCodes] = await Promise.all([
@@ -104,8 +106,7 @@ export const useAuthStore = defineStore('auth', () => {
     return userInfo;
   }
   async function fetchAccessCodes() {
-    let accessCodes: Array<string> = [];
-    accessCodes = await getAccessCodesApi();
+    const accessCodes: Array<string> = await getAccessCodesApi();
     accessStore.setAccessCodes(accessCodes);
     return accessCodes;
   }
