@@ -41,12 +41,12 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[60%]" title="数据模型详情">
+    <Modal class="w-[60%]" :title="$t('dev.schema.detailTitle')">
       <Tabs>
-        <TabPane key="detail" tab="详情">
+        <TabPane key="detail" :tab="$t('common.detail')">
           <SchemaDetail />
         </TabPane>
-        <TabPane key="schema" tab="元数据">
+        <TabPane key="schema" :tab="$t('dev.schema.metadata')">
           <pre>{{ schemaData }}</pre>
         </TabPane>
       </Tabs>

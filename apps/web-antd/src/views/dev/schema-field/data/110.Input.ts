@@ -1,37 +1,41 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '单行文本',
+  label: $t('dev.fieldType.Input.label'),
   value: 'Input',
   type: 'form',
   icon: 'ant-design:edit-outlined',
   props: [
     {
       fieldName: 'ext.type',
-      label: '类型',
+      label: $t('dev.fieldType.Input.typeLabel'),
       component: 'Select',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
         class: 'w-full',
-        placeholder: '请选择类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.fieldType.Input.typeLabel'),
+        }),
         options: [
           {
-            label: '文本',
+            label: $t('dev.fieldType.Input.optionText'),
             value: 'text',
           },
           {
-            label: '数值',
+            label: $t('dev.fieldType.Input.optionNumber'),
             value: 'number',
           },
           {
-            label: '密码',
+            label: $t('dev.fieldType.Input.optionPassword'),
             value: 'password',
           },
           {
-            label: '隐藏',
+            label: $t('dev.fieldType.Input.optionHidden'),
             value: 'hidden',
           },
           {
-            label: '颜色',
+            label: $t('dev.fieldType.Input.optionColor'),
             value: 'color',
           },
         ],
@@ -39,54 +43,64 @@ export default {
     },
     {
       fieldName: 'ext.maxlength',
-      label: '最大长度',
+      label: $t('dev.fieldType.Input.maxlengthLabel'),
       component: 'InputNumber',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入最大长度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.Input.maxlengthLabel'),
+        }),
         min: 1,
         class: 'w-full',
       },
     },
     {
       fieldName: 'ext.prefix',
-      label: '前辍图标',
+      label: $t('dev.fieldType.Input.prefixLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入前辍图标',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.Input.prefixLabel'),
+        }),
       },
     },
     {
       fieldName: 'ext.suffix',
-      label: '后辍图标',
+      label: $t('dev.fieldType.Input.suffixLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入后辍图标',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.Input.suffixLabel'),
+        }),
       },
     },
     {
       fieldName: 'ext.addonBefore',
-      label: '前置标签',
+      label: $t('dev.fieldType.Input.addonBeforeLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入前置标签',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.Input.addonBeforeLabel'),
+        }),
       },
     },
     {
       fieldName: 'ext.addonAfter',
-      label: '后置标签',
+      label: $t('dev.fieldType.Input.addonAfterLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入后置标签',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.Input.addonAfterLabel'),
+        }),
       },
     },
   ],

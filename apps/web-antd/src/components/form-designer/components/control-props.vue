@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { Collapse } from 'ant-design-vue';
 
@@ -58,52 +59,66 @@ const activeKeys = ref<string[]>(['basic']);
 const basicFormSchema = [
   {
     fieldName: 'component',
-    label: '组件类型',
+    label: $t('dev.designer.componentType'),
     component: 'Select',
     defaultValue: 'Input',
     componentProps: {
       class: 'w-full',
-      placeholder: '请选择组件类型',
+      placeholder: $t('common.pleaseSelect', {
+        field: $t('dev.designer.componentType'),
+      }),
       options: componentSelectOptions,
       showSearch: true,
     },
   },
   {
     fieldName: 'fieldName',
-    label: '字段名称',
+    label: $t('dev.designer.fieldName'),
     component: 'Input',
-    componentProps: { placeholder: '请输入字段名称' },
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.fieldName'),
+      }),
+    },
   },
   {
     fieldName: 'remark',
-    label: '字段注释',
+    label: $t('dev.designer.fieldRemark'),
     component: 'Input',
-    componentProps: { placeholder: '请输入字段注释' },
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.fieldRemark'),
+      }),
+    },
   },
   {
     fieldName: 'dataType',
-    label: '数据类型',
+    label: $t('dev.designer.dataType'),
     component: 'ApiDict',
     componentProps: {
       class: 'w-full',
       code: 'dev_schema_field_data_type',
-      placeholder: '请选择数据类型',
+      placeholder: $t('common.pleaseSelect', {
+        field: $t('dev.designer.dataType'),
+      }),
       allowClear: true,
     },
   },
   {
     fieldName: 'fieldSize',
-    label: '字段长度',
+    label: $t('dev.designer.fieldSize'),
     component: 'InputNumber',
     componentProps: {
       class: 'w-full',
-      placeholder: '请输入字段长度',
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.fieldSize'),
+      }),
       allowClear: true,
     },
   },
   {
     fieldName: 'isPrimary',
-    label: '是否主键',
+    label: $t('dev.designer.isPrimary'),
     component: 'ApiDict',
     defaultValue: 0,
     formItemClass: 'col-span-1',
@@ -111,7 +126,7 @@ const basicFormSchema = [
   },
   {
     fieldName: 'nullable',
-    label: '允许为空',
+    label: $t('dev.designer.nullable'),
     component: 'ApiDict',
     defaultValue: 1,
     formItemClass: 'col-span-1',
@@ -122,24 +137,34 @@ const basicFormSchema = [
 const defaultValueFormSchema = [
   {
     fieldName: 'defaultValue',
-    label: '默认值',
+    label: $t('dev.designer.defaultValue'),
     component: 'Textarea',
     formItemClass: 'col-span-1',
-    componentProps: { placeholder: '请输入默认值', allowClear: true },
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.defaultValue'),
+      }),
+      allowClear: true,
+    },
   },
   {
     fieldName: 'ext.placeholder',
-    label: '占位文本',
+    label: $t('dev.designer.placeholderText'),
     component: 'Input',
     formItemClass: 'col-span-1',
-    componentProps: { placeholder: '请输入占位文本', allowClear: true },
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.placeholderText'),
+      }),
+      allowClear: true,
+    },
   },
 ];
 
 const displayFormSchema = [
   {
     fieldName: 'ext.required',
-    label: '必填',
+    label: $t('dev.designer.required'),
     component: 'ApiDict',
     defaultValue: 0,
     formItemClass: 'col-span-1',
@@ -147,10 +172,10 @@ const displayFormSchema = [
   },
   {
     fieldName: 'ext.span',
-    label: '栅格数',
+    label: $t('dev.designer.span'),
     component: 'ApiRadioGroup',
     formItemClass: 'col-span-2',
-    help: '原始数据是24栅格，转为tailwind后，只能是12栅格',
+    help: $t('dev.designer.spanHelp'),
     componentProps: {
       class: 'w-full',
       isBtn: true,
@@ -168,7 +193,7 @@ const displayFormSchema = [
   },
   {
     fieldName: 'ext.addHide',
-    label: '新增隐藏',
+    label: $t('dev.designer.addHide'),
     component: 'ApiDict',
     defaultValue: 0,
     formItemClass: 'col-span-1',
@@ -176,7 +201,7 @@ const displayFormSchema = [
   },
   {
     fieldName: 'ext.editHide',
-    label: '编辑隐藏',
+    label: $t('dev.designer.editHide'),
     component: 'ApiDict',
     defaultValue: 0,
     formItemClass: 'col-span-1',
@@ -184,7 +209,7 @@ const displayFormSchema = [
   },
   {
     fieldName: 'ext.viewHide',
-    label: '详情隐藏',
+    label: $t('dev.designer.viewHide'),
     component: 'ApiDict',
     defaultValue: 0,
     formItemClass: 'col-span-1',
@@ -192,7 +217,7 @@ const displayFormSchema = [
   },
   {
     fieldName: 'ext.listHide',
-    label: '列表隐藏',
+    label: $t('dev.designer.listHide'),
     component: 'ApiDict',
     defaultValue: 0,
     formItemClass: 'col-span-1',
@@ -200,7 +225,7 @@ const displayFormSchema = [
   },
   {
     fieldName: 'ext.addDisabled',
-    label: '新增禁用',
+    label: $t('dev.designer.addDisabled'),
     component: 'ApiDict',
     defaultValue: 0,
     formItemClass: 'col-span-1',
@@ -208,7 +233,7 @@ const displayFormSchema = [
   },
   {
     fieldName: 'ext.editDisabled',
-    label: '编辑禁用',
+    label: $t('dev.designer.editDisabled'),
     component: 'ApiDict',
     defaultValue: 0,
     formItemClass: 'col-span-1',
@@ -219,24 +244,26 @@ const displayFormSchema = [
 const searchFormSchema = [
   {
     fieldName: 'ext.search',
-    label: '可搜索',
+    label: $t('dev.designer.searchable'),
     component: 'ApiDict',
     defaultValue: 0,
     componentProps: { isBtn: true, code: 'yes_no', renderType: 'RadioGroup' },
   },
   {
     fieldName: 'ext.searchType',
-    label: '搜索类型',
+    label: $t('dev.designer.searchType'),
     component: 'Select',
     componentProps: {
       class: 'w-full',
-      placeholder: '请选择搜索类型',
+      placeholder: $t('common.pleaseSelect', {
+        field: $t('dev.designer.searchType'),
+      }),
       allowClear: true,
       options: [
-        { label: '等值 EQ', value: 'EQ' },
-        { label: '包含 IN', value: 'IN' },
-        { label: '模糊 LIKE', value: 'LIKE' },
-        { label: '区间 BT', value: 'BT' },
+        { label: $t('dev.designer.searchTypeEq'), value: 'EQ' },
+        { label: $t('dev.designer.searchTypeIn'), value: 'IN' },
+        { label: $t('dev.designer.searchTypeLike'), value: 'LIKE' },
+        { label: $t('dev.designer.searchTypeBt'), value: 'BT' },
       ],
     },
     dependencies: {
@@ -248,13 +275,13 @@ const searchFormSchema = [
   },
   {
     fieldName: 'ext.searchSpan',
-    label: '搜索栅格',
+    label: $t('dev.designer.searchSpan'),
     component: 'InputNumber',
     componentProps: {
       class: 'w-full',
       min: 1,
       max: 24,
-      placeholder: '请输入搜索栅格占位',
+      placeholder: $t('dev.designer.searchSpanPlaceholder'),
       allowClear: true,
     },
     dependencies: {
@@ -269,89 +296,143 @@ const searchFormSchema = [
 const styleFormSchema = [
   {
     fieldName: 'ext.description',
-    label: '底部描述',
+    label: $t('dev.designer.description'),
     component: 'Input',
     formItemClass: 'col-span-1',
-    componentProps: { placeholder: '请输入底部描述', allowClear: true },
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.description'),
+      }),
+      allowClear: true,
+    },
   },
   {
     fieldName: 'ext.help',
-    label: '帮助提示',
+    label: $t('dev.designer.help'),
     component: 'Input',
-    componentProps: { placeholder: '请输入帮助提示', allowClear: true },
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.help'),
+      }),
+      allowClear: true,
+    },
   },
   {
     fieldName: 'ext.labelWidth',
-    label: '表单标签宽度',
+    label: $t('dev.designer.labelWidth'),
     component: 'Input',
-    componentProps: { placeholder: '请输入表单标签宽度', allowClear: true },
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.labelWidth'),
+      }),
+      allowClear: true,
+    },
   },
   {
     fieldName: 'ext.searchLabelWidth',
-    label: '搜索标签宽度',
+    label: $t('dev.designer.searchLabelWidth'),
     component: 'Input',
-    componentProps: { placeholder: '请输入搜索标签宽度', allowClear: true },
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.searchLabelWidth'),
+      }),
+      allowClear: true,
+    },
   },
   {
     fieldName: 'ext.width',
-    label: '表格列宽度',
+    label: $t('dev.designer.columnWidth'),
     component: 'Input',
-    componentProps: { placeholder: '请输入表格列宽度', allowClear: true },
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.columnWidth'),
+      }),
+      allowClear: true,
+    },
   },
   {
     fieldName: 'ext.minWidth',
-    label: '表格列最小宽度',
+    label: $t('dev.designer.columnMinWidth'),
     component: 'Input',
-    componentProps: { placeholder: '请输入表格列最小宽度', allowClear: true },
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.columnMinWidth'),
+      }),
+      allowClear: true,
+    },
   },
 ];
 
 const advancedFormSchema = [
   {
     fieldName: 'ext.memorandum',
-    label: '备忘录',
+    label: $t('dev.designer.memorandum'),
     component: 'Textarea',
-    help: '方便配置人员对特殊情况做备忘',
-    componentProps: { placeholder: '请输入备忘录', allowClear: true },
+    help: $t('dev.designer.memorandumHelp'),
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.memorandum'),
+      }),
+      allowClear: true,
+    },
   },
   {
     fieldName: 'ext.tableAlias',
-    label: '表别名',
+    label: $t('dev.designer.tableAlias'),
     component: 'Input',
-    help: '有些自定义查询需要追加表别名',
-    componentProps: { placeholder: '请输入表别名', allowClear: true },
+    help: $t('dev.designer.tableAliasHelp'),
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.tableAlias'),
+      }),
+      allowClear: true,
+    },
   },
   {
     fieldName: 'ext.controlledFieldName',
-    label: '被字段控制名',
+    label: $t('dev.designer.controlledFieldName'),
     component: 'Input',
-    help: '该字段被控制的表单字段名',
-    componentProps: { placeholder: '请输入被字段控制名', allowClear: true },
+    help: $t('dev.designer.controlledFieldNameHelp'),
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.controlledFieldName'),
+      }),
+      allowClear: true,
+    },
   },
   {
     fieldName: 'ext.controlledFieldValue',
-    label: '被字段控制值',
+    label: $t('dev.designer.controlledFieldValue'),
     component: 'Input',
-    help: '被字段控制的表单字段值为该值时，才显示，多个则使用英文逗号分割',
-    componentProps: { placeholder: '请输入被字段控制值', allowClear: true },
+    help: $t('dev.designer.controlledFieldValueHelp'),
+    componentProps: {
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.controlledFieldValue'),
+      }),
+      allowClear: true,
+    },
   },
   {
     fieldName: 'ext.storageType',
-    label: '存储类型',
+    label: $t('dev.designer.storageType'),
     component: 'ApiDict',
     componentProps: {
       code: 'dev_schema_field_storage_type',
-      placeholder: '请选择存储类型',
+      placeholder: $t('common.pleaseSelect', {
+        field: $t('dev.designer.storageType'),
+      }),
       allowClear: true,
     },
   },
   {
     fieldName: 'ext.excelColumnHandlerType',
-    label: 'excel列处理类型',
+    label: $t('dev.designer.excelColumnHandlerType'),
     component: 'ApiDict',
     componentProps: {
       code: 'excel_column_handler',
-      placeholder: '请选择excel列处理类型',
+      placeholder: $t('common.pleaseSelect', {
+        field: $t('dev.designer.excelColumnHandlerType'),
+      }),
       allowClear: true,
     },
   },
@@ -434,29 +515,35 @@ watch(
 <template>
   <div v-if="props.currentIndex >= 0" class="control-props-wrap">
     <Collapse v-model:active-key="activeKeys" :bordered="false">
-      <Collapse.Panel key="basic" header="基础配置">
+      <Collapse.Panel key="basic" :header="$t('dev.designer.basicConfig')">
         <BasicForm />
       </Collapse.Panel>
-      <Collapse.Panel key="defaultValue" header="默认值">
+      <Collapse.Panel
+        key="defaultValue"
+        :header="$t('dev.designer.defaultValue')"
+      >
         <DefaultValueForm />
       </Collapse.Panel>
-      <Collapse.Panel key="display" header="显示控制">
+      <Collapse.Panel key="display" :header="$t('dev.designer.displayConfig')">
         <DisplayForm />
       </Collapse.Panel>
-      <Collapse.Panel key="search" header="搜索配置">
+      <Collapse.Panel key="search" :header="$t('dev.designer.searchConfig')">
         <SearchForm />
       </Collapse.Panel>
-      <Collapse.Panel key="style" header="样式配置">
+      <Collapse.Panel key="style" :header="$t('dev.designer.styleConfig')">
         <StyleForm />
       </Collapse.Panel>
-      <Collapse.Panel key="advanced" header="高级配置">
+      <Collapse.Panel
+        key="advanced"
+        :header="$t('dev.designer.advancedConfig')"
+      >
         <AdvancedForm />
       </Collapse.Panel>
     </Collapse>
   </div>
   <div v-else class="flex h-full items-center justify-center">
     <div class="text-center">
-      <div class="text-16 mb-4">请选择左侧表单</div>
+      <div class="text-16 mb-4">{{ $t('dev.designer.selectLeftForm') }}</div>
     </div>
   </div>
 </template>

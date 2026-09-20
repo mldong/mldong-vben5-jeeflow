@@ -4,6 +4,7 @@ import type { PropType } from 'vue';
 import { computed, onMounted, ref, watch } from 'vue';
 
 import { useAccess } from '@vben/access';
+import { $t } from '@vben/locales';
 import { cloneDeep } from '@vben/utils';
 
 import { Button, Card, message } from 'ant-design-vue';
@@ -52,14 +53,14 @@ const [SearchFormKeysTable, gridApi] = useVbenVxeGrid({
     columns: [
       {
         field: 'fieldName',
-        title: '列名',
+        title: $t('dev.schemaField.columnName'),
         align: 'left',
         maxWidth: 80,
         dragSort: canRowDrag.value,
       },
       {
         field: 'remark',
-        title: '注释',
+        title: $t('dev.schemaField.comment'),
         maxWidth: 80,
         align: 'left',
       },
@@ -107,7 +108,7 @@ const requestData = () => {
             ?.filter((column: any) => {
               return column?.ext?.search && column?.ext?.searchType;
             })
-            ?.sort((a: any, b: any) => {
+            ?.toSorted((a: any, b: any) => {
               if (a.searchSort === b.searchSort) {
                 return Number(a.id) - Number(b.id);
               }
@@ -117,7 +118,7 @@ const requestData = () => {
             ?.filter((column: any) => {
               return !column?.ext?.listHide;
             })
-            ?.sort((a: any, b: any) => {
+            ?.toSorted((a: any, b: any) => {
               if (a.listSort === b.listSort) {
                 return Number(a.id) - Number(b.id);
               }
@@ -134,7 +135,7 @@ const handleSubmit = (keys: string) => {
     id: props.schemaId,
     [key]: keys,
   }).then(() => {
-    message.success('更新成功');
+    message.success($t('dev.schemaField.updateSuccess'));
     requestData();
   });
 };
@@ -153,10 +154,14 @@ const handleReset = () => {
 </script>
 <template>
   <Card>
-    <template #title>调整搜索表单字段排序</template>
+    <template #title>
+      {{ $t('dev.schemaField.adjustSearchFormKeysSort') }}
+    </template>
     <template #extra>
       <div v-if="canRowDrag">
-        <Button size="small" type="link" @click="handleReset"> 重置 </Button>
+        <Button size="small" type="link" @click="handleReset">
+          {{ $t('common.reset') }}
+        </Button>
       </div>
     </template>
     <SearchFormKeysTable />

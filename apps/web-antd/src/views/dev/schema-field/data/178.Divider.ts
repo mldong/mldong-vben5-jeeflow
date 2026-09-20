@@ -1,12 +1,14 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '分割线',
+  label: $t('dev.fieldType.Divider.label'),
   value: 'Divider',
   type: 'form',
   icon: 'ant-design:column-width-outlined',
   props: [
     {
       fieldName: 'ext.dashed',
-      label: '是否虚线',
+      label: $t('dev.fieldType.Divider.dashedLabel'),
       component: 'RadioGroup',
       defaultValue: false,
       formItemClass: 'col-span-6',
@@ -14,11 +16,11 @@ export default {
       componentProps: {
         options: [
           {
-            label: '是',
+            label: $t('dev.fieldType.Divider.yes'),
             value: true,
           },
           {
-            label: '否',
+            label: $t('dev.fieldType.Divider.no'),
             value: false,
           },
         ],
@@ -26,7 +28,7 @@ export default {
     },
     {
       fieldName: 'ext.plain',
-      label: '普通正文样式',
+      label: $t('dev.fieldType.Divider.plainLabel'),
       component: 'RadioGroup',
       defaultValue: false,
       formItemClass: 'col-span-6',
@@ -34,11 +36,11 @@ export default {
       componentProps: {
         options: [
           {
-            label: '是',
+            label: $t('dev.fieldType.Divider.yes'),
             value: true,
           },
           {
-            label: '否',
+            label: $t('dev.fieldType.Divider.no'),
             value: false,
           },
         ],
@@ -46,7 +48,7 @@ export default {
     },
     {
       fieldName: 'ext.orientation',
-      label: '标题位置',
+      label: $t('dev.fieldType.Divider.orientationLabel'),
       component: 'Select',
       formItemClass: 'col-span-6',
       detailSpan: 6,
@@ -69,18 +71,18 @@ export default {
     },
     {
       fieldName: 'ext.type',
-      label: '类型',
+      label: $t('dev.fieldType.Divider.typeLabel'),
       component: 'Select',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
         options: [
           {
-            label: '水平',
+            label: $t('dev.fieldType.Divider.optionHorizontal'),
             value: 'horizontal',
           },
           {
-            label: '垂直',
+            label: $t('dev.fieldType.Divider.optionVertical'),
             value: 'vertical',
           },
         ],

@@ -1,29 +1,33 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '日期区间',
+  label: $t('dev.fieldType.RangePicker.label'),
   value: 'RangePicker',
   type: 'form',
   icon: 'ant-design:field-time-outlined',
   props: [
     {
       fieldName: 'ext.format',
-      label: '日期格式化',
+      label: $t('dev.fieldType.RangePicker.formatLabel'),
       component: 'Input',
-      help: '例：YYYY-MM-DD HH:mm:ss',
+      help: $t('dev.fieldType.RangePicker.formatHelp'),
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入日期格式化',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.RangePicker.formatLabel'),
+        }),
       },
     },
     {
       fieldName: 'ext.valueFormat',
-      label: '日期格式化值',
+      label: $t('dev.fieldType.RangePicker.valueFormatLabel'),
       component: 'Input',
-      help: '例：YYYY-MM-DD HH:mm:ss',
+      help: $t('dev.fieldType.RangePicker.valueFormatHelp'),
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入日期格式化值	',
+        placeholder: $t('dev.fieldType.RangePicker.valueFormatPlaceholder'),
       },
     },
   ],

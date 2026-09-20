@@ -1,41 +1,49 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '路由跳转',
+  label: $t('dev.fieldType.TableLink.label'),
   value: 'TableLink',
   type: 'display',
   props: [
     {
       fieldName: 'ext.routeName',
-      label: '路由名称',
+      label: $t('dev.fieldType.TableLink.routeNameLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入路由名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.TableLink.routeNameLabel'),
+        }),
       },
     },
     {
       fieldName: 'ext.routePath',
-      label: '路由地址',
+      label: $t('dev.fieldType.TableLink.routePathLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入路由地址',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.TableLink.routePathLabel'),
+        }),
       },
     },
     {
       fieldName: 'ext.label',
-      label: '显示文本',
+      label: $t('dev.fieldType.TableLink.displayTextLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入显示文本',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.TableLink.displayTextLabel'),
+        }),
       },
     },
     {
       fieldName: 'ext.queryParams',
-      label: '额外传递的query参数',
+      label: $t('dev.fieldType.TableLink.queryParamsLabel'),
       component: 'KeyValueEditor',
       formItemClass: 'col-span-12',
       detailSpan: 12,

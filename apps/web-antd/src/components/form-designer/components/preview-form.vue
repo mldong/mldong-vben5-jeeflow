@@ -20,15 +20,15 @@ defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[70%]" title="预览表单">
+    <Drawer class="w-[70%]" :title="$t('dev.designer.previewForm')">
       <Tabs>
-        <TabPane key="form" tab="表单">
+        <TabPane key="form" :tab="$t('dev.designer.tabForm')">
           <DynamicSchemaForm :schema-data="record" />
         </TabPane>
-        <TabPane key="detail" tab="详情">
+        <TabPane key="detail" :tab="$t('common.detail')">
           <DynamicSchemaForm :schema-data="record" :view="true" />
         </TabPane>
-        <TabPane key="table" tab="表格">
+        <TabPane key="table" :tab="$t('dev.designer.tabTable')">
           <SchemaTable
             v-if="record && Object.keys(record).length > 0"
             :schema-data="record"
@@ -37,13 +37,13 @@ defineExpose(DrawerApi);
             v-else
             class="flex h-48 items-center justify-center text-gray-400"
           >
-            暂无表格数据
+            {{ $t('dev.designer.noTableData') }}
           </div>
         </TabPane>
-        <TabPane key="form-schema" tab="表单元数据">
+        <TabPane key="form-schema" :tab="$t('dev.designer.tabFormSchema')">
           <pre>{{ schemaToFormOptions(record) }}</pre>
         </TabPane>
-        <TabPane key="schema" tab="原始元数据">
+        <TabPane key="schema" :tab="$t('dev.designer.tabRawSchema')">
           <pre>{{ record }}</pre>
         </TabPane>
       </Tabs>

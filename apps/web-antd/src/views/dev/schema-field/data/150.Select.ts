@@ -1,12 +1,14 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '下拉选择',
+  label: $t('dev.fieldType.Select.label'),
   value: 'Select',
   type: 'form',
   icon: 'ant-design:down-circle-outlined',
   props: [
     {
       fieldName: 'ext.dataType',
-      label: '数据类型',
+      label: $t('dev.fieldType.Select.dataTypeLabel'),
       component: 'Select',
       formItemClass: 'col-span-12',
       detailSpan: 12,
@@ -14,15 +16,15 @@ export default {
       componentProps: {
         class: 'w-full',
         options: [
-          { label: '字符串', value: 'string' },
-          { label: '数值', value: 'number' },
-          { label: '布尔值', value: 'boolean' },
+          { label: $t('dev.fieldType.Select.optionString'), value: 'string' },
+          { label: $t('dev.fieldType.Select.optionNumber'), value: 'number' },
+          { label: $t('dev.fieldType.Select.optionBoolean'), value: 'boolean' },
         ],
       },
     },
     {
       fieldName: 'ext.options',
-      label: '选项配置',
+      label: $t('dev.fieldType.Select.optionsLabel'),
       component: 'MSelectOptions',
       formItemClass: 'col-span-12',
       detailSpan: 12,

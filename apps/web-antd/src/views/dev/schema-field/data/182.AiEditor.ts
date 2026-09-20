@@ -1,24 +1,26 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: 'AI编辑器',
+  label: $t('dev.fieldType.AiEditor.label'),
   value: 'AiEditor',
   type: 'form',
   icon: 'ant-design:highlight-outlined',
   props: [
     {
       fieldName: 'ext.AiEditor_height',
-      label: '编辑器高度',
+      label: $t('dev.fieldType.AiEditor.heightLabel'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入编辑器高度，如 500px',
+        placeholder: $t('dev.fieldType.AiEditor.heightPlaceholder'),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.AiEditor_width',
-      label: '编辑器宽度',
+      label: $t('dev.fieldType.AiEditor.widthLabel'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入编辑器宽度，如 100%',
+        placeholder: $t('dev.fieldType.AiEditor.widthPlaceholder'),
         allowClear: true,
       },
     },

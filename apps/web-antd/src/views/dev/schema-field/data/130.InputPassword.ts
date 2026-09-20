@@ -1,12 +1,14 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '密码输入框',
+  label: $t('dev.fieldType.InputPassword.label'),
   value: 'InputPassword',
   type: 'form',
   icon: 'ant-design:lock-outlined',
   props: [
     {
       fieldName: 'ext.visibilityToggle',
-      label: '显示切换按钮',
+      label: $t('dev.fieldType.InputPassword.visibilityToggleLabel'),
       defaultValue: true,
       component: 'Switch',
       formItemClass: 'col-span-6',
@@ -15,53 +17,63 @@ export default {
     },
     {
       fieldName: 'ext.maxlength',
-      label: '最大长度',
+      label: $t('dev.fieldType.InputPassword.maxlengthLabel'),
       component: 'InputNumber',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入最大长度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.InputPassword.maxlengthLabel'),
+        }),
         min: 1,
       },
     },
     {
       fieldName: 'ext.prefix',
-      label: '前辍图标',
+      label: $t('dev.fieldType.InputPassword.prefixLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入前辍图标',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.InputPassword.prefixLabel'),
+        }),
       },
     },
     {
       fieldName: 'ext.suffix',
-      label: '后辍图标',
+      label: $t('dev.fieldType.InputPassword.suffixLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入后辍图标',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.InputPassword.suffixLabel'),
+        }),
       },
     },
     {
       fieldName: 'ext.addonBefore',
-      label: '前置标签',
+      label: $t('dev.fieldType.InputPassword.addonBeforeLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入前置标签',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.InputPassword.addonBeforeLabel'),
+        }),
       },
     },
     {
       fieldName: 'ext.addonAfter',
-      label: '后置标签',
+      label: $t('dev.fieldType.InputPassword.addonAfterLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入后置标签',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.InputPassword.addonAfterLabel'),
+        }),
       },
     },
   ],

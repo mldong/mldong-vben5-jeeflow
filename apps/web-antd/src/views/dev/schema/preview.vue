@@ -28,15 +28,15 @@ defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[70%]" title="预览表单">
+    <Drawer class="w-[70%]" :title="$t('dev.schema.previewForm')">
       <Tabs>
-        <TabPane key="form" tab="表单">
+        <TabPane key="form" :tab="$t('dev.schema.formTab')">
           <DynamicSchemaForm :table-name="record.tableName" />
         </TabPane>
-        <TabPane key="detail" tab="详情">
+        <TabPane key="detail" :tab="$t('common.detail')">
           <DynamicSchemaForm :table-name="record.tableName" :view="true" />
         </TabPane>
-        <TabPane key="table" tab="表格">
+        <TabPane key="table" :tab="$t('dev.schema.tableTab')">
           <DynamicTable :table-name="record.tableName" />
         </TabPane>
       </Tabs>

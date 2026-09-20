@@ -1,12 +1,14 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '图标选择器',
+  label: $t('dev.fieldType.IconPicker.label'),
   value: 'IconPicker',
   type: 'form',
   icon: 'ant-design:picture-outlined',
   props: [
     {
       fieldName: 'ext.copy',
-      label: '允许复制',
+      label: $t('dev.fieldType.IconPicker.copyLabel'),
       defaultValue: false,
       component: 'Switch',
       formItemClass: 'col-span-6',

@@ -1,19 +1,21 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '附件上传',
+  label: $t('dev.fieldType.Upload.label'),
   value: 'Upload',
   type: 'form',
   icon: 'ant-design:upload-outlined',
   props: [
     {
       fieldName: 'ext.action',
-      label: '接口地址',
+      label: $t('dev.fieldType.Upload.actionLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
     },
     {
       fieldName: 'ext.maxSize',
-      label: '单文件大小',
+      label: $t('dev.fieldType.Upload.maxSizeLabel'),
       component: 'InputNumber',
       defaultValue: 2,
       componentProps: {
@@ -33,7 +35,7 @@ export default {
     },
     {
       fieldName: 'ext.maxNumber',
-      label: '最大文件个数',
+      label: $t('dev.fieldType.Upload.maxNumberLabel'),
       component: 'InputNumber',
       formItemClass: 'col-span-6',
       detailSpan: 6,
@@ -46,7 +48,7 @@ export default {
       component: 'Switch',
       componentProps: {},
       defaultValue: false,
-      label: '是否多选',
+      label: $t('dev.fieldType.Upload.multipleLabel'),
       formItemClass: 'col-span-6',
       detailSpan: 6,
     },
@@ -71,7 +73,7 @@ export default {
         ],
       },
       defaultValue: 'text',
-      label: '列表类型',
+      label: $t('dev.fieldType.Upload.listTypeLabel'),
       formItemClass: 'col-span-6',
       detailSpan: 6,
     },

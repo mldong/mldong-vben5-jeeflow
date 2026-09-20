@@ -5,6 +5,7 @@ import type { VbenFormProps } from '#/adapter/form';
 import { computed } from 'vue';
 
 import { useAccess } from '@vben/access';
+import { $t } from '@vben/locales';
 
 import { componentPropsData, componentSelectOptions } from '../data';
 // 判断是否有拖拽权限
@@ -29,15 +30,15 @@ export const gridSchemas: VxeGridProps<any> = {
     { type: 'checkbox', width: 60 },
     {
       field: 'fieldName',
-      title: '字段名称',
+      title: $t('dev.schemaField.fieldName'),
       minWidth: 80,
       align: 'left',
       dragSort: canRowDrag.value,
     },
-    { field: 'remark', title: '字段注释', minWidth: 80 },
+    { field: 'remark', title: $t('dev.schemaField.fieldRemark'), minWidth: 80 },
     {
       field: 'component',
-      title: '组件名称',
+      title: $t('dev.schemaField.componentName'),
       minWidth: 80,
       slots: {
         default({ row }: any) {
@@ -50,7 +51,7 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'nullable',
-      title: '允许为空',
+      title: $t('dev.schemaField.nullable'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
@@ -59,10 +60,14 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'updateTime', title: '更新时间', width: 140 },
+    {
+      field: 'updateTime',
+      title: $t('dev.schemaField.updateTime'),
+      width: 140,
+    },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -79,21 +84,21 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'baseinfo',
       component: 'Divider',
-      label: '基础信息',
+      label: $t('dev.schemaField.baseInfo'),
       formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
         return {
           default: () => {
-            return '基础信息';
+            return $t('dev.schemaField.baseInfo');
           },
         };
       },
     },
     {
       fieldName: 'id',
-      label: '数据模型字段ID',
+      label: $t('dev.schemaField.schemaFieldId'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -103,7 +108,7 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'schemaId',
-      label: '数据模型ID',
+      label: $t('dev.schemaField.schemaId'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -113,10 +118,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'fieldName',
-      label: '字段名称',
+      label: $t('dev.schemaField.fieldName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入字段名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.fieldName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -124,10 +131,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'remark',
-      label: '字段注释',
+      label: $t('dev.schemaField.fieldRemark'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入字段注释',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.fieldRemark'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -135,27 +144,31 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'fieldSize',
-      label: '字段长度',
+      label: $t('dev.schemaField.fieldSize'),
       component: 'InputNumber',
       componentProps: {
-        placeholder: '请输入字段长度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.fieldSize'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'dataType',
-      label: '数据类型',
+      label: $t('dev.schemaField.dataType'),
       component: 'ApiDict',
       componentProps: {
-        placeholder: '请选择数据类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.dataType'),
+        }),
         code: 'dev_schema_field_data_type',
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'isPrimary',
-      label: '是否主键',
+      label: $t('dev.schemaField.isPrimary'),
       component: 'ApiDict',
       defaultValue: 0,
       componentProps: {
@@ -167,7 +180,7 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'nullable',
-      label: '允许为空',
+      label: $t('dev.schemaField.nullable'),
       defaultValue: 1,
       component: 'ApiDict',
       componentProps: {
@@ -179,21 +192,25 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'defaultValue',
-      label: '默认值',
+      label: $t('dev.schemaField.defaultValue'),
       component: 'Textarea',
       componentProps: {
-        placeholder: '请输入默认值',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.defaultValue'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'ext.memorandum',
-      label: '备忘录',
+      label: $t('dev.schemaField.memorandum'),
       component: 'Textarea',
-      help: '方便配置人员对特殊情况做备忘',
+      help: $t('dev.schemaField.memorandumHelp'),
       componentProps: {
-        placeholder: '请输入备忘录',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.memorandum'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -201,21 +218,21 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'formProps',
       component: 'Divider',
-      label: '表单属性',
+      label: $t('dev.schemaField.formProps'),
       formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
         return {
           default: () => {
-            return '表单属性';
+            return $t('dev.schemaField.formProps');
           },
         };
       },
     },
     {
       fieldName: 'component',
-      label: '组件类型',
+      label: $t('dev.schemaField.componentType'),
       component: 'Select',
       defaultValue: 'Input',
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -230,187 +247,217 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.searchType',
-      label: '搜索类型',
+      label: $t('dev.schemaField.searchType'),
       component: 'Select',
       formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         class: 'w-full',
-        placeholder: '请选择搜索类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.searchType'),
+        }),
         allowClear: true,
         options: [
-          { label: '等值', value: 'EQ' },
-          { label: '包含', value: 'IN' },
-          { label: '模糊', value: 'LIKE' },
-          { label: '区间', value: 'BT' },
+          { label: $t('dev.schemaField.searchTypeEq'), value: 'EQ' },
+          { label: $t('dev.schemaField.searchTypeIn'), value: 'IN' },
+          { label: $t('dev.schemaField.searchTypeLike'), value: 'LIKE' },
+          { label: $t('dev.schemaField.searchTypeBt'), value: 'BT' },
         ],
       },
     },
     {
       fieldName: 'ext.tableAlias',
-      label: '表别名',
-      help: '有些自定义查询需要追加表别名',
+      label: $t('dev.schemaField.tableAlias'),
+      help: $t('dev.schemaField.tableAliasHelp'),
       component: 'Input',
       formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
-        placeholder: '请输入表别名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.tableAlias'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.placeholder',
-      label: '占位文本',
+      label: $t('dev.schemaField.placeholderText'),
       component: 'Input',
       formItemClass: 'md:col-span-4 sm:col-span-1',
       componentProps: {
-        placeholder: '请输入占位文本',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.placeholderText'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.description',
-      label: '底部描述',
+      label: $t('dev.schemaField.description'),
       component: 'Input',
       formItemClass: 'md:col-span-4 sm:col-span-1',
       componentProps: {
-        placeholder: '请输入底部描述',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.description'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.help',
-      label: '帮助提示',
+      label: $t('dev.schemaField.helpTip'),
       component: 'Input',
       formItemClass: 'md:col-span-4 sm:col-span-1',
       componentProps: {
-        placeholder: '请输入帮助提示',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.helpTip'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.addHide',
-      label: '新增隐藏',
+      label: $t('dev.schemaField.addHide'),
       component: 'ApiDict',
       defaultValue: 0,
       formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
-        placeholder: '请选择新增隐藏',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.addHide'),
+        }),
         renderType: 'RadioGroup',
       },
     },
     {
       fieldName: 'ext.editHide',
-      label: '编辑隐藏',
+      label: $t('dev.schemaField.editHide'),
       component: 'ApiDict',
       defaultValue: 0,
       formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
-        placeholder: '请选择编辑隐藏',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.editHide'),
+        }),
         renderType: 'RadioGroup',
       },
     },
     {
       fieldName: 'ext.listHide',
-      label: '列表隐藏',
+      label: $t('dev.schemaField.listHide'),
       component: 'ApiDict',
       defaultValue: 0,
       formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
-        placeholder: '请选择列表隐藏',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.listHide'),
+        }),
         renderType: 'RadioGroup',
       },
     },
     {
       fieldName: 'ext.viewHide',
-      label: '详情隐藏',
+      label: $t('dev.schemaField.viewHide'),
       component: 'ApiDict',
       defaultValue: 0,
       formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
-        placeholder: '请选择详情隐藏',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.viewHide'),
+        }),
         renderType: 'RadioGroup',
       },
     },
     {
       fieldName: 'ext.addDisabled',
-      label: '新增禁止',
+      label: $t('dev.schemaField.addDisabled'),
       component: 'ApiDict',
       defaultValue: 0,
       formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
-        placeholder: '请选择新增禁止',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.addDisabled'),
+        }),
         renderType: 'RadioGroup',
       },
     },
     {
       fieldName: 'ext.editDisabled',
-      label: '编辑禁止',
+      label: $t('dev.schemaField.editDisabled'),
       component: 'ApiDict',
       defaultValue: 0,
       formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
-        placeholder: '请选择编辑禁止',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.editDisabled'),
+        }),
         renderType: 'RadioGroup',
       },
     },
     {
       fieldName: 'ext.required',
-      label: '必填',
+      label: $t('dev.schemaField.required'),
       component: 'ApiDict',
       defaultValue: 0,
       formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
-        placeholder: '请选择必填',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.required'),
+        }),
         renderType: 'RadioGroup',
       },
     },
     {
       fieldName: 'ext.search',
-      label: '搜索',
+      label: $t('dev.schemaField.searchable'),
       component: 'ApiDict',
       defaultValue: 0,
       formItemClass: 'md:col-span-3 sm:col-span-1',
       componentProps: {
         isBtn: true,
         code: 'yes_no',
-        placeholder: '请选择搜索',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.searchable'),
+        }),
         renderType: 'RadioGroup',
       },
     },
     {
       fieldName: 'ext.span',
-      label: '栅格占位',
+      label: $t('dev.schemaField.span'),
       component: 'InputNumber',
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         min: 1,
         max: 24,
-        placeholder: '请输入栅格占位',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.span'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.searchSpan',
-      label: '搜索栅格占位',
+      label: $t('dev.schemaField.searchSpan'),
       component: 'InputNumber',
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         min: 1,
         max: 24,
-        placeholder: '请输入搜索栅格占位',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.searchSpan'),
+        }),
         allowClear: true,
       },
     },
@@ -419,130 +466,146 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'layoutProps',
       component: 'Divider',
-      label: '布局属性',
+      label: $t('dev.schemaField.layoutProps'),
       formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
         return {
           default: () => {
-            return '布局属性';
+            return $t('dev.schemaField.layoutProps');
           },
         };
       },
     },
     {
       fieldName: 'ext.labelWidth',
-      label: '表单标签宽度',
+      label: $t('dev.schemaField.labelWidth'),
       component: 'Input',
       labelWidth: 120,
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
-        placeholder: '请输入表单标签宽度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.labelWidth'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.searchLabelWidth',
-      label: '搜索表单标签宽度',
+      label: $t('dev.schemaField.searchLabelWidth'),
       component: 'Input',
       labelWidth: 120,
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
-        placeholder: '请输入搜索表单标签宽度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.searchLabelWidth'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.minWidth',
-      label: '表格列最小宽度',
+      label: $t('dev.schemaField.minWidth'),
       component: 'Input',
       labelWidth: 120,
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
-        placeholder: '请输入表格列最小宽度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.minWidth'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.width',
-      label: '表格列宽度',
+      label: $t('dev.schemaField.width'),
       component: 'Input',
       labelWidth: 120,
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
-        placeholder: '请输入表格列宽度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.width'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'extProps',
       component: 'Divider',
-      label: '扩展属性',
+      label: $t('dev.schemaField.extProps'),
       formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
         return {
           default: () => {
-            return '扩展属性';
+            return $t('dev.schemaField.extProps');
           },
         };
       },
     },
     {
       fieldName: 'ext.controlledFieldName',
-      label: '被字段控制名',
+      label: $t('dev.schemaField.controlledFieldName'),
       component: 'Input',
       labelWidth: 120,
       formItemClass: 'md:col-span-6 sm:col-span-1',
-      help: '该字段被控制的表单字段名',
+      help: $t('dev.schemaField.controlledFieldNameHelp'),
       componentProps: {
-        placeholder: '请输入被字段控制名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.controlledFieldName'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.controlledFieldValue',
-      label: '被字段控制值',
+      label: $t('dev.schemaField.controlledFieldValue'),
       component: 'Input',
       labelWidth: 120,
       formItemClass: 'md:col-span-6 sm:col-span-1',
-      help: '被字段控制的表单字段值为该值时，才显示 多个则使用英文逗号分割',
+      help: $t('dev.schemaField.controlledFieldValueHelp'),
       componentProps: {
-        placeholder: '请输入被字段控制值',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.controlledFieldValue'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.storageType',
-      label: '存储类型',
+      label: $t('dev.schemaField.storageType'),
       labelWidth: 120,
       component: 'ApiDict',
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         code: 'dev_schema_field_storage_type',
-        placeholder: '请选择存储类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.storageType'),
+        }),
         allowClear: true,
         autoSelect: 'first',
       },
     },
     {
       fieldName: 'ext.excelColumnHandlerType',
-      label: 'excel列处理类型',
+      label: $t('dev.schemaField.excelColumnHandlerType'),
       labelWidth: 120,
       component: 'ApiDict',
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         code: 'excel_column_handler',
-        placeholder: '请选择excel列处理类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.excelColumnHandlerType'),
+        }),
         allowClear: true,
       },
     },
 
     {
       fieldName: 'ext.targetTable',
-      label: '目标表',
+      label: $t('dev.schemaField.targetTable'),
       labelWidth: 120,
       component: 'ApiSelect',
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -555,7 +618,9 @@ export const formSchamas: VbenFormProps = {
       rules: 'selectRequired',
       componentProps: {
         api: '/dev/schema/select',
-        placeholder: '请选择目标表',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaField.targetTable'),
+        }),
         searchKeys: 'tableName,remark',
         params: {
           labelKey: 'remark',
@@ -566,7 +631,7 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.foreignKey',
-      label: '外键',
+      label: $t('dev.schemaField.foreignKey'),
       labelWidth: 120,
       component: 'ApiSelect',
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -580,7 +645,9 @@ export const formSchamas: VbenFormProps = {
       componentProps: (values: any) => {
         return {
           api: '/dev/schemaField/select',
-          placeholder: '请选择外键',
+          placeholder: $t('common.pleaseSelect', {
+            field: $t('dev.schemaField.foreignKey'),
+          }),
           searchKeys: 'fieldName,remark',
           params: {
             m_EQ_schemaId: values.ext.targetTable,
@@ -593,7 +660,7 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.expandFields',
-      label: '展开列字段',
+      label: $t('dev.schemaField.expandFields'),
       labelWidth: 120,
       component: 'ApiSelect',
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -607,7 +674,9 @@ export const formSchamas: VbenFormProps = {
       componentProps: (values: any) => {
         return {
           api: '/dev/schemaField/select',
-          placeholder: '请选择展开列字段',
+          placeholder: $t('common.pleaseSelect', {
+            field: $t('dev.schemaField.expandFields'),
+          }),
           searchKeys: 'fieldName,remark',
           params: {
             m_EQ_schemaId: values.schemaId,

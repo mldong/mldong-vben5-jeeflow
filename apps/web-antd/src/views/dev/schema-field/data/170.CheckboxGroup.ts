@@ -1,12 +1,14 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '复选组',
+  label: $t('dev.fieldType.CheckboxGroup.label'),
   value: 'CheckboxGroup',
   type: 'form',
   icon: 'ant-design:check-square-outlined',
   props: [
     {
       fieldName: 'ext.dataType',
-      label: '数据类型',
+      label: $t('dev.fieldType.CheckboxGroup.dataTypeLabel'),
       component: 'Select',
       formItemClass: 'col-span-12',
       detailSpan: 12,
@@ -14,15 +16,24 @@ export default {
       componentProps: {
         class: 'w-full',
         options: [
-          { label: '字符串', value: 'string' },
-          { label: '数值', value: 'number' },
-          { label: '布尔值', value: 'boolean' },
+          {
+            label: $t('dev.fieldType.CheckboxGroup.optionString'),
+            value: 'string',
+          },
+          {
+            label: $t('dev.fieldType.CheckboxGroup.optionNumber'),
+            value: 'number',
+          },
+          {
+            label: $t('dev.fieldType.CheckboxGroup.optionBoolean'),
+            value: 'boolean',
+          },
         ],
       },
     },
     {
       fieldName: 'ext.options',
-      label: '选项配置',
+      label: $t('dev.fieldType.CheckboxGroup.optionsLabel'),
       component: 'MSelectOptions',
       formItemClass: 'col-span-12',
       detailSpan: 12,

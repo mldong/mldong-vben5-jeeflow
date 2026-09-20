@@ -2,6 +2,7 @@
 import { computed, markRaw, nextTick, onMounted, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 import { usePreferences } from '@vben/preferences';
 
 import {
@@ -348,7 +349,7 @@ const initOpDom = (dom: any, selectedIndex: number) => {
       handle.className = 'm-drag-handle';
       handle.innerHTML =
         '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm8-16a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>';
-      handle.title = '拖拽排序';
+      handle.title = $t('dev.designer.dragSort');
       item.insertBefore(handle, item.firstChild);
     }
     // 添加删除按钮
@@ -357,7 +358,7 @@ const initOpDom = (dom: any, selectedIndex: number) => {
       removeBtn = document.createElement('div');
       removeBtn.className = 'm-drag-row-remove';
       removeBtn.innerHTML = '×';
-      removeBtn.title = '删除';
+      removeBtn.title = $t('common.delete');
       removeBtn.addEventListener('click', handleRemove);
       item.append(removeBtn);
     }
@@ -577,7 +578,11 @@ const handleFullscreen = () => {
       style="background-color: var(--m-designer-bg)"
     >
       <div class="mb-2 flex-shrink-0">
-        <Input v-model:value="searchText" placeholder="搜索控件..." allow-clear>
+        <Input
+          v-model:value="searchText"
+          :placeholder="$t('dev.designer.searchControls')"
+          allow-clear
+        >
           <template #prefix>
             <Icon icon="ant-design:search-outlined" />
           </template>
@@ -626,7 +631,9 @@ const handleFullscreen = () => {
                     icon="ant-design:database-outlined"
                     class="text-gray-400"
                   />
-                  <span class="font-medium">表名称：</span>
+                  <span class="font-medium">{{
+                    $t('dev.designer.tableName')
+                  }}</span>
                   <span>{{ tableInfo.tableName }}</span>
                 </div>
                 <div class="flex items-center gap-2 text-sm">
@@ -634,7 +641,9 @@ const handleFullscreen = () => {
                     icon="ant-design:file-text-outlined"
                     class="text-gray-400"
                   />
-                  <span class="font-medium">表注释：</span>
+                  <span class="font-medium">{{
+                    $t('dev.designer.tableRemark')
+                  }}</span>
                   <span>{{ tableInfo.remark }}</span>
                 </div>
               </div>
@@ -642,7 +651,7 @@ const handleFullscreen = () => {
             <span
               class="cursor-help border-b border-dashed border-gray-400 text-base font-medium"
             >
-              设计区域
+              {{ $t('dev.designer.designArea') }}
             </span>
           </Tooltip>
         </template>
@@ -655,23 +664,28 @@ const handleFullscreen = () => {
                   : 'ant-design:fullscreen-outlined'
               "
             />
-            {{ isFullscreen ? '退出全屏' : '全屏' }}
+            {{
+              isFullscreen
+                ? $t('dev.designer.exitFullscreen')
+                : $t('dev.designer.fullscreen')
+            }}
           </Button>
           <Button size="small" class="ml-2" @click="handleImportJson">
             <Icon icon="ant-design:upload-outlined" />
-            导入 JSON
+            {{ $t('dev.designer.importJson') }}
           </Button>
           <Button size="small" class="ml-2" @click="handlePreview">
             <Icon icon="ant-design:eye-outlined" />
-            弹窗预览
+            {{ $t('dev.designer.dialogPreview') }}
           </Button>
           <Button type="primary" class="ml-2" size="small" @click="handleSave">
             <Icon icon="ant-design:save-outlined" />
-            保存
+            {{ $t('dev.designer.save') }}
           </Button>
         </template>
         <div
           class="design-drop-zone h-full min-h-[200px] overflow-y-auto"
+          :style="{ '--fd-drop-hint': $t('dev.designer.dropHint') }"
           @dragover="handleDragOver"
           @dragleave="handleDragLeave"
           @drop="handleDropOnForm"
@@ -689,13 +703,13 @@ const handleFullscreen = () => {
         class="h-full"
         :destroy-inactive-tab-pane="false"
       >
-        <TabPane key="formProps" tab="表单属性">
+        <TabPane key="formProps" :tab="$t('dev.designer.formProps')">
           <FormProps v-model:value="mRecord" />
         </TabPane>
-        <TabPane key="controlProps" tab="控件属性">
+        <TabPane key="controlProps" :tab="$t('dev.designer.controlProps')">
           <ControlProps v-model:value="mRecord" :current-index="currentIndex" />
         </TabPane>
-        <TabPane key="componentProps" tab="组件属性">
+        <TabPane key="componentProps" :tab="$t('dev.designer.componentProps')">
           <ComponentProps
             v-model:value="mRecord"
             :current-index="currentIndex"
@@ -833,9 +847,9 @@ const handleFullscreen = () => {
   .design-drop-zone {
     transition: all 0.2s ease;
 
-    // 空状态提示
+    // 空状态提示（文案经模板 --fd-drop-hint 注入，CSS content 无法直接走 $t）
     &:empty::before {
-      content: '从左侧拖拽控件到这里，或点击添加';
+      content: var(--fd-drop-hint, '从左侧拖拽控件到这里，或点击添加');
       display: flex;
       align-items: center;
       justify-content: center;

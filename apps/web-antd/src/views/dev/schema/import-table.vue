@@ -4,6 +4,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { reactive, ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -64,10 +65,10 @@ const gridOptions = reactive<VxeGridProps<any>>({
     {
       field: 'name',
       type: 'checkbox',
-      title: '表名称',
+      title: $t('dev.schema.tableName'),
       align: 'left',
     },
-    { field: 'comment', title: '表注释', align: 'left' },
+    { field: 'comment', title: $t('dev.schema.tableComment'), align: 'left' },
   ],
   data: [],
   border: false,
@@ -99,10 +100,12 @@ const [Grid, gridApi] = useVbenVxeGrid({
         component: 'Input',
         fieldName: 'keywords',
         labelWidth: 60,
-        label: '关键字',
+        label: $t('dev.schema.keywords'),
         formItemClass: 'col-span-1',
         componentProps: {
-          placeholder: '请输入关键字',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('dev.schema.keywords'),
+          }),
           allowClear: true,
           onChange: (e: any) => {
             keywords.value = e.target.value;
@@ -134,7 +137,7 @@ const [Modal, ModalApi] = useVbenModal({
   onConfirm() {
     const records = gridApi.grid.getCheckboxRecords();
     if (records.length === 0) {
-      message.warning('请选择要导入的数据表');
+      message.warning($t('dev.schema.pleaseSelectTable'));
       return;
     }
     selectSchemaGroupRef.value.setData({
@@ -156,7 +159,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[60%]" title="导入">
+    <Modal class="w-[60%]" :title="$t('dev.schema.import')">
       <Grid />
     </Modal>
     <SelectSchemaGroup ref="selectSchemaGroupRef" />

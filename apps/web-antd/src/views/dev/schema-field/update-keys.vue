@@ -24,7 +24,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[80%]" title="调整搜索/列表排序">
+    <Modal class="w-[80%]" :title="$t('dev.schemaField.adjustKeysSort')">
       <Row>
         <Col :md="12" :sm="24">
           <KeysTable :schema-id="record.schemaId" type="searchFormKeys" />

@@ -1,61 +1,62 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '编辑表格',
+  label: $t('dev.fieldType.EditTable.label'),
   value: 'EditTable',
   type: 'form',
   icon: 'ant-design:table-outlined',
   props: [
     {
       fieldName: 'ext.EditTable_columns',
-      label: '表格列定义',
+      label: $t('dev.fieldType.EditTable.columnsLabel'),
       component: 'Textarea',
-      help: 'JSON 数组，每列含 title/field/component/componentProps/width/required',
+      help: $t('dev.fieldType.EditTable.columnsHelp'),
       formItemClass: 'col-span-12',
       detailSpan: 12,
       componentProps: {
-        placeholder:
-          '示例: [{"title":"商品","field":"productId","component":"ApiSelect","componentProps":{"api":"/biz/product/list"}}]',
+        placeholder: $t('dev.fieldType.EditTable.columnsPlaceholder'),
         rows: 4,
       },
     },
     {
       fieldName: 'ext.EditTable_minRows',
-      label: '最少行数',
+      label: $t('dev.fieldType.EditTable.minRowsLabel'),
       component: 'InputNumber',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
         min: 0,
-        placeholder: '默认 0',
+        placeholder: $t('dev.fieldType.EditTable.minRowsPlaceholder'),
         class: 'w-full',
       },
     },
     {
       fieldName: 'ext.EditTable_maxRows',
-      label: '最多行数',
+      label: $t('dev.fieldType.EditTable.maxRowsLabel'),
       component: 'InputNumber',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
         min: 0,
-        placeholder: '默认 20',
+        placeholder: $t('dev.fieldType.EditTable.maxRowsPlaceholder'),
         class: 'w-full',
       },
     },
     {
       fieldName: 'ext.EditTable_showIndex',
-      label: '显示行号',
+      label: $t('dev.fieldType.EditTable.showIndexLabel'),
       component: 'Switch',
       formItemClass: 'col-span-6',
       detailSpan: 6,
     },
     {
       fieldName: 'ext.EditTable_addText',
-      label: '添加按钮文案',
+      label: $t('dev.fieldType.EditTable.addTextLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '默认 "+ 添加一行"',
+        placeholder: $t('dev.fieldType.EditTable.addTextPlaceholder'),
       },
     },
   ],

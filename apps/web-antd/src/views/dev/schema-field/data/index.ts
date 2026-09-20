@@ -1,3 +1,5 @@
+import { $t } from '@vben/locales';
+
 const modules: any = import.meta.glob('./**/*.ts', { eager: true });
 export const componentData: any[] = [];
 export const formComponentData: any[] = [];
@@ -7,35 +9,35 @@ export const formComponentTypeMap: Record<string, string> = {};
 
 /** 控件分组（key 为组件 value，值为分组名） */
 const groupMap: Record<string, string> = {
-  Input: '基础输入',
-  InputNumber: '基础输入',
-  InputPassword: '基础输入',
-  Textarea: '基础输入',
-  Switch: '基础输入',
-  AiEditor: '基础输入',
-  Select: '选择器',
-  RadioGroup: '选择器',
-  CheckboxGroup: '选择器',
-  RadioClassGroup: '选择器',
-  CheckboxClassGroup: '选择器',
-  DatePicker: '日期上传',
-  RangePicker: '日期上传',
-  Upload: '日期上传',
-  Avatar: '日期上传',
-  ApiDict: 'API数据',
-  ApiCascader: 'API数据',
-  ApiSelect: 'API数据',
-  ApiTreeSelect: 'API数据',
-  ApiRadioGroup: 'API数据',
-  ApiCheckboxGroup: 'API数据',
-  ApiRadioClassGroup: 'API数据',
-  ApiCheckboxClassGroup: 'API数据',
-  ApiSelectTable: 'API数据',
-  Divider: '布局',
-  IconPicker: '布局',
-  KeyValueEditor: '布局',
-  LabelValueEditor: '布局',
-  EditTable: '布局',
+  Input: $t('dev.fieldType.registry.basicInput'),
+  InputNumber: $t('dev.fieldType.registry.basicInput'),
+  InputPassword: $t('dev.fieldType.registry.basicInput'),
+  Textarea: $t('dev.fieldType.registry.basicInput'),
+  Switch: $t('dev.fieldType.registry.basicInput'),
+  AiEditor: $t('dev.fieldType.registry.basicInput'),
+  Select: $t('dev.fieldType.registry.selector'),
+  RadioGroup: $t('dev.fieldType.registry.selector'),
+  CheckboxGroup: $t('dev.fieldType.registry.selector'),
+  RadioClassGroup: $t('dev.fieldType.registry.selector'),
+  CheckboxClassGroup: $t('dev.fieldType.registry.selector'),
+  DatePicker: $t('dev.fieldType.registry.dateUpload'),
+  RangePicker: $t('dev.fieldType.registry.dateUpload'),
+  Upload: $t('dev.fieldType.registry.dateUpload'),
+  Avatar: $t('dev.fieldType.registry.dateUpload'),
+  ApiDict: $t('dev.fieldType.registry.apiData'),
+  ApiCascader: $t('dev.fieldType.registry.apiData'),
+  ApiSelect: $t('dev.fieldType.registry.apiData'),
+  ApiTreeSelect: $t('dev.fieldType.registry.apiData'),
+  ApiRadioGroup: $t('dev.fieldType.registry.apiData'),
+  ApiCheckboxGroup: $t('dev.fieldType.registry.apiData'),
+  ApiRadioClassGroup: $t('dev.fieldType.registry.apiData'),
+  ApiCheckboxClassGroup: $t('dev.fieldType.registry.apiData'),
+  ApiSelectTable: $t('dev.fieldType.registry.apiData'),
+  Divider: $t('dev.fieldType.registry.layout'),
+  IconPicker: $t('dev.fieldType.registry.layout'),
+  KeyValueEditor: $t('dev.fieldType.registry.layout'),
+  LabelValueEditor: $t('dev.fieldType.registry.layout'),
+  EditTable: $t('dev.fieldType.registry.layout'),
 };
 
 /** 按分组整理后的控件列表，供 form-designer 左侧面板和组件类型下拉使用 */
@@ -47,7 +49,7 @@ export const componentSelectOptions: { label: string; options: any[] }[] = [];
 export const componentPropsData: any[] = [
   {
     fieldName: 'componentConfig',
-    label: '组件配置',
+    label: $t('dev.fieldType.registry.componentConfig'),
     component: 'Divider',
     formItemClass: 'col-span-12',
     componentProps: {},
@@ -55,7 +57,7 @@ export const componentPropsData: any[] = [
     renderComponentContent: () => {
       return {
         default: () => {
-          return '组件配置';
+          return $t('dev.fieldType.registry.componentConfig');
         },
       };
     },
@@ -105,10 +107,16 @@ Object.keys(modules).forEach((key) => {
 });
 
 // 按分组整理所有组件（用于表单设计器的组件选择下拉，包含回显组件）
-const groupOrder = ['基础输入', 'API数据', '日期上传', '选择器', '布局'];
+const groupOrder = [
+  $t('dev.fieldType.registry.basicInput'),
+  $t('dev.fieldType.registry.apiData'),
+  $t('dev.fieldType.registry.dateUpload'),
+  $t('dev.fieldType.registry.selector'),
+  $t('dev.fieldType.registry.layout'),
+];
 const grouped: Record<string, any[]> = {};
 componentData.forEach((item: any) => {
-  const group = groupMap[item.value] || '基础输入';
+  const group = groupMap[item.value] || $t('dev.fieldType.registry.basicInput');
   (grouped[group] ||= []).push(item);
 });
 groupOrder.forEach((label) => {

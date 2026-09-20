@@ -1,50 +1,60 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '数值输入框',
+  label: $t('dev.fieldType.InputNumber.label'),
   value: 'InputNumber',
   type: 'form',
   icon: 'ant-design:number-outlined',
   props: [
     {
       fieldName: 'ext.max',
-      label: '最大值',
+      label: $t('dev.fieldType.InputNumber.maxValueLabel'),
       component: 'InputNumber',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入最大值',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.InputNumber.maxValueLabel'),
+        }),
         class: 'w-full',
       },
     },
     {
       fieldName: 'ext.min',
-      label: '最小值',
+      label: $t('dev.fieldType.InputNumber.minValueLabel'),
       component: 'InputNumber',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入最小值',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.InputNumber.minValueLabel'),
+        }),
         class: 'w-full',
       },
     },
     {
       fieldName: 'ext.step',
-      label: '步数',
+      label: $t('dev.fieldType.InputNumber.stepLabel'),
       component: 'InputNumber',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入步数',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.InputNumber.stepLabel'),
+        }),
         class: 'w-full',
       },
     },
     {
       fieldName: 'ext.precision',
-      label: '数值精度',
+      label: $t('dev.fieldType.InputNumber.precisionLabel'),
       component: 'InputNumber',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入数值精度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.InputNumber.precisionLabel'),
+        }),
         class: 'w-full',
       },
     },

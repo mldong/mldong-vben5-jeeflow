@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, h, watch } from 'vue';
 
+import { $t } from '@vben/locales';
 import { useVbenVxeGrid } from '@vben/plugins/vxe-table';
 
 import { Button } from 'ant-design-vue';
@@ -32,7 +33,6 @@ const dataSource = computed<any[]>({
   },
 });
 const handleRemove = (params: any) => {
-  // eslint-disable-next-line no-use-before-define
   gridApi.grid.remove(params.row);
 };
 const [BasicTable, gridApi] = useVbenVxeGrid({
@@ -54,7 +54,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
     columns: [
       {
         field: 'label',
-        title: '标签',
+        title: $t('dev.schema.buttonLabel'),
         align: 'left',
         dragSort: props.view !== true,
         editRender: {
@@ -67,7 +67,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
       },
       {
         field: 'component',
-        title: '组件名',
+        title: $t('dev.schema.componentName'),
         align: 'left',
         editRender: {
           enabled: props.view !== true,
@@ -79,7 +79,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
       },
       {
         field: 'auth',
-        title: '权限码(sys:role:xx)',
+        title: $t('dev.schema.authCode'),
         align: 'left',
         editRender: {
           enabled: props.view !== true,
@@ -91,7 +91,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
       },
       {
         field: 'position',
-        title: '位置',
+        title: $t('dev.schema.position'),
         align: 'left',
         editRender: {
           enabled: props.view !== true,
@@ -101,19 +101,19 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
             class: 'w-full',
             options: [
               {
-                label: '左上角',
+                label: $t('dev.schema.positionLeftUp'),
                 value: 'leftUp',
               },
               {
-                label: '左上角更多',
+                label: $t('dev.schema.positionLeftUpMore'),
                 value: 'leftUpMore',
               },
               {
-                label: '行操作',
+                label: $t('dev.schema.positionAction'),
                 value: 'action',
               },
               {
-                label: '行操作更多',
+                label: $t('dev.schema.positionActionMore'),
                 value: 'actionMore',
               },
             ],
@@ -122,7 +122,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
       },
       {
         field: 'icon',
-        title: '图标',
+        title: $t('dev.schema.icon'),
         width: 80,
         align: 'center',
         editRender: {
@@ -132,7 +132,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
       },
       {
         width: 100,
-        title: '操作',
+        title: $t('common.operation'),
         align: 'center',
         visible: props.view !== true,
         slots: {
@@ -147,7 +147,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
               },
               {
                 default() {
-                  return '删除';
+                  return $t('common.delete');
                 },
               },
             );
@@ -169,7 +169,9 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
 
 const handleAdd = async () => {
   const record = {
-    label: `按钮${dataSource.value.length + 1}`,
+    label: $t('dev.schema.defaultButtonLabel', {
+      n: dataSource.value.length + 1,
+    }),
     component: '',
     auth: '',
     position: 'action',
@@ -201,14 +203,14 @@ watch(
       <TableAction
         :actions="[
           {
-            label: '新增',
+            label: $t('common.create'),
             size: 'small',
             icon: 'ant-design:plus-outlined',
             onClick: handleAdd,
             ifShow: view !== true,
           },
           {
-            label: '保存',
+            label: $t('dev.schema.save'),
             icon: 'ant-design:save-outlined',
             size: 'small',
             onClick: handleSave,

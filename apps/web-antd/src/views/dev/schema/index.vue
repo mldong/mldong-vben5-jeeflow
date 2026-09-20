@@ -6,6 +6,7 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { Button, message } from 'ant-design-vue';
 
@@ -130,7 +131,7 @@ const handleDelete = (row: any) => {
     ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
   }
   devSchemaRemove({ ids }).then(() => {
-    message.success('删除成功');
+    message.success($t('common.deleteSuccess'));
     gridRefreshRemove(gridApi, ids);
   });
 };
@@ -167,14 +168,14 @@ const handleDesigner = (record: any) => {
         <TableAction
           :actions="[
             {
-              label: '新增',
+              label: $t('common.create'),
               type: 'primary',
               icon: 'ant-design:plus-outlined',
               auth: ['admin', 'dev:schema:save'],
               onClick: handleAdd.bind(null),
             },
             {
-              label: '导入',
+              label: $t('dev.schema.import'),
               type: 'primary',
               icon: 'ant-design:import-outlined',
               auth: ['admin', 'dev:schema:importTable'],
@@ -183,12 +184,12 @@ const handleDesigner = (record: any) => {
           ]"
           :drop-down-actions="[
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               ifShow: hasTopTableDropDownActions,
               auth: ['admin', 'dev:schema:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, false),
               },
             },
@@ -196,7 +197,7 @@ const handleDesigner = (record: any) => {
         >
           <template #more>
             <Button style="margin-left: 8px">
-              批量操作
+              {{ $t('common.batchOperation') }}
               <Icon icon="ant-design:down-outlined" />
             </Button>
           </template>
@@ -207,21 +208,21 @@ const handleDesigner = (record: any) => {
         <TableAction
           :actions="[
             {
-              label: '详情',
+              label: $t('common.detail'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'dev:schema:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
-              label: '模型字段',
+              label: $t('dev.schema.modelFields'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'dev:schemaField:page'],
               onClick: handleSchemaField.bind(null, row),
             },
             {
-              label: '表单设计',
+              label: $t('dev.schema.formDesign'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'dev:schema:updateDesigner'],
@@ -230,7 +231,7 @@ const handleDesigner = (record: any) => {
           ]"
           :drop-down-actions="[
             {
-              label: '预览',
+              label: $t('dev.schema.preview'),
               type: 'link',
               icon: 'ant-design:eye-outlined',
               size: 'small',
@@ -238,7 +239,7 @@ const handleDesigner = (record: any) => {
               onClick: handlePreview.bind(null, row),
             },
             {
-              label: '编辑',
+              label: $t('common.edit'),
               type: 'link',
               icon: 'ant-design:edit-outlined',
               size: 'small',
@@ -246,11 +247,11 @@ const handleDesigner = (record: any) => {
               onClick: handleEdit.bind(null, row),
             },
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               auth: ['admin', 'dev:schema:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, row),
               },
             },

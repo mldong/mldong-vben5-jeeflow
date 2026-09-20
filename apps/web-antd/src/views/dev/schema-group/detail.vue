@@ -33,7 +33,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[40%]" title="模型分组详情">
+    <Modal class="w-[40%]" :title="$t('dev.schemaGroup.detailTitle')">
       <SchemaGroupDetail />
     </Modal>
   </div>

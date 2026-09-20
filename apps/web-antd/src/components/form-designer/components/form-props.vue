@@ -2,6 +2,7 @@
 import { nextTick, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { Collapse, CollapsePanel } from 'ant-design-vue';
 
@@ -39,25 +40,29 @@ const [BaseInfoForm, baseInfoApi] = useVbenForm({
   schema: [
     {
       fieldName: 'icon',
-      label: '图标',
+      label: $t('dev.designer.icon'),
       component: 'IconPicker',
       componentProps: {
-        placeholder: '请选择图标',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.designer.icon'),
+        }),
       },
     },
     {
       fieldName: 'formType',
-      label: '表单类型',
+      label: $t('dev.designer.formType'),
       component: 'ApiDict',
       componentProps: {
         code: 'dev_schema_form_type',
-        placeholder: '请选择表单类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.designer.formType'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'isTree',
-      label: '是否树表',
+      label: $t('dev.designer.isTree'),
       component: 'ApiDict',
       defaultValue: 0,
       formItemClass: 'col-span-1',
@@ -69,23 +74,27 @@ const [BaseInfoForm, baseInfoApi] = useVbenForm({
     },
     {
       fieldName: 'sort',
-      label: '排序',
+      label: $t('dev.designer.sort'),
       component: 'InputNumber',
       formItemClass: 'col-span-1',
       componentProps: {
         class: 'w-full',
-        placeholder: '请输入排序',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.designer.sort'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'otherRemark',
-      label: '额外说明',
+      label: $t('dev.designer.extraDescription'),
       component: 'Textarea',
       formItemClass: 'col-span-2',
       componentProps: {
         class: 'w-full',
-        placeholder: '请输入额外说明',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.designer.extraDescription'),
+        }),
         allowClear: true,
       },
     },
@@ -102,7 +111,7 @@ const [LayoutForm, layoutApi] = useVbenForm({
   schema: [
     {
       fieldName: 'layout',
-      label: '表单布局',
+      label: $t('dev.designer.formLayout'),
       component: 'ApiRadioGroup',
       defaultValue: 'horizontal',
       componentProps: {
@@ -110,25 +119,25 @@ const [LayoutForm, layoutApi] = useVbenForm({
         isBtn: true,
         api: () =>
           Promise.resolve([
-            { label: '水平', value: 'horizontal' },
-            { label: '垂直', value: 'vertical' },
-            { label: '内联', value: 'inline' },
+            { label: $t('dev.designer.layoutHorizontal'), value: 'horizontal' },
+            { label: $t('dev.designer.layoutVertical'), value: 'vertical' },
+            { label: $t('dev.designer.layoutInline'), value: 'inline' },
           ]),
       },
     },
     {
       fieldName: 'labelWidth',
-      label: '标签宽度(px)',
+      label: $t('dev.designer.labelWidthPx'),
       component: 'InputNumber',
       componentProps: {
         class: 'w-full',
-        placeholder: '请输入标签宽度',
+        placeholder: $t('dev.designer.labelWidthPlaceholder'),
         allowClear: true,
       },
     },
     {
       fieldName: 'labelAlign',
-      label: '标签对齐',
+      label: $t('dev.designer.labelAlign'),
       component: 'ApiRadioGroup',
       defaultValue: 'right',
       componentProps: {
@@ -136,14 +145,14 @@ const [LayoutForm, layoutApi] = useVbenForm({
         isBtn: true,
         api: () =>
           Promise.resolve([
-            { label: '左对齐', value: 'left' },
-            { label: '右对齐', value: 'right' },
+            { label: $t('dev.designer.alignLeft'), value: 'left' },
+            { label: $t('dev.designer.alignRight'), value: 'right' },
           ]),
       },
     },
     {
       fieldName: 'searchLayout',
-      label: '搜索表单布局',
+      label: $t('dev.designer.searchLayout'),
       component: 'ApiRadioGroup',
       defaultValue: 'horizontal',
       componentProps: {
@@ -151,25 +160,25 @@ const [LayoutForm, layoutApi] = useVbenForm({
         isBtn: true,
         api: () =>
           Promise.resolve([
-            { label: '水平', value: 'horizontal' },
-            { label: '垂直', value: 'vertical' },
-            { label: '内联', value: 'inline' },
+            { label: $t('dev.designer.layoutHorizontal'), value: 'horizontal' },
+            { label: $t('dev.designer.layoutVertical'), value: 'vertical' },
+            { label: $t('dev.designer.layoutInline'), value: 'inline' },
           ]),
       },
     },
     {
       fieldName: 'searchLabelWidth',
-      label: '搜索标签宽度(px)',
+      label: $t('dev.designer.searchLabelWidthPx'),
       component: 'InputNumber',
       componentProps: {
         class: 'w-full',
-        placeholder: '请输入搜索标签宽度',
+        placeholder: $t('dev.designer.searchLabelWidthPlaceholder'),
         allowClear: true,
       },
     },
     {
       fieldName: 'searchLabelAlign',
-      label: '搜索标签对齐',
+      label: $t('dev.designer.searchLabelAlign'),
       component: 'ApiRadioGroup',
       defaultValue: 'right',
       componentProps: {
@@ -177,8 +186,8 @@ const [LayoutForm, layoutApi] = useVbenForm({
         isBtn: true,
         api: () =>
           Promise.resolve([
-            { label: '左对齐', value: 'left' },
-            { label: '右对齐', value: 'right' },
+            { label: $t('dev.designer.alignLeft'), value: 'left' },
+            { label: $t('dev.designer.alignRight'), value: 'right' },
           ]),
       },
     },
@@ -195,28 +204,32 @@ const [MenuForm, menuApi] = useVbenForm({
   schema: [
     {
       fieldName: 'title',
-      label: '菜单标题',
+      label: $t('dev.designer.menuTitle'),
       component: 'Input',
       componentProps: {
         class: 'w-full',
-        placeholder: '请输入菜单标题',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.designer.menuTitle'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'dialogWidth',
-      label: '弹窗宽度',
+      label: $t('dev.designer.dialogWidth'),
       component: 'Input',
-      help: '如：500px、50%',
+      help: $t('dev.designer.dialogWidthHelp'),
       componentProps: {
         class: 'w-full',
-        placeholder: '请输入弹窗宽度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.designer.dialogWidth'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'hideMenu',
-      label: '隐藏菜单',
+      label: $t('dev.designer.hideMenu'),
       component: 'ApiRadioGroup',
       defaultValue: false,
       formItemClass: 'col-span-1',
@@ -225,14 +238,14 @@ const [MenuForm, menuApi] = useVbenForm({
         isBtn: true,
         api: () =>
           Promise.resolve([
-            { label: '隐藏', value: true },
-            { label: '显示', value: false },
+            { label: $t('dev.designer.hide'), value: true },
+            { label: $t('dev.designer.show'), value: false },
           ]),
       },
     },
     {
       fieldName: 'isCreateRoute',
-      label: '生成路由',
+      label: $t('dev.designer.createRoute'),
       component: 'ApiRadioGroup',
       defaultValue: true,
       formItemClass: 'col-span-1',
@@ -241,8 +254,8 @@ const [MenuForm, menuApi] = useVbenForm({
         isBtn: true,
         api: () =>
           Promise.resolve([
-            { label: '是', value: true },
-            { label: '否', value: false },
+            { label: $t('dev.designer.yes'), value: true },
+            { label: $t('dev.designer.no'), value: false },
           ]),
       },
     },
@@ -259,24 +272,24 @@ const [AdvancedForm, advancedApi] = useVbenForm({
   schema: [
     {
       fieldName: 'async',
-      label: '异步元数据',
+      label: $t('dev.designer.asyncMetadata'),
       component: 'ApiRadioGroup',
       defaultValue: true,
       formItemClass: 'col-span-1',
-      help: '异步：进入页面通过接口获取元数据\n同步：只使用本地元数据',
+      help: $t('dev.designer.asyncMetadataHelp'),
       componentProps: {
         class: 'w-full',
         isBtn: true,
         api: () =>
           Promise.resolve([
-            { label: '异步', value: true },
-            { label: '同步', value: false },
+            { label: $t('dev.designer.async'), value: true },
+            { label: $t('dev.designer.sync'), value: false },
           ]),
       },
     },
     {
       fieldName: 'ignoreSync',
-      label: '忽略同步',
+      label: $t('dev.designer.ignoreSync'),
       component: 'ApiRadioGroup',
       defaultValue: true,
       formItemClass: 'col-span-1',
@@ -285,8 +298,8 @@ const [AdvancedForm, advancedApi] = useVbenForm({
         isBtn: true,
         api: () =>
           Promise.resolve([
-            { label: '是', value: true },
-            { label: '否', value: false },
+            { label: $t('dev.designer.yes'), value: true },
+            { label: $t('dev.designer.no'), value: false },
           ]),
       },
     },
@@ -332,16 +345,19 @@ watch(() => props.value, refreshForms, { immediate: true });
 <template>
   <div>
     <Collapse v-model:active-key="activeKey">
-      <CollapsePanel key="baseinfo" header="基础信息">
+      <CollapsePanel key="baseinfo" :header="$t('dev.designer.baseInfo')">
         <BaseInfoForm />
       </CollapsePanel>
-      <CollapsePanel key="layout" header="布局配置">
+      <CollapsePanel key="layout" :header="$t('dev.designer.layoutConfig')">
         <LayoutForm />
       </CollapsePanel>
-      <CollapsePanel key="menu" header="菜单与弹窗">
+      <CollapsePanel key="menu" :header="$t('dev.designer.menuAndDialog')">
         <MenuForm />
       </CollapsePanel>
-      <CollapsePanel key="advanced" header="高级设置">
+      <CollapsePanel
+        key="advanced"
+        :header="$t('dev.designer.advancedSettings')"
+      >
         <AdvancedForm />
       </CollapsePanel>
     </Collapse>

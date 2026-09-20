@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 import { preferencesManager } from '@vben/preferences';
 
 import { Button, message } from 'ant-design-vue';
@@ -39,7 +40,7 @@ onBeforeUnmount(() => {
 
 const handleSave = (data: any) => {
   updateDesigner(data).then((res: any) => {
-    message.success('保存成功');
+    message.success($t('common.saveSuccess'));
     record.value = res;
   });
 };
@@ -49,11 +50,15 @@ const handleBack = () => {
 };
 </script>
 <template>
-  <Page auto-content-height content-class="overflow-hidden" title="表单设计">
+  <Page
+    auto-content-height
+    content-class="overflow-hidden"
+    :title="$t('dev.schema.formDesign')"
+  >
     <template #extra>
       <Button @click="handleBack">
         <Icon icon="ant-design:arrow-left-outlined" />
-        返回列表
+        {{ $t('dev.schema.backToList') }}
       </Button>
     </template>
     <FormDesigner v-model:record="record" @save="handleSave" />

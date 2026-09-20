@@ -1,12 +1,14 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '远程树',
+  label: $t('dev.fieldType.ApiTreeSelect.label'),
   value: 'ApiTreeSelect',
   type: 'form',
   icon: 'ant-design:partition-outlined',
   props: [
     {
       fieldName: 'ext.api',
-      label: '接口地址',
+      label: $t('dev.fieldType.ApiTreeSelect.apiLabel'),
       labelWidth: 110,
       component: 'Input',
       formItemClass: 'col-span-12',
@@ -14,8 +16,8 @@ export default {
     },
     {
       fieldName: 'ext.viewLabelKey',
-      label: '回显的key',
-      help: '算是一种优化，数据库一般只存储id，前端列表和详情页需要回显成对应的文本',
+      label: $t('dev.fieldType.ApiTreeSelect.viewLabelKeyLabel'),
+      help: $t('dev.fieldType.ApiTreeSelect.viewLabelKeyHelp'),
       labelWidth: 110,
       component: 'Input',
       formItemClass: 'col-span-12',
@@ -29,7 +31,7 @@ export default {
       renderComponentContent() {
         return {
           default: () => {
-            return '是否立即请求接口，否则将在第一次点击时候触发请求';
+            return $t('dev.fieldType.ApiTreeSelect.immediateText');
           },
         };
       },
@@ -48,7 +50,7 @@ export default {
     // },
     {
       fieldName: 'ext.params',
-      label: '请求参数',
+      label: $t('dev.fieldType.ApiTreeSelect.paramsLabel'),
       component: 'RequestParams',
       formItemClass: 'col-span-12',
       detailSpan: 12,

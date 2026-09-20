@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { useVbenDrawer } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message, Textarea } from 'ant-design-vue';
 
@@ -25,7 +26,7 @@ const [Drawer, drawerApi] = useVbenDrawer({
 const handleConfirm = () => {
   const value = schemaJson.value;
   if (!value || typeof value !== 'string' || !value.trim()) {
-    message.error('请输入 Schema JSON 数据');
+    message.error($t('dev.designer.schemaJsonRequired'));
     return;
   }
 
@@ -33,33 +34,39 @@ const handleConfirm = () => {
     const jsonData = JSON.parse(value);
 
     if (!jsonData.columns || !Array.isArray(jsonData.columns)) {
-      message.error('Schema 数据格式错误：缺少 columns 数组');
+      message.error($t('dev.designer.schemaMissingColumns'));
       return;
     }
 
     if (jsonData.columns.length === 0) {
-      message.error('Schema 数据格式错误：columns 不能为空');
+      message.error($t('dev.designer.schemaColumnsEmpty'));
       return;
     }
 
     for (let i = 0; i < jsonData.columns.length; i++) {
       const col = jsonData.columns[i];
       if (!col.fieldName) {
-        message.error(`第 ${i + 1} 个字段缺少 fieldName`);
+        message.error(
+          $t('dev.designer.fieldMissingFieldName', { index: i + 1 }),
+        );
         return;
       }
       if (!col.component) {
-        message.error(`字段 "${col.fieldName}" 缺少 component`);
+        message.error(
+          $t('dev.designer.fieldMissingComponent', { field: col.fieldName }),
+        );
         return;
       }
     }
 
     emit('confirm', jsonData);
-    message.success('导入成功');
+    message.success($t('dev.designer.importSuccess'));
     drawerApi.close();
     schemaJson.value = '';
   } catch (error: any) {
-    message.error(`JSON 解析失败: ${error.message}`);
+    message.error(
+      $t('dev.designer.jsonParseFailed', { message: error.message }),
+    );
   }
 };
 
@@ -79,27 +86,34 @@ defineExpose({
 </script>
 
 <template>
-  <Drawer title="导入 Schema JSON" class="w-[50%]" body-class="!p-0">
+  <Drawer
+    :title="$t('dev.designer.importSchemaJson')"
+    class="w-[50%]"
+    body-class="!p-0"
+  >
     <div class="flex h-full flex-col p-4">
       <div
         class="mb-4 flex-shrink-0 rounded bg-blue-50 p-3 text-sm text-blue-700"
       >
         <div class="mb-1 flex items-center">
           <Icon icon="ant-design:info-circle-outlined" class="mr-1" />
-          <span class="font-medium">导入说明</span>
+          <span class="font-medium">{{
+            $t('dev.designer.importInstructions')
+          }}</span>
         </div>
         <ul class="list-inside list-disc space-y-1">
           <li>
-            支持导入包含
-            <code class="rounded bg-blue-100 px-1"> columns</code> 数组的 Schema
-            数据
+            {{ $t('dev.designer.importTipColumnsPrefix') }}
+            <code class="rounded bg-blue-100 px-1"> columns</code>
+            {{ $t('dev.designer.importTipColumnsSuffix') }}
           </li>
           <li>
-            每个字段需要包含
-            <code class="rounded bg-blue-100 px-1">fieldName</code> 和
+            {{ $t('dev.designer.importTipFieldsPrefix') }}
+            <code class="rounded bg-blue-100 px-1">fieldName</code>
+            {{ $t('dev.designer.importTipFieldsAnd') }}
             <code class="rounded bg-blue-100 px-1">component</code>
           </li>
-          <li>导入后将覆盖当前设计区域的字段</li>
+          <li>{{ $t('dev.designer.importTipOverwrite') }}</li>
         </ul>
       </div>
 
@@ -107,7 +121,7 @@ defineExpose({
         <Textarea
           v-model:value="schemaJson"
           class="h-full"
-          placeholder="请粘贴 Schema JSON 数据"
+          :placeholder="$t('dev.designer.pasteSchemaJson')"
         />
       </div>
     </div>

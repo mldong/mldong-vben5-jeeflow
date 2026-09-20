@@ -1,6 +1,9 @@
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
+
+import { $t } from '@vben/locales';
+
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -14,7 +17,7 @@ export const gridSchemas: VxeGridProps<any> = {
     { type: 'checkbox', width: 60 },
     {
       field: 'schemaGroupId',
-      title: '所属分组',
+      title: $t('dev.schema.schemaGroup'),
       minWidth: 80,
       cellRender: {
         name: 'ApiSelect',
@@ -23,11 +26,11 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'tableName', title: '表名称', minWidth: 80 },
-    { field: 'remark', title: '表注释', width: 80 },
+    { field: 'tableName', title: $t('dev.schema.tableName'), minWidth: 80 },
+    { field: 'remark', title: $t('dev.schema.tableComment'), width: 80 },
     {
       field: 'tableType',
-      title: '表类型',
+      title: $t('dev.schema.tableType'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
@@ -38,16 +41,16 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'icon',
-      title: '图标',
+      title: $t('dev.schema.icon'),
       width: 60,
       cellRender: {
         name: 'IconPicker',
       },
     },
-    { field: 'updateTime', title: '更新时间', width: 140 },
+    { field: 'updateTime', title: $t('dev.schema.updateTime'), width: 140 },
     {
       width: 230,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -60,27 +63,33 @@ export const searchFormSchemas: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'm_LIKE_tableName',
-      label: '表名称',
+      label: $t('dev.schema.tableName'),
       componentProps: {
-        placeholder: '请输入表名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schema.tableName'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_remark',
-      label: '表注释',
+      label: $t('dev.schema.tableComment'),
       componentProps: {
-        placeholder: '请输入表注释',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schema.tableComment'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'ApiDict',
       fieldName: 'm_IN_tableType',
-      label: '表类型',
+      label: $t('dev.schema.tableType'),
       componentProps: {
-        placeholder: '请选择表类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schema.tableType'),
+        }),
         code: 'dev_schema_table_type',
         allowClear: true,
         mode: 'multiple',
@@ -98,21 +107,21 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'baseinfo',
       component: 'Divider',
-      label: '基础信息',
+      label: $t('dev.schema.baseinfo'),
       formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
         return {
           default: () => {
-            return '基础信息';
+            return $t('dev.schema.baseinfo');
           },
         };
       },
     },
     {
       fieldName: 'id',
-      label: '数据模型ID',
+      label: $t('dev.schema.id'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -122,10 +131,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'tableName',
-      label: '表名称',
+      label: $t('dev.schema.tableName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入表名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schema.tableName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -133,10 +144,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'remark',
-      label: '表注释',
+      label: $t('dev.schema.tableComment'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入表注释',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schema.tableComment'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -144,10 +157,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'schemaGroupId',
-      label: '所属分组',
+      label: $t('dev.schema.schemaGroup'),
       component: 'ApiSelect',
       componentProps: {
-        placeholder: '请选择所属分组',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schema.schemaGroup'),
+        }),
         allowClear: true,
         api: '/dev/schemaGroup/select',
       },
@@ -155,10 +170,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'tableType',
-      label: '表类型',
+      label: $t('dev.schema.tableType'),
       component: 'ApiDict',
       componentProps: {
-        placeholder: '请选择表类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schema.tableType'),
+        }),
         allowClear: true,
         code: 'dev_schema_table_type',
       },
@@ -166,11 +183,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'formType',
-      label: '表单类型',
+      label: $t('dev.schema.formType'),
       component: 'ApiDict',
       labelWidth: 60,
       componentProps: {
-        placeholder: '请选择表单类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schema.formType'),
+        }),
         allowClear: true,
         code: 'dev_schema_form_type',
       },
@@ -178,19 +197,21 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.dialogWidth',
-      label: '弹窗/抽屉宽度',
+      label: $t('dev.schema.dialogWidth'),
       component: 'Input',
       labelWidth: 120,
-      help: '请填写数字，如：500px、50%',
+      help: $t('dev.schema.dialogWidthHelp'),
       componentProps: {
-        placeholder: '请输入弹窗/抽屉宽度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schema.dialogWidth'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-4 sm:col-span-1',
     },
     {
       fieldName: 'isTree',
-      label: '是否树',
+      label: $t('dev.schema.isTree'),
       defaultValue: 0,
       component: 'ApiDict',
       componentProps: {
@@ -202,60 +223,66 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'sort',
-      label: '排序',
+      label: $t('dev.schema.sort'),
       component: 'InputNumber',
       componentProps: {
-        placeholder: '请输入排序',
+        placeholder: $t('common.pleaseInput', { field: $t('dev.schema.sort') }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'icon',
-      label: '图标',
+      label: $t('dev.schema.icon'),
       component: 'IconPicker',
       componentProps: {
-        placeholder: '请选择图标',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schema.icon'),
+        }),
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'otherRemark',
-      label: '额外说明',
+      label: $t('dev.schema.otherRemark'),
       component: 'Textarea',
       componentProps: {
-        placeholder: '请输入额外说明',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schema.otherRemark'),
+        }),
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'layoutProps',
       component: 'Divider',
-      label: '布局属性',
+      label: $t('dev.schema.layoutProps'),
       formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
         return {
           default: () => {
-            return '布局属性';
+            return $t('dev.schema.layoutProps');
           },
         };
       },
     },
     {
       fieldName: 'ext.layout',
-      label: '表单布局',
+      label: $t('dev.schema.formLayout'),
       component: 'ApiSelect',
       componentProps: {
         class: 'w-full',
-        placeholder: '请选择表单布局',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schema.formLayout'),
+        }),
         allowClear: true,
         api: () => {
           return Promise.resolve([
-            { label: '水平', value: 'horizontal' },
-            { label: '垂直', value: 'vertical' },
-            { label: '内联', value: 'inline' },
+            { label: $t('dev.schema.layoutHorizontal'), value: 'horizontal' },
+            { label: $t('dev.schema.layoutVertical'), value: 'vertical' },
+            { label: $t('dev.schema.layoutInline'), value: 'inline' },
           ]);
         },
       },
@@ -263,72 +290,78 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.searchLayout',
-      label: '搜索表单布局',
+      label: $t('dev.schema.searchLayout'),
       component: 'ApiSelect',
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         class: 'w-full',
-        placeholder: '请选择搜索表单布局',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schema.searchLayout'),
+        }),
         allowClear: true,
         api: () => {
           return Promise.resolve([
-            { label: '水平', value: 'horizontal' },
-            { label: '垂直', value: 'vertical' },
-            { label: '内联', value: 'inline' },
+            { label: $t('dev.schema.layoutHorizontal'), value: 'horizontal' },
+            { label: $t('dev.schema.layoutVertical'), value: 'vertical' },
+            { label: $t('dev.schema.layoutInline'), value: 'inline' },
           ]);
         },
       },
     },
     {
       fieldName: 'ext.labelWidth',
-      label: '标签宽度',
+      label: $t('dev.schema.labelWidth'),
       component: 'Input',
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
-        placeholder: '请输入标签宽度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schema.labelWidth'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.labelAlign',
-      label: '标签对齐',
+      label: $t('dev.schema.labelAlign'),
       component: 'ApiSelect',
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         class: 'w-full',
-        placeholder: '请选择对齐方式',
+        placeholder: $t('dev.schema.alignPlaceholder'),
         allowClear: true,
         api: () => {
           return Promise.resolve([
-            { label: '左对齐', value: 'left' },
-            { label: '右对齐', value: 'right' },
+            { label: $t('dev.schema.alignLeft'), value: 'left' },
+            { label: $t('dev.schema.alignRight'), value: 'right' },
           ]);
         },
       },
     },
     {
       fieldName: 'ext.searchLabelWidth',
-      label: '搜索标签宽度',
+      label: $t('dev.schema.searchLabelWidth'),
       component: 'Input',
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
-        placeholder: '请输入标签宽度',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schema.labelWidth'),
+        }),
         allowClear: true,
       },
     },
     {
       fieldName: 'ext.searchLabelAlign',
-      label: '搜索标签对齐',
+      label: $t('dev.schema.searchLabelAlign'),
       component: 'ApiSelect',
       formItemClass: 'md:col-span-6 sm:col-span-1',
       componentProps: {
         class: 'w-full',
-        placeholder: '请选择搜索对齐方式',
+        placeholder: $t('dev.schema.searchAlignPlaceholder'),
         allowClear: true,
         api: () => {
           return Promise.resolve([
-            { label: '左对齐', value: 'left' },
-            { label: '右对齐', value: 'right' },
+            { label: $t('dev.schema.alignLeft'), value: 'left' },
+            { label: $t('dev.schema.alignRight'), value: 'right' },
           ]);
         },
       },
@@ -336,44 +369,46 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'extProps',
       component: 'Divider',
-      label: '扩展属性',
+      label: $t('dev.schema.extProps'),
       formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
         return {
           default: () => {
-            return '扩展属性';
+            return $t('dev.schema.extProps');
           },
         };
       },
     },
     {
       fieldName: 'ext.title',
-      label: '菜单标题',
+      label: $t('dev.schema.menuTitle'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入菜单标题',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schema.menuTitle'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'ext.async',
-      label: '异步元数据',
+      label: $t('dev.schema.async'),
       component: 'RadioGroup',
       defaultValue: true,
-      help: '当为异步时，进入页面会通过接口重新获取元数据\n当为同步时，只使用代码生成的本地元数据',
+      help: $t('dev.schema.asyncHelp'),
       componentProps: {
         optionType: 'button',
         buttonStyle: 'solid',
         options: [
           {
-            label: '异步',
+            label: $t('dev.schema.asyncOption'),
             value: true,
           },
           {
-            label: '同步',
+            label: $t('dev.schema.syncOption'),
             value: false,
           },
         ],
@@ -382,7 +417,7 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.hideMenu',
-      label: '隐藏菜单',
+      label: $t('dev.schema.hideMenu'),
       component: 'RadioGroup',
       defaultValue: false,
       componentProps: {
@@ -390,11 +425,11 @@ export const formSchamas: VbenFormProps = {
         buttonStyle: 'solid',
         options: [
           {
-            label: '隐藏',
+            label: $t('dev.schema.hideOption'),
             value: true,
           },
           {
-            label: '显示',
+            label: $t('dev.schema.showOption'),
             value: false,
           },
         ],
@@ -403,7 +438,7 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.ignoreSync',
-      label: '忽略同步',
+      label: $t('dev.schema.ignoreSync'),
       component: 'RadioGroup',
       defaultValue: true,
       componentProps: {
@@ -411,11 +446,11 @@ export const formSchamas: VbenFormProps = {
         buttonStyle: 'solid',
         options: [
           {
-            label: '是',
+            label: $t('dev.schema.yes'),
             value: true,
           },
           {
-            label: '否',
+            label: $t('dev.schema.no'),
             value: false,
           },
         ],
@@ -424,7 +459,7 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.isCreateRoute',
-      label: '是否生成路由',
+      label: $t('dev.schema.isCreateRoute'),
       component: 'RadioGroup',
       defaultValue: true,
       componentProps: {
@@ -432,11 +467,11 @@ export const formSchamas: VbenFormProps = {
         buttonStyle: 'solid',
         options: [
           {
-            label: '是',
+            label: $t('dev.schema.yes'),
             value: true,
           },
           {
-            label: '否',
+            label: $t('dev.schema.no'),
             value: false,
           },
         ],
@@ -445,8 +480,8 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.defaultAuthTypeList',
-      label: '默认功能权限',
-      help: '模板可根据该配置生成对应功能，同时生成对应的路由权限按钮',
+      label: $t('dev.schema.defaultAuthTypeList'),
+      help: $t('dev.schema.defaultAuthTypeListHelp'),
       component: 'Select',
       formItemClass: 'md:col-span-12 sm:col-span-1',
       defaultValue: [
@@ -467,39 +502,39 @@ export const formSchamas: VbenFormProps = {
         allowClear: true,
         options: [
           {
-            label: '列表',
+            label: $t('dev.schema.authList'),
             value: 'list',
           },
           {
-            label: '新增',
+            label: $t('dev.schema.authSave'),
             value: 'save',
           },
           {
-            label: '删除',
+            label: $t('dev.schema.authRemove'),
             value: 'remove',
           },
           {
-            label: '编辑',
+            label: $t('dev.schema.authUpdate'),
             value: 'update',
           },
           {
-            label: '详情',
+            label: $t('dev.schema.authDetail'),
             value: 'detail',
           },
           {
-            label: '导出',
+            label: $t('dev.schema.authExport'),
             value: 'export',
           },
           {
-            label: '高级搜索',
+            label: $t('dev.schema.authAdvSearch'),
             value: 'advSearch',
           },
           {
-            label: '导入',
+            label: $t('dev.schema.authImportTo'),
             value: 'importTo',
           },
           {
-            label: '下载模板',
+            label: $t('dev.schema.authDownloadImportTemplate'),
             value: 'downloadImportTemplate',
           },
         ],
@@ -507,23 +542,23 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.customAuthTypeList',
-      label: '自定义权限',
-      help: '和默认功能权限一起，生成对应的路由权限按钮',
+      label: $t('dev.schema.customAuthTypeList'),
+      help: $t('dev.schema.customAuthTypeListHelp'),
       labelWidth: 120,
       component: 'CustomAuthTypeList',
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'ext.customApiList',
-      label: '自定义接口',
-      help: '在原有的crud接口基础上追加接口',
+      label: $t('dev.schema.customApiList'),
+      help: $t('dev.schema.customApiListHelp'),
       labelWidth: 120,
       component: 'CustomApiList',
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'ext.actions',
-      label: '操作按钮配置',
+      label: $t('dev.schema.actions'),
       labelWidth: 120,
       component: 'TableActionList',
       formItemClass: 'md:col-span-12 sm:col-span-1',

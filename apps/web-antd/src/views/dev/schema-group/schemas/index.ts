@@ -1,6 +1,9 @@
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
+
+import { $t } from '@vben/locales';
+
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -12,23 +15,36 @@ export const gridSchemas: VxeGridProps<any> = {
   },
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'name', title: '分组名称', align: 'left', minWidth: 80 },
-    { field: 'code', title: '唯一编码', minWidth: 80 },
+    {
+      field: 'name',
+      title: $t('dev.schemaGroup.groupName'),
+      align: 'left',
+      minWidth: 80,
+    },
+    { field: 'code', title: $t('dev.schemaGroup.uniqueCode'), minWidth: 80 },
     {
       field: 'icon',
-      title: '图标',
+      title: $t('dev.schemaGroup.icon'),
       width: 60,
       cellRender: {
         name: 'IconPicker',
       },
     },
-    { field: 'sort', title: '排序', width: 60 },
-    { field: 'remark', title: '备注', minWidth: 80 },
-    { field: 'createTime', title: '创建时间', width: 140 },
-    { field: 'updateTime', title: '更新时间', width: 140 },
+    { field: 'sort', title: $t('dev.schemaGroup.sort'), width: 60 },
+    { field: 'remark', title: $t('dev.schemaGroup.remark'), minWidth: 80 },
+    {
+      field: 'createTime',
+      title: $t('dev.schemaGroup.createTime'),
+      width: 140,
+    },
+    {
+      field: 'updateTime',
+      title: $t('dev.schemaGroup.updateTime'),
+      width: 140,
+    },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -41,18 +57,22 @@ export const searchFormSchemas: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'm_LIKE_name',
-      label: '分组名称',
+      label: $t('dev.schemaGroup.groupName'),
       componentProps: {
-        placeholder: '请输入分组名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaGroup.groupName'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_code',
-      label: '唯一编码',
+      label: $t('dev.schemaGroup.uniqueCode'),
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaGroup.uniqueCode'),
+        }),
         allowClear: true,
       },
     },
@@ -67,7 +87,7 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '数据模型分组ID',
+      label: $t('dev.schemaGroup.id'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -77,10 +97,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'name',
-      label: '分组名称',
+      label: $t('dev.schemaGroup.groupName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入分组名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaGroup.groupName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -88,10 +110,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'code',
-      label: '唯一编码',
+      label: $t('dev.schemaGroup.uniqueCode'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaGroup.uniqueCode'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -99,29 +123,35 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'icon',
-      label: '图标',
+      label: $t('dev.schemaGroup.icon'),
       component: 'IconPicker',
       componentProps: {
-        placeholder: '请选择图标',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('dev.schemaGroup.icon'),
+        }),
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'sort',
-      label: '排序',
+      label: $t('dev.schemaGroup.sort'),
       component: 'InputNumber',
       componentProps: {
-        placeholder: '请输入排序',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaGroup.sort'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'remark',
-      label: '备注',
+      label: $t('dev.schemaGroup.remark'),
       component: 'Textarea',
       componentProps: {
-        placeholder: '请输入备注',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaGroup.remark'),
+        }),
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },

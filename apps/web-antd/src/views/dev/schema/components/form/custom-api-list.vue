@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, h, watch } from 'vue';
 
+import { $t } from '@vben/locales';
 import { useVbenVxeGrid } from '@vben/plugins/vxe-table';
 
 import { Button } from 'ant-design-vue';
@@ -32,7 +33,6 @@ const dataSource = computed<any[]>({
   },
 });
 const handleRemove = (params: any) => {
-  // eslint-disable-next-line no-use-before-define
   gridApi.grid.remove(params.row);
 };
 const [BasicTable, gridApi] = useVbenVxeGrid({
@@ -54,7 +54,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
     columns: [
       {
         field: 'name',
-        title: '接口名称',
+        title: $t('dev.schema.apiName'),
         align: 'left',
         dragSort: props.view !== true,
         editRender: {
@@ -67,7 +67,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
       },
       {
         field: 'url',
-        title: '接口地址',
+        title: $t('dev.schema.apiUrl'),
         align: 'left',
         editRender: {
           enabled: props.view !== true,
@@ -79,7 +79,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
       },
       {
         field: 'method',
-        title: '请求方法',
+        title: $t('dev.schema.apiMethod'),
         align: 'left',
         editRender: {
           enabled: props.view !== true,
@@ -102,7 +102,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
       },
       {
         width: 100,
-        title: '操作',
+        title: $t('common.operation'),
         align: 'center',
         visible: props.view !== true,
         slots: {
@@ -117,7 +117,7 @@ const [BasicTable, gridApi] = useVbenVxeGrid({
               },
               {
                 default() {
-                  return '删除';
+                  return $t('common.delete');
                 },
               },
             );
@@ -169,14 +169,14 @@ watch(
       <TableAction
         :actions="[
           {
-            label: '新增',
+            label: $t('common.create'),
             size: 'small',
             icon: 'ant-design:plus-outlined',
             onClick: handleAdd,
             ifShow: view !== true,
           },
           {
-            label: '保存',
+            label: $t('dev.schema.save'),
             icon: 'ant-design:save-outlined',
             size: 'small',
             onClick: handleSave,

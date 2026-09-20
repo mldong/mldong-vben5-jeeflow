@@ -1,11 +1,13 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '用户选择',
+  label: $t('dev.fieldType.UserSelect.label'),
   value: 'UserSelect',
   type: 'form',
   props: [
     {
       fieldName: 'ext.openType',
-      label: '打开方式',
+      label: $t('dev.fieldType.UserSelect.openTypeLabel'),
       component: 'Select',
       formItemClass: 'col-span-6',
       detailSpan: 6,
@@ -13,23 +15,26 @@ export default {
       componentProps: {
         class: 'w-full',
         options: [
-          { label: '抽屉', value: 'drawer' },
-          { label: '弹窗', value: 'modal' },
+          {
+            label: $t('dev.fieldType.UserSelect.optionDrawer'),
+            value: 'drawer',
+          },
+          { label: $t('dev.fieldType.UserSelect.optionModal'), value: 'modal' },
         ],
       },
     },
     {
       fieldName: 'ext.width',
-      label: '宽度',
+      label: $t('dev.fieldType.UserSelect.widthLabel'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
       defaultValue: '600px',
-      help: '如：500px、50%',
+      help: $t('dev.fieldType.UserSelect.widthHelp'),
     },
     {
       fieldName: 'ext.multiple',
-      label: '是否多选',
+      label: $t('dev.fieldType.UserSelect.multipleLabel'),
       component: 'Switch',
       formItemClass: 'col-span-6',
       detailSpan: 6,
@@ -37,7 +42,7 @@ export default {
     },
     {
       fieldName: 'ext.scope',
-      label: '用户范围',
+      label: $t('dev.fieldType.UserSelect.scopeLabel'),
       component: 'Select',
       formItemClass: 'col-span-6',
       detailSpan: 6,
@@ -45,29 +50,35 @@ export default {
       componentProps: {
         class: 'w-full',
         options: [
-          { label: '全部', value: 'all' },
-          { label: '当前部门', value: 'current' },
-          { label: '当前及上级部门', value: 'currentAndParent' },
+          { label: $t('dev.fieldType.UserSelect.optionAll'), value: 'all' },
+          {
+            label: $t('dev.fieldType.UserSelect.optionCurrent'),
+            value: 'current',
+          },
+          {
+            label: $t('dev.fieldType.UserSelect.optionCurrentAndParent'),
+            value: 'currentAndParent',
+          },
         ],
       },
     },
     {
       fieldName: 'ext.api',
-      label: '自定义接口',
+      label: $t('dev.fieldType.UserSelect.apiLabel'),
       component: 'Input',
       formItemClass: 'col-span-12',
       detailSpan: 12,
       defaultValue: undefined,
-      help: '自定义用户列表接口，后端按 sysUserPage 规范返回',
+      help: $t('dev.fieldType.UserSelect.apiHelp'),
     },
     {
       fieldName: 'ext.params',
-      label: '请求参数',
+      label: $t('dev.fieldType.UserSelect.paramsLabel'),
       component: 'RequestParams',
     },
     {
       fieldName: 'ext.requestMethod',
-      label: '请求方法',
+      label: $t('dev.fieldType.UserSelect.requestMethodLabel'),
       component: 'Select',
       formItemClass: 'col-span-6',
       detailSpan: 6,

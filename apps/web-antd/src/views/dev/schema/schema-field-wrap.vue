@@ -22,7 +22,7 @@ defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[70%]" title="模型字段管理">
+    <Drawer class="w-[70%]" :title="$t('dev.schema.modelFieldManage')">
       <SchemaFieldIndex :schema-id="record.id" />
     </Drawer>
   </div>

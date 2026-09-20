@@ -1,12 +1,14 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '日期',
+  label: $t('dev.fieldType.DatePicker.label'),
   value: 'DatePicker',
   type: 'form',
   icon: 'ant-design:calendar-outlined',
   props: [
     {
       fieldName: 'ext.mode',
-      label: '日期面板状态',
+      label: $t('dev.fieldType.DatePicker.modeLabel'),
       component: 'Select',
       formItemClass: 'col-span-12',
       detailSpan: 12,
@@ -38,24 +40,26 @@ export default {
     },
     {
       fieldName: 'ext.format',
-      label: '日期格式化',
+      label: $t('dev.fieldType.DatePicker.formatLabel'),
       component: 'Input',
-      help: '例：YYYY-MM-DD HH:mm:ss',
+      help: $t('dev.fieldType.DatePicker.formatHelp'),
       formItemClass: 'col-span-6',
       detailSpan: 6,
       componentProps: {
-        placeholder: '请输入日期格式化',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.DatePicker.formatLabel'),
+        }),
       },
     },
     {
       fieldName: 'ext.valueFormat',
-      label: '日期格式化值	',
+      label: $t('dev.fieldType.DatePicker.valueFormatLabel'),
       component: 'Input',
-      help: '例：YYYY-MM-DD HH:mm:ss',
+      help: $t('dev.fieldType.DatePicker.valueFormatHelp'),
       formItemClass: 'col-span-12',
       detailSpan: 12,
       componentProps: {
-        placeholder: '请输入日期格式化值',
+        placeholder: $t('dev.fieldType.DatePicker.valueFormatPlaceholder'),
       },
     },
   ],

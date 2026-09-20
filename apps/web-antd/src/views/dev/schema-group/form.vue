@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -47,7 +48,7 @@ const [Modal, modalApi] = useVbenModal({
           : devSchemaGroupSave;
         submitApi(values)
           .then(() => {
-            message.success('保存成功');
+            message.success($t('common.saveSuccess'));
             if (isUpdate.value) {
               gridApi.value?.query();
             } else {
@@ -66,7 +67,14 @@ const [Modal, modalApi] = useVbenModal({
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal :title="isUpdate ? '编辑模型分组' : '新增模型分组'" class="w-[40%]">
+  <Modal
+    :title="
+      isUpdate
+        ? $t('dev.schemaGroup.editTitle')
+        : $t('dev.schemaGroup.addTitle')
+    "
+    class="w-[40%]"
+  >
     <div class="common-form">
       <BasicForm />
     </div>

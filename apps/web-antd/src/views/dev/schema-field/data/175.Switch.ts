@@ -1,12 +1,14 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '开关',
+  label: $t('dev.fieldType.Switch.label'),
   value: 'Switch',
   type: 'form',
   icon: 'ant-design:switcher-outlined',
   props: [
     {
       fieldName: 'ext.dataType',
-      label: '数据类型',
+      label: $t('dev.fieldType.Switch.dataTypeLabel'),
       component: 'Select',
       formItemClass: 'col-span-12',
       detailSpan: 12,
@@ -14,20 +16,22 @@ export default {
       componentProps: {
         class: 'w-full',
         options: [
-          { label: '字符串', value: 'string' },
-          { label: '数值', value: 'number' },
-          { label: '布尔值', value: 'boolean' },
+          { label: $t('dev.fieldType.Switch.optionString'), value: 'string' },
+          { label: $t('dev.fieldType.Switch.optionNumber'), value: 'number' },
+          { label: $t('dev.fieldType.Switch.optionBoolean'), value: 'boolean' },
         ],
       },
     },
     {
       fieldName: 'ext.checkedValue',
-      label: '选中时的值',
+      label: $t('dev.fieldType.Switch.checkedValueLabel'),
       component: 'Input',
       formItemClass: 'col-span-12',
       detailSpan: 12,
       componentProps: {
-        placeholder: '请输入选中时的值',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.Switch.checkedValueLabel'),
+        }),
       },
       dependencies: {
         triggerFields: ['component', 'ext'],
@@ -41,12 +45,14 @@ export default {
     },
     {
       fieldName: 'ext.unCheckedValue',
-      label: '非选中时的值',
+      label: $t('dev.fieldType.Switch.unCheckedValueLabel'),
       component: 'Input',
       formItemClass: 'col-span-12',
       detailSpan: 12,
       componentProps: {
-        placeholder: '请输入非选中时的值',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.fieldType.Switch.unCheckedValueLabel'),
+        }),
       },
       dependencies: {
         triggerFields: ['component', 'ext'],

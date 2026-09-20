@@ -2,6 +2,7 @@
 import { h, reactive, ref } from 'vue';
 
 import { useVbenDrawer } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -33,7 +34,7 @@ const gridOptions = reactive<VxeGridProps<any>>({
     {
       field: 'name',
       type: 'radio',
-      title: '分组名称',
+      title: $t('dev.schema.groupName'),
       align: 'left',
       slots: {
         default: ({ row }: any) => {
@@ -55,7 +56,7 @@ const gridOptions = reactive<VxeGridProps<any>>({
         },
       },
     },
-    { field: 'code', title: '唯一编码', align: 'left' },
+    { field: 'code', title: $t('dev.schema.uniqueCode'), align: 'left' },
   ],
   data: [],
   border: false,
@@ -85,9 +86,11 @@ const [Grid, gridApi] = useVbenVxeGrid({
         component: 'Input',
         fieldName: 'm_LIKE_name',
         labelWidth: 60,
-        label: '分组名称',
+        label: $t('dev.schema.groupName'),
         componentProps: {
-          placeholder: '请输入分组名称',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('dev.schema.groupName'),
+          }),
           allowClear: true,
         },
       },
@@ -95,9 +98,11 @@ const [Grid, gridApi] = useVbenVxeGrid({
         component: 'Input',
         fieldName: 'm_LIKE_code',
         labelWidth: 60,
-        label: '分组编码',
+        label: $t('dev.schema.groupCode'),
         componentProps: {
-          placeholder: '请输入分组编码',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('dev.schema.groupCode'),
+          }),
           allowClear: true,
         },
       },
@@ -120,13 +125,13 @@ const [Drawer, DrawerApi] = useVbenDrawer({
   onConfirm() {
     const record = gridApi.grid.getRadioRecord();
     if (!record) {
-      message.warning('请选择所属分组');
+      message.warning($t('dev.schema.pleaseSelectGroup'));
     }
     devSchemaImportTable({
       schemaGroupId: record.id,
       tableNames: tableNames.value,
     }).then(() => {
-      message.success('导入成功');
+      message.success($t('dev.schema.importSuccess'));
       parentGridApi.value.reload();
       DrawerApi.close();
     });
@@ -136,7 +141,7 @@ defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[60%]" title="选择分组">
+    <Drawer class="w-[60%]" :title="$t('dev.schema.selectGroup')">
       <Grid />
     </Drawer>
   </div>

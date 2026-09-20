@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 import { cloneDeep } from '@vben/utils';
 
 import {
@@ -67,31 +68,37 @@ const handleValuesChange = createFormDesignerHandleValuesChange({
 const formSchema = [
   {
     fieldName: 'fieldName',
-    label: '字段名称',
+    label: $t('dev.designer.fieldName'),
     component: 'Input',
     formItemClass: 'col-span-12',
     componentProps: {
-      placeholder: '请输入字段名称',
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.fieldName'),
+      }),
     },
   },
   {
     fieldName: 'remark',
-    label: '字段注释',
+    label: $t('dev.designer.fieldRemark'),
     component: 'Input',
     formItemClass: 'col-span-12',
     componentProps: {
-      placeholder: '请输入字段注释',
+      placeholder: $t('common.pleaseInput', {
+        field: $t('dev.designer.fieldRemark'),
+      }),
     },
   },
   {
     fieldName: 'component',
-    label: '组件类型',
+    label: $t('dev.designer.componentType'),
     component: 'Select',
     formItemClass: 'col-span-12',
     defaultValue: 'Input',
     componentProps: {
       class: 'w-full',
-      placeholder: '请选择组件类型',
+      placeholder: $t('common.pleaseSelect', {
+        field: $t('dev.designer.componentType'),
+      }),
       options: componentSelectOptions,
       disabled: true,
     },
@@ -157,7 +164,7 @@ watch(
   </div>
   <div v-else class="flex h-full items-center justify-center">
     <div class="text-center">
-      <div class="text-16 mb-4">请选择左侧表单</div>
+      <div class="text-16 mb-4">{{ $t('dev.designer.selectLeftForm') }}</div>
     </div>
   </div>
 </template>

@@ -47,19 +47,21 @@ watch(
 </script>
 <template>
   <div>
-    <Checkbox v-model:checked="mValue">自适应高度</Checkbox>
+    <Checkbox v-model:checked="mValue">
+      {{ $t('dev.schemaField.autoHeight') }}
+    </Checkbox>
     <InputNumber
       v-if="!mValue"
       v-model:value="maxMinRows.minRows"
       :min="1"
-      placeholder="最小行"
+      :placeholder="$t('dev.schemaField.minRows')"
     />
     <InputNumber
       v-if="!mValue"
       v-model:value="maxMinRows.maxRows"
       :min="1"
       class="mt-2"
-      placeholder="最大行"
+      :placeholder="$t('dev.schemaField.maxRows')"
     />
   </div>
 </template>

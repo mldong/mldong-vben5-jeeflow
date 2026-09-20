@@ -1,12 +1,14 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '远程分组多选',
+  label: $t('dev.fieldType.ApiCheckboxClassGroup.label'),
   value: 'ApiCheckboxClassGroup',
   type: 'form',
   icon: 'ant-design:container-outlined',
   props: [
     {
       fieldName: 'ext.api',
-      label: '接口地址',
+      label: $t('dev.fieldType.ApiCheckboxClassGroup.apiLabel'),
       labelWidth: 110,
       component: 'Input',
       formItemClass: 'col-span-6',
@@ -14,27 +16,27 @@ export default {
     },
     {
       fieldName: 'ext.resultField',
-      label: '返回字段',
+      label: $t('dev.fieldType.ApiCheckboxClassGroup.resultFieldLabel'),
       labelWidth: 110,
-      help: '接口返回的字段，如果接口返回数组，可以不填。支持x.x.x格式',
+      help: $t('dev.fieldType.ApiCheckboxClassGroup.resultFieldHelp'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
     },
     {
       fieldName: 'ext.labelField',
-      label: '选项label',
+      label: $t('dev.fieldType.ApiCheckboxClassGroup.labelFieldLabel'),
       labelWidth: 110,
-      help: '下拉数组项内label显示文本的字段，支持x.x.x格式',
+      help: $t('dev.fieldType.ApiCheckboxClassGroup.labelFieldHelp'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
     },
     {
       fieldName: 'ext.valueField',
-      label: '选项value',
+      label: $t('dev.fieldType.ApiCheckboxClassGroup.valueFieldLabel'),
       labelWidth: 110,
-      help: '下拉数组项内value实际值的字段，支持x',
+      help: $t('dev.fieldType.ApiCheckboxClassGroup.valueFieldHelp'),
       component: 'Input',
       formItemClass: 'col-span-6',
       detailSpan: 6,
@@ -47,7 +49,7 @@ export default {
       renderComponentContent() {
         return {
           default: () => {
-            return '是否立即请求接口，否则将在第一次点击时候触发请求';
+            return $t('dev.fieldType.ApiCheckboxClassGroup.immediateText');
           },
         };
       },
@@ -63,7 +65,7 @@ export default {
       renderComponentContent() {
         return {
           default: () => {
-            return '是否将number值转化为string';
+            return $t('dev.fieldType.ApiCheckboxClassGroup.numberToStringText');
           },
         };
       },
@@ -72,7 +74,7 @@ export default {
     },
     {
       fieldName: 'ext.params',
-      label: '请求参数',
+      label: $t('dev.fieldType.ApiCheckboxClassGroup.paramsLabel'),
       component: 'RequestParams',
     },
   ],

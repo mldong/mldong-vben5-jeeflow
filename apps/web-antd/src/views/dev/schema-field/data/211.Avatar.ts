@@ -1,5 +1,7 @@
+import { $t } from '@vben/locales';
+
 export default {
-  label: '头像',
+  label: $t('dev.fieldType.Avatar.label'),
   value: 'Avatar',
   type: 'form',
   icon: 'ant-design:user-outlined',
