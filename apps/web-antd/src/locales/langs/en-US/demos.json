@@ -1,6 +1,12 @@
 {
   "title": "Demos",
   "antd": "Ant Design Vue",
+  "antdPage": {
+    "buttons": "Buttons",
+    "description": "Multi-language support, integrated theme switching, and more",
+    "notifyMessage": "Say something",
+    "title": "Ant Design Vue component demo"
+  },
   "vben": {
     "title": "Project",
     "about": "About",

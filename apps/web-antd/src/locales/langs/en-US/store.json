@@ -1,0 +1,16 @@
+{
+  "schema": {
+    "startDate": "Start date",
+    "endDate": "End date",
+    "displayComponentTip": "[Display] {component}",
+    "hiddenFieldTip": "[Hidden field] {field}",
+    "notFound": "Data model not found"
+  },
+  "ws": {
+    "closed": "Closed",
+    "closing": "Closing",
+    "connecting": "Connecting",
+    "open": "Connected",
+    "unknown": "Unknown"
+  }
+}

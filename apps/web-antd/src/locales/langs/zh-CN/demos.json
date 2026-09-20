@@ -1,6 +1,12 @@
 {
   "title": "演示",
   "antd": "Ant Design Vue",
+  "antdPage": {
+    "buttons": "按钮",
+    "description": "支持多语言，主题功能集成切换等",
+    "notifyMessage": "说点啥呢",
+    "title": "Ant Design Vue组件使用演示"
+  },
   "vben": {
     "title": "项目",
     "about": "关于",

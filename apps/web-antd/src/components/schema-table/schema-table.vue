@@ -11,6 +11,7 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { requestClient } from '#/api/request';
 import { FormDescription } from '#/components/form-description';
 import { Icon } from '#/components/icon';
+import { $t } from '#/locales';
 import {
   normalizeSearchFormValues,
   schemaToFormOptions,
@@ -45,7 +46,7 @@ const detailData = ref({});
 // Vben5 标准弹窗
 const [ModalModal, ModalApi] = useVbenModal({
   footer: false,
-  title: '数据详情',
+  title: $t('component.schemaTable.detailTitle'),
   onOpenChange(isOpen) {
     if (!isOpen) {
       detailData.value = {};
@@ -54,7 +55,7 @@ const [ModalModal, ModalApi] = useVbenModal({
 });
 const [DrawerDrawer, DrawerApi] = useVbenDrawer({
   footer: false,
-  title: '数据详情',
+  title: $t('component.schemaTable.detailTitle'),
   onOpenChange(isOpen) {
     if (!isOpen) {
       detailData.value = {};
@@ -105,7 +106,7 @@ const gridOptions = computed<VxeGridProps>(() => {
   if (props.showActions) {
     columns.push({
       width: 200,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -225,7 +226,7 @@ onActivated(() => {
       v-if="tableNotExist"
       class="flex h-64 items-center justify-center text-red-500"
     >
-      表格配置不存在！
+      {{ $t('component.schemaTable.tableNotExist') }}
     </div>
 
     <div
@@ -245,7 +246,7 @@ onActivated(() => {
           class="flex items-center justify-center rounded-md border border-orange-200 bg-orange-50 px-4 py-1 text-sm text-orange-500 dark:border-orange-800/30 dark:bg-orange-900/20 dark:text-orange-400"
         >
           <Icon icon="ant-design:info-circle-outlined" class="mr-1 text-base" />
-          双击表格行可查看详情
+          {{ $t('component.schemaTable.doubleClickTip') }}
         </div>
       </template>
 

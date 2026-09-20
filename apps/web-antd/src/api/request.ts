@@ -15,6 +15,7 @@ import { useAccessStore } from '@vben/stores';
 
 import { message } from 'ant-design-vue';
 
+import { $t } from '#/locales';
 import { useAuthStore } from '#/store';
 
 import { refreshTokenApi } from './core';
@@ -97,7 +98,7 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
   client.addResponseInterceptor(
     errorMessageResponseInterceptor((msg: string, _error) => {
       if (_error?.status === 500 || _error?.status === 404) {
-        message.error('服务器重启中，请稍后再试');
+        message.error($t('common.serverRestarting'));
         return;
       }
       if (
@@ -110,7 +111,7 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
       if (_error?.data?.code === 0) {
         message.error(msg);
       } else if (_error?.data?.code === 99_990_403) {
-        message.error('登录已过期，请重新登录');
+        message.error($t('common.loginExpired'));
         doReAuthenticate();
       } else {
         message.error(_error?.data?.msg || msg);

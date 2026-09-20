@@ -126,11 +126,32 @@
       "internalServerError": "Internal Server Error. Something went wrong on our end. Please try again later."
     }
   },
+  "about": {
+    "title": "About the Project",
+    "description": "A modern, out-of-the-box admin solution built on the latest stack — Vue 3.0, Vite, TailwindCSS and TypeScript — with rigorous code conventions and rich configuration options. It aims to give medium and large projects a ready-made foundation with plenty of examples, and doubles as an excellent sample for learning front-end engineering in depth.",
+    "basicInfo": "Basic Information",
+    "version": "Version",
+    "license": "License",
+    "buildTime": "Last Build Time",
+    "homepage": "Homepage",
+    "doc": "Documentation",
+    "preview": "Preview",
+    "author": "Author",
+    "view": "View",
+    "prodDeps": "Production Dependencies",
+    "devDeps": "Development Dependencies"
+  },
+  "workbench": {
+    "todo": "To-dos",
+    "project": "Projects",
+    "team": "Team"
+  },
   "widgets": {
     "document": "Document",
     "qa": "Q&A",
     "setting": "Settings",
     "logoutTip": "Do you want to logout?",
+    "logoutPlayTip": "Do you want to quit impersonation?",
     "viewAll": "View All Messages",
     "notifications": "Notifications",
     "markAllAsRead": "Make All as Read",

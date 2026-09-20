@@ -76,12 +76,14 @@ const formSchema = computed((): VbenFormSchema[] => {
           component: 'VbenInput',
           defaultValue: defaultCode,
           componentProps: {
-            placeholder: '请输入图片验证码',
+            placeholder: $t('authentication.imageCaptchaTip'),
           },
           formItemClass: 'col-span-8',
           fieldName: 'code',
-          label: '验证码',
-          rules: z.string().min(1, { message: '请输入图片验证码' }),
+          label: $t('authentication.code'),
+          rules: z
+            .string()
+            .min(1, { message: $t('authentication.imageCaptchaTip') }),
         },
         {
           component: markRaw(ImageCaptcha),

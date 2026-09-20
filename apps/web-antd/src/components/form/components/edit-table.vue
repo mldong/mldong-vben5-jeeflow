@@ -12,6 +12,7 @@ import {
 } from 'ant-design-vue';
 
 import { Icon } from '#/components/icon';
+import { $t } from '#/locales';
 
 import ApiDict from './api-dict.vue';
 import ApiSelect from './api-select.vue';
@@ -39,7 +40,7 @@ const props = withDefaults(
     value?: Record<string, any>[];
   }>(),
   {
-    addText: '+ 添加一行',
+    addText: $t('component.editTable.addRow'),
     columns: () => [],
     maxRows: 20,
     minRows: 0,
@@ -106,7 +107,10 @@ function resolveComponent(name: string | undefined) {
 
 // 获取 Placeholder
 function getPlaceholder(col: ReturnType<typeof resolveColumn>) {
-  return col.componentProps?.placeholder || `请输入${col.title}`;
+  return (
+    col.componentProps?.placeholder ||
+    $t('common.pleaseInput', { field: col.title })
+  );
 }
 
 // 添加行
@@ -182,7 +186,7 @@ const tableColumns = computed(() => {
     align: 'center',
     dataIndex: '__action',
     key: '__action',
-    title: '操作',
+    title: $t('common.operation'),
     width: 70,
     customRender: ({ index }: any) =>
       h(

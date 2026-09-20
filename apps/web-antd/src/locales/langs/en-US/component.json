@@ -1,0 +1,71 @@
+{
+  "aiEditor": {
+    "placeholder": "Click to enter content..."
+  },
+  "apiSelectTable": {
+    "data": "Data",
+    "mobilePhone": "Mobile",
+    "pleaseInputKeyword": "Enter a keyword",
+    "realName": "Name",
+    "searchableTip": "Searchable: {keys}",
+    "title": "Select data"
+  },
+  "classGroup": {
+    "ungrouped": "Ungrouped"
+  },
+  "dictCode": {
+    "customDict": "Custom dictionary",
+    "dbDict": "Database dictionary",
+    "enumDict": "Enum dictionary",
+    "pleaseSelect": "Select a dictionary"
+  },
+  "dynamicSchemaForm": {
+    "checkTip": "Check that the process design is correct.",
+    "devFormTip": "For a coded form, see views/wf/process-define/wf-form/leave-wf-form.vue and add a **wf-form.vue file",
+    "metaFormTip": "Change the form properties with the \"Design\" row action on the process (right-click, then \"Instance start form\"). Note: only metadata forms can be designed online.",
+    "notExist": "Form not found.",
+    "onlineFormTip": "For a metadata form, design it online under Low-code, Data model management."
+  },
+  "editTable": {
+    "addRow": "+ Add row"
+  },
+  "keyValueEditor": {
+    "addField": "Add field",
+    "key": "Key",
+    "value": "Value"
+  },
+  "labelValueEditor": {
+    "addOption": "Add option",
+    "label": "Label",
+    "labelColumn": "Label",
+    "labelTitle": "Label",
+    "value": "Value",
+    "valueColumn": "Value",
+    "valueTitle": "Value"
+  },
+  "schemaTable": {
+    "detailTitle": "Data details",
+    "doubleClickTip": "Double-click a row to view details",
+    "tableNotExist": "Table configuration not found."
+  },
+  "upload": {
+    "acceptOnly": "Only {accept} files can be uploaded.",
+    "chunkFailed": "Chunked upload failed",
+    "chunkStatus": "Chunks: {current}/{total}",
+    "initFailed": "Failed to initialize chunks",
+    "maxSizeExceeded": "File size cannot exceed {size}MB",
+    "progress": "Progress: {progress}%",
+    "uploadFailed": "{name} failed to upload",
+    "uploadFile": "Upload file",
+    "uploading": "Uploading..."
+  },
+  "userSelect": {
+    "clear": "Clear",
+    "deptSearch": "Search departments",
+    "pleaseSelect": "Please select",
+    "selected": "Selected:",
+    "title": "Select users",
+    "total": "{total} in total",
+    "userSearch": "Search username / name / mobile"
+  }
+}

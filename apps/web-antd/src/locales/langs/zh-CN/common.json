@@ -9,5 +9,30 @@
   "keywordSearch": "关键字搜索",
   "pleaseInput": "请输入{field}",
   "pleaseSelect": "请选择{field}",
-  "edit": "编辑"
+  "edit": "编辑",
+  "basicInfo": "基本信息",
+  "error": "错误",
+  "exitPlaySuccess": "退出扮演成功！",
+  "gitee": "码云",
+  "hiddenField": "隐藏域",
+  "info": "信息",
+  "loginExpired": "登录已过期，请重新登录",
+  "relativeTime": {
+    "dayAgo": "{n}天前",
+    "dayFuture": "{n}天后",
+    "hourAgo": "{n}小时前",
+    "hourFuture": "{n}小时后",
+    "minuteAgo": "{n}分钟前",
+    "minuteFuture": "{n}分钟后",
+    "monthAgo": "{n}个月前",
+    "monthFuture": "{n}个月后",
+    "secondAgo": "{n}秒前",
+    "secondFuture": "{n}秒后",
+    "weekAgo": "{n}周前",
+    "weekFuture": "{n}周后"
+  },
+  "serverRestarting": "服务器重启中，请稍后再试",
+  "success": "成功",
+  "videoCourse": "视频课程",
+  "warning": "警告"
 }

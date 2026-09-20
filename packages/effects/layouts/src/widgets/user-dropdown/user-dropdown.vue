@@ -230,9 +230,8 @@ if (enableShortcutKey.value) {
     footer-class="border-none mb-4 mr-4"
     header-class="border-none"
   >
-    是否退出扮演？
+    {{ $t('ui.widgets.logoutPlayTip') }}
   </LogoutPlayModal>
-
   <Preferences
     v-if="preferencesButtonPosition.userDropdown"
     ref="refPreferences"

@@ -1,0 +1,44 @@
+{
+  "title": "My Profile",
+  "tabs": {
+    "basic": "Basic Settings",
+    "security": "Security Settings",
+    "password": "Change Password",
+    "notice": "Notifications"
+  },
+  "roles": {
+    "admin": "Admin",
+    "user": "User",
+    "test": "Test"
+  },
+  "form": {
+    "realName": "Full Name",
+    "username": "Username",
+    "roles": "Roles",
+    "introduction": "Introduction"
+  },
+  "password": {
+    "oldPassword": "Old Password",
+    "newPassword": "New Password",
+    "confirmPasswordTip": "Please enter the new password again",
+    "changeSuccess": "Password changed successfully"
+  },
+  "security": {
+    "accountPassword": "Account Password",
+    "passwordStrength": "Current password strength: Strong",
+    "securityPhone": "Security Phone",
+    "boundPhone": "Bound phone: 138****8293",
+    "securityQuestion": "Security Question",
+    "securityQuestionDesc": "No security question is set. A security question helps protect your account",
+    "securityEmail": "Backup Email",
+    "boundEmail": "Bound email: ant***sign.com",
+    "mfaDevice": "MFA Device",
+    "mfaDeviceDesc": "No MFA device is bound. After binding, secondary confirmation is available"
+  },
+  "notification": {
+    "accountPasswordDesc": "Messages from other users will be notified via internal message",
+    "systemMessage": "System Messages",
+    "todoTask": "To-do Tasks",
+    "notifyDesc": "{field} will be notified via internal message"
+  }
+}

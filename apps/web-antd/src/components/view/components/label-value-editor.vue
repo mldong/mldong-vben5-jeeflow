@@ -3,6 +3,8 @@ import { computed } from 'vue';
 
 import { Table, TableColumn } from 'ant-design-vue';
 
+import { $t } from '#/locales';
+
 const props = defineProps<{
   value?: any[];
 }>();
@@ -26,8 +28,16 @@ const tableData = computed(() => {
       bordered
       row-key="value"
     >
-      <TableColumn title="显示标签" data-index="label" align="center" />
-      <TableColumn title="选项值" data-index="value" align="center" />
+      <TableColumn
+        :title="$t('component.labelValueEditor.labelTitle')"
+        data-index="label"
+        align="center"
+      />
+      <TableColumn
+        :title="$t('component.labelValueEditor.valueTitle')"
+        data-index="value"
+        align="center"
+      />
     </Table>
   </div>
 </template>

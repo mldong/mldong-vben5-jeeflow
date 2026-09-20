@@ -4,6 +4,7 @@ import { ref, watch } from 'vue';
 import { Button, Form, Input } from 'ant-design-vue';
 
 import { Icon } from '#/components/icon';
+import { $t } from '#/locales';
 
 // 内部结构
 interface Item {
@@ -62,19 +63,27 @@ const removeItem = (index: number) => {
 <template>
   <div class="object-key-value-editor">
     <div class="mb-2 flex text-sm font-semibold text-gray-600">
-      <div class="flex-1">键</div>
-      <div class="ml-2 flex-1">值</div>
+      <div class="flex-1">{{ $t('component.keyValueEditor.key') }}</div>
+      <div class="ml-2 flex-1">{{ $t('component.keyValueEditor.value') }}</div>
       <div class="w-10"></div>
     </div>
 
     <div class="space-y-2">
       <div v-for="(item, index) in list" :key="index" class="flex items-center">
         <Form.Item class="mb-0 mr-2 flex-1">
-          <Input v-model:value="item.k" placeholder="键" @change="emitUpdate" />
+          <Input
+            v-model:value="item.k"
+            :placeholder="$t('component.keyValueEditor.key')"
+            @change="emitUpdate"
+          />
         </Form.Item>
 
         <Form.Item class="mb-0 mr-2 flex-1">
-          <Input v-model:value="item.v" placeholder="值" @change="emitUpdate" />
+          <Input
+            v-model:value="item.v"
+            :placeholder="$t('component.keyValueEditor.value')"
+            @change="emitUpdate"
+          />
         </Form.Item>
 
         <Button
@@ -90,7 +99,7 @@ const removeItem = (index: number) => {
 
     <Button type="dashed" block @click="addItem" class="mt-3">
       <Icon icon="ant-design:plus-outlined" />
-      添加字段
+      {{ $t('component.keyValueEditor.addField') }}
     </Button>
   </div>
 </template>

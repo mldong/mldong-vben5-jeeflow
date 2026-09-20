@@ -17,6 +17,7 @@ import {
   uploadPart,
 } from '#/api/sys/file-info';
 import { Icon } from '#/components/icon';
+import { $t } from '#/locales';
 import { omit } from '#/util/tool';
 
 defineOptions({
@@ -123,10 +124,10 @@ const initializeChunk = async (file: File) => {
       ...props.data,
     };
     const response = await initiateMultipartUpload(initData);
-    if (!response) throw new Error('初始化切片失败');
+    if (!response) throw new Error($t('component.upload.initFailed'));
     return response;
   } catch (error) {
-    message.error('初始化切片失败');
+    message.error($t('component.upload.initFailed'));
     throw error;
   }
 };
@@ -211,7 +212,7 @@ const uploadMultipart = async (file: File) => {
       response: { data: { fileInfoId: completeRes.fileInfoId } },
     };
   } catch (error) {
-    message.error(`${file.name} 上传失败`);
+    message.error($t('component.upload.uploadFailed', { name: file.name }));
     throw error;
   } finally {
     isUploading.value = false;
@@ -288,7 +289,11 @@ const handleRemove = (file: any) => {
 const beforeUpload = async (file: File) => {
   // 文件大小校验
   if (file.size > props.maxSize) {
-    message.error(`文件大小不能超过${props.maxSize / 1024 / 1024}MB`);
+    message.error(
+      $t('component.upload.maxSizeExceeded', {
+        size: props.maxSize / 1024 / 1024,
+      }),
+    );
     return Upload.LIST_IGNORE;
   }
 
@@ -297,7 +302,9 @@ const beforeUpload = async (file: File) => {
     const acceptedTypes = props.accept.split(',').map((type) => type.trim());
     const fileExtension = `.${file.name.split('.').pop()?.toLowerCase()}`;
     if (!acceptedTypes.includes(fileExtension)) {
-      message.error(`只能上传 ${props.accept} 格式的文件！`);
+      message.error(
+        $t('component.upload.acceptOnly', { accept: props.accept }),
+      );
       return Upload.LIST_IGNORE;
     }
   }
@@ -307,7 +314,7 @@ const beforeUpload = async (file: File) => {
     try {
       const result = await uploadMultipart(file);
       if (Object.keys(result).length === 0) {
-        message.error('分片上传失败');
+        message.error($t('component.upload.chunkFailed'));
         return Upload.LIST_IGNORE;
       }
       // 手动更新fileList和value
@@ -365,7 +372,11 @@ onMounted(() => {
         icon="ant-design:plus-outlined"
       />
       <Button v-else :loading="isUploading">
-        {{ isUploading ? '上传中...' : '上传文件' }}
+        {{
+          isUploading
+            ? $t('component.upload.uploading')
+            : $t('component.upload.uploadFile')
+        }}
         <template #icon>
           <Icon icon="ant-design:cloud-upload-outlined" />
         </template>
@@ -378,8 +389,15 @@ onMounted(() => {
   <!-- 分片上传进度展示 -->
   <div v-if="isUploading" class="upload-progress">
     <div class="progress-info">
-      <span>上传进度: {{ uploadProgress }}%</span>
-      <span>分片: {{ currentChunk }}/{{ totalChunks }}</span>
+      <span>{{
+        $t('component.upload.progress', { progress: uploadProgress })
+      }}</span>
+      <span>{{
+        $t('component.upload.chunkStatus', {
+          current: currentChunk,
+          total: totalChunks,
+        })
+      }}</span>
     </div>
     <div class="progress-bar-container">
       <div class="progress-bar" :style="{ width: `${uploadProgress}%` }"></div>

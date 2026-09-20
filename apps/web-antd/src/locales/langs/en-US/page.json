@@ -5,6 +5,7 @@
     "codeLogin": "Code Login",
     "qrcodeLogin": "Qr Code Login",
     "forgetPassword": "Forget Password",
+    "redirectCallback": "Login Callback",
     "profile": "Profile"
   },
   "btn": {

@@ -1,0 +1,16 @@
+{
+  "schema": {
+    "startDate": "开始日期",
+    "endDate": "结束日期",
+    "displayComponentTip": "[回显组件] {component}",
+    "hiddenFieldTip": "[隐藏字段] {field}",
+    "notFound": "数据模型不存在"
+  },
+  "ws": {
+    "closed": "已关闭",
+    "closing": "关闭中",
+    "connecting": "连接中",
+    "open": "已连接",
+    "unknown": "未知状态"
+  }
+}

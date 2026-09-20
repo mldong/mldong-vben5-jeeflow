@@ -5,6 +5,8 @@ import { useAccessStore } from '@vben/stores';
 
 // store/ws.ts
 import { defineStore } from 'pinia';
+
+import { $t } from '#/locales';
 // 辅助函数：生成完整的 WebSocket URL
 function buildWebSocketUrl(path: string): string {
   const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
@@ -258,19 +260,19 @@ export const useWebsocketStore = defineStore('websocket', () => {
     const status = wsManager.status;
     switch (status) {
       case WebSocket.CLOSED: {
-        return '已关闭';
+        return $t('store.ws.closed');
       }
       case WebSocket.CLOSING: {
-        return '关闭中';
+        return $t('store.ws.closing');
       }
       case WebSocket.CONNECTING: {
-        return '连接中';
+        return $t('store.ws.connecting');
       }
       case WebSocket.OPEN: {
-        return '已连接';
+        return $t('store.ws.open');
       }
       default: {
-        return '未知状态';
+        return $t('store.ws.unknown');
       }
     }
   };

@@ -9,5 +9,30 @@
   "keywordSearch": "Keyword search",
   "pleaseInput": "Please enter {field}",
   "pleaseSelect": "Please select {field}",
-  "edit": "Edit"
+  "edit": "Edit",
+  "basicInfo": "Basic Information",
+  "error": "Error",
+  "exitPlaySuccess": "Exited impersonation",
+  "gitee": "Gitee",
+  "hiddenField": "Hidden field",
+  "info": "Info",
+  "loginExpired": "Your session has expired. Please sign in again.",
+  "relativeTime": {
+    "dayAgo": "{n} day ago | {n} days ago",
+    "dayFuture": "in {n} day | in {n} days",
+    "hourAgo": "{n} hour ago | {n} hours ago",
+    "hourFuture": "in {n} hour | in {n} hours",
+    "minuteAgo": "{n} minute ago | {n} minutes ago",
+    "minuteFuture": "in {n} minute | in {n} minutes",
+    "monthAgo": "{n} month ago | {n} months ago",
+    "monthFuture": "in {n} month | in {n} months",
+    "secondAgo": "{n} second ago | {n} seconds ago",
+    "secondFuture": "in {n} second | in {n} seconds",
+    "weekAgo": "{n} week ago | {n} weeks ago",
+    "weekFuture": "in {n} week | in {n} weeks"
+  },
+  "serverRestarting": "The server is restarting. Please try again later.",
+  "success": "Success",
+  "videoCourse": "Video Course",
+  "warning": "Warning"
 }

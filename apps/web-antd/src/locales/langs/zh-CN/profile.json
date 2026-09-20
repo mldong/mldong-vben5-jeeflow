@@ -1,0 +1,44 @@
+{
+  "title": "个人中心",
+  "tabs": {
+    "basic": "基本设置",
+    "security": "安全设置",
+    "password": "修改密码",
+    "notice": "新消息提醒"
+  },
+  "roles": {
+    "admin": "管理员",
+    "user": "用户",
+    "test": "测试"
+  },
+  "form": {
+    "realName": "姓名",
+    "username": "用户名",
+    "roles": "角色",
+    "introduction": "个人简介"
+  },
+  "password": {
+    "oldPassword": "旧密码",
+    "newPassword": "新密码",
+    "confirmPasswordTip": "请再次输入新密码",
+    "changeSuccess": "密码修改成功"
+  },
+  "security": {
+    "accountPassword": "账户密码",
+    "passwordStrength": "当前密码强度：强",
+    "securityPhone": "密保手机",
+    "boundPhone": "已绑定手机：138****8293",
+    "securityQuestion": "密保问题",
+    "securityQuestionDesc": "未设置密保问题，密保问题可有效保护账户安全",
+    "securityEmail": "备用邮箱",
+    "boundEmail": "已绑定邮箱：ant***sign.com",
+    "mfaDevice": "MFA 设备",
+    "mfaDeviceDesc": "未绑定 MFA 设备，绑定后，可以进行二次确认"
+  },
+  "notification": {
+    "accountPasswordDesc": "其他用户的消息将以站内信的形式通知",
+    "systemMessage": "系统消息",
+    "todoTask": "待办任务",
+    "notifyDesc": "{field}将以站内信的形式通知"
+  }
+}

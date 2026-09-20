@@ -3,6 +3,8 @@ import { computed } from 'vue';
 
 import { FloatButton } from 'ant-design-vue';
 
+import { $t } from '#/locales';
+
 const handleClick = () => {
   window.open(import.meta.env.VITE_BILIBILI_COURSE);
 };
@@ -21,7 +23,7 @@ const showAd = computed(() => {
         bottom: '60px',
         left: '50%',
       }"
-      description="视频课程"
+      :description="$t('common.videoCourse')"
       shape="square"
       @click="handleClick"
     />

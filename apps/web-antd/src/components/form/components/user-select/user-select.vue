@@ -4,6 +4,7 @@ import { computed, ref, watch } from 'vue';
 import { Select } from 'ant-design-vue';
 
 import { requestClient } from '#/api/request';
+import { $t } from '#/locales';
 
 import UserSelectDrawer from './user-select-drawer.vue';
 import UserSelectModal from './user-select-modal.vue';
@@ -13,8 +14,8 @@ const props = withDefaults(defineProps<Props>(), {
   openType: 'drawer',
   className: '',
   multiple: false,
-  title: '选择用户',
-  placeholder: '请选择',
+  title: $t('component.userSelect.title'),
+  placeholder: $t('component.userSelect.pleaseSelect'),
   value: undefined,
   api: undefined,
   params: undefined,

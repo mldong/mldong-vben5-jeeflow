@@ -6,6 +6,7 @@ import { cloneDeep, isFunction } from '@vben/utils';
 
 import { requestClient } from '#/api/request';
 import { componentMap as viewComponentMap } from '#/components/view/component-map';
+import { $t } from '#/locales';
 
 export const omit = (obj: any, keysToOmit: string[]) => {
   // 如果 obj 不是对象或者 keysToOmit 不是数组，则直接返回 obj
@@ -142,7 +143,7 @@ export const schemaToDetailForm = (
   return [
     {
       field: 'baseinfo',
-      label: '基本信息',
+      label: $t('common.basicInfo'),
       children: formSchemas
         .filter((item) => {
           return ifDetail({
@@ -307,24 +308,36 @@ export const getRelativeTime = (dateString: string): string => {
   const diffWeeks = Math.floor(diffDays / 7);
   const diffMonths = Math.floor(diffDays / 30);
 
-  const suffix = diffMs < 0 ? '后' : '前';
+  const future = diffMs < 0;
 
   if (diffMonths > 0) {
-    return `${diffMonths}个月${suffix}`;
+    return future
+      ? $t('common.relativeTime.monthFuture', { n: diffMonths }, diffMonths)
+      : $t('common.relativeTime.monthAgo', { n: diffMonths }, diffMonths);
   }
   if (diffWeeks > 0) {
-    return `${diffWeeks}周${suffix}`;
+    return future
+      ? $t('common.relativeTime.weekFuture', { n: diffWeeks }, diffWeeks)
+      : $t('common.relativeTime.weekAgo', { n: diffWeeks }, diffWeeks);
   }
   if (diffDays > 0) {
-    return `${diffDays}天${suffix}`;
+    return future
+      ? $t('common.relativeTime.dayFuture', { n: diffDays }, diffDays)
+      : $t('common.relativeTime.dayAgo', { n: diffDays }, diffDays);
   }
   if (diffHours > 0) {
-    return `${diffHours}小时${suffix}`;
+    return future
+      ? $t('common.relativeTime.hourFuture', { n: diffHours }, diffHours)
+      : $t('common.relativeTime.hourAgo', { n: diffHours }, diffHours);
   }
   if (diffMinutes > 0) {
-    return `${diffMinutes}分钟${suffix}`;
+    return future
+      ? $t('common.relativeTime.minuteFuture', { n: diffMinutes }, diffMinutes)
+      : $t('common.relativeTime.minuteAgo', { n: diffMinutes }, diffMinutes);
   }
-  return `${diffSeconds}秒${suffix}`;
+  return future
+    ? $t('common.relativeTime.secondFuture', { n: diffSeconds }, diffSeconds)
+    : $t('common.relativeTime.secondAgo', { n: diffSeconds }, diffSeconds);
 };
 
 export const createApiFunction = (
@@ -444,7 +457,7 @@ export const vbenFormToDetailForm = (formOptions: VbenFormProps) => {
   // 增加隐藏域，说明这个是详情表单
   schema?.push({
     component: 'Input',
-    label: '隐藏域',
+    label: $t('common.hiddenField'),
     formItemClass: 'md:col-span-12 sm:col-span-1',
     fieldName: '__detail__',
     defaultValue: true,

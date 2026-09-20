@@ -126,11 +126,32 @@
       "internalServerError": "内部服务器错误，请稍后再试。"
     }
   },
+  "about": {
+    "title": "关于项目",
+    "description": "是一个现代化开箱即用的中后台解决方案，采用最新的技术栈，包括 Vue 3.0、Vite、TailwindCSS 和 TypeScript 等前沿技术，代码规范严谨，提供丰富的配置选项，旨在为中大型项目的开发提供现成的开箱即用解决方案及丰富的示例，同时，它也是学习和深入前端技术的一个极佳示例。",
+    "basicInfo": "基本信息",
+    "version": "版本号",
+    "license": "开源许可协议",
+    "buildTime": "最后构建时间",
+    "homepage": "主页",
+    "doc": "文档地址",
+    "preview": "预览地址",
+    "author": "作者",
+    "view": "点击查看",
+    "prodDeps": "生产环境依赖",
+    "devDeps": "开发环境依赖"
+  },
+  "workbench": {
+    "todo": "待办",
+    "project": "项目",
+    "team": "团队"
+  },
   "widgets": {
     "document": "文档",
     "qa": "问题 & 帮助",
     "setting": "设置",
     "logoutTip": "是否退出登录？",
+    "logoutPlayTip": "是否退出扮演？",
     "viewAll": "查看所有消息",
     "notifications": "通知",
     "markAllAsRead": "全部标记为已读",

@@ -4,6 +4,7 @@ import { ref, watch } from 'vue';
 import { Button, Form, Input } from 'ant-design-vue';
 
 import { Icon } from '#/components/icon';
+import { $t } from '#/locales';
 
 const props = defineProps<{
   value?: any[];
@@ -50,8 +51,12 @@ const emitUpdate = () => {
 <template>
   <div class="w-full">
     <div class="mb-2 flex text-sm font-semibold text-gray-600">
-      <div class="flex-1">显示标签（label）</div>
-      <div class="ml-2 flex-1">选项值（value）</div>
+      <div class="flex-1">
+        {{ $t('component.labelValueEditor.labelColumn') }}
+      </div>
+      <div class="ml-2 flex-1">
+        {{ $t('component.labelValueEditor.valueColumn') }}
+      </div>
       <div class="w-10"></div>
     </div>
 
@@ -60,7 +65,11 @@ const emitUpdate = () => {
         <Form.Item class="mb-0 mr-2 flex-1">
           <Input
             v-model:value="item.label"
-            placeholder="请输入标签"
+            :placeholder="
+              $t('common.pleaseInput', {
+                field: $t('component.labelValueEditor.label'),
+              })
+            "
             @change="emitUpdate"
           />
         </Form.Item>
@@ -68,7 +77,11 @@ const emitUpdate = () => {
         <Form.Item class="mb-0 mr-2 flex-1">
           <Input
             v-model:value="item.value"
-            placeholder="请输入值"
+            :placeholder="
+              $t('common.pleaseInput', {
+                field: $t('component.labelValueEditor.value'),
+              })
+            "
             @change="emitUpdate"
           />
         </Form.Item>
@@ -81,7 +94,7 @@ const emitUpdate = () => {
 
     <Button type="dashed" block @click="addItem" class="mt-3">
       <Icon icon="ant-design:plus-outlined" />
-      添加下拉选项
+      {{ $t('component.labelValueEditor.addOption') }}
     </Button>
   </div>
 </template>

@@ -35,6 +35,6 @@ onMounted(() => {
 <template>
   <div class="flex h-full w-full items-center justify-center">
     <!-- 加载提示 -->
-    <Spin tip="登录处理中..." />
+    <Spin :tip="$t('authentication.loginProcessing')" />
   </div>
 </template>

@@ -81,7 +81,7 @@ const menus = computed(() => [
       });
     },
     icon: SvgGiteeIcon,
-    text: '码云',
+    text: $t('common.gitee'),
   },
   {
     handler: () => {
@@ -105,7 +105,7 @@ function handleLogoutPlay() {
   unPlayUser({}).then((data) => {
     accessStore.setAccessToken(data.token);
     accessStore.setRefreshToken(data.refreshToken);
-    message.success('退出扮演成功！');
+    message.success($t('common.exitPlaySuccess'));
     const { closeCurrentTab } = useTabs();
     closeCurrentTab();
     setTimeout(() => {

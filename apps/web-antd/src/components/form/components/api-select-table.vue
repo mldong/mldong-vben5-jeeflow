@@ -9,6 +9,7 @@ import { Button, Input } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { Icon } from '#/components/icon';
+import { $t } from '#/locales';
 import { createApiFunction } from '#/util/tool';
 
 const props = withDefaults(defineProps<ApiSelectTableProps>(), {
@@ -52,8 +53,8 @@ const parseJsonArray = (val: any): any[] => {
 
 // 默认搜索字段配置（与 230.ApiSelectTable.ts 的 defaultValue 保持一致）
 const DEFAULT_SEARCH_KEYS = [
-  { label: '姓名', value: 'realName' },
-  { label: '手机号', value: 'mobilePhone' },
+  { label: $t('component.apiSelectTable.realName'), value: 'realName' },
+  { label: $t('component.apiSelectTable.mobilePhone'), value: 'mobilePhone' },
 ];
 
 const resolvedColumns = computed(() => parseJsonArray(props.columns));
@@ -67,7 +68,7 @@ const labelFieldLabel = computed(() => {
   const col = resolvedColumns.value.find(
     (c: any) => c.value === props.labelField || c.field === props.labelField,
   );
-  return col?.label || props.labelField || '数据';
+  return col?.label || props.labelField || $t('component.apiSelectTable.data');
 });
 
 const value = computed({
@@ -104,8 +105,10 @@ const searchFormSchema = computed(() => [
     componentProps: {
       placeholder:
         resolvedSearchKeys.value.length > 0
-          ? `可搜索：${resolvedSearchKeys.value.map((s) => s.label).join('/')}`
-          : '请输入关键字',
+          ? $t('component.apiSelectTable.searchableTip', {
+              keys: resolvedSearchKeys.value.map((s) => s.label).join('/'),
+            })
+          : $t('component.apiSelectTable.pleaseInputKeyword'),
       allowClear: true,
     },
   },
@@ -269,7 +272,7 @@ const displayLabel = computed(() => {
 
 // Vben Modal
 const [ModalWindow, modalApi] = useVbenModal({
-  title: '选择数据',
+  title: $t('component.apiSelectTable.title'),
   class: 'w-[800px]',
   closeOnClickModal: false,
   showCancelButton: true,
@@ -284,7 +287,7 @@ const [ModalWindow, modalApi] = useVbenModal({
 
 // Vben Drawer
 const [DrawerWindow, drawerApi] = useVbenDrawer({
-  title: '选择数据',
+  title: $t('component.apiSelectTable.title'),
   class: 'w-[800px]',
   showCancelButton: true,
   showConfirmButton: true,
@@ -303,7 +306,10 @@ const [DrawerWindow, drawerApi] = useVbenDrawer({
       <Input
         :value="displayLabel"
         readonly
-        :placeholder="props.placeholder || `请选择${labelFieldLabel}`"
+        :placeholder="
+          props.placeholder ||
+          $t('common.pleaseSelect', { field: labelFieldLabel })
+        "
         class="flex-1"
       />
       <Button @click="handleOpen">

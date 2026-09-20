@@ -7,6 +7,8 @@ import { usePreferences } from '@vben/preferences';
 
 import { Radio } from 'ant-design-vue';
 
+import { $t } from '#/locales';
+
 const props = defineProps({
   value: {
     type: [String, Number, Boolean, Object] as PropType<any>,
@@ -19,7 +21,7 @@ const props = defineProps({
   },
   ungroupedName: {
     type: String,
-    default: '默认分组',
+    default: $t('component.classGroup.ungrouped'),
   },
   groupKey: {
     type: String,
@@ -76,7 +78,7 @@ const groupedOptions = computed<any>(() => {
       sort: sortMap[`${groupName}`],
       options: groups[groupName],
     }))
-    .sort((a, b) => a.sort - b.sort);
+    .toSorted((a, b) => a.sort - b.sort);
 });
 
 // 主题样式逻辑保持不变（可复用）

@@ -10,6 +10,7 @@ import { requestClient } from '#/api/request';
 import { sysDeptTree } from '#/api/sys/dept';
 import { sysUserPage } from '#/api/sys/user';
 import { Icon } from '#/components/icon';
+import { $t } from '#/locales';
 
 import UserSelectTree from './user-select-tree.vue';
 
@@ -121,7 +122,7 @@ const tablePagination = computed(() => {
       pageSize: pagination.value.pageSize,
       total: pagination.value.total,
       showSizeChanger: true,
-      showTotal: (total: number) => `共 ${total} 条`,
+      showTotal: (total: number) => $t('component.userSelect.total', { total }),
       hideOnSinglePage: false,
     };
   }
@@ -306,9 +307,9 @@ const columns = computed(() => {
     return props.columns;
   }
   return [
-    { title: '用户名', dataIndex: 'userName', key: 'userName' },
-    { title: '姓名', dataIndex: 'realName', key: 'realName' },
-    { title: '所属部门', dataIndex: 'deptName', key: 'deptName' },
+    { title: $t('sys.user.userName'), dataIndex: 'userName', key: 'userName' },
+    { title: $t('sys.user.realName'), dataIndex: 'realName', key: 'realName' },
+    { title: $t('sys.user.deptName'), dataIndex: 'deptName', key: 'deptName' },
   ];
 });
 
@@ -393,7 +394,7 @@ onMounted(() => {
         <div class="mb-2">
           <InputSearch
             v-model:value="deptSearchValue"
-            placeholder="部门搜索"
+            :placeholder="$t('component.userSelect.deptSearch')"
             style="width: 100%"
           />
         </div>
@@ -410,7 +411,7 @@ onMounted(() => {
         <div class="mb-2 flex items-center gap-2">
           <InputSearch
             v-model:value="userSearchValue"
-            placeholder="搜索用户名/姓名/手机号"
+            :placeholder="$t('component.userSelect.userSearch')"
             style="width: 280px"
             allow-clear
             @search="handleUserSearch"
@@ -423,7 +424,9 @@ onMounted(() => {
           v-if="selectedRows.length > 0"
           class="mb-2 flex flex-wrap items-center gap-1"
         >
-          <span class="mr-1 text-sm text-gray-500">已选:</span>
+          <span class="mr-1 text-sm text-gray-500">
+            {{ $t('component.userSelect.selected') }}
+          </span>
           <span
             v-for="user in selectedRows"
             :key="user[valueField]"
@@ -437,7 +440,7 @@ onMounted(() => {
             />
           </span>
           <Button type="link" size="small" danger @click="handleClearAll">
-            清空
+            {{ $t('component.userSelect.clear') }}
           </Button>
         </div>
 

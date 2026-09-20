@@ -7,41 +7,49 @@ import { ProfilePasswordSetting, z } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
+import { $t } from '#/locales';
+
 const formSchema = computed((): VbenFormSchema[] => {
   return [
     {
       fieldName: 'oldPassword',
-      label: '旧密码',
+      label: $t('profile.password.oldPassword'),
       component: 'VbenInputPassword',
       componentProps: {
-        placeholder: '请输入旧密码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('profile.password.oldPassword'),
+        }),
       },
     },
     {
       fieldName: 'newPassword',
-      label: '新密码',
+      label: $t('profile.password.newPassword'),
       component: 'VbenInputPassword',
       componentProps: {
         passwordStrength: true,
-        placeholder: '请输入新密码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('profile.password.newPassword'),
+        }),
       },
     },
     {
       fieldName: 'confirmPassword',
-      label: '确认密码',
+      label: $t('authentication.confirmPassword'),
       component: 'VbenInputPassword',
       componentProps: {
         passwordStrength: true,
-        placeholder: '请再次输入新密码',
+        placeholder: $t('profile.password.confirmPasswordTip'),
       },
       dependencies: {
         rules(values) {
           const { newPassword } = values;
           return z
-            .string({ required_error: '请再次输入新密码' })
-            .min(1, { message: '请再次输入新密码' })
+            .string({
+              required_error: $t('profile.password.confirmPasswordTip'),
+            })
+            .min(1, { message: $t('profile.password.confirmPasswordTip') })
             .refine((value) => value === newPassword, {
-              message: '两次输入的密码不一致',
+              message: $t('authentication.confirmPasswordTip'),
             });
         },
         triggerFields: ['newPassword'],
@@ -51,7 +59,7 @@ const formSchema = computed((): VbenFormSchema[] => {
 });
 
 function handleSubmit() {
-  message.success('密码修改成功');
+  message.success($t('profile.password.changeSuccess'));
 }
 </script>
 <template>

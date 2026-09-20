@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 
 import { devSchemaGetByTableName } from '#/api/dev/schema';
+import { $t } from '#/locales';
 import { toCamelCase } from '#/util/tool';
 import {
   componentData,
@@ -46,7 +47,8 @@ const toComponentProps = (column: any) => {
         mergedExt[item];
     });
   componentProps.placeholder =
-    column.ext?.placeholder || `请输入${column.remark}`;
+    column.ext?.placeholder ||
+    $t('common.pleaseInput', { field: column.remark });
   if (
     [
       'ApiCascader',
@@ -60,12 +62,13 @@ const toComponentProps = (column: any) => {
     ].includes(column.component)
   ) {
     componentProps.placeholder =
-      column.ext?.placeholder || `请选择${column.remark}`;
+      column.ext?.placeholder ||
+      $t('common.pleaseSelect', { field: column.remark });
   }
   if (column.component === 'RangePicker') {
     componentProps.placeholder = column.placeholder
       ? column.ext.placeholder.split(',')
-      : ['开始日期', '结束日期'];
+      : [$t('store.schema.startDate'), $t('store.schema.endDate')];
   } else if (column.component === 'CustomComponent') {
     // 自定义组件需要特殊处理
     column.component = componentProps.componentName;
@@ -105,7 +108,9 @@ const buildFormFieldSchema = (item: any) => {
       component: 'Input', // 使用已注册的组件作为占位
       componentProps: {
         disabled: true,
-        placeholder: `[回显组件] ${item.component}`,
+        placeholder: $t('store.schema.displayComponentTip', {
+          component: item.component,
+        }),
       },
     };
   }
@@ -136,7 +141,9 @@ const buildFormFieldSchema = (item: any) => {
       component: 'Input',
       componentProps: {
         disabled: true,
-        placeholder: `[隐藏字段] ${item.remark}`,
+        placeholder: $t('store.schema.hiddenFieldTip', {
+          field: item.remark,
+        }),
       },
       dependencies: {
         show: false,
@@ -292,7 +299,7 @@ export const useSchemaStore = defineStore('app-schema', {
             } else {
               maxTime--;
               if (maxTime <= 0) {
-                reject(new Error('数据模型不存在'));
+                reject(new Error($t('store.schema.notFound')));
               } else {
                 setTimeout(() => {
                   timerFun();
@@ -414,12 +421,13 @@ const adaptSearchComponentProps = (
       searchComponent,
     )
   ) {
-    componentProps.placeholder = `请输入${remark}`;
+    componentProps.placeholder = $t('common.pleaseInput', { field: remark });
   }
 
   // 下拉类 + IN → 多选
   if (SEARCH_SELECT_COMPONENTS.has(searchComponent)) {
-    componentProps.placeholder = item.ext?.placeholder || `请选择${remark}`;
+    componentProps.placeholder =
+      item.ext?.placeholder || $t('common.pleaseSelect', { field: remark });
     componentProps.allowClear = true;
     if (searchType === 'IN') {
       componentProps.mode = 'multiple';
@@ -439,7 +447,8 @@ const adaptSearchComponentProps = (
     SEARCH_RADIO_COMPONENTS.has(item.component) &&
     searchType === 'IN'
   ) {
-    componentProps.placeholder = item.ext?.placeholder || `请选择${remark}`;
+    componentProps.placeholder =
+      item.ext?.placeholder || $t('common.pleaseSelect', { field: remark });
     componentProps.allowClear = true;
     componentProps.mode = 'multiple';
     componentProps.class = 'w-full';
@@ -447,13 +456,15 @@ const adaptSearchComponentProps = (
 
   // 树 / 级联 + IN
   if (SEARCH_TREE_COMPONENTS.has(searchComponent) && searchType === 'IN') {
-    componentProps.placeholder = item.ext?.placeholder || `请选择${remark}`;
+    componentProps.placeholder =
+      item.ext?.placeholder || $t('common.pleaseSelect', { field: remark });
     componentProps.allowClear = true;
     componentProps.multiple = true;
     componentProps.treeCheckable = true;
   }
   if (SEARCH_CASCADER_COMPONENTS.has(searchComponent) && searchType === 'IN') {
-    componentProps.placeholder = item.ext?.placeholder || `请选择${remark}`;
+    componentProps.placeholder =
+      item.ext?.placeholder || $t('common.pleaseSelect', { field: remark });
     componentProps.allowClear = true;
     componentProps.multiple = true;
   }
@@ -464,7 +475,7 @@ const adaptSearchComponentProps = (
       Array.isArray(componentProps.placeholder) &&
       componentProps.placeholder.length === 2
         ? componentProps.placeholder
-        : ['开始日期', '结束日期'];
+        : [$t('store.schema.startDate'), $t('store.schema.endDate')];
     componentProps.allowClear = true;
     if (!componentProps.valueFormat) {
       componentProps.valueFormat =
@@ -482,7 +493,8 @@ const adaptSearchComponentProps = (
     }
   } else if (searchComponent === 'DatePicker') {
     // 单日搜索（EQ 等）：勿套区间占位
-    componentProps.placeholder = item.ext?.placeholder || `请选择${remark}`;
+    componentProps.placeholder =
+      item.ext?.placeholder || $t('common.pleaseSelect', { field: remark });
     componentProps.allowClear = true;
   }
 

@@ -7,6 +7,8 @@ import { usePreferences } from '@vben/preferences';
 
 import { Checkbox, CheckboxGroup } from 'ant-design-vue';
 
+import { $t } from '#/locales';
+
 const props = defineProps({
   value: {
     type: Array as PropType<any[]>,
@@ -21,7 +23,7 @@ const props = defineProps({
   // 新增：未分组的显示名称
   ungroupedName: {
     type: String,
-    default: '默认分组',
+    default: $t('component.classGroup.ungrouped'),
   },
   groupKey: {
     type: String,
@@ -83,7 +85,7 @@ const groupedOptions = computed<any>(() => {
       sort: sortMap[`${groupName}`],
       options: groups[groupName],
     }))
-    .sort((a, b) => {
+    .toSorted((a, b) => {
       // 按sort正序排序
       return a.sort - b.sort;
     });

@@ -5,6 +5,8 @@ import { useAccessStore } from '@vben/stores';
 
 import { AiEditor } from 'aieditor';
 
+import { $t } from '#/locales';
+
 import 'aieditor/dist/style.css';
 
 defineOptions({
@@ -84,7 +86,7 @@ const defaultUploadConfig: any = {
 onMounted(() => {
   aiEditor = new AiEditor({
     element: divRef.value as Element,
-    placeholder: '点击输入内容...',
+    placeholder: $t('component.aiEditor.placeholder'),
     content: content.value,
     contentIsMarkdown: false,
     toolbarExcludeKeys: ['ai'],
@@ -102,7 +104,7 @@ onMounted(() => {
         editor.options.contentIsMarkdown === false
           ? editor.getHtml()
           : editor.getMarkdown();
-          // 下一个tick重置标志位
+      // 下一个tick重置标志位
       setTimeout(() => {
         isUpdatingFromOnChange = false;
       }, 0);

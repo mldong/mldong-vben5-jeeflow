@@ -5,6 +5,8 @@ import { onMounted, ref } from 'vue';
 
 import { EchartsUI, useEcharts } from '@vben/plugins/echarts';
 
+import { $t } from '#/locales';
+
 const chartRef = ref<EchartsUIType>();
 const { renderEcharts } = useEcharts(chartRef);
 
@@ -12,27 +14,30 @@ onMounted(() => {
   renderEcharts({
     legend: {
       bottom: 0,
-      data: ['访问', '趋势'],
+      data: [
+        $t('dashboard.analytics.visitsData.visits'),
+        $t('dashboard.analytics.visitsData.trends'),
+      ],
     },
     radar: {
       indicator: [
         {
-          name: '网页',
+          name: $t('dashboard.analytics.visitsData.web'),
         },
         {
-          name: '移动端',
+          name: $t('dashboard.analytics.visitsData.mobile'),
         },
         {
           name: 'Ipad',
         },
         {
-          name: '客户端',
+          name: $t('dashboard.analytics.visitsData.client'),
         },
         {
-          name: '第三方',
+          name: $t('dashboard.analytics.visitsData.thirdParty'),
         },
         {
-          name: '其它',
+          name: $t('dashboard.analytics.visitsData.other'),
         },
       ],
       radius: '60%',
@@ -52,14 +57,14 @@ onMounted(() => {
             itemStyle: {
               color: '#b6a2de',
             },
-            name: '访问',
+            name: $t('dashboard.analytics.visitsData.visits'),
             value: [90, 50, 86, 40, 50, 20],
           },
           {
             itemStyle: {
               color: '#5ab1ef',
             },
-            name: '趋势',
+            name: $t('dashboard.analytics.visitsData.trends'),
             value: [70, 75, 70, 76, 20, 85],
           },
         ],

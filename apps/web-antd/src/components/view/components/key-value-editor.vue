@@ -3,6 +3,8 @@ import { computed } from 'vue';
 
 import { Table, TableColumn } from 'ant-design-vue';
 
+import { $t } from '#/locales';
+
 const props = defineProps<{
   value?: Record<string, any>; // 现在是 对象！
 }>();
@@ -33,8 +35,16 @@ const tableData = computed(() => {
       bordered
       row-key="key"
     >
-      <TableColumn title="键" data-index="key" align="center" />
-      <TableColumn title="值" data-index="value" align="center" />
+      <TableColumn
+        :title="$t('component.keyValueEditor.key')"
+        data-index="key"
+        align="center"
+      />
+      <TableColumn
+        :title="$t('component.keyValueEditor.value')"
+        data-index="value"
+        align="center"
+      />
     </Table>
   </div>
 </template>

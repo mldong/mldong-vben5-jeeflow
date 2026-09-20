@@ -5,6 +5,7 @@ import { useVbenForm } from '@vben/common-ui';
 
 import { Alert, Space, Spin, Tag } from 'ant-design-vue';
 
+import { $t } from '#/locales';
 import { schemaToFormOptions, useSchemaStore } from '#/store/schema';
 import { updateDetailFormTheme, vbenFormToDetailForm } from '#/util/tool';
 
@@ -119,17 +120,21 @@ const spinning = computed(() => {
 </script>
 <template>
   <div v-if="tableNotExist" class="table-not-exist">
-    <Alert type="error" message="表单不存在！" show-icon>
+    <Alert
+      type="error"
+      :message="$t('component.dynamicSchemaForm.notExist')"
+      show-icon
+    >
       <template #description>
         <Space size="small" :split="true" direction="vertical">
-          <Tag> 请检查流程设计是否正确！ </Tag>
+          <Tag> {{ $t('component.dynamicSchemaForm.checkTip') }} </Tag>
           <Tag>
-            可通过流程设计行操作“设计”（右键->实例启动表单）修改流程属性（注：只有配置为元数据表单才可在线设计）
+            {{ $t('component.dynamicSchemaForm.metaFormTip') }}
           </Tag>
           <Tag>
-            如果为开发表单，可参考views/wf/process-define/wf-form/leave-wf-form.vue，增加**wf-form.vue文件
+            {{ $t('component.dynamicSchemaForm.devFormTip') }}
           </Tag>
-          <Tag>如果为元数据表单，可通过在线开发->数据模型管理进行在线设计</Tag>
+          <Tag>{{ $t('component.dynamicSchemaForm.onlineFormTip') }}</Tag>
         </Space>
       </template>
     </Alert>

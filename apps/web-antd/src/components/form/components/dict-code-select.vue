@@ -8,6 +8,7 @@ import { ApiComponent } from '@vben/common-ui';
 import { Select } from 'ant-design-vue';
 
 import { customDictList, enumDictList, sysDictPage } from '#/api/sys/dict';
+import { $t } from '#/locales';
 
 type OptionsItem = {
   label: string;
@@ -22,7 +23,7 @@ const props = withDefaults(
     value?: SelectValue;
   }>(),
   {
-    placeholder: '请选择字典',
+    placeholder: $t('component.dictCode.pleaseSelect'),
     showSearch: false,
     value: undefined,
   },
@@ -61,17 +62,25 @@ async function fetchAllDictOptions(): Promise<
   const enumDict = result[1] as any[] | undefined;
   const customDict = result[2] as any[] | undefined;
 
-  const groups: { label: string; options: OptionsItem[] }[] = [
-    { label: '数据库字典', options: [] },
-    { label: '枚举字典', options: [] },
-    { label: '自定义字典', options: [] },
-  ];
+  const dbGroup = {
+    label: $t('component.dictCode.dbDict'),
+    options: [] as OptionsItem[],
+  };
+  const enumGroup = {
+    label: $t('component.dictCode.enumDict'),
+    options: [] as OptionsItem[],
+  };
+  const customGroup = {
+    label: $t('component.dictCode.customDict'),
+    options: [] as OptionsItem[],
+  };
+  const groups = [dbGroup, enumGroup, customGroup];
 
   // 数据库字典
   const rows = dbDict?.rows;
   if (Array.isArray(rows)) {
     for (const item of rows) {
-      groups[0]!.options.push({
+      dbGroup.options.push({
         label: `${item.name}(${item.code})`,
         value: item.code,
         type: 'db',
@@ -82,7 +91,7 @@ async function fetchAllDictOptions(): Promise<
   // 枚举字典
   if (Array.isArray(enumDict)) {
     for (const item of enumDict) {
-      groups[1]!.options.push({
+      enumGroup.options.push({
         label: `${item.name}(${item.dictKey})`,
         value: item.dictKey,
         type: 'enum',
@@ -93,7 +102,7 @@ async function fetchAllDictOptions(): Promise<
   // 自定义字典
   if (Array.isArray(customDict)) {
     for (const item of customDict) {
-      groups[2]!.options.push({
+      customGroup.options.push({
         label: `${item.name}(${item.dictKey})`,
         value: item.dictKey,
         type: 'custom',

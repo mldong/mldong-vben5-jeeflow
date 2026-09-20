@@ -1,0 +1,71 @@
+{
+  "aiEditor": {
+    "placeholder": "点击输入内容..."
+  },
+  "apiSelectTable": {
+    "data": "数据",
+    "mobilePhone": "手机号",
+    "pleaseInputKeyword": "请输入关键字",
+    "realName": "姓名",
+    "searchableTip": "可搜索：{keys}",
+    "title": "选择数据"
+  },
+  "classGroup": {
+    "ungrouped": "默认分组"
+  },
+  "dictCode": {
+    "customDict": "自定义字典",
+    "dbDict": "数据库字典",
+    "enumDict": "枚举字典",
+    "pleaseSelect": "请选择字典"
+  },
+  "dynamicSchemaForm": {
+    "checkTip": "请检查流程设计是否正确！",
+    "devFormTip": "如果为开发表单，可参考views/wf/process-define/wf-form/leave-wf-form.vue，增加**wf-form.vue文件",
+    "metaFormTip": "可通过流程设计行操作“设计”（右键->实例启动表单）修改流程属性（注：只有配置为元数据表单才可在线设计）",
+    "notExist": "表单不存在！",
+    "onlineFormTip": "如果为元数据表单，可通过在线开发->数据模型管理进行在线设计"
+  },
+  "editTable": {
+    "addRow": "+ 添加一行"
+  },
+  "keyValueEditor": {
+    "addField": "添加字段",
+    "key": "键",
+    "value": "值"
+  },
+  "labelValueEditor": {
+    "addOption": "添加下拉选项",
+    "label": "标签",
+    "labelColumn": "显示标签（label）",
+    "labelTitle": "显示标签",
+    "value": "值",
+    "valueColumn": "选项值（value）",
+    "valueTitle": "选项值"
+  },
+  "schemaTable": {
+    "detailTitle": "数据详情",
+    "doubleClickTip": "双击表格行可查看详情",
+    "tableNotExist": "表格配置不存在！"
+  },
+  "upload": {
+    "acceptOnly": "只能上传 {accept} 格式的文件！",
+    "chunkFailed": "分片上传失败",
+    "chunkStatus": "分片: {current}/{total}",
+    "initFailed": "初始化切片失败",
+    "maxSizeExceeded": "文件大小不能超过{size}MB",
+    "progress": "上传进度: {progress}%",
+    "uploadFailed": "{name} 上传失败",
+    "uploadFile": "上传文件",
+    "uploading": "上传中..."
+  },
+  "userSelect": {
+    "clear": "清空",
+    "deptSearch": "部门搜索",
+    "pleaseSelect": "请选择",
+    "selected": "已选:",
+    "title": "选择用户",
+    "total": "共 {total} 条",
+    "userSearch": "搜索用户名/姓名/手机号"
+  }
+}
