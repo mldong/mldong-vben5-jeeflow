@@ -1,6 +1,18 @@
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
+
+// 后端 DeptParam.leaderIds 是逗号分隔串，UserSelect 要 ID 数组；Go 系栈空值时该键整个不下发
+export function parseLeaderIds(value: any): string[] {
+  return (Array.isArray(value) ? value : String(value ?? '').split(',')).filter(
+    Boolean,
+  );
+}
+
+export function stringifyLeaderIds(value: any): string {
+  return parseLeaderIds(value).join(',');
+}
+
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -107,7 +119,7 @@ export const formSchamas: VbenFormProps = {
       rules: 'required',
     },
     {
-      fieldName: 'leaderIdList',
+      fieldName: 'leaderIds',
       label: '部门负责人',
       component: 'UserSelect',
       componentProps: {

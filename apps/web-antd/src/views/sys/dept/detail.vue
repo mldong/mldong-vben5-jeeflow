@@ -6,7 +6,7 @@ import { useVbenForm, useVbenModal } from '@vben/common-ui';
 import { sysDeptDetail } from '#/api/sys/dept';
 import { updateDetailFormTheme, vbenFormToDetailForm } from '#/util/tool';
 
-import { formSchamas } from './schemas';
+import { formSchamas, parseLeaderIds } from './schemas';
 
 const record = ref();
 const [DictDetail, formApi] = useVbenForm({
@@ -19,10 +19,14 @@ const [Modal, ModalApi] = useVbenModal({
     record.value = isOpen ? ModalApi.getData()?.record : {};
     if (isOpen) {
       updateDetailFormTheme(formSchamas, formApi);
-      formApi.setValues(record.value, false);
+      formApi.setValues(
+        { ...record.value, leaderIds: parseLeaderIds(record.value?.leaderIds) },
+        false,
+      );
       sysDeptDetail({
         id: record.value?.id,
       }).then((data) => {
+        data.leaderIds = parseLeaderIds(data.leaderIds);
         record.value = data;
         formApi.setValues(data, false);
       });

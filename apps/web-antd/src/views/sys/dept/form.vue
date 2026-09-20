@@ -8,7 +8,7 @@ import { message } from 'ant-design-vue';
 import { useVbenForm } from '#/adapter/form';
 import { sysDeptDetail, sysDeptSave, sysDeptUpdate } from '#/api/sys/dept';
 
-import { formSchamas } from './schemas';
+import { formSchamas, parseLeaderIds, stringifyLeaderIds } from './schemas';
 
 const record = ref();
 const isUpdate = ref(false);
@@ -30,10 +30,14 @@ const [Modal, modalApi] = useVbenModal({
         if (data.sort) {
           data.sort = Number(data.sort);
         }
+        data.leaderIds = parseLeaderIds(data.leaderIds);
         formApi.setValues(data);
       });
     } else {
-      formApi.setValues(record.value);
+      formApi.setValues({
+        ...record.value,
+        leaderIds: parseLeaderIds(record.value?.leaderIds),
+      });
     }
   },
   onConfirm() {
@@ -43,12 +47,16 @@ const [Modal, modalApi] = useVbenModal({
         const values = await formApi.getValues();
         modalApi.setState({ loading: true, confirmLoading: true });
         const submitApi = record.value?.id ? sysDeptUpdate : sysDeptSave;
-        submitApi(values)
+        submitApi({
+          ...values,
+          leaderIds: stringifyLeaderIds(values.leaderIds),
+        })
           .then(() => {
             message.success('保存成功');
             gridApi.value?.reload();
             modalApi.close();
           })
+          .catch(() => {})
           .finally(() => {
             modalApi.setState({ loading: false, confirmLoading: false });
           });
