@@ -14,8 +14,6 @@ import {
   SvgDownloadIcon,
 } from '@vben/icons';
 
-import { $t } from '#/locales';
-
 import AnalyticsTrends from './analytics-trends.vue';
 import AnalyticsVisitsData from './analytics-visits-data.vue';
 import AnalyticsVisitsSales from './analytics-visits-sales.vue';
@@ -25,29 +23,29 @@ import AnalyticsVisits from './analytics-visits.vue';
 const overviewItems: AnalysisOverviewItem[] = [
   {
     icon: SvgCardIcon,
-    title: $t('dashboard.analytics.overview.users'),
-    totalTitle: $t('dashboard.analytics.overview.totalUsers'),
+    title: '用户量',
+    totalTitle: '总用户量',
     totalValue: 120_000,
     value: 2000,
   },
   {
     icon: SvgCakeIcon,
-    title: $t('dashboard.analytics.overview.visits'),
-    totalTitle: $t('dashboard.analytics.overview.totalVisits'),
+    title: '访问量',
+    totalTitle: '总访问量',
     totalValue: 500_000,
     value: 20_000,
   },
   {
     icon: SvgDownloadIcon,
-    title: $t('dashboard.analytics.overview.downloads'),
-    totalTitle: $t('dashboard.analytics.overview.totalDownloads'),
+    title: '下载量',
+    totalTitle: '总下载量',
     totalValue: 120_000,
     value: 8000,
   },
   {
     icon: SvgBellIcon,
-    title: $t('dashboard.analytics.overview.usage'),
-    totalTitle: $t('dashboard.analytics.overview.totalUsage'),
+    title: '使用量',
+    totalTitle: '总使用量',
     totalValue: 50_000,
     value: 5000,
   },
@@ -55,11 +53,11 @@ const overviewItems: AnalysisOverviewItem[] = [
 
 const chartTabs: TabOption[] = [
   {
-    label: $t('dashboard.analytics.tabs.trends'),
+    label: '流量趋势',
     value: 'trends',
   },
   {
-    label: $t('dashboard.analytics.tabs.visits'),
+    label: '月访问量',
     value: 'visits',
   },
 ];
@@ -78,22 +76,13 @@ const chartTabs: TabOption[] = [
     </AnalysisChartsTabs>
 
     <div class="mt-5 w-full md:flex">
-      <AnalysisChartCard
-        class="mt-5 md:mt-0 md:mr-4 md:w-1/3"
-        :title="$t('dashboard.analytics.visitsData.title')"
-      >
+      <AnalysisChartCard class="mt-5 md:mt-0 md:mr-4 md:w-1/3" title="访问数量">
         <AnalyticsVisitsData />
       </AnalysisChartCard>
-      <AnalysisChartCard
-        class="mt-5 md:mt-0 md:mr-4 md:w-1/3"
-        :title="$t('dashboard.analytics.visitsSource.title')"
-      >
+      <AnalysisChartCard class="mt-5 md:mt-0 md:mr-4 md:w-1/3" title="访问来源">
         <AnalyticsVisitsSource />
       </AnalysisChartCard>
-      <AnalysisChartCard
-        class="mt-5 md:mt-0 md:w-1/3"
-        :title="$t('dashboard.analytics.visitsSource.title')"
-      >
+      <AnalysisChartCard class="mt-5 md:mt-0 md:w-1/3" title="访问来源">
         <AnalyticsVisitsSales />
       </AnalysisChartCard>
     </div>

@@ -141,11 +141,6 @@
     "prodDeps": "Production Dependencies",
     "devDeps": "Development Dependencies"
   },
-  "workbench": {
-    "todo": "To-dos",
-    "project": "Projects",
-    "team": "Team"
-  },
   "widgets": {
     "document": "Document",
     "qa": "Q&A",

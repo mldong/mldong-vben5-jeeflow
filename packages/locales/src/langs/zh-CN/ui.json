@@ -141,11 +141,6 @@
     "prodDeps": "生产环境依赖",
     "devDeps": "开发环境依赖"
   },
-  "workbench": {
-    "todo": "待办",
-    "project": "项目",
-    "team": "团队"
-  },
   "widgets": {
     "document": "文档",
     "qa": "问题 & 帮助",
