@@ -42,7 +42,9 @@ const [Modal, modalApi] = useVbenModal({
       if (e.valid) {
         const values = await formApi.getValues();
         modalApi.setState({ loading: true, confirmLoading: true });
-        const submitApi = record.value?.id ? sysTaskExecutionQueueUpdate : sysTaskExecutionQueueSave;
+        const submitApi = record.value?.id
+          ? sysTaskExecutionQueueUpdate
+          : sysTaskExecutionQueueSave;
         submitApi(values)
           .then(() => {
             message.success('保存成功');
@@ -53,6 +55,7 @@ const [Modal, modalApi] = useVbenModal({
             }
             modalApi.close();
           })
+          .catch(() => {})
           .finally(() => {
             modalApi.setState({ loading: false, confirmLoading: false });
           });
@@ -63,7 +66,10 @@ const [Modal, modalApi] = useVbenModal({
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal :title="isUpdate ? '编辑待执行任务队列' : '新增待执行任务队列'" class="w-[40%]">
+  <Modal
+    :title="isUpdate ? '编辑待执行任务队列' : '新增待执行任务队列'"
+    class="w-[40%]"
+  >
     <div class="common-form">
       <TaskExecutionQueueForm />
     </div>

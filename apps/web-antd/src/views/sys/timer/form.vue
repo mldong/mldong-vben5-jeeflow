@@ -45,6 +45,7 @@ const [Modal, modalApi] = useVbenModal({
             gridApi.value?.reload();
             modalApi.close();
           })
+          .catch(() => {})
           .finally(() => {
             modalApi.setState({ loading: false, confirmLoading: false });
           });

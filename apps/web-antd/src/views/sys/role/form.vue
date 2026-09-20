@@ -52,6 +52,7 @@ const [Modal, modalApi] = useVbenModal({
             }
             modalApi.close();
           })
+          .catch(() => {})
           .finally(() => {
             modalApi.setState({ loading: false, confirmLoading: false });
           });
