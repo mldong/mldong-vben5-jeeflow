@@ -459,7 +459,7 @@
       "label": "编辑表格",
       "columnsLabel": "表格列定义",
       "columnsHelp": "JSON 数组，每列含 title/field/component/componentProps/width/required",
-      "columnsPlaceholder": "示例: [{\"title\":\"商品\",\"field\":\"productId\",\"component\":\"ApiSelect\",\"componentProps\":{\"api\":\"/biz/product/list\"}}]",
+      "columnsPlaceholder": "示例: [{'{'}\"title\":\"商品\",\"field\":\"productId\",\"component\":\"ApiSelect\",\"componentProps\":{'{'}\"api\":\"/biz/product/list\"{'}'}{'}'}]",
       "minRowsLabel": "最少行数",
       "minRowsPlaceholder": "默认 0",
       "maxRowsLabel": "最多行数",

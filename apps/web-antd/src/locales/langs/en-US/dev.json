@@ -459,7 +459,7 @@
       "label": "Editable Table",
       "columnsLabel": "Columns",
       "columnsHelp": "JSON array; each column supports title/field/component/componentProps/width/required",
-      "columnsPlaceholder": "Example: [{\"title\":\"Product\",\"field\":\"productId\",\"component\":\"ApiSelect\",\"componentProps\":{\"api\":\"/biz/product/list\"}}]",
+      "columnsPlaceholder": "Example: [{'{'}\"title\":\"Product\",\"field\":\"productId\",\"component\":\"ApiSelect\",\"componentProps\":{'{'}\"api\":\"/biz/product/list\"{'}'}{'}'}]",
       "minRowsLabel": "Min Rows",
       "minRowsPlaceholder": "Defaults to 0",
       "maxRowsLabel": "Max Rows",
