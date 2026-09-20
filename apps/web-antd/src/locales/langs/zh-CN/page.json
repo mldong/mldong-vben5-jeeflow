@@ -100,7 +100,7 @@
     "sysSmsLogPage": "分页查询短信发送日志",
     "sysSmsLogDetail": "查看短信发送日志详情",
     "sysVisLogPage": "分页查询访问日志",
-    "sysOpLogPage": "分页查询访问日志",
+    "sysOpLogPage": "分页查询操作日志",
     "devSchemaGroupPage": "分页查询模型分组",
     "devSchemaGroupDetail": "查看模型分组详情",
     "devSchemaGroupSave": "添加模型分组",
