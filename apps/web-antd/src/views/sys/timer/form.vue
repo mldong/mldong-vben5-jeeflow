@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -41,7 +42,7 @@ const [Modal, modalApi] = useVbenModal({
         const submitApi = record.value?.id ? sysTimerUpdate : sysTimerSave;
         submitApi(values)
           .then(() => {
-            message.success('保存成功');
+            message.success($t('common.saveSuccess'));
             gridApi.value?.reload();
             modalApi.close();
           })
@@ -56,7 +57,10 @@ const [Modal, modalApi] = useVbenModal({
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal :title="isUpdate ? '编辑定时任务' : '新增定时任务'" class="w-[60%]">
+  <Modal
+    :title="isUpdate ? $t('sys.timer.editTitle') : $t('sys.timer.addTitle')"
+    class="w-[60%]"
+  >
     <div class="common-form">
       <TimerForm />
     </div>

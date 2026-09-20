@@ -33,7 +33,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[40%]" title="短信发送日志详情">
+    <Modal class="w-[40%]" :title="$t('sys.smsLog.detailTitle')">
       <SmsLogDetail />
     </Modal>
   </div>

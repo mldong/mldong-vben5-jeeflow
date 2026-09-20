@@ -33,7 +33,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[40%]" title="角色详情">
+    <Modal class="w-[40%]" :title="$t('sys.role.roleDetail')">
       <RoleDetail />
     </Modal>
   </div>

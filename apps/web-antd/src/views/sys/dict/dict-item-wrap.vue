@@ -14,7 +14,11 @@ const [Drawer, DrawerApi] = useVbenDrawer({
 defineExpose(DrawerApi);
 </script>
 <template>
-  <Drawer :footer="false" class="w-[60%]" title="字典项管理">
+  <Drawer
+    :footer="false"
+    class="w-[60%]"
+    :title="$t('sys.dict.dictItemManage')"
+  >
     <DictItemIndex v-if="record.id" :dict-id="record.id" />
   </Drawer>
 </template>

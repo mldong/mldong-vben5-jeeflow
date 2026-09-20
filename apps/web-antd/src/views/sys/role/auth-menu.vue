@@ -2,12 +2,12 @@
 import { ref } from 'vue';
 
 import { useVbenDrawer } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { Button, message, Tree } from 'ant-design-vue';
 
 import { sysMenuTree } from '#/api/sys/menu';
 import { roleMenuIds, saveRoleMenu } from '#/api/sys/rbac';
-import { $t } from '#/locales';
 import { getAllNodeIds, getLeafNodeIds } from '#/util/tool';
 
 const props = defineProps({
@@ -89,7 +89,7 @@ const [Drawer, DrawerApi] = useVbenDrawer({
     });
     saveRoleMenu(roleMenus)
       .then(() => {
-        message.success('保存成功');
+        message.success($t('common.saveSuccess'));
       })
       .finally(() => {
         DrawerApi.setState({
@@ -121,9 +121,12 @@ defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[60%]" :title="`【${record?.name}】授权菜单`">
+    <Drawer
+      class="w-[60%]"
+      :title="$t('sys.role.grantMenuTitle', { name: record?.name })"
+    >
       <Button type="primary" @click="handleExpandAndCollapse">
-        {{ isExpand ? '折叠' : '展开' }}
+        {{ isExpand ? $t('sys.role.collapse') : $t('sys.role.expand') }}
       </Button>
       <Tree
         v-model:checked-keys="checkedKeys"

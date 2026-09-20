@@ -2,6 +2,8 @@ import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
 
+import { $t } from '@vben/locales';
+
 // 占位符示例文本
 const codePlaceholder = '$' + '{code}';
 
@@ -18,64 +20,70 @@ export const gridSchemas: VxeGridProps<any> = {
     { type: 'checkbox', width: 60 },
     {
       field: 'bizType',
-      title: '业务类型',
+      title: $t('sys.smsTemplate.bizType'),
       minWidth: 120,
       cellRender: {
         name: 'ApiDict',
         props: {
           code: 'sys_sms_biz_type',
-          placeholder: '请选择业务类型',
+          placeholder: $t('common.pleaseSelect', {
+            field: $t('sys.smsTemplate.bizType'),
+          }),
         },
       },
     },
     {
       field: 'templateCode',
-      title: '模板编码',
+      title: $t('sys.smsTemplate.templateCode'),
       minWidth: 160,
     },
     {
       field: 'provider',
-      title: '厂商',
+      title: $t('sys.smsTemplate.provider'),
       minWidth: 120,
       cellRender: {
         name: 'ApiDict',
         props: {
           code: 'sys_sms_provider',
-          placeholder: '请选择厂商',
+          placeholder: $t('common.pleaseSelect', {
+            field: $t('sys.smsTemplate.provider'),
+          }),
         },
       },
     },
     {
       field: 'content',
-      title: '模板内容',
+      title: $t('sys.smsTemplate.content'),
       minWidth: 280,
     },
     {
       field: 'signature',
-      title: '短信签名',
+      title: $t('sys.smsTemplate.signature'),
       minWidth: 120,
     },
     {
       field: 'enabled',
-      title: '是否启用',
+      title: $t('sys.smsTemplate.enabled'),
       minWidth: 100,
       cellRender: {
         name: 'ApiDict',
         props: {
           code: 'yes_no',
           renderType: 'Switch',
-          placeholder: '请选择是否启用',
+          placeholder: $t('common.pleaseSelect', {
+            field: $t('sys.smsTemplate.enabled'),
+          }),
         },
       },
     },
     {
       field: 'remark',
-      title: '备注',
+      title: $t('sys.smsTemplate.remark'),
       minWidth: 160,
     },
     {
       field: 'createTime',
-      title: '创建时间',
+      title: $t('sys.smsTemplate.createTime'),
       minWidth: 160,
       cellRender: {
         name: 'DatePicker',
@@ -87,7 +95,7 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -101,40 +109,48 @@ export const searchFormSchemas: VbenFormProps = {
     {
       component: 'ApiDict',
       fieldName: 'm_IN_bizType',
-      label: '业务类型',
+      label: $t('sys.smsTemplate.bizType'),
       componentProps: {
         code: 'sys_sms_biz_type',
         mode: 'multiple',
-        placeholder: '请选择业务类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsTemplate.bizType'),
+        }),
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_templateCode',
-      label: '模板编码',
+      label: $t('sys.smsTemplate.templateCode'),
       componentProps: {
-        placeholder: '请输入模板编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.smsTemplate.templateCode'),
+        }),
       },
     },
     {
       component: 'ApiDict',
       fieldName: 'm_IN_provider',
-      label: '厂商',
+      label: $t('sys.smsTemplate.provider'),
       componentProps: {
         code: 'sys_sms_provider',
         mode: 'multiple',
-        placeholder: '请选择厂商',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsTemplate.provider'),
+        }),
       },
     },
     {
       component: 'ApiDict',
       fieldName: 'm_IN_enabled',
-      label: '是否启用',
+      label: $t('sys.smsTemplate.enabled'),
       componentProps: {
         code: 'yes_no',
         renderType: 'Select',
         mode: 'multiple',
-        placeholder: '请选择是否启用',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsTemplate.enabled'),
+        }),
       },
     },
   ],
@@ -149,7 +165,7 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '主键',
+      label: $t('sys.smsTemplate.id'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -163,59 +179,67 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'bizType',
-      label: '业务类型',
+      label: $t('sys.smsTemplate.bizType'),
       component: 'ApiDict',
       rules: 'selectRequired',
       componentProps: {
         code: 'sys_sms_biz_type',
-        placeholder: '请选择业务类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsTemplate.bizType'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'templateCode',
-      label: '模板编码',
+      label: $t('sys.smsTemplate.templateCode'),
       component: 'Input',
       rules: 'required',
       componentProps: {
-        placeholder: '请输入模板编码(= SmsBizTypeEnum.name())',
+        placeholder: $t('sys.smsTemplate.templateCodePlaceholder'),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'provider',
-      label: '厂商',
+      label: $t('sys.smsTemplate.provider'),
       component: 'ApiDict',
       rules: 'selectRequired',
       componentProps: {
         code: 'sys_sms_provider',
-        placeholder: '请选择厂商',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsTemplate.provider'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'content',
-      label: '模板内容',
+      label: $t('sys.smsTemplate.content'),
       component: 'Textarea',
       rules: 'required',
       componentProps: {
-        placeholder: `请输入模板内容(含 ${codePlaceholder} 等占位符)`,
+        placeholder: $t('sys.smsTemplate.contentPlaceholder', {
+          code: codePlaceholder,
+        }),
         rows: 4,
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'signature',
-      label: '短信签名',
+      label: $t('sys.smsTemplate.signature'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入短信签名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.smsTemplate.signature'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'enabled',
-      label: '是否启用',
+      label: $t('sys.smsTemplate.enabled'),
       component: 'ApiDict',
       defaultValue: '1',
       rules: 'selectRequired',
@@ -223,16 +247,20 @@ export const formSchamas: VbenFormProps = {
         code: 'yes_no',
         renderType: 'RadioGroup',
         isBtn: true,
-        placeholder: '请选择是否启用',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsTemplate.enabled'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'remark',
-      label: '备注',
+      label: $t('sys.smsTemplate.remark'),
       component: 'Textarea',
       componentProps: {
-        placeholder: '请输入备注',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.smsTemplate.remark'),
+        }),
         rows: 3,
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',

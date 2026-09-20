@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -42,7 +43,7 @@ const [Modal, modalApi] = useVbenModal({
         const submitApi = record.value?.id ? sysMenuUpdate : sysMenuSave;
         submitApi(values)
           .then(() => {
-            message.success('保存成功');
+            message.success($t('common.saveSuccess'));
             gridApi.value?.reload();
             modalApi.close();
           })
@@ -57,7 +58,10 @@ const [Modal, modalApi] = useVbenModal({
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal :title="isUpdate ? '编辑菜单' : '新增菜单'" class="w-[60%]">
+  <Modal
+    :title="isUpdate ? $t('sys.menu.editMenu') : $t('sys.menu.addMenu')"
+    class="w-[60%]"
+  >
     <div class="common-form">
       <MenuForm />
     </div>

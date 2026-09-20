@@ -1,6 +1,9 @@
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
+
+import { $t } from '@vben/locales';
+
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -12,11 +15,11 @@ export const gridSchemas: VxeGridProps<any> = {
   },
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'name', title: '角色名称', minWidth: 80 },
-    { field: 'code', title: '唯一编码', minWidth: 80 },
+    { field: 'name', title: $t('sys.role.roleName'), minWidth: 80 },
+    { field: 'code', title: $t('sys.role.code'), minWidth: 80 },
     {
       field: 'roleType',
-      title: '角色类型',
+      title: $t('sys.role.roleType'),
       minWidth: 80,
       cellRender: {
         name: 'ApiDict',
@@ -27,7 +30,7 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'enabled',
-      title: '是否启用',
+      title: $t('sys.role.enabled'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
@@ -36,11 +39,11 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'sort', title: '排序', width: 80 },
-    { field: 'remark', title: '备注', minWidth: 80 },
+    { field: 'sort', title: $t('sys.role.sort'), width: 80 },
+    { field: 'remark', title: $t('sys.user.remark'), minWidth: 80 },
     {
       width: 250,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -53,27 +56,31 @@ export const searchFormSchemas: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'm_LIKE_name',
-      label: '角色名称',
+      label: $t('sys.role.roleName'),
       componentProps: {
-        placeholder: '请输入角色名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.role.roleName'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_code',
-      label: '唯一编码',
+      label: $t('sys.role.code'),
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.role.code'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'ApiDict',
       fieldName: 'm_EQ_enabled',
-      label: '是否启用',
+      label: $t('sys.role.enabled'),
       componentProps: {
-        placeholder: '请选择',
+        placeholder: $t('sys.role.pleaseSelect'),
         allowClear: true,
         code: 'yes_no',
         renderType: 'Select',
@@ -90,7 +97,7 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '角色ID',
+      label: $t('sys.role.roleId'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -100,7 +107,7 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'appCode',
-      label: '应用编码',
+      label: $t('sys.role.appCode'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -110,10 +117,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'name',
-      label: '角色名称',
+      label: $t('sys.role.roleName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入角色名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.role.roleName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -121,10 +130,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'code',
-      label: '唯一编码',
+      label: $t('sys.role.code'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.role.code'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -132,10 +143,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'roleType',
-      label: '角色类型',
+      label: $t('sys.role.roleType'),
       component: 'ApiDict',
       componentProps: {
-        placeholder: '请选择角色类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.role.roleType'),
+        }),
         allowClear: true,
         code: 'sys_role_role_type',
       },
@@ -144,10 +157,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'sort',
-      label: '排序',
+      label: $t('sys.role.sort'),
       component: 'InputNumber',
       componentProps: {
-        placeholder: '请输入排序',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.role.sort'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -155,11 +170,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'enabled',
-      label: '是否启用',
+      label: $t('sys.role.enabled'),
       component: 'ApiDict',
       defaultValue: 1,
       componentProps: {
-        placeholder: '请选择是否启用',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.role.enabled'),
+        }),
         code: 'yes_no',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -169,10 +186,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'remark',
-      label: '备注',
+      label: $t('sys.user.remark'),
       component: 'Textarea',
       componentProps: {
-        placeholder: '请输入备注',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.remark'),
+        }),
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },

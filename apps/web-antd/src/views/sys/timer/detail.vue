@@ -33,7 +33,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[60%]" title="定时任务详情">
+    <Modal class="w-[60%]" :title="$t('sys.timer.detailTitle')">
       <TimerDetail />
     </Modal>
   </div>

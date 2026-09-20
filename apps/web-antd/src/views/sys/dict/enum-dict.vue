@@ -2,6 +2,7 @@
 import { reactive, ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { Col, Row } from 'ant-design-vue';
 
@@ -30,10 +31,10 @@ const gridOptions = reactive<VxeGridProps<any>>({
     { type: 'expand', width: 80, slots: { content: 'expandedRowRender' } },
     {
       field: 'name',
-      title: '字典名称',
+      title: $t('sys.dict.dictName'),
       align: 'left',
     },
-    { field: 'dictKey', title: '字典值' },
+    { field: 'dictKey', title: $t('sys.dict.dictValue') },
   ],
   data: [],
   border: false,
@@ -76,7 +77,12 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal :title="type === 'enum' ? '枚举字典' : '自定义字典'" class="w-[60%]">
+    <Modal
+      :title="
+        type === 'enum' ? $t('sys.dict.enumDict') : $t('sys.dict.customDict')
+      "
+      class="w-[60%]"
+    >
       <Grid>
         <template #expandedRowRender="{ row }">
           <template v-for="item in row.items" :key="item.dictItemKey">

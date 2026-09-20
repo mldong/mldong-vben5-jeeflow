@@ -5,6 +5,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { ref } from 'vue';
 
 import { Page, prompt } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { Button, message, Textarea } from 'ant-design-vue';
 
@@ -110,7 +111,7 @@ const handleDelete = (row: any) => {
       ? sysTaskExecutionQueueRemove
       : sysTaskExecutionHistoryRemove;
   apiFun({ ids }).then(() => {
-    message.success('删除成功');
+    message.success($t('common.deleteSuccess'));
     gridRefreshRemove(gridApi, ids);
   });
 };
@@ -123,17 +124,29 @@ const handleCancel = (row: any) => {
           if (scope.value) {
             cancelTask({ id: row.id, cancelReason: scope.value })
               .then(() => {
-                message.success('取消任务成功');
+                message.success($t('sys.taskQueue.cancelSuccess'));
                 gridRefreshRemove(gridApi, [row.id]);
                 emits('refresh', 'History');
                 resolve(true);
               })
               .catch((error) => {
-                reject(new Error(`取消任务失败${error}`));
+                reject(
+                  new Error(`${$t('sys.taskQueue.cancelFailed')}${error}`),
+                );
               });
           } else {
-            message.error('请输入取消原因');
-            return reject(new Error('请输入取消原因'));
+            message.error(
+              $t('common.pleaseInput', {
+                field: $t('sys.taskQueue.cancelReason'),
+              }),
+            );
+            return reject(
+              new Error(
+                $t('common.pleaseInput', {
+                  field: $t('sys.taskQueue.cancelReason'),
+                }),
+              ),
+            );
           }
         } else {
           resolve(true);
@@ -144,7 +157,9 @@ const handleCancel = (row: any) => {
     componentProps: {
       class: 'flex flex-col',
     },
-    content: '请输入取消原因',
+    content: $t('common.pleaseInput', {
+      field: $t('sys.taskQueue.cancelReason'),
+    }),
     icon: 'question',
     modelPropName: 'value',
   });
@@ -153,7 +168,7 @@ const handleCancel = (row: any) => {
 // 恢复到任务队列
 const handleRestory = (row: any) => {
   restoreTaskFromHistory({ id: row.id }).then(() => {
-    message.success('恢复到任务队列成功');
+    message.success($t('sys.taskQueue.restoreSuccess'));
     emits('refresh', 'Queue');
   });
 };
@@ -171,14 +186,14 @@ defineExpose({
         <TableAction
           :actions="[
             {
-              label: '删除',
+              label: $t('common.delete'),
               type: 'primary',
               danger: true,
               icon: 'ant-design:delete-outlined',
               ifShow: hasTopTableDropDownActions,
               auth: ['admin', `sys:taskExecution${type}:remove`],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, false),
               },
             },
@@ -186,7 +201,7 @@ defineExpose({
         >
           <template #more>
             <Button style="margin-left: 8px">
-              批量操作
+              {{ $t('common.batchOperation') }}
               <Icon icon="ant-design:down-outlined" />
             </Button>
           </template>
@@ -197,36 +212,36 @@ defineExpose({
         <TableAction
           :actions="[
             {
-              label: '详情',
+              label: $t('common.detail'),
               type: 'link',
               size: 'small',
               auth: ['admin', `sys:taskExecution${type}:detail`],
               onClick: handleDetail.bind(null, row),
             },
             {
-              label: '取消',
+              label: $t('common.cancel'),
               auth: ['admin', `sys:taskExecution${type}:cancelTask`],
               ifShow: props.type === 'Queue',
               size: 'small',
               onClick: handleCancel.bind(null, row),
             },
             {
-              label: '恢复',
+              label: $t('sys.taskQueue.restore'),
               auth: ['admin', `sys:taskExecution${type}:restore`],
               ifShow: props.type === 'History',
               size: 'small',
               popConfirm: {
-                title: '确定恢复到任务队列吗？',
+                title: $t('sys.taskQueue.restoreConfirm'),
                 confirm: handleRestory.bind(null, row),
               },
             },
             {
-              label: '删除',
+              label: $t('common.delete'),
               auth: ['admin', `sys:taskExecution${type}:remove`],
               ifShow: props.type === 'Queue',
               size: 'small',
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, row),
               },
             },

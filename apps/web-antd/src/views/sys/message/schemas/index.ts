@@ -2,6 +2,8 @@ import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
 
+import { $t } from '@vben/locales';
+
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -15,26 +17,28 @@ export const gridSchemas: VxeGridProps<any> = {
     { type: 'checkbox', width: 60 },
     {
       field: 'title',
-      title: '标题',
+      title: $t('sys.message.title'),
       minWidth: 80,
       align: 'left',
       slots: { default: 'm-title' },
     },
     {
       field: 'content',
-      title: '消息内容',
+      title: $t('sys.message.content'),
       align: 'left',
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入消息内容',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.message.content'),
+          }),
         },
       },
     },
     {
       field: 'msgType',
-      title: '消息类型',
+      title: $t('sys.message.msgType'),
       width: 100,
       cellRender: {
         name: 'ApiDict',
@@ -45,41 +49,47 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'senderName',
-      title: '发送人',
+      title: $t('sys.message.senderName'),
       width: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入发送人显示名',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.message.senderDisplayName'),
+          }),
         },
       },
     },
     {
       field: 'isRead',
-      title: '是否已读',
+      title: $t('sys.message.isRead'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
-          placeholder: '请选择是否已读',
+          placeholder: $t('common.pleaseSelect', {
+            field: $t('sys.message.isRead'),
+          }),
           code: 'yes_no',
         },
       },
     },
     {
       field: 'updateTime',
-      title: '更新时间',
+      title: $t('sys.message.updateTime'),
       width: 140,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入更新时间',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.message.updateTime'),
+          }),
         },
       },
     },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -92,19 +102,23 @@ export const searchFormSchemas: VbenFormProps = {
   schema: [
     {
       fieldName: 'm_LIKE_title',
-      label: '标题',
+      label: $t('sys.message.title'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入标题',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.title'),
+        }),
         allowClear: true,
       } as any,
     },
     {
       fieldName: 'm_IN_msgType',
-      label: '消息类型',
+      label: $t('sys.message.msgType'),
       component: 'ApiDict',
       componentProps: {
-        placeholder: '请选择消息类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.message.msgType'),
+        }),
         renderType: 'Select',
         code: 'sys_message_msg_type',
         mode: 'multiple',
@@ -113,10 +127,12 @@ export const searchFormSchemas: VbenFormProps = {
     },
     {
       fieldName: 'm_IN_isRead',
-      label: '是否已读',
+      label: $t('sys.message.isRead'),
       component: 'ApiDict',
       componentProps: {
-        placeholder: '请选择是否已读',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.message.isRead'),
+        }),
         renderType: 'Select',
         code: 'yes_no',
         mode: 'multiple',
@@ -134,146 +150,176 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '主键',
+      label: $t('sys.message.id'),
       component: 'Input',
       hide: true,
       componentProps: {
-        placeholder: '请输入主键',
+        placeholder: $t('common.pleaseInput', { field: $t('sys.message.id') }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'title',
-      label: '标题',
+      label: $t('sys.message.title'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入标题',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.title'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'content',
-      label: '消息内容',
+      label: $t('sys.message.content'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入消息内容',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.content'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'msgType',
-      label: '消息类型',
+      label: $t('sys.message.msgType'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入消息类型',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.msgType'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'bizType',
-      label: '业务类型',
+      label: $t('sys.message.bizType'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入业务类型',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.bizType'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'bizId',
-      label: '业务ID',
+      label: $t('sys.message.bizId'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入业务ID',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.bizId'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'receiverUserId',
-      label: '接收人ID',
+      label: $t('sys.message.receiverUserId'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入接收人ID',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.receiverUserId'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'senderUserId',
-      label: '发送用户ID',
+      label: $t('sys.message.senderUserId'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入发送用户ID',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.senderUserId'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'senderName',
-      label: '发送人显示名',
+      label: $t('sys.message.senderDisplayName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入发送人显示名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.senderDisplayName'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'url',
-      label: '跳转链接',
+      label: $t('sys.message.url'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入跳转链接',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.url'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'variable',
-      label: '扩展字段JSON',
+      label: $t('sys.message.variable'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入扩展字段JSON',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.variable'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'isRead',
-      label: '是否已读',
+      label: $t('sys.message.isRead'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入是否已读',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.isRead'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'createUser',
-      label: '创建用户',
+      label: $t('sys.message.createUser'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入创建用户',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.createUser'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'createTime',
-      label: '创建时间',
+      label: $t('sys.message.createTime'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入创建时间',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.createTime'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'updateUser',
-      label: '更新用户',
+      label: $t('sys.message.updateUser'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入更新用户',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.updateUser'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'updateTime',
-      label: '更新时间',
+      label: $t('sys.message.updateTime'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入更新时间',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.message.updateTime'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },

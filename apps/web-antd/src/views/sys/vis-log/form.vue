@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -45,7 +46,7 @@ const [Modal, modalApi] = useVbenModal({
         const submitApi = record.value?.id ? sysVisLogUpdate : sysVisLogSave;
         submitApi(values)
           .then(() => {
-            message.success('保存成功');
+            message.success($t('common.saveSuccess'));
             if (isUpdate.value) {
               gridApi.value?.query();
             } else {
@@ -65,7 +66,7 @@ defineExpose(modalApi);
 </script>
 <template>
   <Modal
-    :title="isUpdate ? '编辑系统访问日志表' : '新增系统访问日志表'"
+    :title="isUpdate ? $t('sys.visLog.edit') : $t('sys.visLog.add')"
     class="w-[40%]"
   >
     <div class="common-form">

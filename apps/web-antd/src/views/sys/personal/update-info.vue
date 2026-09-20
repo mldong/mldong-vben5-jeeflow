@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { h, onMounted, ref } from 'vue';
 
+import { $t } from '@vben/locales';
 import { useUserStore } from '@vben/stores';
 
 import { Button, message } from 'ant-design-vue';
@@ -19,7 +20,7 @@ const [BasicForm, formApi] = useVbenForm({
   },
   showDefaultActions: false,
   submitButtonOptions: {
-    content: '更新信息',
+    content: $t('sys.personal.updateInfo'),
   },
   resetButtonOptions: {
     show: false,
@@ -27,21 +28,25 @@ const [BasicForm, formApi] = useVbenForm({
   schema: [
     {
       fieldName: 'realName',
-      label: '姓名',
+      label: $t('sys.user.realName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入姓名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.realName'),
+        }),
       },
       formItemClass: 'col-span-1',
       rules: 'required',
     },
     {
       fieldName: 'sex',
-      label: '性别',
+      label: $t('sys.user.sex'),
       component: 'ApiDict',
       defaultValue: 3,
       componentProps: {
-        placeholder: '请选择性别',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.user.sex'),
+        }),
         code: 'sex',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -51,28 +56,34 @@ const [BasicForm, formApi] = useVbenForm({
     },
     {
       fieldName: 'nickName',
-      label: '昵称',
+      label: $t('sys.user.nickName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入昵称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.nickName'),
+        }),
       },
       formItemClass: 'col-span-1',
     },
     {
       fieldName: 'email',
-      label: '邮箱',
+      label: $t('sys.user.email'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入邮箱',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.email'),
+        }),
       },
       formItemClass: 'col-span-1',
     },
     {
       fieldName: 'tel',
-      label: '电话',
+      label: $t('sys.personal.phone'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入电话',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.personal.phone'),
+        }),
       },
       formItemClass: 'col-span-1',
     },
@@ -87,13 +98,13 @@ const [BasicForm, formApi] = useVbenForm({
             Button,
             {
               type: 'primary',
-              // eslint-disable-next-line no-use-before-define
+
               onClick: handleSubmit.bind(null),
               loading: loading.value,
             },
             {
               default() {
-                return '更新信息';
+                return $t('sys.personal.updateInfo');
               },
             },
           ),
@@ -111,7 +122,7 @@ const handleSubmit = () => {
       loading.value = true;
       updateInfo(values)
         .then(() => {
-          message.success('保存成功');
+          message.success($t('common.saveSuccess'));
           userStore.setUserInfo({
             ...userStore.userInfo,
             ...values,

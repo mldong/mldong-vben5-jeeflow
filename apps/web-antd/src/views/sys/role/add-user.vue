@@ -5,6 +5,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -31,27 +32,33 @@ const formOptions: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'm_LIKE_userName',
-      label: '用户名',
+      label: $t('sys.user.userName'),
       componentProps: {
-        placeholder: '请输入用户名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.userName'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_realName',
-      label: '姓名',
+      label: $t('sys.user.realName'),
       componentProps: {
-        placeholder: '请输入姓名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.realName'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_mobilePhone',
-      label: '手机号码',
+      label: $t('sys.user.mobilePhone'),
       componentProps: {
-        placeholder: '请输入手机号码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.mobilePhone'),
+        }),
         allowClear: true,
       },
     },
@@ -60,9 +67,9 @@ const formOptions: VbenFormProps = {
 const gridOptions: VxeGridProps<any> = {
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'userName', title: '用户名' },
-    { field: 'realName', title: '姓名' },
-    { field: 'mobilePhone', title: '手机号码' },
+    { field: 'userName', title: $t('sys.user.userName') },
+    { field: 'realName', title: $t('sys.user.realName') },
+    { field: 'mobilePhone', title: $t('sys.user.mobilePhone') },
   ],
   toolbarConfig: {
     refresh: true, // 刷新
@@ -128,7 +135,7 @@ const [Modal, ModalApi] = useVbenModal({
       };
     });
     saveUserRole(userRole).then(() => {
-      message.success('添加成功');
+      message.success($t('sys.role.addSuccess'));
       gridApi.reload();
       parentGridApi.value.reload();
     });
@@ -138,7 +145,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[80%]" title="添加用户">
+    <Modal class="w-[80%]" :title="$t('sys.role.addUser')">
       <div class="flex gap-[10px]">
         <div class="w-[350px] overflow-x-auto">
           <div

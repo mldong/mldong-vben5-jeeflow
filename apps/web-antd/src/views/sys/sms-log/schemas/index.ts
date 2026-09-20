@@ -2,6 +2,8 @@ import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
 
+import { $t } from '@vben/locales';
+
 // 表格参数定义(sms_log 只读:不展示写操作按钮)
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -13,68 +15,74 @@ export const gridSchemas: VxeGridProps<any> = {
   columns: [
     {
       field: 'phone',
-      title: '手机号',
+      title: $t('sys.smsLog.phone'),
       minWidth: 130,
     },
     {
       field: 'bizType',
-      title: '业务类型',
+      title: $t('sys.smsLog.bizType'),
       minWidth: 120,
       cellRender: {
         name: 'ApiDict',
         props: {
           code: 'sys_sms_biz_type',
-          placeholder: '请选择业务类型',
+          placeholder: $t('common.pleaseSelect', {
+            field: $t('sys.smsLog.bizType'),
+          }),
         },
       },
     },
     {
       field: 'provider',
-      title: '厂商',
+      title: $t('sys.smsLog.provider'),
       minWidth: 120,
       cellRender: {
         name: 'ApiDict',
         props: {
           code: 'sys_sms_provider',
-          placeholder: '请选择厂商',
+          placeholder: $t('common.pleaseSelect', {
+            field: $t('sys.smsLog.provider'),
+          }),
         },
       },
     },
     {
       field: 'content',
-      title: '发送内容',
+      title: $t('sys.smsLog.content'),
       minWidth: 280,
     },
     {
       field: 'status',
-      title: '状态',
+      title: $t('sys.smsLog.status'),
       minWidth: 100,
       cellRender: {
         name: 'ApiDict',
         props: {
           code: 'sys_sms_log_status',
-          placeholder: '请选择状态',
+          placeholder: $t('common.pleaseSelect', {
+            field: $t('sys.smsLog.status'),
+          }),
         },
       },
     },
     {
       field: 'errorMsg',
-      title: '失败原因',
+      title: $t('sys.smsLog.errorMsg'),
       minWidth: 200,
     },
     {
       field: 'costMs',
-      title: '耗时(ms)',
+      title: $t('sys.smsLog.costMs'),
       minWidth: 100,
     },
     {
       field: 'clientIp',
-      title: '客户端IP',
+      title: $t('sys.smsLog.clientIp'),
       minWidth: 130,
     },
     {
       field: 'createTime',
-      title: '发送时间',
+      title: $t('sys.smsLog.createTime'),
       minWidth: 160,
       cellRender: {
         name: 'DatePicker',
@@ -86,7 +94,7 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       width: 320,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -102,47 +110,58 @@ export const searchFormSchemas: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'm_LIKE_phone',
-      label: '手机号',
+      label: $t('sys.smsLog.phone'),
       componentProps: {
-        placeholder: '请输入手机号',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.smsLog.phone'),
+        }),
       },
     },
     {
       component: 'ApiDict',
       fieldName: 'm_IN_bizType',
-      label: '业务类型',
+      label: $t('sys.smsLog.bizType'),
       componentProps: {
         code: 'sys_sms_biz_type',
         mode: 'multiple',
-        placeholder: '请选择业务类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsLog.bizType'),
+        }),
       },
     },
     {
       component: 'ApiDict',
       fieldName: 'm_IN_provider',
-      label: '厂商',
+      label: $t('sys.smsLog.provider'),
       componentProps: {
         code: 'sys_sms_provider',
         mode: 'multiple',
-        placeholder: '请选择厂商',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsLog.provider'),
+        }),
       },
     },
     {
       component: 'ApiDict',
       fieldName: 'm_IN_status',
-      label: '状态',
+      label: $t('sys.smsLog.status'),
       componentProps: {
         code: 'sys_sms_log_status',
         mode: 'multiple',
-        placeholder: '请选择状态',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsLog.status'),
+        }),
       },
     },
     {
       component: 'RangePicker',
       fieldName: 'm_BT_createTime',
-      label: '发送时间',
+      label: $t('sys.smsLog.createTime'),
       componentProps: {
-        placeholder: ['请选择开始时间', '请选择结束时间'],
+        placeholder: [
+          $t('sys.smsLog.startTimePlaceholder'),
+          $t('sys.smsLog.endTimePlaceholder'),
+        ],
         valueFormat: 'YYYY-MM-DD',
       } as any,
     },
@@ -158,7 +177,7 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '主键',
+      label: $t('sys.smsLog.id'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -172,87 +191,105 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'taskId',
-      label: '任务ID',
+      label: $t('sys.smsLog.taskId'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入任务ID',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.smsLog.taskId'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'phone',
-      label: '手机号',
+      label: $t('sys.smsLog.phone'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入手机号',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.smsLog.phone'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'bizType',
-      label: '业务类型',
+      label: $t('sys.smsLog.bizType'),
       component: 'ApiDict',
       componentProps: {
         code: 'sys_sms_biz_type',
-        placeholder: '请选择业务类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsLog.bizType'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'provider',
-      label: '厂商',
+      label: $t('sys.smsLog.provider'),
       component: 'ApiDict',
       componentProps: {
         code: 'sys_sms_provider',
-        placeholder: '请选择厂商',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsLog.provider'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'content',
-      label: '发送内容',
+      label: $t('sys.smsLog.content'),
       component: 'Textarea',
       componentProps: {
-        placeholder: '请输入发送内容',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.smsLog.content'),
+        }),
         rows: 4,
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'status',
-      label: '状态',
+      label: $t('sys.smsLog.status'),
       component: 'ApiDict',
       componentProps: {
         code: 'sys_sms_log_status',
-        placeholder: '请选择状态',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsLog.status'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'errorMsg',
-      label: '失败原因',
+      label: $t('sys.smsLog.errorMsg'),
       component: 'Textarea',
       componentProps: {
-        placeholder: '请输入失败原因',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.smsLog.errorMsg'),
+        }),
         rows: 3,
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'costMs',
-      label: '耗时(ms)',
+      label: $t('sys.smsLog.costMs'),
       component: 'InputNumber',
       componentProps: {
-        placeholder: '请输入耗时',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.smsLog.costMs'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'clientIp',
-      label: '客户端IP',
+      label: $t('sys.smsLog.clientIp'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入客户端IP',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.smsLog.clientIp'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },

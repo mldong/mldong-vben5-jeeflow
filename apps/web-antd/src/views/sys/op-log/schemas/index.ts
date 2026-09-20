@@ -4,6 +4,8 @@ import type { VbenFormProps } from '#/adapter/form';
 
 import { h } from 'vue';
 
+import { $t } from '@vben/locales';
+
 import { Tag } from 'ant-design-vue';
 
 // 表格参数定义
@@ -18,7 +20,7 @@ export const gridSchemas: VxeGridProps<any> = {
   columns: [
     {
       field: 'name',
-      title: '名称',
+      title: $t('sys.opLog.name'),
       minWidth: 80,
       slots: {
         default: 'vis_log_name',
@@ -26,30 +28,34 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'account',
-      title: '操作账号',
+      title: $t('sys.opLog.account'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入访问账号',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.opLog.visitAccount'),
+          }),
         },
       },
     },
     {
       field: 'opType',
-      title: '操作类型',
+      title: $t('sys.opLog.opType'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
         props: {
           code: 'sys_op_log_op_type',
-          placeholder: '请输入操作类型',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.opLog.opType'),
+          }),
         },
       },
     },
     {
       field: 'success',
-      title: '是否成功',
+      title: $t('sys.opLog.success'),
       width: 80,
       slots: {
         default(e) {
@@ -62,7 +68,9 @@ export const gridSchemas: VxeGridProps<any> = {
             },
             {
               default() {
-                return e.row.success === 'Y' ? '是' : '否';
+                return e.row.success === 'Y'
+                  ? $t('common.yes')
+                  : $t('common.no');
               },
             },
           );
@@ -71,12 +79,12 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'ip',
-      title: 'ip',
+      title: $t('sys.opLog.ip'),
       width: 110,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入ip',
+          placeholder: $t('common.pleaseInput', { field: $t('sys.opLog.ip') }),
         },
       },
     },
@@ -93,45 +101,53 @@ export const gridSchemas: VxeGridProps<any> = {
     // },
     {
       field: 'browser',
-      title: '浏览器',
+      title: $t('sys.opLog.browser'),
       maxWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入浏览器',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.opLog.browser'),
+          }),
         },
       },
     },
     {
       field: 'os',
-      title: '操作系统',
+      title: $t('sys.opLog.os'),
       width: 120,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入操作系统',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.opLog.os'),
+          }),
         },
       },
     },
     {
       field: 'url',
-      title: '请求地址',
+      title: $t('sys.opLog.url'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入请求地址',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.opLog.url'),
+          }),
         },
       },
     },
     {
       field: 'opTime',
-      title: '操作时间',
+      title: $t('sys.opLog.opTime'),
       width: 140,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入操作时间',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.opLog.opTime'),
+          }),
         },
       },
     },
@@ -142,53 +158,63 @@ export const searchFormSchemas: VbenFormProps = {
   schema: [
     {
       fieldName: 'm_BT_opTime',
-      label: '操作时间',
+      label: $t('sys.opLog.opTime'),
       component: 'RangePicker',
       componentProps: {
-        placeholder: ['请选择开始时间', '请选择结束时间'],
+        placeholder: [$t('sys.opLog.startTime'), $t('sys.opLog.endTime')],
         valueFormat: 'YYYY-MM-DD',
       } as any,
     },
     {
       fieldName: 'm_EQ_account',
-      label: '登录账号',
+      label: $t('sys.opLog.loginAccount'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入登录账号',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.loginAccount'),
+        }),
       } as any,
     },
     {
       fieldName: 'm_IN_visType',
-      label: '访问类型',
+      label: $t('sys.opLog.visitType'),
       component: 'ApiDict',
       componentProps: {
-        placeholder: '请选择访问类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.opLog.visitType'),
+        }),
         code: 'sys_op_log_op_type',
         mode: 'multiple',
       } as any,
     },
     {
       fieldName: 'm_LIKE_name',
-      label: '名称',
+      label: $t('sys.opLog.name'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.name'),
+        }),
       } as any,
     },
     {
       fieldName: 'm_EQ_url',
-      label: '请求地址',
+      label: $t('sys.opLog.url'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入请求地址',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.url'),
+        }),
       } as any,
     },
     {
       fieldName: 'm_EQ_requestNo',
-      label: '请求编号',
+      label: $t('sys.opLog.requestNo'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入请求编号',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.requestNo'),
+        }),
       } as any,
     },
   ],
@@ -202,74 +228,88 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'name',
-      label: '名称',
+      label: $t('sys.opLog.name'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.name'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'account',
-      label: '访问账号',
+      label: $t('sys.opLog.visitAccount'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入访问账号',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.visitAccount'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'ip',
-      label: 'ip',
+      label: $t('sys.opLog.ip'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入ip',
+        placeholder: $t('common.pleaseInput', { field: $t('sys.opLog.ip') }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'location',
-      label: '地址',
+      label: $t('sys.opLog.location'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入地址',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.location'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'browser',
-      label: '浏览器',
+      label: $t('sys.opLog.browser'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入浏览器',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.browser'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'os',
-      label: '操作系统',
+      label: $t('sys.opLog.os'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入操作系统',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.os'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'opType',
-      label: '操作类型',
+      label: $t('sys.opLog.opType'),
       component: 'ApiDict',
       componentProps: {
-        placeholder: '请输入操作类型',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.opType'),
+        }),
         code: 'sys_op_log_op_type',
       } as any,
       formItemClass: 'md:col-span-3 sm:col-span-1',
     },
     {
       fieldName: 'success',
-      label: '是否成功',
+      label: $t('sys.opLog.success'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入是否成功',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.success'),
+        }),
       } as any,
       formItemClass: 'md:col-span-3 sm:col-span-1',
       render(value) {
@@ -282,7 +322,7 @@ export const formSchamas: VbenFormProps = {
           },
           {
             default() {
-              return value === 'Y' ? '是' : '否';
+              return value === 'Y' ? $t('common.yes') : $t('common.no');
             },
           },
         );
@@ -290,104 +330,126 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'opTime',
-      label: '操作时间',
+      label: $t('sys.opLog.opTime'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入操作时间',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.opTime'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
 
     {
       fieldName: 'url',
-      label: '请求地址',
+      label: $t('sys.opLog.url'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入请求地址',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.url'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'reqMethod',
-      label: '请求方式',
+      label: $t('sys.opLog.reqMethod'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入请求方式',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.reqMethod'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
 
     {
       fieldName: 'className',
-      label: '类名称',
+      label: $t('sys.opLog.className'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入类名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.className'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'methodName',
-      label: '方法名称',
+      label: $t('sys.opLog.methodName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入方法名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.methodName'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
 
     {
       fieldName: 'playUserAccount',
-      label: '扮演者账号',
+      label: $t('sys.opLog.playUserAccount'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入扮演者账号',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.playUserAccount'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'requestNo',
-      label: '请求编号',
+      label: $t('sys.opLog.requestNo'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入请求编号',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.requestNo'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'message',
-      label: '具体消息',
+      label: $t('sys.opLog.message'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入具体消息',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.message'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
 
     {
       fieldName: 'param',
-      label: '请求参数',
+      label: $t('sys.opLog.param'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入请求参数',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.param'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'result',
-      label: '返回结果',
+      label: $t('sys.opLog.result'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入返回结果',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.result'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'signValue',
-      label: '签名数据',
+      label: $t('sys.opLog.signValue'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入签名数据',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.opLog.signValue'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },

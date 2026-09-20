@@ -33,7 +33,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[60%]" title="菜单详情">
+    <Modal class="w-[60%]" :title="$t('sys.menu.menuDetail')">
       <MenuDetail />
     </Modal>
   </div>

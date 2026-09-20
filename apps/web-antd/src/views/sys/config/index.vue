@@ -6,6 +6,7 @@ import { computed, onMounted, reactive, ref } from 'vue';
 
 import { ColPage } from '@vben/common-ui';
 import { useIsMobile } from '@vben/hooks';
+import { $t } from '@vben/locales';
 
 import { Button, List, ListItem, message, Tooltip } from 'ant-design-vue';
 
@@ -114,7 +115,7 @@ const handleDelete = (row: any) => {
     ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
   }
   sysConfigRemove({ ids }).then(() => {
-    message.success('删除成功');
+    message.success($t('common.deleteSuccess'));
     gridRefreshRemove(gridApi, ids);
   });
 };
@@ -157,7 +158,7 @@ onMounted(() => {
   <ColPage auto-content-height v-bind="colPageProps" ref="colPageRef">
     <template #left="{ isCollapsed, expand }">
       <div v-if="isCollapsed" @click="expand">
-        <Tooltip title="点击展开左侧">
+        <Tooltip :title="$t('sys.config.clickExpandLeft')">
           <Button shape="circle" type="primary">
             <template #icon>
               <Icon class="text-2xl" icon="ant-design:arrow-right" />
@@ -186,7 +187,7 @@ onMounted(() => {
             </ListItem>
           </template>
           <template #header>
-            <div class="text-lg">配置分组</div>
+            <div class="text-lg">{{ $t('sys.config.configGroup') }}</div>
           </template>
         </List>
       </div>
@@ -196,7 +197,7 @@ onMounted(() => {
         <TableAction
           :actions="[
             {
-              label: '新增',
+              label: $t('common.create'),
               type: 'primary',
               icon: 'ant-design:plus-outlined',
               auth: ['admin', 'sys:config:save'],
@@ -205,12 +206,12 @@ onMounted(() => {
           ]"
           :drop-down-actions="[
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               ifShow: hasTopTableDropDownActions,
               auth: ['admin', 'sys:config:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, false),
               },
             },
@@ -218,7 +219,7 @@ onMounted(() => {
         >
           <template #more>
             <Button style="margin-left: 8px">
-              批量操作
+              {{ $t('common.batchOperation') }}
               <Icon icon="ant-design:down-outlined" />
             </Button>
           </template>
@@ -229,14 +230,14 @@ onMounted(() => {
         <TableAction
           :actions="[
             {
-              label: '详情',
+              label: $t('common.detail'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:config:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
-              label: '编辑',
+              label: $t('common.edit'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:config:update'],
@@ -245,11 +246,11 @@ onMounted(() => {
           ]"
           :drop-down-actions="[
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               auth: ['admin', 'sys:config:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, row),
               },
             },

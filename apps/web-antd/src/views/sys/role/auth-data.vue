@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { useVbenDrawer, useVbenForm } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -19,7 +20,7 @@ const [AuthDataForm, formApi] = useVbenForm({
   schema: [
     {
       fieldName: 'id',
-      label: '角色ID',
+      label: $t('sys.role.roleId'),
       component: 'Input',
       dependencies: {
         show: false,
@@ -28,10 +29,12 @@ const [AuthDataForm, formApi] = useVbenForm({
     },
     {
       fieldName: 'name',
-      label: '角色名称',
+      label: $t('sys.role.roleName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入角色名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.role.roleName'),
+        }),
         allowClear: true,
         disabled: true,
       },
@@ -39,10 +42,12 @@ const [AuthDataForm, formApi] = useVbenForm({
     },
     {
       fieldName: 'code',
-      label: '唯一编码',
+      label: $t('sys.role.code'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.role.code'),
+        }),
         allowClear: true,
         disabled: true,
       },
@@ -50,10 +55,12 @@ const [AuthDataForm, formApi] = useVbenForm({
     },
     {
       fieldName: 'dataScope',
-      label: '数据范围',
+      label: $t('sys.role.dataScope'),
       component: 'ApiDict',
       componentProps: {
-        placeholder: '请选择数据范围',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.role.dataScope'),
+        }),
         allowClear: true,
         code: 'sys_role_data_scope',
       },
@@ -62,11 +69,13 @@ const [AuthDataForm, formApi] = useVbenForm({
     },
     {
       fieldName: 'deptIdList',
-      label: '数据权限',
+      label: $t('sys.role.dataPermission'),
       component: 'ApiTreeSelect',
       componentProps: (values) => {
         return {
-          placeholder: '请选择数据权限',
+          placeholder: $t('common.pleaseSelect', {
+            field: $t('sys.role.dataPermission'),
+          }),
           allowClear: true,
           api: '/sys/dept/tree',
           labelField: 'name',
@@ -89,7 +98,7 @@ const [AuthDataForm, formApi] = useVbenForm({
     },
     {
       fieldName: 'treeCheckStrictly',
-      label: '父子联动',
+      label: $t('sys.role.parentChildLink'),
       component: 'ApiDict',
       defaultValue: 0,
       componentProps: {
@@ -143,7 +152,7 @@ const [Drawer, DrawerApi] = useVbenDrawer({
     }
     grantDataScope(values)
       .then(() => {
-        message.success('保存成功');
+        message.success($t('common.saveSuccess'));
         isSave.value = true;
       })
       .finally(() => {
@@ -158,7 +167,10 @@ defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[60%]" :title="`【${record?.name}】数据权限`">
+    <Drawer
+      class="w-[60%]"
+      :title="$t('sys.role.dataPermissionTitle', { name: record?.name })"
+    >
       <AuthDataForm />
     </Drawer>
   </div>

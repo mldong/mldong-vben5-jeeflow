@@ -4,6 +4,8 @@ import type { VbenFormProps } from '#/adapter/form';
 
 import { h } from 'vue';
 
+import { $t } from '@vben/locales';
+
 import { Tag } from 'ant-design-vue';
 
 // 表格参数定义
@@ -18,7 +20,7 @@ export const gridSchemas: VxeGridProps<any> = {
   columns: [
     {
       field: 'name',
-      title: '名称',
+      title: $t('sys.visLog.name'),
       width: 80,
       slots: {
         default: 'vis_log_name',
@@ -26,23 +28,27 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'account',
-      title: '访问账号',
+      title: $t('sys.visLog.account'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入访问账号',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.visLog.account'),
+          }),
         },
       },
     },
     {
       field: 'message',
-      title: '具体消息',
+      title: $t('sys.visLog.message'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入具体消息',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.visLog.message'),
+          }),
         },
       },
     },
@@ -53,7 +59,9 @@ export const gridSchemas: VxeGridProps<any> = {
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入ip',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.visLog.ip'),
+          }),
         },
       },
     },
@@ -70,29 +78,33 @@ export const gridSchemas: VxeGridProps<any> = {
     // },
     {
       field: 'browser',
-      title: '浏览器',
+      title: $t('sys.visLog.browser'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入浏览器',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.visLog.browser'),
+          }),
         },
       },
     },
     {
       field: 'os',
-      title: '操作系统',
+      title: $t('sys.visLog.os'),
       width: 120,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入操作系统',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.visLog.os'),
+          }),
         },
       },
     },
     {
       field: 'visType',
-      title: '访问类型',
+      title: $t('sys.visLog.visType'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
@@ -103,7 +115,7 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'success',
-      title: '是否成功',
+      title: $t('sys.visLog.success'),
       width: 80,
       slots: {
         default(e) {
@@ -116,7 +128,9 @@ export const gridSchemas: VxeGridProps<any> = {
             },
             {
               default() {
-                return e.row.success === 'Y' ? '是' : '否';
+                return e.row.success === 'Y'
+                  ? $t('common.yes')
+                  : $t('common.no');
               },
             },
           );
@@ -125,12 +139,14 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'visTime',
-      title: '访问时间',
+      title: $t('sys.visLog.visTime'),
       width: 140,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入访问时间',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.visLog.visTime'),
+          }),
         },
       },
     },
@@ -141,37 +157,46 @@ export const searchFormSchemas: VbenFormProps = {
   schema: [
     {
       fieldName: 'm_BT_visTime',
-      label: '访问时间',
+      label: $t('sys.visLog.visTime'),
       component: 'RangePicker',
       componentProps: {
-        placeholder: ['请选择开始时间', '请选择结束时间'],
+        placeholder: [
+          $t('sys.visLog.startTimePlaceholder'),
+          $t('sys.visLog.endTimePlaceholder'),
+        ],
         valueFormat: 'YYYY-MM-DD',
       } as any,
     },
     {
       fieldName: 'm_EQ_account',
-      label: '登录账号',
+      label: $t('sys.visLog.loginAccount'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入登录账号',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.loginAccount'),
+        }),
       } as any,
     },
     {
       fieldName: 'm_IN_visType',
-      label: '访问类型',
+      label: $t('sys.visLog.visType'),
       component: 'ApiDict',
       componentProps: {
-        placeholder: '请选择访问类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.visLog.visType'),
+        }),
         code: 'sys_vis_log_vis_type',
         mode: 'multiple',
       } as any,
     },
     {
       fieldName: 'm_LIKE_name',
-      label: '名称',
+      label: $t('sys.visLog.name'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.name'),
+        }),
       } as any,
     },
   ],
@@ -185,19 +210,23 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'name',
-      label: '名称',
+      label: $t('sys.visLog.name'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.name'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'account',
-      label: '访问账号',
+      label: $t('sys.visLog.account'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入访问账号',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.account'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -206,53 +235,65 @@ export const formSchamas: VbenFormProps = {
       label: 'ip',
       component: 'Input',
       componentProps: {
-        placeholder: '请输入ip',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.ip'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'location',
-      label: '地址',
+      label: $t('sys.visLog.location'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入地址',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.location'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'browser',
-      label: '浏览器',
+      label: $t('sys.visLog.browser'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入浏览器',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.browser'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'os',
-      label: '操作系统',
+      label: $t('sys.visLog.os'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入操作系统',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.os'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'visType',
-      label: '访问类型',
+      label: $t('sys.visLog.visType'),
       component: 'ApiDict',
       componentProps: {
-        placeholder: '请输入访问类型',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.visType'),
+        }),
         code: 'sys_vis_log_vis_type',
       } as any,
       formItemClass: 'md:col-span-3 sm:col-span-1',
     },
     {
       fieldName: 'success',
-      label: '是否成功',
+      label: $t('sys.visLog.success'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入是否成功',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.success'),
+        }),
       } as any,
       formItemClass: 'md:col-span-3 sm:col-span-1',
       render(value) {
@@ -265,7 +306,7 @@ export const formSchamas: VbenFormProps = {
           },
           {
             default() {
-              return value === 'Y' ? '是' : '否';
+              return value === 'Y' ? $t('common.yes') : $t('common.no');
             },
           },
         );
@@ -273,29 +314,35 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'visTime',
-      label: '访问时间',
+      label: $t('sys.visLog.visTime'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入访问时间',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.visTime'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
 
     {
       fieldName: 'message',
-      label: '具体消息',
+      label: $t('sys.visLog.message'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入具体消息',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.message'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'signValue',
-      label: '签名数据',
+      label: $t('sys.visLog.signValue'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入签名数据',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.visLog.signValue'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },

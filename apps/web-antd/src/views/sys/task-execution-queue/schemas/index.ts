@@ -2,6 +2,8 @@ import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
 
+import { $t } from '@vben/locales';
+
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -15,18 +17,20 @@ export const gridSchemas: VxeGridProps<any> = {
     { type: 'checkbox', width: 60 },
     {
       field: 'taskName',
-      title: '任务名称',
+      title: $t('sys.taskQueue.taskName'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入任务名称',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.taskName'),
+          }),
         },
       },
     },
     {
       field: 'springBeanName',
-      title: '类名称',
+      title: $t('sys.taskQueue.springBeanName'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
@@ -35,7 +39,7 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'taskState',
-      title: '任务状态',
+      title: $t('sys.taskQueue.taskState'),
       minWidth: 80,
       cellRender: {
         name: 'ApiDict',
@@ -46,62 +50,72 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'latestExecutionTime',
-      title: '最新执行时间',
+      title: $t('sys.taskQueue.latestExecutionTime'),
       width: 140,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入最新执行时间',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.latestExecutionTime'),
+          }),
         },
       },
     },
     {
       field: 'allowMaxErrorCount',
-      title: '允许最大失败次数',
+      title: $t('sys.taskQueue.allowMaxErrorCount'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入允许最大失败次数',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.allowMaxErrorCount'),
+          }),
         },
       },
     },
     {
       field: 'errorCount',
-      title: '运行失败次数',
+      title: $t('sys.taskQueue.errorCount'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入运行失败次数',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.errorCount'),
+          }),
         },
       },
     },
     {
       field: 'errorReason',
-      title: '最近运行错误原因',
+      title: $t('sys.taskQueue.errorReason'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入最近运行错误原因',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.errorReason'),
+          }),
         },
       },
     },
     {
       field: 'updateTime',
-      title: '更新时间',
+      title: $t('sys.taskQueue.updateTime'),
       width: 140,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入更新时间',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.updateTime'),
+          }),
         },
       },
     },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -113,20 +127,24 @@ export const searchFormSchemas: VbenFormProps = {
   schema: [
     {
       fieldName: 'm_LIKE_taskName',
-      label: '任务名称',
+      label: $t('sys.taskQueue.taskName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入任务名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.taskName'),
+        }),
       } as any,
     },
     {
       fieldName: 'm_IN_taskState',
-      label: '任务状态',
+      label: $t('sys.taskQueue.taskState'),
       component: 'ApiDict',
       componentProps: {
         mode: 'multiple',
         code: 'sys_task_execution_queue_state',
-        placeholder: '请选择任务状态',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.taskQueue.taskState'),
+        }),
       } as any,
     },
   ],
@@ -140,44 +158,50 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '主键',
+      label: $t('sys.taskQueue.id'),
       component: 'Input',
       hide: true,
       componentProps: {
-        placeholder: '请输入主键',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.id'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'taskName',
-      label: '任务名称',
+      label: $t('sys.taskQueue.taskName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入任务名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.taskName'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'springBeanName',
-      label: '类名称',
+      label: $t('sys.taskQueue.springBeanName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入springbean名称',
+        placeholder: $t('sys.taskQueue.springBeanNamePlaceholder'),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'bizId',
-      label: '业务ID',
+      label: $t('sys.taskQueue.bizId'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入业务ID',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.bizId'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'taskState',
-      label: '任务状态',
+      label: $t('sys.taskQueue.taskState'),
       component: 'ApiDict',
       componentProps: {
         code: 'sys_task_execution_queue_state',
@@ -186,68 +210,82 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'latestExecutionTime',
-      label: '最新执行时间',
+      label: $t('sys.taskQueue.latestExecutionTime'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入最新执行时间',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.latestExecutionTime'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'allowMaxErrorCount',
-      label: '允许最大失败次数',
+      label: $t('sys.taskQueue.allowMaxErrorCount'),
       component: 'Input',
       labelWidth: 180,
       defaultValue: 1000,
       componentProps: {
-        placeholder: '请输入允许最大失败次数',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.allowMaxErrorCount'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'errorCount',
-      label: '运行失败次数',
+      label: $t('sys.taskQueue.errorCount'),
       component: 'Input',
       defaultValue: 0,
       componentProps: {
-        placeholder: '请输入运行失败次数',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.errorCount'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'errorReason',
-      label: '最近运行错误原因',
+      label: $t('sys.taskQueue.errorReason'),
       labelWidth: 180,
       component: 'Input',
       componentProps: {
-        placeholder: '请输入最近运行错误原因',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.errorReason'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'variable',
-      label: '扩展属性JSON',
+      label: $t('sys.taskQueue.variable'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入扩展属性JSON',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.variable'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'createTime',
-      label: '创建时间',
+      label: $t('sys.taskQueue.createTime'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入创建时间',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.createTime'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'updateTime',
-      label: '更新时间',
+      label: $t('sys.taskQueue.updateTime'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入更新时间',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.updateTime'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
@@ -265,18 +303,20 @@ export const historyGridSchemas: VxeGridProps<any> = {
   columns: [
     {
       field: 'taskName',
-      title: '任务名称',
+      title: $t('sys.taskQueue.taskName'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入任务名称',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.taskName'),
+          }),
         },
       },
     },
     {
       field: 'springBeanName',
-      title: '类名称',
+      title: $t('sys.taskQueue.springBeanName'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
@@ -285,7 +325,7 @@ export const historyGridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'taskState',
-      title: '任务状态',
+      title: $t('sys.taskQueue.taskState'),
       minWidth: 80,
       cellRender: {
         name: 'ApiDict',
@@ -296,62 +336,72 @@ export const historyGridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'finishedTime',
-      title: '完成时间',
+      title: $t('sys.taskQueue.finishedTime'),
       width: 140,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入完成时间',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.finishedTime'),
+          }),
         },
       },
     },
     {
       field: 'allowMaxErrorCount',
-      title: '允许最大失败次数',
+      title: $t('sys.taskQueue.allowMaxErrorCount'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入允许最大失败次数',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.allowMaxErrorCount'),
+          }),
         },
       },
     },
     {
       field: 'errorCount',
-      title: '运行失败次数',
+      title: $t('sys.taskQueue.errorCount'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入运行失败次数',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.errorCount'),
+          }),
         },
       },
     },
     {
       field: 'errorReason',
-      title: '最近运行错误原因',
+      title: $t('sys.taskQueue.errorReason'),
       minWidth: 80,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入最近运行错误原因',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.errorReason'),
+          }),
         },
       },
     },
     {
       field: 'updateTime',
-      title: '更新时间',
+      title: $t('sys.taskQueue.updateTime'),
       width: 140,
       cellRender: {
         name: 'Input',
         props: {
-          placeholder: '请输入更新时间',
+          placeholder: $t('common.pleaseInput', {
+            field: $t('sys.taskQueue.updateTime'),
+          }),
         },
       },
     },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -364,20 +414,24 @@ export const historySearchFormSchemas: VbenFormProps = {
   schema: [
     {
       fieldName: 'm_LIKE_taskName',
-      label: '任务名称',
+      label: $t('sys.taskQueue.taskName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入任务名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.taskName'),
+        }),
       } as any,
     },
     {
       fieldName: 'm_IN_taskState',
-      label: '任务状态',
+      label: $t('sys.taskQueue.taskState'),
       component: 'ApiDict',
       componentProps: {
         mode: 'multiple',
         code: 'sys_task_execution_history_state',
-        placeholder: '请选择任务状态',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.taskQueue.taskState'),
+        }),
       } as any,
     },
   ],
@@ -391,44 +445,50 @@ export const historyFormSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '主键',
+      label: $t('sys.taskQueue.id'),
       component: 'Input',
       hide: true,
       componentProps: {
-        placeholder: '请输入主键',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.id'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'taskName',
-      label: '任务名称',
+      label: $t('sys.taskQueue.taskName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入任务名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.taskName'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'springBeanName',
-      label: '类名称',
+      label: $t('sys.taskQueue.springBeanName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入springbean名称',
+        placeholder: $t('sys.taskQueue.springBeanNamePlaceholder'),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'bizId',
-      label: '业务ID',
+      label: $t('sys.taskQueue.bizId'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入业务ID',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.bizId'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'taskState',
-      label: '任务状态',
+      label: $t('sys.taskQueue.taskState'),
       component: 'ApiDict',
       componentProps: {
         code: 'sys_task_execution_history_state',
@@ -437,7 +497,7 @@ export const historyFormSchamas: VbenFormProps = {
     },
     {
       fieldName: 'finishedTime',
-      label: '完成时间',
+      label: $t('sys.taskQueue.finishedTime'),
       component: 'Input',
       componentProps: {
         placeholder: '',
@@ -446,59 +506,71 @@ export const historyFormSchamas: VbenFormProps = {
     },
     {
       fieldName: 'allowMaxErrorCount',
-      label: '允许最大失败次数',
+      label: $t('sys.taskQueue.allowMaxErrorCount'),
       component: 'Input',
       labelWidth: 180,
       defaultValue: 1000,
       componentProps: {
-        placeholder: '请输入允许最大失败次数',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.allowMaxErrorCount'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'errorCount',
-      label: '运行失败次数',
+      label: $t('sys.taskQueue.errorCount'),
       component: 'Input',
       defaultValue: 0,
       componentProps: {
-        placeholder: '请输入运行失败次数',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.errorCount'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'errorReason',
-      label: '最近运行错误原因',
+      label: $t('sys.taskQueue.errorReason'),
       labelWidth: 180,
       component: 'Input',
       componentProps: {
-        placeholder: '请输入最近运行错误原因',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.errorReason'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'variable',
-      label: '扩展属性JSON',
+      label: $t('sys.taskQueue.variable'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入扩展属性JSON',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.variable'),
+        }),
       } as any,
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'createTime',
-      label: '创建时间',
+      label: $t('sys.taskQueue.createTime'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入创建时间',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.createTime'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'updateTime',
-      label: '更新时间',
+      label: $t('sys.taskQueue.updateTime'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入更新时间',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.taskQueue.updateTime'),
+        }),
       } as any,
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },

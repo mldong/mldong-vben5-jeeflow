@@ -4,8 +4,9 @@ import type { VbenFormProps } from '#/adapter/form';
 
 import { h } from 'vue';
 
+import { $t } from '@vben/locales';
+
 import { Icon } from '#/components/icon';
-import { $t } from '#/locales';
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -18,7 +19,7 @@ export const gridSchemas: VxeGridProps<any> = {
   columns: [
     {
       field: 'name',
-      title: '菜单名称',
+      title: $t('sys.menu.menuName'),
       treeNode: true,
       minWidth: 80,
       align: 'left',
@@ -45,12 +46,12 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'code',
-      title: '唯一编码',
+      title: $t('sys.menu.code'),
       minWidth: 80,
     },
     {
       field: 'type',
-      title: '菜单类型',
+      title: $t('sys.menu.menuType'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
@@ -59,10 +60,10 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'path', title: '路由/接口地址', minWidth: 80 },
+    { field: 'path', title: $t('sys.menu.routePath'), minWidth: 80 },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -73,13 +74,13 @@ export const gridSchemas: VxeGridProps<any> = {
 export const formSchamas: VbenFormProps = {
   wrapperClass: 'md:grid-cols-12 sm:grid-cols-1', // 24栅格,
   commonConfig: {
-    formItemClass: 'md:col-span-12 sm:col-span-1 pb-4 pt-0',
+    formItemClass: 'md:col-span-12 sm:col-span-1',
     labelWidth: 110,
   },
   schema: [
     {
       fieldName: 'id',
-      label: '菜单ID',
+      label: $t('sys.menu.menuId'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -89,7 +90,7 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'appCode',
-      label: '应用编码',
+      label: $t('sys.menu.appCode'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -100,25 +101,27 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'baseinfo',
       component: 'Divider',
-      label: '基本信息',
+      label: $t('sys.menu.baseinfo'),
       formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
         return {
           default: () => {
-            return '基本信息';
+            return $t('sys.menu.baseinfo');
           },
         };
       },
     },
     {
       fieldName: 'type',
-      label: '菜单类型',
+      label: $t('sys.menu.menuType'),
       component: 'ApiDict',
       defaultValue: 1,
       componentProps: {
-        placeholder: '请选择菜单类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.menu.menuType'),
+        }),
         code: 'sys_menu_type',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -128,11 +131,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'parentId',
-      label: '所属上级',
+      label: $t('sys.menu.parentName'),
       component: 'ApiTreeSelect',
       componentProps: (values: any) => {
         return {
-          placeholder: '请选择所属上级',
+          placeholder: $t('common.pleaseSelect', {
+            field: $t('sys.menu.parentName'),
+          }),
           allowClear: true,
           api: '/sys/menu/tree',
           labelField: 'name',
@@ -146,10 +151,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'name',
-      label: '菜单名称',
+      label: $t('sys.menu.menuName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入菜单名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.menu.menuName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -157,10 +164,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'code',
-      label: '唯一编码',
+      label: $t('sys.menu.code'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.menu.code'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -168,11 +177,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'path',
-      label: '路由/接口地址',
+      label: $t('sys.menu.routePath'),
       help: 'route.path',
       component: 'Input',
       componentProps: {
-        placeholder: '请输入路由/接口地址',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.menu.routePath'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -186,11 +197,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'component',
-      label: '组件地址',
+      label: $t('sys.menu.component'),
       help: 'route.component',
       component: 'Input',
       componentProps: {
-        placeholder: '请输入组件地址',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.menu.component'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -204,11 +217,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'openType',
-      label: '打开方式',
+      label: $t('sys.menu.openType'),
       component: 'ApiDict',
       defaultValue: 1,
       componentProps: {
-        placeholder: '请选择打开方式',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.menu.openType'),
+        }),
         code: 'sys_menu_open_type',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -224,10 +239,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'icon',
-      label: '图标',
+      label: $t('sys.menu.icon'),
       component: 'IconPicker',
       componentProps: {
-        placeholder: '请选择图标',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.menu.icon'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -241,11 +258,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'url',
-      label: '内外链地址',
+      label: $t('sys.menu.url'),
       help: 'url',
       component: 'Input',
       componentProps: {
-        placeholder: '请输入内外链地址',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.menu.url'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -259,21 +278,25 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'sort',
-      label: '排序',
+      label: $t('sys.menu.sort'),
       component: 'InputNumber',
       componentProps: {
-        placeholder: '请输入排序',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.menu.sort'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'enabled',
-      label: '是否启用',
+      label: $t('sys.menu.enabled'),
       component: 'ApiDict',
       defaultValue: 1,
       componentProps: {
-        placeholder: '请选择是否启用',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.menu.enabled'),
+        }),
         code: 'yes_no',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -282,11 +305,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'isShow',
-      label: '是否显示',
+      label: $t('sys.menu.isShow'),
       component: 'ApiDict',
       defaultValue: 1,
       componentProps: {
-        placeholder: '请选择是否显示',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.menu.isShow'),
+        }),
         code: 'yes_no',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -302,11 +327,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'isSync',
-      label: '是否同步',
+      label: $t('sys.menu.synced'),
       component: 'ApiDict',
       defaultValue: 0,
       componentProps: {
-        placeholder: '请选择是否同步',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.menu.synced'),
+        }),
         code: 'yes_no',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -315,11 +342,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'isCache',
-      label: '是否缓存',
+      label: $t('sys.menu.isCache'),
       component: 'ApiDict',
       defaultValue: 0,
       componentProps: {
-        placeholder: '请选择是否缓存',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.menu.isCache'),
+        }),
         code: 'yes_no',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -336,25 +365,27 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'extinfo',
       component: 'Divider',
-      label: '扩展信息',
+      label: $t('sys.menu.extinfo'),
       formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
         return {
           default: () => {
-            return '扩展信息';
+            return $t('sys.menu.extinfo');
           },
         };
       },
     },
     {
       fieldName: 'ext.activePath',
-      label: '激活路径',
-      help: '用于配置当前激活的菜单，有时候页面没有显示在菜单内，需要激活父级菜单时使用。',
+      label: $t('sys.menu.activePath'),
+      help: $t('sys.menu.activePathHelp'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入激活路径',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.menu.activePath'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -368,11 +399,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.activeIcon',
-      label: '激活图标',
-      help: '用于配置页面的激活图标，会在菜单中显示。',
+      label: $t('sys.menu.activeIcon'),
+      help: $t('sys.menu.activeIconHelp'),
       component: 'IconPicker',
       componentProps: {
-        placeholder: '请选择激活图标',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.menu.activeIcon'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -386,19 +419,19 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.hideInTab',
-      label: '标签栏中隐藏',
+      label: $t('sys.menu.hideInTab'),
       component: 'RadioGroup',
-      help: '用于配置页面是否在标签页中隐藏，隐藏后页面不会在标签页中显示。',
+      help: $t('sys.menu.hideInTabHelp'),
       componentProps: {
         buttonStyle: 'solid',
         optionType: 'button',
         options: [
           {
-            label: '是',
+            label: $t('common.yes'),
             value: true,
           },
           {
-            label: '否',
+            label: $t('common.no'),
             value: false,
           },
         ],
@@ -414,19 +447,19 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.hideInBreadcrumb',
-      label: '面包屑中隐藏',
+      label: $t('sys.menu.hideInBreadcrumb'),
       component: 'RadioGroup',
-      help: '用于配置页面是否在面包屑中隐藏，隐藏后页面不会在面包屑中显示。',
+      help: $t('sys.menu.hideInBreadcrumbHelp'),
       componentProps: {
         buttonStyle: 'solid',
         optionType: 'button',
         options: [
           {
-            label: '是',
+            label: $t('common.yes'),
             value: true,
           },
           {
-            label: '否',
+            label: $t('common.no'),
             value: false,
           },
         ],
@@ -442,19 +475,19 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.hideChildrenInMenu',
-      label: '隐藏子菜单',
+      label: $t('sys.menu.hideChildrenInMenu'),
       component: 'RadioGroup',
-      help: '用于配置页面的子页面是否在菜单中隐藏，隐藏后子页面不会在菜单中显示。',
+      help: $t('sys.menu.hideChildrenInMenuHelp'),
       componentProps: {
         buttonStyle: 'solid',
         optionType: 'button',
         options: [
           {
-            label: '是',
+            label: $t('common.yes'),
             value: true,
           },
           {
-            label: '否',
+            label: $t('common.no'),
             value: false,
           },
         ],
@@ -470,19 +503,19 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.affixTab',
-      label: '固定在标签',
+      label: $t('sys.menu.affixTab'),
       component: 'RadioGroup',
-      help: '用于配置页面是否固定标签页，固定后页面不可关闭。',
+      help: $t('sys.menu.affixTabHelp'),
       componentProps: {
         buttonStyle: 'solid',
         optionType: 'button',
         options: [
           {
-            label: '是',
+            label: $t('common.yes'),
             value: true,
           },
           {
-            label: '否',
+            label: $t('common.no'),
             value: false,
           },
         ],
@@ -498,19 +531,19 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.ignoreAccess',
-      label: '忽略权限',
+      label: $t('sys.menu.ignoreAccess'),
       component: 'RadioGroup',
-      help: '用于配置页面是否忽略权限，直接可以访问。',
+      help: $t('sys.menu.ignoreAccessHelp'),
       componentProps: {
         buttonStyle: 'solid',
         optionType: 'button',
         options: [
           {
-            label: '是',
+            label: $t('common.yes'),
             value: true,
           },
           {
-            label: '否',
+            label: $t('common.no'),
             value: false,
           },
         ],
@@ -526,19 +559,19 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.openInNewWindow',
-      label: '新窗口打开',
+      label: $t('sys.menu.openInNewWindow'),
       component: 'RadioGroup',
-      help: '设置为 true 时，会在新窗口打开页面。',
+      help: $t('sys.menu.openInNewWindowHelp'),
       componentProps: {
         buttonStyle: 'solid',
         optionType: 'button',
         options: [
           {
-            label: '是',
+            label: $t('common.yes'),
             value: true,
           },
           {
-            label: '否',
+            label: $t('common.no'),
             value: false,
           },
         ],
@@ -554,11 +587,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.maxNumOfOpenTab',
-      label: '标签页数',
+      label: $t('sys.menu.maxNumOfOpenTab'),
       component: 'InputNumber',
-      help: '用于配置标签页最大打开数量，设置后会在打开新标签页时自动关闭最早打开的标签页(仅在打开同名标签页时生效)',
+      help: $t('sys.menu.maxNumOfOpenTabHelp'),
       componentProps: {
-        placeholder: '请输入标签页数',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.menu.maxNumOfOpenTab'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -572,19 +607,19 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.noBasicLayout',
-      label: '新窗口打开',
+      label: $t('sys.menu.openInNewWindow'),
       component: 'RadioGroup',
-      help: '设置为 true 用于配置当前路由不使用基础布局，仅在顶级时生效。默认情况下，所有的路由都会被包裹在基础布局中（包含顶部以及侧边等导航部件）',
+      help: $t('sys.menu.noBasicLayoutHelp'),
       componentProps: {
         buttonStyle: 'solid',
         optionType: 'button',
         options: [
           {
-            label: '是',
+            label: $t('common.yes'),
             value: true,
           },
           {
-            label: '否',
+            label: $t('common.no'),
             value: false,
           },
         ],
@@ -600,11 +635,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'ext.query',
-      label: '菜单参数',
+      label: $t('sys.menu.query'),
       component: 'KeyValueEditor',
-      help: '用于配置页面的菜单参数，会在菜单中传递给页面。',
+      help: $t('sys.menu.queryHelp'),
       componentProps: {
-        placeholder: '请输入菜单参数',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.menu.query'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-9 sm:col-span-1',

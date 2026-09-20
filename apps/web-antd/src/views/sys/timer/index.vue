@@ -5,6 +5,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { Button, message } from 'ant-design-vue';
 
@@ -100,25 +101,25 @@ const handleReset = (row: any) => {
     ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
   }
   sysTimerReset({ ids }).then(() => {
-    message.success('重置成功');
+    message.success($t('sys.timer.resetSuccess'));
     gridApi.reload();
   });
 };
 const handleStart = (row: any) => {
   sysTimerStart({ id: row.id }).then(() => {
-    message.success('启动成功');
+    message.success($t('sys.timer.startSuccess'));
     gridApi.reload();
   });
 };
 const handleStop = (row: any) => {
   sysTimerStop({ id: row.id }).then(() => {
-    message.success('停止成功');
+    message.success($t('sys.timer.stopSuccess'));
     gridApi.reload();
   });
 };
 const handleExecute = (row: any) => {
   sysTimerExecute({ id: row.id }).then(() => {
-    message.success('执行成功');
+    message.success($t('sys.timer.executeSuccess'));
     // gridApi.reload();
   });
 };
@@ -132,12 +133,12 @@ const handleExecute = (row: any) => {
           :actions="[]"
           :drop-down-actions="[
             {
-              label: '重置',
+              label: $t('sys.timer.reset'),
               icon: 'ant-design:rest-outlined',
               ifShow: hasTopTableDropDownActions,
               auth: ['admin', 'sys:timer:reset'],
               popConfirm: {
-                title: '确定重置定时任务吗？',
+                title: $t('sys.timer.resetConfirm'),
                 confirm: handleReset.bind(null, false),
               },
             },
@@ -145,7 +146,7 @@ const handleExecute = (row: any) => {
         >
           <template #more>
             <Button style="margin-left: 8px">
-              批量操作
+              {{ $t('common.batchOperation') }}
               <Icon icon="ant-design:down-outlined" />
             </Button>
           </template>
@@ -156,14 +157,14 @@ const handleExecute = (row: any) => {
         <TableAction
           :actions="[
             {
-              label: '详情',
+              label: $t('common.detail'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:timer:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
-              label: '编辑',
+              label: $t('common.edit'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:timer:update'],
@@ -172,40 +173,40 @@ const handleExecute = (row: any) => {
           ]"
           :drop-down-actions="[
             {
-              label: '执行',
+              label: $t('sys.timer.execute'),
               icon: 'ant-design:function-outlined',
               auth: ['admin', 'sys:timer:executeImmediate'],
               popConfirm: {
-                title: '确定立即执行定时任务吗？',
+                title: $t('sys.timer.executeConfirm'),
                 confirm: handleExecute.bind(null, row),
               },
             },
             {
-              label: '启动',
+              label: $t('sys.timer.start'),
               icon: 'ant-design:play-circle-outlined',
               auth: ['admin', 'sys:timer:start'],
               popConfirm: {
-                title: '确定启动定时任务吗？',
+                title: $t('sys.timer.startConfirm'),
                 confirm: handleStart.bind(null, row),
               },
               ifShow: row.state === 2,
             },
             {
-              label: '停止',
+              label: $t('sys.timer.stop'),
               icon: 'ant-design:stop-outlined',
               auth: ['admin', 'sys:timer:stop'],
               popConfirm: {
-                title: '确定停止定时任务吗？',
+                title: $t('sys.timer.stopConfirm'),
                 confirm: handleStop.bind(null, row),
               },
               ifShow: row.state === 1,
             },
             {
-              label: '重置',
+              label: $t('sys.timer.reset'),
               icon: 'ant-design:rest-outlined',
               auth: ['admin', 'sys:timer:reset'],
               popConfirm: {
-                title: '确定重置定时任务吗？',
+                title: $t('sys.timer.resetConfirm'),
                 confirm: handleReset.bind(null, row),
               },
             },

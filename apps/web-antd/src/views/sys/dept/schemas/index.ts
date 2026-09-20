@@ -2,6 +2,8 @@ import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
 
+import { $t } from '@vben/locales';
+
 // 后端 DeptParam.leaderIds 是逗号分隔串，UserSelect 要 ID 数组；Go 系栈空值时该键整个不下发
 export function parseLeaderIds(value: any): string[] {
   return (Array.isArray(value) ? value : String(value ?? '').split(',')).filter(
@@ -25,16 +27,16 @@ export const gridSchemas: VxeGridProps<any> = {
   columns: [
     {
       field: 'name',
-      title: '部门名称',
+      title: $t('sys.dept.deptName'),
       treeNode: true,
       align: 'left',
       minWidth: 80,
     },
-    { field: 'code', title: '唯一编码', minWidth: 80 },
-    { field: 'sort', title: '排序', width: 80 },
+    { field: 'code', title: $t('sys.dept.uniqueCode'), minWidth: 80 },
+    { field: 'sort', title: $t('sys.dept.sort'), width: 80 },
     {
       width: 220,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -50,7 +52,7 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '部门ID',
+      label: $t('sys.dept.deptId'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -60,10 +62,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'parentId',
-      label: '所属上级',
+      label: $t('sys.dept.parentDept'),
       component: 'ApiTreeSelect',
       componentProps: {
-        placeholder: '请选择所属上级',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.dept.parentDept'),
+        }),
         allowClear: true,
         api: '/sys/dept/tree',
         labelField: 'name',
@@ -73,10 +77,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'name',
-      label: '部门名称',
+      label: $t('sys.dept.deptName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入部门名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.dept.deptName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -84,10 +90,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'code',
-      label: '唯一编码',
+      label: $t('sys.dept.uniqueCode'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.dept.uniqueCode'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -95,11 +103,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'enabled',
-      label: '是否启用',
+      label: $t('sys.dept.enabled'),
       component: 'ApiDict',
       defaultValue: 1,
       componentProps: {
-        placeholder: '请选择是否启用',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.dept.enabled'),
+        }),
         code: 'yes_no',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -109,10 +119,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'sort',
-      label: '排序',
+      label: $t('sys.dept.sort'),
       component: 'InputNumber',
       componentProps: {
-        placeholder: '请输入排序',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.dept.sort'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -120,30 +132,36 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'leaderIds',
-      label: '部门负责人',
+      label: $t('sys.dept.deptLeader'),
       component: 'UserSelect',
       componentProps: {
-        placeholder: '请选择部门负责人',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.dept.deptLeader'),
+        }),
         multiple: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'mainLeaderId',
-      label: '分管领导',
+      label: $t('sys.dept.deputyLeader'),
       component: 'UserSelect',
       componentProps: {
-        placeholder: '请选择分管领导',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.dept.deputyLeader'),
+        }),
         multiple: false,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'remark',
-      label: '备注',
+      label: $t('sys.dept.remark'),
       component: 'Textarea',
       componentProps: {
-        placeholder: '请输入备注',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.dept.remark'),
+        }),
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },

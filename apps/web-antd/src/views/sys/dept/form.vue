@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -52,7 +53,7 @@ const [Modal, modalApi] = useVbenModal({
           leaderIds: stringifyLeaderIds(values.leaderIds),
         })
           .then(() => {
-            message.success('保存成功');
+            message.success($t('common.saveSuccess'));
             gridApi.value?.reload();
             modalApi.close();
           })
@@ -67,7 +68,10 @@ const [Modal, modalApi] = useVbenModal({
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal :title="isUpdate ? '编辑部门' : '新增部门'" class="w-[40%]">
+  <Modal
+    :title="isUpdate ? $t('sys.dept.editDept') : $t('sys.dept.addDept')"
+    class="w-[40%]"
+  >
     <div class="common-form">
       <DeptForm />
     </div>

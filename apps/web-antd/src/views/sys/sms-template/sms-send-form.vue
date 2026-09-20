@@ -4,6 +4,7 @@ import type { VbenFormProps } from '#/adapter/form';
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import {
   Button,
@@ -32,7 +33,7 @@ const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'phone',
-      label: '手机号',
+      label: $t('sys.smsTemplate.phone'),
       component: 'Input',
       rules: 'required',
       dependencies: {
@@ -43,7 +44,7 @@ const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'phones',
-      label: '手机号列表(换行/逗号/分号分隔)',
+      label: $t('sys.smsTemplate.phonesLabel'),
       component: 'Textarea',
       rules: 'required',
       dependencies: {
@@ -58,17 +59,19 @@ const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'bizType',
-      label: '业务类型',
+      label: $t('sys.smsTemplate.bizType'),
       component: 'ApiDict',
       rules: 'selectRequired',
       componentProps: {
         code: 'sys_sms_biz_type',
-        placeholder: '请选择业务类型',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.smsTemplate.bizType'),
+        }),
       },
     },
     {
       fieldName: 'params',
-      label: '模板参数',
+      label: $t('sys.smsTemplate.paramsLabel'),
       component: 'Input',
       dependencies: {
         show: false,
@@ -111,10 +114,16 @@ const [Modal, modalApi] = useVbenModal({
             params,
           });
           if (r.success) {
-            message.success(`发送成功,messageId=${r.messageId ?? '-'}`);
+            message.success(
+              $t('sys.smsTemplate.sendSuccess', {
+                messageId: r.messageId ?? '-',
+              }),
+            );
             modalApi.close();
           } else {
-            message.error(`发送失败:${r.errorMsg ?? '-'}`);
+            message.error(
+              $t('sys.smsTemplate.sendFailed', { errorMsg: r.errorMsg ?? '-' }),
+            );
           }
         } else {
           const phones = (values.phones as string)
@@ -128,12 +137,20 @@ const [Modal, modalApi] = useVbenModal({
           });
           const successCount = list.filter((r) => r.success).length;
           message.success(
-            `共 ${list.length} 条,成功 ${successCount},失败 ${list.length - successCount}`,
+            $t('sys.smsTemplate.batchSendResult', {
+              total: list.length,
+              success: successCount,
+              fail: list.length - successCount,
+            }),
           );
           modalApi.close();
         }
       } catch (error: any) {
-        message.error(`请求异常:${error?.message ?? error}`);
+        message.error(
+          $t('sys.smsTemplate.requestError', {
+            message: error?.message ?? error,
+          }),
+        );
       } finally {
         modalApi.setState({ loading: false, confirmLoading: false });
       }
@@ -153,18 +170,24 @@ defineExpose(modalApi);
 
 <template>
   <Modal
-    :title="mode === 'single' ? '发送通知短信' : '批量发送通知短信'"
+    :title="
+      mode === 'single'
+        ? $t('sys.smsTemplate.sendTitle')
+        : $t('sys.smsTemplate.batchSendTitle')
+    "
     class="w-[60%]"
   >
     <div style="margin-bottom: 12px">
       <RadioGroup v-model:value="mode" name="smsMode">
-        <Radio value="single">单条</Radio>
-        <Radio value="batch">批量</Radio>
+        <Radio value="single">{{ $t('sys.smsTemplate.single') }}</Radio>
+        <Radio value="batch">{{ $t('sys.smsTemplate.batch') }}</Radio>
       </RadioGroup>
     </div>
     <SmsSendForm />
     <div style="margin-top: 12px">
-      <div style="margin-bottom: 8px; font-weight: 500">模板参数:</div>
+      <div style="margin-bottom: 8px; font-weight: 500">
+        {{ $t('sys.smsTemplate.paramsLabel') }}:
+      </div>
       <Space direction="vertical" style="width: 100%">
         <Space
           v-for="(item, idx) in paramRows"
@@ -173,17 +196,21 @@ defineExpose(modalApi);
         >
           <Input
             v-model:value="item.key"
-            placeholder="参数名(模板占位 key)"
+            :placeholder="$t('sys.smsTemplate.paramKeyPlaceholder')"
             style="width: 180px"
           />
           <Input
             v-model:value="item.value"
-            placeholder="参数值"
+            :placeholder="$t('sys.smsTemplate.paramValuePlaceholder')"
             style="width: 240px"
           />
-          <Button danger @click="removeParamRow(idx)">删除</Button>
+          <Button danger @click="removeParamRow(idx)">
+            {{ $t('common.delete') }}
+          </Button>
         </Space>
-        <Button @click="addParamRow">+ 添加参数</Button>
+        <Button @click="addParamRow">
+          {{ $t('sys.smsTemplate.addParam') }}
+        </Button>
       </Space>
     </div>
   </Modal>

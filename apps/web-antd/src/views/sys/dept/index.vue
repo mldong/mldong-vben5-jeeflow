@@ -5,6 +5,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { h, ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -82,7 +83,7 @@ const gridOptions: VxeGridProps<any> = {
           },
         ])
           .then(() => {
-            message.success('更新排序成功');
+            message.success($t('sys.dept.sortUpdateSuccess'));
             resolve(true);
           })
           .catch(() => {
@@ -196,7 +197,7 @@ const handleDelete = (row: any) => {
     ids.push(...getChildIds(row));
   }
   sysDeptRemove({ ids }).then(() => {
-    message.success('删除成功');
+    message.success($t('common.deleteSuccess'));
     reload();
   });
 };
@@ -218,7 +219,7 @@ const handleReSort = (): any => {
   return new Promise<boolean>((resolve, reject) => {
     autoSort({})
       .then(() => {
-        message.success('重排序成功');
+        message.success($t('sys.dept.reSortSuccess'));
         resolve(true);
         reload();
       })
@@ -252,7 +253,7 @@ const handleDisabled = (
     const parentId = row.parentId;
     const siblings = originalData.value
       .filter((item) => item.parentId === parentId)
-      .sort((a, b) => a.sort - b.sort); // 按 sort 排序
+      .toSorted((a, b) => a.sort - b.sort); // 按 sort 排序
 
     const seqLastPart = Number(seqParts[seqParts.length - 1]);
 
@@ -275,14 +276,14 @@ const handleMoveRowTo = (row: any, offset: number) => {
         <TableAction
           :actions="[
             {
-              label: '新增',
+              label: $t('common.create'),
               type: 'primary',
               icon: 'ant-design:plus-outlined',
               auth: ['admin', 'sys:dept:save'],
               onClick: handleAdd.bind(null, {}),
             },
             {
-              label: isExpand ? '折叠' : '展开',
+              label: isExpand ? $t('sys.dept.collapse') : $t('sys.dept.expand'),
               type: 'primary',
               icon: isExpand
                 ? 'ant-design:menu-fold-outlined'
@@ -290,14 +291,14 @@ const handleMoveRowTo = (row: any, offset: number) => {
               onClick: handleExpandAndCollapse.bind(null),
             },
             {
-              label: '自动调整排序',
+              label: $t('sys.dept.autoSort'),
               danger: true,
               type: 'dashed',
               icon: 'ant-design:sort-ascending-outlined',
               auth: ['admin', 'sys:dept:autoSort'],
               confirm: {
                 icon: 'warning',
-                title: '自动调整排序规则',
+                title: $t('sys.dept.autoSortRules'),
                 content: h(
                   'div',
                   {
@@ -309,16 +310,16 @@ const handleMoveRowTo = (row: any, offset: number) => {
                       { class: 'text-gray-600 text-left' }, // 左对齐规则列表
                       [
                         h('ol', { class: 'list-decimal pl-5 space-y-2' }, [
-                          h('li', '层级越深，排序值越大'),
-                          h('li', '同级节点之间间隔至少 1000'),
-                          h('li', '不同层级之间间隔为 10000'),
+                          h('li', $t('sys.dept.autoSortRule1')),
+                          h('li', $t('sys.dept.autoSortRule2')),
+                          h('li', $t('sys.dept.autoSortRule3')),
                         ]),
                       ],
                     ),
                     h(
                       'div',
                       { class: 'text-red-500 font-medium' },
-                      '确定要执行自动调整排序吗？',
+                      $t('sys.dept.autoSortConfirm'),
                     ), // 强调确认问题
                   ],
                 ),
@@ -338,14 +339,14 @@ const handleMoveRowTo = (row: any, offset: number) => {
         <TableAction
           :actions="[
             {
-              label: '详情',
+              label: $t('common.detail'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:dept:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
-              label: '编辑',
+              label: $t('common.edit'),
               type: 'link',
               size: 'small',
 
@@ -353,7 +354,7 @@ const handleMoveRowTo = (row: any, offset: number) => {
               onClick: handleEdit.bind(null, row),
             },
             {
-              label: '上移',
+              label: $t('sys.dept.moveUp'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:dept:updateSort'],
@@ -361,7 +362,7 @@ const handleMoveRowTo = (row: any, offset: number) => {
               onClick: handleMoveRowTo.bind(null, row, -1),
             },
             {
-              label: '下移',
+              label: $t('sys.dept.moveDown'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:dept:updateSort'],
@@ -371,7 +372,7 @@ const handleMoveRowTo = (row: any, offset: number) => {
           ]"
           :drop-down-actions="[
             {
-              label: '添加下级',
+              label: $t('sys.dept.addChild'),
               type: 'link',
               icon: 'ant-design:plus-outlined',
               size: 'small',
@@ -381,11 +382,11 @@ const handleMoveRowTo = (row: any, offset: number) => {
               }),
             },
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               auth: ['admin', 'sys:dept:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, row),
               },
             },

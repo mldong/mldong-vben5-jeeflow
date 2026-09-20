@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import { onMounted, reactive, ref } from 'vue';
 
+import { $t } from '@vben/locales';
+
 import {
   useVbenVxeGrid,
   type VxeGridListeners,
@@ -23,7 +25,6 @@ const gridOptions = reactive<VxeGridProps<any>>({
     enabled: true,
     refresh: {
       queryMethod() {
-        // eslint-disable-next-line no-use-before-define
         requestData();
         return Promise.resolve([]);
       },
@@ -37,14 +38,14 @@ const gridOptions = reactive<VxeGridProps<any>>({
     },
   },
   columns: [
-    { field: 'device', title: '登录设备' },
-    { field: 'userName', title: '登录账号' },
-    { field: 'loginBrowser', title: '浏览器' },
-    { field: 'loginIp', title: '登录IP' },
-    { field: 'loginTime', title: '登录时间' },
+    { field: 'device', title: $t('sys.onlineUser.loginDevice') },
+    { field: 'userName', title: $t('sys.personal.loginAccount') },
+    { field: 'loginBrowser', title: $t('sys.onlineUser.browser') },
+    { field: 'loginIp', title: $t('sys.onlineUser.loginIp') },
+    { field: 'loginTime', title: $t('sys.personal.loginTime') },
     {
       width: 100,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -94,15 +95,17 @@ const handleDelete = (row: any) => {
 <template>
   <div>
     <Grid>
-      <template #toolbar-buttons> 我的在线设备 </template>
+      <template #toolbar-buttons>
+        {{ $t('sys.personal.myOnlineDevices') }}
+      </template>
       <template #ACTION="{ row }">
         <TableAction
           :actions="[
             {
-              label: '踢下线',
+              label: $t('sys.onlineUser.kickout'),
               icon: 'ant-design:delete-outlined',
               popConfirm: {
-                title: '确定踢下线吗？',
+                title: $t('sys.onlineUser.kickoutConfirm'),
                 confirm: handleDelete.bind(null, row),
               },
             },

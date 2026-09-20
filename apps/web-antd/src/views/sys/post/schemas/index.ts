@@ -1,6 +1,9 @@
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
+
+import { $t } from '@vben/locales';
+
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -12,12 +15,12 @@ export const gridSchemas: VxeGridProps<any> = {
   },
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'name', title: '岗位名称', minWidth: 80 },
-    { field: 'code', title: '唯一编码', minWidth: 80 },
-    { field: 'sort', title: '排序', width: 80 },
+    { field: 'name', title: $t('sys.post.postName'), minWidth: 80 },
+    { field: 'code', title: $t('sys.post.uniqueCode'), minWidth: 80 },
+    { field: 'sort', title: $t('sys.post.sort'), width: 80 },
     {
       field: 'enabled',
-      title: '是否启用',
+      title: $t('sys.post.enabled'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
@@ -26,10 +29,10 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'remark', title: '备注', minWidth: 80 },
+    { field: 'remark', title: $t('sys.post.remark'), minWidth: 80 },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -42,27 +45,31 @@ export const searchFormSchemas: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'm_LIKE_name',
-      label: '岗位名称',
+      label: $t('sys.post.postName'),
       componentProps: {
-        placeholder: '请输入岗位名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.post.postName'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_code',
-      label: '唯一编码',
+      label: $t('sys.post.uniqueCode'),
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.post.uniqueCode'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'ApiDict',
       fieldName: 'm_EQ_enabled',
-      label: '是否启用',
+      label: $t('sys.post.enabled'),
       componentProps: {
-        placeholder: '请选择',
+        placeholder: $t('sys.post.selectPlaceholder'),
         allowClear: true,
         code: 'yes_no',
         renderType: 'Select',
@@ -79,7 +86,7 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '岗位ID',
+      label: $t('sys.post.postId'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -89,10 +96,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'name',
-      label: '岗位名称',
+      label: $t('sys.post.postName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入岗位名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.post.postName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -100,10 +109,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'code',
-      label: '唯一编码',
+      label: $t('sys.post.uniqueCode'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.post.uniqueCode'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -111,11 +122,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'enabled',
-      label: '是否启用',
+      label: $t('sys.post.enabled'),
       component: 'ApiDict',
       defaultValue: 1,
       componentProps: {
-        placeholder: '请选择是否启用',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.post.enabled'),
+        }),
         code: 'yes_no',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -125,10 +138,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'sort',
-      label: '排序',
+      label: $t('sys.post.sort'),
       component: 'InputNumber',
       componentProps: {
-        placeholder: '请输入排序',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.post.sort'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -136,10 +151,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'remark',
-      label: '备注',
+      label: $t('sys.post.remark'),
       component: 'Textarea',
       componentProps: {
-        placeholder: '请输入备注',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.post.remark'),
+        }),
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },

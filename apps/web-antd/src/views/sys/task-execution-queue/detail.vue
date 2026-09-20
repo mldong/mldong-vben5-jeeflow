@@ -54,7 +54,9 @@ defineExpose(ModalApi);
     <Modal
       class="w-[40%]"
       :title="
-        type === 'Queue' ? '待执行任务队列详情' : '已完成任务的历史归档详情'
+        type === 'Queue'
+          ? $t('sys.taskQueue.queueDetail')
+          : $t('sys.taskQueue.historyDetail')
       "
     >
       <TaskExecutionQueueDetail />

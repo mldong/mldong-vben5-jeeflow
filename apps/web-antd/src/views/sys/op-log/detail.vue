@@ -33,7 +33,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[60%]" title="操作日志详情">
+    <Modal class="w-[60%]" :title="$t('sys.opLog.detailTitle')">
       <OpLogDetail />
     </Modal>
   </div>

@@ -1,6 +1,9 @@
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
+
+import { $t } from '@vben/locales';
+
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -12,12 +15,12 @@ export const gridSchemas: VxeGridProps<any> = {
   },
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'actionClass', title: '类名', minWidth: 80 },
-    { field: 'cron', title: '默认表达式', minWidth: 80 },
-    { field: 'redisCron', title: '当前表达式', minWidth: 80 },
+    { field: 'actionClass', title: $t('sys.timer.actionClass'), minWidth: 80 },
+    { field: 'cron', title: $t('sys.timer.cron'), minWidth: 80 },
+    { field: 'redisCron', title: $t('sys.timer.redisCron'), minWidth: 80 },
     {
       field: 'state',
-      title: '状态',
+      title: $t('sys.timer.state'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
@@ -26,10 +29,10 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'remark', title: '备注', minWidth: 80 },
+    { field: 'remark', title: $t('sys.timer.remark'), minWidth: 80 },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -42,18 +45,22 @@ export const searchFormSchemas: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'keywords',
-      label: '关键字',
+      label: $t('sys.timer.keywords'),
       componentProps: {
-        placeholder: '请输入关键字',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.timer.keywords'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'ApiDict',
       fieldName: 'm_EQ_state',
-      label: '状态',
+      label: $t('sys.timer.state'),
       componentProps: {
-        placeholder: '请选择状态',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.timer.state'),
+        }),
         allowClear: true,
         code: 'sys_timer_state',
         renderType: 'Select',
@@ -62,9 +69,9 @@ export const searchFormSchemas: VbenFormProps = {
     {
       component: 'ApiDict',
       fieldName: 'm_EQ_enabled',
-      label: '是否启用',
+      label: $t('sys.timer.enabled'),
       componentProps: {
-        placeholder: '请选择',
+        placeholder: $t('sys.timer.selectPlaceholder'),
         allowClear: true,
         code: 'sys_timer_state',
         renderType: 'Select',
@@ -81,7 +88,7 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '参数配置ID',
+      label: $t('sys.timer.id'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -91,10 +98,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'timerName',
-      label: '唯一编码',
+      label: $t('sys.timer.timerName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.timer.timerName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -108,10 +117,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'actionClass',
-      label: '类名',
+      label: $t('sys.timer.actionClass'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入类名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.timer.actionClass'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -125,11 +136,11 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'state',
-      label: '状态',
+      label: $t('sys.timer.state'),
       component: 'ApiDict',
       defaultValue: 1,
       componentProps: {
-        placeholder: '请选择',
+        placeholder: $t('sys.timer.selectPlaceholder'),
         code: 'sys_timer_state',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -145,10 +156,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'cron',
-      label: '默认表达式',
+      label: $t('sys.timer.cron'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入默认表达式',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.timer.cron'),
+        }),
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
@@ -161,11 +174,11 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'redisCron',
-      label: '当前表达式',
+      label: $t('sys.timer.redisCron'),
       component: 'Input',
-      help: '仅暂时状态可编辑，表达式说明：秒 分 时 日 月 周 年(可选)',
+      help: $t('sys.timer.cronHelp'),
       componentProps: {
-        placeholder: '请输入表达式',
+        placeholder: $t('sys.timer.expressionPlaceholder'),
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
@@ -179,10 +192,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'remark',
-      label: '备注',
+      label: $t('sys.timer.remark'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入备注',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.timer.remark'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',

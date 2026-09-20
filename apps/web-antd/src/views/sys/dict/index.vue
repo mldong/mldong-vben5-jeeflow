@@ -5,6 +5,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { Button, message } from 'ant-design-vue';
 
@@ -121,13 +122,13 @@ const handleDelete = (row: any) => {
     ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
   }
   sysDictRemove({ ids }).then(() => {
-    message.success('删除成功');
+    message.success($t('common.deleteSuccess'));
     gridRefreshRemove(gridApi, ids);
   });
 };
 const handleClearCache = () => {
   clearCache({}).then(() => {
-    message.success('清空字典缓存成功');
+    message.success($t('sys.dict.clearCacheSuccess'));
   });
 };
 </script>
@@ -139,46 +140,46 @@ const handleClearCache = () => {
         <TableAction
           :actions="[
             {
-              label: '新增',
+              label: $t('common.create'),
               type: 'primary',
               icon: 'ant-design:plus-outlined',
               auth: ['admin', 'sys:dict:save'],
               onClick: handleAdd.bind(null),
             },
             {
-              label: '枚举字典',
+              label: $t('sys.dict.enumDict'),
               type: 'primary',
               icon: 'ant-design:unordered-list-outlined',
               auth: ['admin', 'sys:dict:enumDictList'],
               onClick: handleEnumDict.bind(null, 'enum'),
             },
             {
-              label: '自定义字典',
+              label: $t('sys.dict.customDict'),
               type: 'primary',
               icon: 'ant-design:unordered-list-outlined',
               auth: ['admin', 'sys:dict:customDictList'],
               onClick: handleEnumDict.bind(null, 'custom'),
             },
             {
-              label: '清空字典缓存',
+              label: $t('sys.dict.clearCache'),
               type: 'primary',
               danger: true,
               icon: 'ant-design:clear-outlined',
               auth: ['admin', 'sys:dict:clearCache'],
               popConfirm: {
-                title: '确定清空字典缓存吗？',
+                title: $t('sys.dict.clearCacheConfirm'),
                 confirm: handleClearCache.bind(null),
               },
             },
           ]"
           :drop-down-actions="[
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               ifShow: hasTopTableDropDownActions,
               auth: ['admin', 'sys:dict:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, false),
               },
             },
@@ -186,7 +187,7 @@ const handleClearCache = () => {
         >
           <template #more>
             <Button style="margin-left: 8px">
-              批量操作
+              {{ $t('common.batchOperation') }}
               <Icon icon="ant-design:down-outlined" />
             </Button>
           </template>
@@ -197,14 +198,14 @@ const handleClearCache = () => {
         <TableAction
           :actions="[
             {
-              label: '详情',
+              label: $t('common.detail'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:dict:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
-              label: '字典项',
+              label: $t('sys.dict.dictItem'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:dictItem:page'],
@@ -213,7 +214,7 @@ const handleClearCache = () => {
           ]"
           :drop-down-actions="[
             {
-              label: '编辑',
+              label: $t('common.edit'),
               type: 'link',
               size: 'small',
               icon: 'ant-design:edit-outlined',
@@ -221,11 +222,11 @@ const handleClearCache = () => {
               onClick: handleEdit.bind(null, row),
             },
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               auth: ['admin', 'sys:dict:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, row),
               },
             },

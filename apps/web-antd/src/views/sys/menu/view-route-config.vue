@@ -15,7 +15,7 @@ defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[60%]" title="查看路由配置">
+    <Drawer class="w-[60%]" :title="$t('sys.menu.viewRouteConfig')">
       <pre>
         <code>{{ record }}</code>
       </pre>

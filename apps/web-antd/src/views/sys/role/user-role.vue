@@ -5,6 +5,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { ref } from 'vue';
 
 import { useVbenDrawer } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { Button, message } from 'ant-design-vue';
 
@@ -27,27 +28,33 @@ const formOptions: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'm_LIKE_userName',
-      label: '用户名',
+      label: $t('sys.user.userName'),
       componentProps: {
-        placeholder: '请输入用户名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.userName'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_realName',
-      label: '姓名',
+      label: $t('sys.user.realName'),
       componentProps: {
-        placeholder: '请输入姓名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.realName'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_mobilePhone',
-      label: '手机号码',
+      label: $t('sys.user.mobilePhone'),
       componentProps: {
-        placeholder: '请输入手机号码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.mobilePhone'),
+        }),
         allowClear: true,
       },
     },
@@ -56,12 +63,12 @@ const formOptions: VbenFormProps = {
 const gridOptions: VxeGridProps<any> = {
   columns: [
     { type: 'checkbox', width: 60 },
-    { field: 'userName', title: '用户名' },
-    { field: 'realName', title: '姓名' },
-    { field: 'mobilePhone', title: '手机号码' },
+    { field: 'userName', title: $t('sys.user.userName') },
+    { field: 'realName', title: $t('sys.user.realName') },
+    { field: 'mobilePhone', title: $t('sys.user.mobilePhone') },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -144,7 +151,7 @@ const handleRemoveUserRole = (row: any) => {
     };
   });
   removeUserRole(userRoles).then(() => {
-    message.success('删除成功');
+    message.success($t('common.deleteSuccess'));
     gridApi.reload();
   });
 };
@@ -152,13 +159,16 @@ defineExpose(DrawerApi);
 </script>
 <template>
   <div>
-    <Drawer class="w-[60%]" :title="`【${record?.name}】成员管理`">
+    <Drawer
+      class="w-[60%]"
+      :title="$t('sys.role.membersTitle', { name: record?.name })"
+    >
       <Grid>
         <template #toolbar-buttons>
           <TableAction
             :actions="[
               {
-                label: '添加用户',
+                label: $t('sys.role.addUser'),
                 type: 'primary',
                 icon: 'ant-design:plus-outlined',
                 auth: ['admin', 'sys:rbac:saveUserRole'],
@@ -167,12 +177,12 @@ defineExpose(DrawerApi);
             ]"
             :drop-down-actions="[
               {
-                label: '移除用户',
+                label: $t('sys.role.removeUser'),
                 icon: 'ant-design:delete-outlined',
                 ifShow: hasTopTableDropDownActions,
                 auth: ['admin', 'sys:rbac:removeUserRole'],
                 popConfirm: {
-                  title: '确定移除用户吗？',
+                  title: $t('sys.role.removeUserConfirm'),
                   confirm: handleRemoveUserRole.bind(null, false),
                 },
               },
@@ -180,7 +190,7 @@ defineExpose(DrawerApi);
           >
             <template #more>
               <Button style="margin-left: 8px">
-                批量操作
+                {{ $t('common.batchOperation') }}
                 <Icon icon="ant-design:down-outlined" />
               </Button>
             </template>
@@ -190,13 +200,13 @@ defineExpose(DrawerApi);
           <TableAction
             :actions="[
               {
-                label: '移除用户',
+                label: $t('sys.role.removeUser'),
                 type: 'link',
                 icon: 'ant-design:delete-outlined',
                 size: 'small',
                 auth: ['admin', 'sys:rbac:removeUserRole'],
                 popConfirm: {
-                  title: '确定移除用户吗？',
+                  title: $t('sys.role.removeUserConfirm'),
                   confirm: handleRemoveUserRole.bind(null, row),
                 },
               },

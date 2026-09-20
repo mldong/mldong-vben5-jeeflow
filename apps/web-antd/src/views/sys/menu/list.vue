@@ -4,6 +4,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -135,7 +136,7 @@ const handleDelete = (row: any) => {
     ids.push(...getChildIds(row));
   }
   sysMenuRemove({ ids }).then(() => {
-    message.success('删除成功');
+    message.success($t('common.deleteSuccess'));
     reload();
   });
 };
@@ -165,7 +166,7 @@ const handleExpandAndCollapse = () => {
         <TableAction
           :actions="[
             {
-              label: '新增',
+              label: $t('common.create'),
               type: 'primary',
               icon: 'ant-design:plus-outlined',
               auth: ['admin', 'sys:menu:save'],
@@ -174,7 +175,7 @@ const handleExpandAndCollapse = () => {
               }),
             },
             {
-              label: isExpand ? '折叠' : '展开',
+              label: isExpand ? $t('sys.menu.collapse') : $t('sys.menu.expand'),
               type: 'primary',
               icon: isExpand
                 ? 'ant-design:menu-fold-outlined'
@@ -189,14 +190,14 @@ const handleExpandAndCollapse = () => {
         <TableAction
           :actions="[
             {
-              label: '详情',
+              label: $t('common.detail'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:menu:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
-              label: '编辑',
+              label: $t('common.edit'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:menu:update'],
@@ -205,7 +206,7 @@ const handleExpandAndCollapse = () => {
           ]"
           :drop-down-actions="[
             {
-              label: '添加下级',
+              label: $t('sys.menu.addChild'),
               type: 'link',
               icon: 'ant-design:plus-outlined',
               size: 'small',
@@ -216,11 +217,11 @@ const handleExpandAndCollapse = () => {
               }),
             },
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               auth: ['admin', 'sys:menu:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, row),
               },
             },

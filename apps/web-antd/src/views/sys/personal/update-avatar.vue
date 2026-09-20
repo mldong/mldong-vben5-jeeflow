@@ -3,6 +3,7 @@ import type { UploadChangeParam } from 'ant-design-vue';
 
 import { computed } from 'vue';
 
+import { $t } from '@vben/locales';
 import { useAccessStore, useUserStore } from '@vben/stores';
 
 import { Avatar, message, Upload } from 'ant-design-vue';
@@ -39,7 +40,7 @@ const handleChange = (info: UploadChangeParam) => {
     updateAvatar({
       avatar: info.file.response.data.url,
     }).then(() => {
-      message.success('修改头像成功');
+      message.success($t('sys.personal.avatarUpdateSuccess'));
       userStore.setUserInfo({
         ...userStore.userInfo,
         avatar: info.file.response.data.fullUrl ?? info.file.response.data.url,

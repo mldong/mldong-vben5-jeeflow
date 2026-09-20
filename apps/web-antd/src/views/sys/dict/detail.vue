@@ -33,7 +33,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[40%]" title="字典详情">
+    <Modal class="w-[40%]" :title="$t('sys.dict.dictDetail')">
       <DictDetail />
     </Modal>
   </div>

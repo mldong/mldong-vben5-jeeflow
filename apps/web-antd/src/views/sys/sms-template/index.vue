@@ -5,6 +5,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { Button, message } from 'ant-design-vue';
 
@@ -119,7 +120,7 @@ const handleDelete = (row: any) => {
     ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
   }
   sysSmsTemplateRemove({ ids }).then(() => {
-    message.success('删除成功');
+    message.success($t('common.deleteSuccess'));
     gridRefreshRemove(gridApi, ids);
   });
 };
@@ -132,21 +133,21 @@ const handleDelete = (row: any) => {
         <TableAction
           :actions="[
             {
-              label: '新增',
+              label: $t('common.create'),
               type: 'primary',
               icon: 'ant-design:plus-outlined',
               auth: ['admin', 'sys:smsTemplate:save'],
               onClick: handleAdd.bind(null),
             },
             {
-              label: '发送通知',
+              label: $t('sys.smsTemplate.sendNotification'),
               type: 'default',
               icon: 'ant-design:send-outlined',
               auth: ['admin', 'sys:sms:sendNotification'],
               onClick: handleSendSingle.bind(null),
             },
             {
-              label: '批量发送',
+              label: $t('sys.smsTemplate.batchSend'),
               type: 'default',
               icon: 'ant-design:thunderbolt-outlined',
               auth: ['admin', 'sys:sms:batchSendNotification'],
@@ -155,12 +156,12 @@ const handleDelete = (row: any) => {
           ]"
           :drop-down-actions="[
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               ifShow: hasTopTableDropDownActions,
               auth: ['admin', 'sys:smsTemplate:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, false),
               },
             },
@@ -168,7 +169,7 @@ const handleDelete = (row: any) => {
         >
           <template #more>
             <Button style="margin-left: 8px">
-              批量操作
+              {{ $t('common.batchOperation') }}
               <Icon icon="ant-design:down-outlined" />
             </Button>
           </template>
@@ -179,14 +180,14 @@ const handleDelete = (row: any) => {
         <TableAction
           :actions="[
             {
-              label: '详情',
+              label: $t('common.detail'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:smsTemplate:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
-              label: '编辑',
+              label: $t('common.edit'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:smsTemplate:update'],
@@ -195,11 +196,11 @@ const handleDelete = (row: any) => {
           ]"
           :drop-down-actions="[
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               auth: ['admin', 'sys:smsTemplate:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, row),
               },
             },

@@ -1,6 +1,9 @@
 import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
+
+import { $t } from '@vben/locales';
+
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
   toolbarConfig: {
@@ -14,7 +17,7 @@ export const gridSchemas: VxeGridProps<any> = {
     { type: 'checkbox', width: 60 },
     {
       field: 'groupCode',
-      title: '所属分组',
+      title: $t('sys.dict.groupCode'),
       minWidth: 80,
       cellRender: {
         name: 'ApiDict',
@@ -23,12 +26,12 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'name', title: '字典名称', minWidth: 80 },
-    { field: 'code', title: '唯一编码', minWidth: 80 },
-    { field: 'sort', title: '排序', width: 80 },
+    { field: 'name', title: $t('sys.dict.dictName'), minWidth: 80 },
+    { field: 'code', title: $t('sys.dict.uniqueCode'), minWidth: 80 },
+    { field: 'sort', title: $t('sys.dict.sort'), width: 80 },
     {
       field: 'dataType',
-      title: '数据类型',
+      title: $t('sys.dict.dataType'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
@@ -39,7 +42,7 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       field: 'enabled',
-      title: '是否启用',
+      title: $t('sys.dict.enabled'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
@@ -50,7 +53,7 @@ export const gridSchemas: VxeGridProps<any> = {
     },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -63,9 +66,9 @@ export const searchFormSchemas: VbenFormProps = {
     {
       component: 'ApiDict',
       fieldName: 'm_IN_groupCode',
-      label: '所属分组',
+      label: $t('sys.dict.groupCode'),
       componentProps: {
-        placeholder: '请选择',
+        placeholder: $t('sys.dict.selectPlaceholder'),
         allowClear: true,
         code: 'sys_config_group_code',
         renderType: 'Select',
@@ -75,27 +78,29 @@ export const searchFormSchemas: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'm_LIKE_name',
-      label: '字典名称',
+      label: $t('sys.dict.dictName'),
       componentProps: {
-        placeholder: '请输入岗位名称',
+        placeholder: $t('sys.dict.nameSearchPlaceholder'),
         allowClear: true,
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_code',
-      label: '唯一编码',
+      label: $t('sys.dict.uniqueCode'),
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.dict.uniqueCode'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'ApiDict',
       fieldName: 'm_EQ_enabled',
-      label: '是否启用',
+      label: $t('sys.dict.enabled'),
       componentProps: {
-        placeholder: '请选择',
+        placeholder: $t('sys.dict.selectPlaceholder'),
         allowClear: true,
         code: 'yes_no',
         renderType: 'Select',
@@ -112,7 +117,7 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '字典ID',
+      label: $t('sys.dict.dictId'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -122,11 +127,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'groupCode',
-      label: '所属分组',
+      label: $t('sys.dict.groupCode'),
       component: 'ApiDict',
       defaultValue: 'default',
       componentProps: {
-        placeholder: '请选择所属分组',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.dict.groupCode'),
+        }),
         code: 'sys_dict_group_code',
         renderType: 'Select',
       },
@@ -135,10 +142,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'name',
-      label: '字典名称',
+      label: $t('sys.dict.dictName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入字典名称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.dict.dictName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -146,10 +155,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'code',
-      label: '唯一编码',
+      label: $t('sys.dict.uniqueCode'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入唯一编码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.dict.uniqueCode'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
@@ -157,11 +168,11 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'dataType',
-      label: '数据类型',
+      label: $t('sys.dict.dataType'),
       component: 'ApiDict',
       defaultValue: 1,
       componentProps: {
-        placeholder: '请选择',
+        placeholder: $t('sys.dict.selectPlaceholder'),
         code: 'sys_dict_data_type',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -171,11 +182,13 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'enabled',
-      label: '是否启用',
+      label: $t('sys.dict.enabled'),
       component: 'ApiDict',
       defaultValue: 1,
       componentProps: {
-        placeholder: '请选择是否启用',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.dict.enabled'),
+        }),
         code: 'yes_no',
         isBtn: true,
         renderType: 'RadioGroup',
@@ -185,20 +198,24 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'sort',
-      label: '排序',
+      label: $t('sys.dict.sort'),
       component: 'InputNumber',
       componentProps: {
-        placeholder: '请输入排序',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.dict.sort'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'remark',
-      label: '备注',
+      label: $t('sys.dict.remark'),
       component: 'Textarea',
       componentProps: {
-        placeholder: '请输入备注',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.dict.remark'),
+        }),
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },

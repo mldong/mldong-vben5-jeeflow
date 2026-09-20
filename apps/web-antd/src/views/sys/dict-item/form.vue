@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -56,7 +57,7 @@ const [Modal, modalApi] = useVbenModal({
           dictId: props.dictId,
         })
           .then(() => {
-            message.success('保存成功');
+            message.success($t('common.saveSuccess'));
             if (isUpdate.value) {
               gridApi.value?.query();
             } else {
@@ -75,7 +76,14 @@ const [Modal, modalApi] = useVbenModal({
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal :title="isUpdate ? '编辑字典项' : '新增字典项'" class="w-[40%]">
+  <Modal
+    :title="
+      isUpdate
+        ? $t('sys.dictItem.editDictItem')
+        : $t('sys.dictItem.addDictItem')
+    "
+    class="w-[40%]"
+  >
     <div class="common-form">
       <DictItemForm />
     </div>

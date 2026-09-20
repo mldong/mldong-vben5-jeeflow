@@ -4,6 +4,7 @@ import type { DescItem } from '#/components/description';
 import { h, ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 import { useUserStore } from '@vben/stores';
 
 import { Card, Space, TabPane, Tabs, Tag } from 'ant-design-vue';
@@ -20,43 +21,43 @@ const userStore = useUserStore();
 const schema: DescItem[] = [
   {
     field: 'userName',
-    label: '用户名',
+    label: $t('sys.user.userName'),
     component: 'Input',
     span: 12,
   },
   {
     field: 'nickName',
-    label: '昵称',
+    label: $t('sys.user.nickName'),
     component: 'Input',
     span: 12,
   },
   {
     field: 'mobilePhone',
-    label: '手机号码',
+    label: $t('sys.user.mobilePhone'),
     component: 'Input',
     span: 12,
   },
   {
     field: 'tel',
-    label: '联系电话',
+    label: $t('sys.user.tel'),
     component: 'Input',
     span: 12,
   },
   {
     field: 'email',
-    label: '邮箱',
+    label: $t('sys.user.email'),
     component: 'Input',
     span: 12,
   },
   {
     field: 'deptName',
-    label: '所属部门',
+    label: $t('sys.user.deptName'),
     component: 'Input',
     span: 12,
   },
   {
     field: 'roleNames',
-    label: '所属角色',
+    label: $t('sys.user.ownedRoles'),
     component: '',
     render: (val) => {
       if (!val) return h('span');
@@ -90,7 +91,7 @@ const schema: DescItem[] = [
   },
   {
     field: 'lastLoginTime',
-    label: '上次登录时间',
+    label: $t('sys.personal.lastLoginTime'),
     component: 'Input',
     span: 12,
   },
@@ -120,13 +121,13 @@ const handleChange = (key: any) => {
       </Card>
       <Card class="col-span-2">
         <Tabs @change="handleChange">
-          <TabPane key="1" tab="基本设置">
+          <TabPane key="1" :tab="$t('sys.personal.basicSettings')">
             <UpdateInfo />
           </TabPane>
-          <TabPane key="2" tab="修改密码">
+          <TabPane key="2" :tab="$t('sys.personal.changePassword')">
             <UpdatePassword ref="updatePasswordRef" />
           </TabPane>
-          <TabPane key="3" tab="在线设备">
+          <TabPane key="3" :tab="$t('sys.personal.onlineDevices')">
             <OnlineDevice />
           </TabPane>
         </Tabs>

@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -41,7 +42,7 @@ const [Modal, modalApi] = useVbenModal({
         const submitApi = record.value?.id ? sysPostUpdate : sysPostSave;
         submitApi(values)
           .then(() => {
-            message.success('保存成功');
+            message.success($t('common.saveSuccess'));
             if (isUpdate.value) {
               gridApi.value?.query();
             } else {
@@ -60,7 +61,10 @@ const [Modal, modalApi] = useVbenModal({
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal :title="isUpdate ? '编辑岗位' : '新增岗位'" class="w-[40%]">
+  <Modal
+    :title="isUpdate ? $t('sys.post.editPost') : $t('sys.post.addPost')"
+    class="w-[40%]"
+  >
     <div class="common-form">
       <PostForm />
     </div>

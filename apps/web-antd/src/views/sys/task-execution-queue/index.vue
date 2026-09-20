@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 
 import { useAccess } from '@vben/access';
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 import { usePreferences } from '@vben/preferences';
 
 import { TabPane, Tabs } from 'ant-design-vue';
@@ -16,13 +17,13 @@ const tabList = computed(() => {
   const res = [];
   if (hasAccessByCodes(['admin', 'sys:taskExecutionQueue:page'])) {
     res.push({
-      label: '待处理任务',
+      label: $t('sys.taskQueue.pendingTasks'),
       value: 'Queue',
     });
   }
   if (hasAccessByCodes(['admin', 'sys:taskExecutionHistory:page'])) {
     res.push({
-      label: '历史记录',
+      label: $t('sys.taskQueue.history'),
       value: 'History',
     });
   }

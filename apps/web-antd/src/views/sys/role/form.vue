@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -44,7 +45,7 @@ const [Modal, modalApi] = useVbenModal({
         const submitApi = record.value?.id ? sysRoleUpdate : sysRoleSave;
         submitApi(values)
           .then(() => {
-            message.success('保存成功');
+            message.success($t('common.saveSuccess'));
             if (isUpdate.value) {
               gridApi.value?.query();
             } else {
@@ -63,7 +64,10 @@ const [Modal, modalApi] = useVbenModal({
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal :title="isUpdate ? '编辑角色' : '新增角色'" class="w-[40%]">
+  <Modal
+    :title="isUpdate ? $t('sys.role.editRole') : $t('sys.role.addRole')"
+    class="w-[40%]"
+  >
     <div class="common-form">
       <RoleForm />
     </div>

@@ -5,6 +5,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { Button, message } from 'ant-design-vue';
 
@@ -78,7 +79,7 @@ const handleDelete = (row: any) => {
     ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
   }
   sysMessageRemove({ ids }).then(() => {
-    message.success('删除成功');
+    message.success($t('common.deleteSuccess'));
     gridRefreshRemove(gridApi, ids);
   });
 };
@@ -91,7 +92,7 @@ const handleSetRead = (row: any) => {
     ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
   }
   sysMessageSetRead({ ids }).then(() => {
-    message.success('设置已读成功');
+    message.success($t('sys.message.setReadSuccess'));
     gridApi.query();
   });
 };
@@ -150,31 +151,31 @@ const navigateTo = (message: any) => {
         <TableAction
           :actions="[
             {
-              label: '批量设置已读',
+              label: $t('sys.message.batchSetRead'),
               type: 'primary',
               disabled: !hasTopTableDropDownActions,
               icon: 'ant-design:setting-outlined',
               popConfirm: {
-                title: '确定批量设置已读吗？',
+                title: $t('sys.message.batchSetReadConfirm'),
                 confirm: handleSetRead.bind(null, false),
               },
             },
             {
-              label: '批量删除',
+              label: $t('sys.message.batchDelete'),
               type: 'primary',
               disabled: !hasTopTableDropDownActions,
               icon: 'ant-design:delete-outlined',
               popConfirm: {
-                title: '确定批量删除吗？',
+                title: $t('sys.message.batchDeleteConfirm'),
                 confirm: handleDelete.bind(null, false),
               },
             },
             {
-              label: '全部设置已读',
+              label: $t('sys.message.setAllRead'),
               type: 'primary',
               icon: 'ant-design:setting-outlined',
               popConfirm: {
-                title: '确定全部设置已读吗？',
+                title: $t('sys.message.setAllReadConfirm'),
                 confirm: handleSetRead.bind(null, false),
               },
             },
@@ -182,7 +183,7 @@ const navigateTo = (message: any) => {
         >
           <template #more>
             <Button style="margin-left: 8px">
-              批量操作
+              {{ $t('common.batchOperation') }}
               <Icon icon="ant-design:down-outlined" />
             </Button>
           </template>
@@ -193,18 +194,18 @@ const navigateTo = (message: any) => {
         <TableAction
           :actions="[
             {
-              label: '设置已读',
+              label: $t('sys.message.setRead'),
               type: 'link',
               size: 'small',
               disabled: row.isRead === 1,
               onClick: handleSetRead.bind(null, row),
             },
             {
-              label: '删除',
+              label: $t('common.delete'),
               type: 'link',
               size: 'small',
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, row),
               },
             },

@@ -4,6 +4,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { h, ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 import { useAccessStore } from '@vben/stores';
 import { cloneDeep } from '@vben/utils';
 
@@ -13,7 +14,6 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { menuSyncRoute } from '#/api/sys/menu';
 import Icon from '#/components/icon/icon.vue';
 import { TableAction } from '#/components/table-action';
-import { $t } from '#/locales';
 import { omit } from '#/util/tool';
 
 import ViewRouteConfig from './view-route-config.vue';
@@ -87,7 +87,7 @@ const gridOptions: VxeGridProps = {
   columns: [
     {
       field: 'name',
-      title: '路由标题',
+      title: $t('sys.menu.routeTitle'),
       minWidth: 80,
       treeNode: true,
       align: 'left',
@@ -118,23 +118,23 @@ const gridOptions: VxeGridProps = {
     },
     {
       field: 'type',
-      title: '菜单类型',
+      title: $t('sys.menu.menuType'),
       width: 80,
       slots: {
         default: 'type',
       },
     },
-    { field: 'code', title: '路由名称(权限标识)', minWidth: 80 },
-    { field: 'path', title: '路由/接口地址', minWidth: 80 },
+    { field: 'code', title: $t('sys.menu.routeCode'), minWidth: 80 },
+    { field: 'path', title: $t('sys.menu.routePath'), minWidth: 80 },
 
     {
-      title: '是否同步',
+      title: $t('sys.menu.synced'),
       width: 80,
       field: 'ignoreSync',
       slots: { default: 'ignoreSync' },
     },
     {
-      title: '可访问权限定义',
+      title: $t('sys.menu.permsDefinition'),
       field: 'perms',
       minWidth: 80,
       slots: { default: 'perms' },
@@ -159,7 +159,7 @@ const handleUpdateRoute = () => {
   loading.value = true;
   menuSyncRoute(treeData)
     .then(() => {
-      message.success('路由同步成功！');
+      message.success($t('sys.menu.syncRouteSuccess'));
     })
     .finally(() => {
       loading.value = false;
@@ -178,23 +178,31 @@ const handleOpenViewRouteConfig = () => {
   <Page auto-content-height>
     <Grid>
       <template #type="{ row }">
-        <Tag v-if="row.type === 1" color="orange">目录</Tag>
-        <Tag v-else-if="row.type === 2" color="orange">菜单</Tag>
-        <Tag v-else-if="row.type === 3" color="orange">按钮</Tag>
-        <Tag v-else-if="row.type === 4" color="orange">接口</Tag>
-        <Tag v-else color="blue">其他</Tag>
+        <Tag v-if="row.type === 1" color="orange">
+          {{ $t('sys.menu.typeDirectory') }}
+        </Tag>
+        <Tag v-else-if="row.type === 2" color="orange">
+          {{ $t('sys.menu.typeMenu') }}
+        </Tag>
+        <Tag v-else-if="row.type === 3" color="orange">
+          {{ $t('sys.menu.typeButton') }}
+        </Tag>
+        <Tag v-else-if="row.type === 4" color="orange">
+          {{ $t('sys.menu.typeApi') }}
+        </Tag>
+        <Tag v-else color="blue">{{ $t('sys.menu.typeOther') }}</Tag>
       </template>
       <template #perms="{ row }">
         <Tag v-for="item in row.perms || []" :key="item">{{ item }}</Tag>
       </template>
       <template #ignoreSync="{ row }">
-        <span>{{ row.ignoreSync ? '否' : '是' }}</span>
+        <span>{{ row.ignoreSync ? $t('common.no') : $t('common.yes') }}</span>
       </template>
       <template #toolbar-buttons>
         <TableAction
           :actions="[
             {
-              label: '同步路由清单',
+              label: $t('sys.menu.syncRouteList'),
               type: 'primary',
               icon: 'ant-design:sync-outlined',
               auth: ['admin'],
@@ -202,7 +210,7 @@ const handleOpenViewRouteConfig = () => {
               onClick: handleUpdateRoute.bind(null),
             },
             {
-              label: '查看路由配置',
+              label: $t('sys.menu.viewRouteConfig'),
               type: 'primary',
               icon: 'ant-design:eye-outlined',
               auth: ['admin', 'btn:route:config'],

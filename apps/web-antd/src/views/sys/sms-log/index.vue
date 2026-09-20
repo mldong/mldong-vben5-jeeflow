@@ -91,14 +91,14 @@ const handleTaskHistoryDetail = (row: any) => {
         <TableAction
           :actions="[
             {
-              label: '详情',
+              label: $t('common.detail'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:smsLog:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
-              label: '查看任务执行记录',
+              label: $t('sys.smsLog.viewTaskRecord'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:taskExecutionQueue:detail'],
@@ -107,7 +107,7 @@ const handleTaskHistoryDetail = (row: any) => {
               onClick: handleTaskQueueDetail.bind(null, row),
             },
             {
-              label: '历史记录详情',
+              label: $t('sys.smsLog.historyDetail'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:taskExecutionHistory:detail'],

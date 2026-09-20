@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { h, ref } from 'vue';
 
+import { $t } from '@vben/locales';
+
 import { Button, message } from 'ant-design-vue';
 
 import { useVbenForm, z } from '#/adapter/form';
@@ -16,7 +18,7 @@ const [BasicForm, formApi] = useVbenForm({
   },
   showDefaultActions: false,
   submitButtonOptions: {
-    content: '更新信息',
+    content: $t('sys.personal.changePassword'),
   },
   resetButtonOptions: {
     show: false,
@@ -24,54 +26,57 @@ const [BasicForm, formApi] = useVbenForm({
   schema: [
     {
       fieldName: 'password',
-      label: '旧密码',
+      label: $t('sys.personal.oldPassword'),
       component: 'InputPassword',
       componentProps: {
-        placeholder: '请输入旧密码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.personal.oldPassword'),
+        }),
       },
       formItemClass: 'col-span-1',
       rules: 'required',
     },
     {
       fieldName: 'newPassword',
-      label: '新密码',
-      help: '5-18位数字、字母、特殊字符组成。',
+      label: $t('sys.personal.newPassword'),
+      help: $t('sys.user.passwordHelp'),
       component: 'InputPassword',
       componentProps: {
-        placeholder: '请输入新密码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.personal.newPassword'),
+        }),
       },
       formItemClass: 'col-span-1',
       rules: z
         .string()
-        .regex(/[\w!@#$%^&*]{5,18}/, '密码由5-18位数字、字母、特殊字符组成。'),
+        .regex(/[\w!@#$%^&*]{5,18}/, $t('sys.user.passwordRule')),
     },
     {
       fieldName: 'confirmPassword',
-      label: '确认密码',
-      help: '5-18位数字、字母、特殊字符组成。',
+      label: $t('sys.user.confirmPassword'),
+      help: $t('sys.user.passwordHelp'),
       component: 'InputPassword',
       componentProps: {
-        placeholder: '请输入确认密码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.confirmPassword'),
+        }),
       },
       formItemClass: 'col-span-1',
       rules: z
         .string()
-        .regex(/[\w!@#$%^&*]{5,18}/, '密码由5-18位数字、字母、特殊字符组成。'),
+        .regex(/[\w!@#$%^&*]{5,18}/, $t('sys.user.passwordRule')),
       dependencies: {
         triggerFields: ['confirmPassword'],
         rules: (values) => {
           return z
             .string()
-            .regex(
-              /[\w!@#$%^&*]{5,18}/,
-              '密码由5-18位数字、字母、特殊字符组成。',
-            )
+            .regex(/[\w!@#$%^&*]{5,18}/, $t('sys.user.passwordRule'))
             .refine(
               (confirmPassword) => {
                 return confirmPassword === values.newPassword;
               },
               {
-                message: '确认密码必须与密码一致',
+                message: $t('sys.user.confirmPasswordMismatch'),
               },
             );
         },
@@ -88,13 +93,13 @@ const [BasicForm, formApi] = useVbenForm({
             Button,
             {
               type: 'primary',
-              // eslint-disable-next-line no-use-before-define
+
               onClick: handleSubmit.bind(null),
               loading: loading.value,
             },
             {
               default() {
-                return '修改密码';
+                return $t('sys.personal.changePassword');
               },
             },
           ),
@@ -112,7 +117,7 @@ const handleSubmit = () => {
       loading.value = true;
       updatePwd(values)
         .then(() => {
-          message.success('保存成功');
+          message.success($t('common.saveSuccess'));
           formApi.resetForm();
         })
         .finally(() => {

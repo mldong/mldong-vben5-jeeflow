@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -47,7 +48,7 @@ const [Modal, modalApi] = useVbenModal({
           : sysTaskExecutionQueueSave;
         submitApi(values)
           .then(() => {
-            message.success('保存成功');
+            message.success($t('common.saveSuccess'));
             if (isUpdate.value) {
               gridApi.value?.query();
             } else {
@@ -67,7 +68,7 @@ defineExpose(modalApi);
 </script>
 <template>
   <Modal
-    :title="isUpdate ? '编辑待执行任务队列' : '新增待执行任务队列'"
+    :title="isUpdate ? $t('sys.taskQueue.edit') : $t('sys.taskQueue.add')"
     class="w-[40%]"
   >
     <div class="common-form">
