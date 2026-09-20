@@ -131,12 +131,13 @@ class PreferenceManager {
       this.customPreferencesExtension,
     );
 
-    // 加载缓存的偏好设置，并仅用缓存补齐初始化配置中未显式设置的字段
+    // 加载缓存的偏好设置：缓存必须压过初始配置（overrides+defaults），
+    // 否则用户上次选择的语言/主题等刷新即丢。769c970e 曾反转此顺序导致回归。
     const cachedPreferences = (await this.loadFromCache()) || {};
     const mergedPreference = merge(
       {},
-      this.initialPreferences, // 初始化配置优先，缓存仅补齐缺失字段
       cachedPreferences,
+      this.initialPreferences,
     );
 
     // 更新偏好设置
