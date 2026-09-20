@@ -4,6 +4,7 @@ import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 import { h, ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -35,10 +36,14 @@ const handlePage = (params: any) => {
 };
 const gridOptions: VxeGridProps<any> = {
   columns: [
-    { field: 'tokenValue', title: 'Token凭证', minWidth: 80 },
+    {
+      field: 'tokenValue',
+      title: $t('sys.onlineUser.tokenValue'),
+      minWidth: 80,
+    },
     {
       field: 'loginTime',
-      title: '登录于',
+      title: $t('sys.onlineUser.loginTime'),
       minWidth: 80,
       slots: {
         default: ({ row }) => {
@@ -57,12 +62,16 @@ const gridOptions: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'loginIp', title: '登录IP', minWidth: 80 },
-    { field: 'loginBrowser', title: '浏览器', minWidth: 80 },
+    { field: 'loginIp', title: $t('sys.onlineUser.loginIp'), minWidth: 80 },
+    {
+      field: 'loginBrowser',
+      title: $t('sys.onlineUser.browser'),
+      minWidth: 80,
+    },
     {
       field: 'expireTime',
       minWidth: 80,
-      title: '凭证失效于',
+      title: $t('sys.onlineUser.tokenExpires'),
       slots: {
         default: ({ row }) => {
           return h('div', { class: 'text-center' }, [
@@ -82,7 +91,7 @@ const gridOptions: VxeGridProps<any> = {
     },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -130,7 +139,10 @@ const handleDelete = (record: any, type: string) => {
   }
   const api =
     type === 'logoutByTokenValue' ? logoutByTokenValue : kickoutByTokenValue;
-  const msg = type === 'logoutByTokenValue' ? '强制注销成功' : '踢下线成功';
+  const msg =
+    type === 'logoutByTokenValue'
+      ? $t('sys.onlineUser.logoutSuccess')
+      : $t('sys.onlineUser.kickoutSuccess');
   api({
     ids,
   }).then(() => {
@@ -145,40 +157,45 @@ const handleDelete = (record: any, type: string) => {
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal class="w-[60%]" title="在线用户详情">
+  <Modal class="w-[60%]" :title="$t('sys.onlineUser.title')">
     <Grid>
       <template #toolbar-actions>
-        账号 {{ record.userName }} （{{ record.realName }}）目前已在
-        {{ record.tokenList?.length }} 个客户端登录
+        {{
+          $t('sys.onlineUser.loggedInClients', {
+            userName: record.userName,
+            realName: record.realName,
+            count: record.tokenList?.length,
+          })
+        }}
       </template>
       <template #ACTION="{ row }">
         <TableAction
           :actions="[
             {
-              label: '踢下线',
+              label: $t('sys.onlineUser.kickout'),
               size: 'small',
               popConfirm: {
-                title: '确定踢下线吗？',
+                title: $t('sys.onlineUser.kickoutConfirm'),
                 confirm: handleDelete.bind(null, row, 'kickoutByTokenValue'),
               },
               disabled: row.isCurrentUser || row.superAdmin,
               tooltip:
                 row.isCurrentUser || row.superAdmin
-                  ? '当前用户或超级管理员不允许踢下线！'
+                  ? $t('sys.onlineUser.kickoutDenied')
                   : undefined,
               auth: ['admin', 'sys:user:kickoutByTokenValue'], // 根据权限控制是否显示: 有权限，会显示
             },
             {
-              label: '强制注销',
+              label: $t('sys.onlineUser.logout'),
               size: 'small',
               popConfirm: {
-                title: '确定强制注销吗？',
+                title: $t('sys.onlineUser.logoutConfirm'),
                 confirm: handleDelete.bind(null, row, 'logoutByTokenValue'),
               },
               disabled: row.isCurrentUser || row.superAdmin,
               tooltip:
                 row.isCurrentUser || row.superAdmin
-                  ? '当前用户或超级管理员不允许强制注销！'
+                  ? $t('sys.onlineUser.logoutDenied')
                   : undefined,
               auth: ['admin', 'sys:user:logoutByTokenValue'], // 根据权限控制是否显示: 有权限，会显示
             },

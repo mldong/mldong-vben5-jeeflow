@@ -4,11 +4,12 @@ import type { App } from 'vue';
 
 import type { LocaleSetupOptions, SupportedLanguagesType } from '@vben/locales';
 
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 import {
   $t,
   setupI18n as coreSetup,
+  i18n,
   loadLocalesMapFromDir,
 } from '@vben/locales';
 import { preferences } from '@vben/preferences';
@@ -97,6 +98,18 @@ async function setupI18n(app: App, options: LocaleSetupOptions = {}) {
     missingWarn: !import.meta.env.PROD,
     ...options,
   });
+  // schemas 是模块级常量，$t 在首次 import 时已求值；上游软刷新（layout 清 tab 缓存）
+  // 无法让 ES module 缓存里的 schema 文案重新取值，切语言必须整页重载
+  let initialized = false;
+  watch(
+    () => i18n.global.locale.value,
+    () => {
+      if (initialized) {
+        location.reload();
+      }
+    },
+  );
+  initialized = true;
 }
 
 export { $t, antdLocale, setupI18n };

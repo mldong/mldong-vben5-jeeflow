@@ -1,0 +1,13 @@
+{
+  "saveSuccess": "Saved successfully",
+  "deleteSuccess": "Deleted successfully",
+  "operateSuccess": "Operation successful",
+  "confirmDelete": "Are you sure you want to delete?",
+  "batchOperation": "Batch Actions",
+  "detail": "Details",
+  "operation": "Actions",
+  "keywordSearch": "Keyword search",
+  "pleaseInput": "Please enter {field}",
+  "pleaseSelect": "Please select {field}",
+  "edit": "Edit"
+}

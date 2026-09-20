@@ -4,6 +4,7 @@ import type { VbenFormProps } from '#/adapter/form';
 import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message } from 'ant-design-vue';
 
@@ -16,7 +17,7 @@ const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'userId',
-      label: '用户ID',
+      label: $t('sys.user.userId'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -26,11 +27,11 @@ const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'roleIdList',
-      label: '选择角色',
+      label: $t('sys.user.selectRole'),
       component: 'ApiCheckboxClassGroup',
       componentProps: () => {
         return {
-          placeholder: '请选择角色',
+          placeholder: $t('sys.user.rolePlaceholder'),
           allowClear: true,
           api: '/sys/role/select',
         };
@@ -59,7 +60,7 @@ const [Modal, modalApi] = useVbenModal({
         modalApi.setState({ loading: true, confirmLoading: true });
         grantRole(values)
           .then(() => {
-            message.success('保存成功');
+            message.success($t('common.saveSuccess'));
             gridApi.value.reload();
             modalApi.close();
           })
@@ -73,7 +74,7 @@ const [Modal, modalApi] = useVbenModal({
 defineExpose(modalApi);
 </script>
 <template>
-  <Modal class="w-[60%]" title="授权角色">
+  <Modal class="w-[60%]" :title="$t('sys.user.grantRole')">
     <GrantRoleForm />
   </Modal>
 </template>

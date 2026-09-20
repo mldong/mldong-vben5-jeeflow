@@ -7,6 +7,7 @@ import { computed, reactive, ref } from 'vue';
 import { useAccess } from '@vben/access';
 import { ColPage } from '@vben/common-ui';
 import { useIsMobile, useTabs } from '@vben/hooks';
+import { $t } from '@vben/locales';
 import { useAccessStore, useUserStore } from '@vben/stores';
 
 import { Button, message, Tooltip } from 'ant-design-vue';
@@ -139,7 +140,7 @@ const handleResetPassword = (row: any) => {
     ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
   }
   resetPassword({ ids }).then(() => {
-    message.success('重置密码成功');
+    message.success($t('sys.user.resetPasswordSuccess'));
     gridApi.query();
   });
 };
@@ -150,7 +151,7 @@ const handlePlayUser = (row: any) => {
   }).then((data) => {
     accessStore.setAccessToken(data.token);
     accessStore.setRefreshToken(data.refreshToken);
-    message.success('用户扮演成功！');
+    message.success($t('sys.user.playUserSuccess'));
     const { closeCurrentTab } = useTabs();
     closeCurrentTab();
     setTimeout(() => {
@@ -167,7 +168,7 @@ const handleLocked = (record: any) => {
   locked({
     ids,
   }).then(() => {
-    message.success('锁定用户成功');
+    message.success($t('sys.user.lockedSuccess'));
     gridApi.query();
   });
 };
@@ -180,7 +181,7 @@ const handleUnLocked = (record: any) => {
   unLocked({
     ids,
   }).then(() => {
-    message.success('取消锁定用户成功');
+    message.success($t('sys.user.unLockedSuccess'));
     gridApi.query();
   });
 };
@@ -194,7 +195,7 @@ const handleDelete = (row: any) => {
     ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
   }
   sysUserRemove({ ids }).then(() => {
-    message.success('删除成功');
+    message.success($t('common.deleteSuccess'));
     gridRefreshRemove(gridApi, ids);
   });
 };
@@ -218,7 +219,7 @@ const colPageProps = reactive({
   <ColPage auto-content-height v-bind="colPageProps">
     <template #left="{ isCollapsed, expand }">
       <div v-if="isCollapsed" @click="expand">
-        <Tooltip title="点击展开左侧">
+        <Tooltip :title="$t('sys.user.clickExpandLeft')">
           <Button shape="circle" type="primary">
             <template #icon>
               <Icon class="text-2xl" icon="ant-design:arrow-right" />
@@ -239,7 +240,7 @@ const colPageProps = reactive({
         <TableAction
           :actions="[
             {
-              label: '新增',
+              label: $t('common.create'),
               type: 'primary',
               icon: 'ant-design:plus-outlined',
               auth: ['admin', 'sys:user:save'],
@@ -248,22 +249,22 @@ const colPageProps = reactive({
           ]"
           :drop-down-actions="[
             {
-              label: '重置密码',
+              label: $t('sys.user.resetPassword'),
               icon: 'ant-design:setting-outlined',
               ifShow: hasTopTableDropDownActions,
               auth: ['admin', 'sys:user:resetPassword'],
               popConfirm: {
-                title: `是否重置该用户密码？`,
+                title: $t('sys.user.resetPasswordConfirm'),
                 confirm: handleResetPassword.bind(null, false),
               },
             },
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               ifShow: hasTopTableDropDownActions,
               auth: ['admin', 'sys:user:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, false),
               },
             },
@@ -271,7 +272,7 @@ const colPageProps = reactive({
         >
           <template #more>
             <Button style="margin-left: 8px">
-              批量操作
+              {{ $t('common.batchOperation') }}
               <Icon icon="ant-design:down-outlined" />
             </Button>
           </template>
@@ -282,14 +283,14 @@ const colPageProps = reactive({
         <TableAction
           :actions="[
             {
-              label: '详情',
+              label: $t('common.detail'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:user:detail'],
               onClick: handleDetail.bind(null, row),
             },
             {
-              label: '编辑',
+              label: $t('common.edit'),
               type: 'link',
               size: 'small',
               auth: ['admin', 'sys:user:update'],
@@ -298,35 +299,35 @@ const colPageProps = reactive({
           ]"
           :drop-down-actions="[
             {
-              label: '扮演用户',
+              label: $t('sys.user.playUser'),
               icon: 'ant-design:play-square-outlined',
               auth: ['admin', 'sys:playUser'],
               popConfirm: {
-                title: `是否扮演该用户？`,
+                title: $t('sys.user.playUserConfirm'),
                 confirm: handlePlayUser.bind(null, row),
               },
             },
             {
-              label: '重置密码',
+              label: $t('sys.user.resetPassword'),
               icon: 'ant-design:setting-outlined',
               auth: ['admin', 'sys:user:resetPassword'],
               popConfirm: {
-                title: `是否重置该用户密码？`,
+                title: $t('sys.user.resetPasswordConfirm'),
                 confirm: handleResetPassword.bind(null, row),
               },
             },
             {
-              label: '授权角色',
+              label: $t('sys.user.grantRole'),
               icon: 'ant-design:usergroup-add-outlined',
               auth: ['admin', 'sys:user:grantRole'],
               onClick: handleGrantRole.bind(null, row),
             },
             {
-              label: '锁定用户',
+              label: $t('sys.user.locked'),
               icon: 'ant-design:lock-outlined',
               auth: ['admin', 'sys:user:locked'],
               popConfirm: {
-                title: `是否锁定该用户？`,
+                title: $t('sys.user.lockedConfirm'),
                 confirm: handleLocked.bind(null, row),
               },
               ifShow() {
@@ -338,11 +339,11 @@ const colPageProps = reactive({
               disabled: userStore.$state.userInfo?.id === row.id,
             },
             {
-              label: '取消锁定',
+              label: $t('sys.user.unLocked'),
               icon: 'ant-design:unlock-outlined',
               auth: ['admin', 'sys:user:unLocked'],
               popConfirm: {
-                title: `是否取消锁定该用户？`,
+                title: $t('sys.user.unLockedConfirm'),
                 confirm: handleUnLocked.bind(null, row),
               },
               ifShow() {
@@ -354,11 +355,11 @@ const colPageProps = reactive({
               disabled: userStore.$state.userInfo?.id === row.id,
             },
             {
-              label: '删除',
+              label: $t('common.delete'),
               icon: 'ant-design:delete-outlined',
               auth: ['admin', 'sys:user:remove'],
               popConfirm: {
-                title: '确定删除吗？',
+                title: $t('common.confirmDelete'),
                 confirm: handleDelete.bind(null, row),
               },
             },

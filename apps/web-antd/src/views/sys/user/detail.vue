@@ -47,7 +47,7 @@ defineExpose(ModalApi);
 </script>
 <template>
   <div>
-    <Modal class="w-[60%]" title="用户详情">
+    <Modal class="w-[60%]" :title="$t('sys.user.userDetail')">
       <ConfigDetail />
     </Modal>
   </div>

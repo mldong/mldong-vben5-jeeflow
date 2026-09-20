@@ -6,6 +6,7 @@ import { h, onMounted, ref } from 'vue';
 
 import { useAccess } from '@vben/access';
 import { Page } from '@vben/common-ui';
+import { $t } from '@vben/locales';
 
 import { message, Tag } from 'ant-design-vue';
 
@@ -65,9 +66,9 @@ const formOptions: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'keywords',
-      label: '关键字',
+      label: $t('sys.onlineUser.keywords'),
       componentProps: {
-        placeholder: '请输入账户ID、用户名、姓名',
+        placeholder: $t('sys.onlineUser.keywordsPlaceholder'),
         allowClear: true,
       },
     },
@@ -75,10 +76,10 @@ const formOptions: VbenFormProps = {
 };
 const gridOptions: VxeGridProps<any> = {
   columns: [
-    { field: 'id', title: '账户ID', minWidth: 80 },
+    { field: 'id', title: $t('sys.onlineUser.accountId'), minWidth: 80 },
     {
       field: 'userName',
-      title: '账户信息（用户名/姓名）',
+      title: $t('sys.onlineUser.accountInfo'),
       minWidth: 80,
       slots: {
         default: ({ row }) => {
@@ -88,7 +89,7 @@ const gridOptions: VxeGridProps<any> = {
     },
     {
       field: 'loginTime',
-      title: '会话创建于',
+      title: $t('sys.onlineUser.sessionCreated'),
       minWidth: 80,
       slots: {
         default: ({ row }) => {
@@ -109,7 +110,7 @@ const gridOptions: VxeGridProps<any> = {
     },
     {
       field: 'expireTime',
-      title: '会话失效于',
+      title: $t('sys.onlineUser.sessionExpires'),
       minWidth: 80,
       slots: {
         default: ({ row }) => {
@@ -130,7 +131,7 @@ const gridOptions: VxeGridProps<any> = {
     },
     {
       field: 'tokenList',
-      title: '登录设备',
+      title: $t('sys.onlineUser.loginDevice'),
       minWidth: 80,
       slots: {
         default: ({ row }) =>
@@ -141,13 +142,16 @@ const gridOptions: VxeGridProps<any> = {
               class: 'cursor-pointer',
               onClick: handleDetail.bind(null, row),
             },
-            () => `${row.tokenList ? row.tokenList.length : 0}个客户端`,
+            () =>
+              $t('sys.onlineUser.clientCount', {
+                count: row.tokenList ? row.tokenList.length : 0,
+              }),
           ),
       },
     },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -171,7 +175,7 @@ const gridOptions: VxeGridProps<any> = {
         code: 'my-refresh',
         icon: 'vxe-icon-repeat',
         circle: true,
-        title: '刷新',
+        title: $t('common.refresh'),
       },
     ],
   },
@@ -224,7 +228,10 @@ const handleDelete = (record: any, type: string) => {
     ids.push(record.id);
   }
   const api = type === 'logoutByLoginId' ? logoutByLoginId : kickoutByLoginId;
-  const msg = type === 'logoutByLoginId' ? '强制注销成功' : '踢下线成功';
+  const msg =
+    type === 'logoutByLoginId'
+      ? $t('sys.onlineUser.logoutSuccess')
+      : $t('sys.onlineUser.kickoutSuccess');
   api({
     ids,
   }).then(() => {
@@ -243,30 +250,30 @@ onMounted(() => {
         <TableAction
           :actions="[
             {
-              label: '踢下线',
+              label: $t('sys.onlineUser.kickout'),
               size: 'small',
               popConfirm: {
-                title: '确定踢下线吗？',
+                title: $t('sys.onlineUser.kickoutConfirm'),
                 confirm: handleDelete.bind(null, row, 'kickoutByLoginId'),
               },
               disabled: row.isCurrentUser || row.superAdmin,
               tooltip:
                 row.isCurrentUser || row.superAdmin
-                  ? '当前用户或超级管理员不允许踢下线！'
+                  ? $t('sys.onlineUser.kickoutDenied')
                   : undefined,
               auth: ['admin', 'sys:user:kickoutByLoginId'], // 根据权限控制是否显示: 有权限，会显示
             },
             {
-              label: '强制注销',
+              label: $t('sys.onlineUser.logout'),
               size: 'small',
               popConfirm: {
-                title: '确定强制注销吗？',
+                title: $t('sys.onlineUser.logoutConfirm'),
                 confirm: handleDelete.bind(null, row, 'logoutByLoginId'),
               },
               disabled: row.isCurrentUser || row.superAdmin,
               tooltip:
                 row.isCurrentUser || row.superAdmin
-                  ? '当前用户或超级管理员不允许强制注销！'
+                  ? $t('sys.onlineUser.logoutDenied')
                   : undefined,
               auth: ['admin', 'sys:user:logoutByLoginId'], // 根据权限控制是否显示: 有权限，会显示
             },

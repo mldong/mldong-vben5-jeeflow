@@ -4,6 +4,7 @@ import type { VbenFormProps } from '#/adapter/form';
 
 import { useAccess } from '@vben/access';
 import { useIsMobile } from '@vben/hooks';
+import { $t } from '@vben/locales';
 
 import { z } from '#/adapter/form';
 
@@ -12,8 +13,8 @@ const { isMobile } = useIsMobile();
 const pcColumns = isMobile.value
   ? []
   : [
-      { field: 'deptName', title: '所属部门', minWidth: 80 },
-      { field: 'postName', title: '所属岗位', minWidth: 80 },
+      { field: 'deptName', title: $t('sys.user.deptName'), minWidth: 80 },
+      { field: 'postName', title: $t('sys.user.postName'), minWidth: 80 },
     ];
 // 表格参数定义
 export const gridSchemas: VxeGridProps<any> = {
@@ -27,7 +28,7 @@ export const gridSchemas: VxeGridProps<any> = {
   columns: [
     { type: 'checkbox', width: 60 },
     ...pcColumns,
-    { field: 'userName', title: '用户名', minWidth: 80 },
+    { field: 'userName', title: $t('sys.user.userName'), minWidth: 80 },
     // {
     //   field: 'roleIds',
     //   title: '所属角色',
@@ -38,7 +39,7 @@ export const gridSchemas: VxeGridProps<any> = {
     //     },
     //   },
     // },
-    { field: 'realName', title: '姓名', minWidth: 80 },
+    { field: 'realName', title: $t('sys.user.realName'), minWidth: 80 },
 
     // { field: 'nickName', title: '昵称' },
     // {
@@ -53,7 +54,7 @@ export const gridSchemas: VxeGridProps<any> = {
     // },
     {
       field: 'isLocked',
-      title: '是否锁定',
+      title: $t('sys.user.isLocked'),
       width: 80,
       cellRender: {
         name: 'ApiDict',
@@ -62,11 +63,11 @@ export const gridSchemas: VxeGridProps<any> = {
         },
       },
     },
-    { field: 'mobilePhone', title: '手机号码', width: 120 },
+    { field: 'mobilePhone', title: $t('sys.user.mobilePhone'), width: 120 },
     // { field: 'tel', title: '联系电话' },
     {
       width: 160,
-      title: '操作',
+      title: $t('common.operation'),
       align: 'center',
       slots: { default: 'ACTION' },
       fixed: 'right',
@@ -79,36 +80,44 @@ export const searchFormSchemas: VbenFormProps = {
     {
       component: 'Input',
       fieldName: 'm_LIKE_userName',
-      label: '用户名',
+      label: $t('sys.user.userName'),
       componentProps: {
-        placeholder: '请输入用户名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.userName'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_realName',
-      label: '姓名',
+      label: $t('sys.user.realName'),
       componentProps: {
-        placeholder: '请输入姓名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.realName'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'Input',
       fieldName: 'm_LIKE_mobilePhone',
-      label: '手机号码',
+      label: $t('sys.user.mobilePhone'),
       componentProps: {
-        placeholder: '请输入手机号码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.mobilePhone'),
+        }),
         allowClear: true,
       },
     },
     {
       component: 'ApiDict',
       fieldName: 'm_EQ_isLocked',
-      label: '是否锁定',
+      label: $t('sys.user.isLocked'),
       componentProps: {
-        placeholder: '请选择是否锁定',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.user.isLocked'),
+        }),
         allowClear: true,
         code: 'yes_no',
       },
@@ -124,7 +133,7 @@ export const formSchamas: VbenFormProps = {
   schema: [
     {
       fieldName: 'id',
-      label: '用户ID',
+      label: $t('sys.user.userId'),
       component: 'Input',
       ifDetail: false,
       dependencies: {
@@ -135,24 +144,26 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'baseinfo',
       component: 'Divider',
-      label: '基础信息',
+      label: $t('sys.user.baseinfo'),
       formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
       hideLabel: true,
       renderComponentContent: () => {
         return {
           default: () => {
-            return '基础信息';
+            return $t('sys.user.baseinfo');
           },
         };
       },
     },
     {
       fieldName: 'userName',
-      label: '用户名',
+      label: $t('sys.user.userName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入用户名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.userName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -160,10 +171,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'realName',
-      label: '姓名',
+      label: $t('sys.user.realName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入姓名',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.realName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -171,17 +184,19 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'password',
-      label: '密码',
+      label: $t('sys.user.password'),
       component: 'InputPassword',
-      help: '5-18位数字、字母、特殊字符组成。',
+      help: $t('sys.user.passwordHelp'),
       componentProps: {
-        placeholder: '请输入密码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.password'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: z
         .string()
-        .regex(/[\w!@#$%^&*]{5,18}/, '密码由5-18位数字、字母、特殊字符组成。'),
+        .regex(/[\w!@#$%^&*]{5,18}/, $t('sys.user.passwordRule')),
       dependencies: {
         if({ id }) {
           return !id;
@@ -192,16 +207,18 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'confirmPassword',
-      label: '确认密码',
+      label: $t('sys.user.confirmPassword'),
       component: 'InputPassword',
       componentProps: {
-        placeholder: '请输入确认密码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.confirmPassword'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
       rules: z
         .string()
-        .regex(/[\w!@#$%^&*]{5,18}/, '密码由5-18位数字、字母、特殊字符组成。'),
+        .regex(/[\w!@#$%^&*]{5,18}/, $t('sys.user.passwordRule')),
       dependencies: {
         if({ id }) {
           return !id;
@@ -210,16 +227,13 @@ export const formSchamas: VbenFormProps = {
         rules: (values) => {
           return z
             .string()
-            .regex(
-              /[\w!@#$%^&*]{5,18}/,
-              '密码由5-18位数字、字母、特殊字符组成。',
-            )
+            .regex(/[\w!@#$%^&*]{5,18}/, $t('sys.user.passwordRule'))
             .refine(
               (confirmPassword) => {
                 return confirmPassword === values.password;
               },
               {
-                message: '确认密码必须与密码一致',
+                message: $t('sys.user.confirmPasswordMismatch'),
               },
             );
         },
@@ -228,21 +242,23 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'nickName',
-      label: '昵称',
+      label: $t('sys.user.nickName'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入昵称',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.nickName'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'sex',
-      label: '性别',
+      label: $t('sys.user.sex'),
       component: 'ApiDict',
       defaultValue: 3,
       componentProps: {
-        placeholder: '请选择性别',
+        placeholder: $t('common.pleaseSelect', { field: $t('sys.user.sex') }),
         code: 'sex',
         renderType: 'RadioGroup',
         isBtn: true,
@@ -251,20 +267,22 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'email',
-      label: '邮箱',
+      label: $t('sys.user.email'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入邮箱',
+        placeholder: $t('common.pleaseInput', { field: $t('sys.user.email') }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
     },
     {
       fieldName: 'mobilePhone',
-      label: '手机号码',
+      label: $t('sys.user.mobilePhone'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入手机号码',
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.user.mobilePhone'),
+        }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-6 sm:col-span-1',
@@ -272,7 +290,7 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'otherinfo',
-      label: '其他信息',
+      label: $t('sys.user.otherinfo'),
       component: 'Divider',
       formItemClass: 'md:col-span-12 sm:col-span-1',
       componentProps: {},
@@ -280,17 +298,19 @@ export const formSchamas: VbenFormProps = {
       renderComponentContent: () => {
         return {
           default: () => {
-            return '其他信息';
+            return $t('sys.user.otherinfo');
           },
         };
       },
     },
     {
       fieldName: 'deptId',
-      label: '所属部门',
+      label: $t('sys.user.deptName'),
       component: 'ApiTreeSelect',
       componentProps: {
-        placeholder: '请选择所属部门',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.user.deptName'),
+        }),
         allowClear: true,
         api: '/sys/dept/tree',
         labelField: 'name',
@@ -301,10 +321,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'postId',
-      label: '所属岗位',
+      label: $t('sys.user.postName'),
       component: 'ApiSelect',
       componentProps: {
-        placeholder: '请选择所属岗位',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.user.postName'),
+        }),
         allowClear: true,
         cache: true,
         api: '/sys/post/select',
@@ -314,10 +336,12 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'roleIdList',
-      label: '所属角色',
+      label: $t('sys.user.ownedRoles'),
       component: 'ApiCheckboxClassGroup',
       componentProps: {
-        placeholder: '请选择所属角色',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.user.ownedRoles'),
+        }),
         allowClear: true,
         cache: false,
         api: '/sys/role/select',
@@ -333,29 +357,31 @@ export const formSchamas: VbenFormProps = {
     },
     {
       fieldName: 'tel',
-      label: '联系电话',
+      label: $t('sys.user.tel'),
       component: 'Input',
       componentProps: {
-        placeholder: '请输入联系电话',
+        placeholder: $t('common.pleaseInput', { field: $t('sys.user.tel') }),
         allowClear: true,
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'avatar',
-      label: '头像',
+      label: $t('sys.user.avatar'),
       component: 'Avatar',
       componentProps: {
-        placeholder: '请选择头像',
+        placeholder: $t('common.pleaseSelect', {
+          field: $t('sys.user.avatar'),
+        }),
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },
     {
       fieldName: 'remark',
-      label: '备注',
+      label: $t('sys.user.remark'),
       component: 'Textarea',
       componentProps: {
-        placeholder: '请输入备注',
+        placeholder: $t('common.pleaseInput', { field: $t('sys.user.remark') }),
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
     },

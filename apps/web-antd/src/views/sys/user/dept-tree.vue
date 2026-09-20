@@ -104,7 +104,7 @@ watch(treeData, (newTreeData) => {
   <InputSearch
     v-model:value="searchValue"
     style="margin-bottom: 8px"
-    placeholder="关键字搜索"
+    :placeholder="$t('common.keywordSearch')"
   />
   <Tree
     checkable
