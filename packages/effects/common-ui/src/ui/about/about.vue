@@ -21,9 +21,9 @@ defineOptions({
 });
 
 withDefaults(defineProps<Props>(), {
-  description: $t('ui.about.description'),
+  description: () => $t('ui.about.description'),
   name: 'Vben Admin',
-  title: $t('ui.about.title'),
+  title: () => $t('ui.about.title'),
 });
 
 declare global {

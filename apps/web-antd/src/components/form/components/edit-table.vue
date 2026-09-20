@@ -40,7 +40,7 @@ const props = withDefaults(
     value?: Record<string, any>[];
   }>(),
   {
-    addText: $t('component.editTable.addRow'),
+    addText: () => $t('component.editTable.addRow'),
     columns: () => [],
     maxRows: 20,
     minRows: 0,

@@ -23,7 +23,7 @@ const props = withDefaults(
     value?: SelectValue;
   }>(),
   {
-    placeholder: $t('component.dictCode.pleaseSelect'),
+    placeholder: () => $t('component.dictCode.pleaseSelect'),
     showSearch: false,
     value: undefined,
   },

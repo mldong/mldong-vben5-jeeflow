@@ -21,7 +21,7 @@ const props = defineProps({
   },
   ungroupedName: {
     type: String,
-    default: $t('component.classGroup.ungrouped'),
+    default: () => $t('component.classGroup.ungrouped'),
   },
   groupKey: {
     type: String,

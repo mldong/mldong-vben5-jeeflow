@@ -23,7 +23,7 @@ const props = defineProps({
   // 新增：未分组的显示名称
   ungroupedName: {
     type: String,
-    default: $t('component.classGroup.ungrouped'),
+    default: () => $t('component.classGroup.ungrouped'),
   },
   groupKey: {
     type: String,
