@@ -5,6 +5,7 @@
     "title": "Project",
     "about": "About",
     "document": "Document",
+    "source": "Source",
     "antdv": "Ant Design Vue Version",
     "antdv-next": "Antdv Next Version",
     "naive-ui": "Naive UI Version",

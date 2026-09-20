@@ -11,5 +11,33 @@
     "title": "概览",
     "analytics": "分析页",
     "workspace": "工作台"
+  },
+  "dev": {
+    "title": "在线开发",
+    "schemaGroup": "模型分组",
+    "schema": "数据模型",
+    "formDesigner": "表单设计"
+  },
+  "message": {
+    "title": "消息中心"
+  },
+  "sys": {
+    "title": "系统设置",
+    "user": "用户管理",
+    "onlineUser": "在线用户",
+    "role": "角色管理",
+    "menu": "菜单管理",
+    "routeList": "前端路由",
+    "dept": "部门管理",
+    "post": "岗位管理",
+    "dict": "数据字典",
+    "config": "参数配置",
+    "timer": "定时任务",
+    "taskQueue": "任务执行记录",
+    "smsTemplate": "短信模板",
+    "smsLog": "短信发送日志",
+    "log": "日志管理",
+    "visLog": "访问日志",
+    "opLog": "操作日志"
   }
 }

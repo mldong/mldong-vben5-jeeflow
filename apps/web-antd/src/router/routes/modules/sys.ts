@@ -1,6 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router';
 
 import { BasicLayout } from '#/layouts';
+import { $t } from '#/locales';
 
 const routes: RouteRecordRaw[] = [
   {
@@ -9,7 +10,7 @@ const routes: RouteRecordRaw[] = [
       icon: 'ant-design:setting-outlined',
       keepAlive: true,
       order: 1000,
-      title: '系统设置',
+      title: $t('page.sys.title'),
       perms: ['admin', 'sys:manager'],
       component: 'BasicLayout',
     },
@@ -19,7 +20,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:user-outlined',
-          title: '用户管理',
+          title: $t('page.sys.user'),
           order: 10,
           perms: ['admin', 'sys:user'], // 拥有权限码才能访问
           component: '/sys/user/index',
@@ -43,7 +44,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:cloud-server-outlined',
-          title: '在线用户',
+          title: $t('page.sys.onlineUser'),
           order: 15,
           perms: ['admin', 'sys:user:onlineUserList'], // 拥有权限码才能访问
           component: '/sys/user/online-user-list',
@@ -62,7 +63,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:team-outlined',
-          title: '角色管理',
+          title: $t('page.sys.role'),
           order: 20,
           perms: ['admin', 'sys:role'], // 拥有权限码才能访问
           component: '/sys/role/index',
@@ -89,7 +90,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:menu-outlined',
-          title: '菜单管理',
+          title: $t('page.sys.menu'),
           order: 30,
           perms: ['admin', 'sys:menu'], // 拥有权限码才能访问
           component: '/sys/menu/index',
@@ -112,7 +113,7 @@ const routes: RouteRecordRaw[] = [
         path: '/sys/menu/routelist',
         component: () => import('#/views/sys/menu/route-make-list.vue'),
         meta: {
-          title: '前端路由',
+          title: $t('page.sys.routeList'),
           order: 40,
           icon: 'ant-design:branches-outlined',
           perms: ['admin', 'sys:routelist'],
@@ -128,7 +129,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:deployment-unit-outlined',
-          title: '部门管理',
+          title: $t('page.sys.dept'),
           order: 50,
           perms: ['admin', 'sys:dept'], // 拥有权限码才能访问
           component: '/sys/dept/index',
@@ -150,7 +151,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:project-outlined',
-          title: '岗位管理',
+          title: $t('page.sys.post'),
           order: 60,
           perms: ['admin', 'sys:post'], // 拥有权限码才能访问
           component: '/sys/post/index',
@@ -169,7 +170,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:database-outlined',
-          title: '数据字典',
+          title: $t('page.sys.dict'),
           order: 70,
           perms: ['admin', 'sys:dict'], // 拥有权限码才能访问
           component: '/sys/dict/index',
@@ -196,7 +197,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:file-protect-outlined',
-          title: '参数配置',
+          title: $t('page.sys.config'),
           order: 80,
           perms: ['admin', 'sys:config'], // 拥有权限码才能访问
           component: '/sys/config/index',
@@ -215,7 +216,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:field-time-outlined',
-          title: '定时任务',
+          title: $t('page.sys.timer'),
           order: 90,
           perms: ['admin', 'sys:timer'], // 拥有权限码才能访问
           component: '/sys/timer/index',
@@ -236,7 +237,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:alibaba-outlined',
-          title: '任务执行记录',
+          title: $t('page.sys.taskQueue'),
           order: 90,
           perms: ['admin', 'sys:task-execution-queue'], // 拥有权限码才能访问
           component: '/sys/task-execution-queue/index',
@@ -259,7 +260,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:message-outlined',
-          title: '短信模板',
+          title: $t('page.sys.smsTemplate'),
           order: 80,
           perms: ['admin', 'sys:smsTemplate'],
           component: '/sys/sms-template/index',
@@ -280,7 +281,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:file-text-outlined',
-          title: '短信发送日志',
+          title: $t('page.sys.smsLog'),
           order: 81,
           perms: ['admin', 'sys:smsLog'],
           component: '/sys/sms-log/index',
@@ -296,7 +297,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:alert-outlined',
-          title: '日志管理',
+          title: $t('page.sys.log'),
           order: 100,
           perms: ['admin', 'sys:log:manage'], // 拥有权限码才能访问
         },
@@ -306,7 +307,7 @@ const routes: RouteRecordRaw[] = [
           {
             meta: {
               icon: 'ant-design:fund-view-outlined',
-              title: '访问日志',
+              title: $t('page.sys.visLog'),
               order: 10,
               perms: ['admin', 'sys:visLog'], // 拥有权限码才能访问
               component: '/sys/vis-log/index',
@@ -321,7 +322,7 @@ const routes: RouteRecordRaw[] = [
           {
             meta: {
               icon: 'ant-design:warning-outlined',
-              title: '操作日志',
+              title: $t('page.sys.opLog'),
               order: 20,
               perms: ['admin', 'sys:opLog'], // 拥有权限码才能访问
               component: '/sys/op-log/index',

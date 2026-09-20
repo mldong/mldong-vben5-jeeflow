@@ -53,7 +53,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'svg:gitee',
           link: VBEN_GITHUB_URL,
-          title: '源码',
+          title: $t('demos.vben.source'),
           component: 'IFrameView',
         },
       },

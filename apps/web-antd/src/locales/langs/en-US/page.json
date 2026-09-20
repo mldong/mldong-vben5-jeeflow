@@ -11,5 +11,33 @@
     "title": "Dashboard",
     "analytics": "Analytics",
     "workspace": "Workspace"
+  },
+  "dev": {
+    "title": "Low-Code Dev",
+    "schemaGroup": "Schema Groups",
+    "schema": "Data Models",
+    "formDesigner": "Form Designer"
+  },
+  "message": {
+    "title": "Messages"
+  },
+  "sys": {
+    "title": "System Settings",
+    "user": "Users",
+    "onlineUser": "Online Users",
+    "role": "Roles",
+    "menu": "Menus",
+    "routeList": "Frontend Routes",
+    "dept": "Departments",
+    "post": "Positions",
+    "dict": "Dictionaries",
+    "config": "Parameters",
+    "timer": "Scheduled Jobs",
+    "taskQueue": "Job Executions",
+    "smsTemplate": "SMS Templates",
+    "smsLog": "SMS Logs",
+    "log": "Logs",
+    "visLog": "Visit Logs",
+    "opLog": "Operation Logs"
   }
 }

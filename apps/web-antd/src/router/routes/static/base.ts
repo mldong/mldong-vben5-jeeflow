@@ -1,6 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router';
 
 import { BasicLayout } from '#/layouts';
+import { $t } from '#/locales';
 
 const routes: RouteRecordRaw[] = [
   {
@@ -9,7 +10,7 @@ const routes: RouteRecordRaw[] = [
       icon: 'ant-design:user-outlined',
       keepAlive: true,
       order: 1,
-      title: '个人中心',
+      title: $t('page.auth.profile'),
       ignoreSync: true,
       component: 'BasicLayout',
     },
@@ -19,7 +20,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:user-switch-outlined',
-          title: '个人中心',
+          title: $t('page.auth.profile'),
           ignoreSync: true,
           component: '/sys/personal/index',
         },
@@ -30,7 +31,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:message-outlined',
-          title: '消息中心',
+          title: $t('page.message.title'),
           ignoreSync: true,
           component: '/sys/message/index',
         },

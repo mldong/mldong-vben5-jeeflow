@@ -1,6 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router';
 
 import { BasicLayout } from '#/layouts';
+import { $t } from '#/locales';
 
 const routes: RouteRecordRaw[] = [
   {
@@ -9,7 +10,7 @@ const routes: RouteRecordRaw[] = [
       icon: 'ant-design:cloud-outlined',
       keepAlive: true,
       order: 1010,
-      title: '在线开发',
+      title: $t('page.dev.title'),
       perms: ['admin', 'dev:manager'],
       component: 'BasicLayout',
     },
@@ -19,7 +20,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:group-outlined',
-          title: '模型分组',
+          title: $t('page.dev.schemaGroup'),
           order: 10,
           perms: ['admin', 'dev:schemaGroup'], // 拥有权限码才能访问
           component: '/dev/schema-group/index',
@@ -38,7 +39,7 @@ const routes: RouteRecordRaw[] = [
       {
         meta: {
           icon: 'ant-design:database-outlined',
-          title: '数据模型',
+          title: $t('page.dev.schema'),
           order: 20,
           perms: ['admin', 'dev:schema'], // 拥有权限码才能访问
           component: '/dev/schema/index',
@@ -67,7 +68,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          title: '表单设计',
+          title: $t('page.dev.formDesigner'),
           hideInMenu: true,
           activePath: '/dev/schema/index',
           ignoreAccess: true,
