@@ -99,13 +99,15 @@ async function setupI18n(app: App, options: LocaleSetupOptions = {}) {
     ...options,
   });
   // schemas 是模块级常量，$t 在首次 import 时已求值；上游软刷新（layout 清 tab 缓存）
-  // 无法让 ES module 缓存里的 schema 文案重新取值，切语言必须整页重载
+  // 无法让 ES module 缓存里的 schema 文案重新取值，切语言必须整页重载。
+  // 延迟 250ms 再 reload：偏好持久化是 150ms 防抖（preferences.ts debouncedSave），
+  // 立即 reload 会跑赢落盘导致切换语言在下次启动时回退
   let initialized = false;
   watch(
     () => i18n.global.locale.value,
     () => {
       if (initialized) {
-        location.reload();
+        setTimeout(() => location.reload(), 250);
       }
     },
   );
