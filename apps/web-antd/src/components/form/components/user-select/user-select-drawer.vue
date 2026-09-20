@@ -281,15 +281,16 @@ const handleDeptCheck = (deptIds: (number | string)[]) => {
 const handleTableSelectChange = (keys: any[], rows: any[]) => {
   const keyOf = (row: any) => row[props.valueField];
   if (props.multiple) {
-    // 多选模式：累加选择
-    const newKeys = [...new Set([...keys, ...selectedRowKeys.value])];
-    const newRows = [
+    // 以当前页为增删边界：本页取消勾选的要移除，跨页已选保留
+    const pageKeys = new Set(userList.value.map((row) => keyOf(row)));
+    const keptKeys = selectedRowKeys.value.filter((k) => !pageKeys.has(k));
+    const keptRows = selectedRows.value.filter((r) => !pageKeys.has(keyOf(r)));
+    selectedRowKeys.value = [...new Set([...keptKeys, ...keys])];
+    selectedRows.value = [
       ...new Map(
-        [...selectedRows.value, ...rows].map((v) => [keyOf(v), v]),
+        [...keptRows, ...rows.filter(Boolean)].map((v) => [keyOf(v), v]),
       ).values(),
     ];
-    selectedRowKeys.value = newKeys;
-    selectedRows.value = newRows;
   } else {
     // 单选模式：只保留最后一个
     if (keys.length > 0) {
