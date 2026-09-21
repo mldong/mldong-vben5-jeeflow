@@ -80,6 +80,15 @@ pre-commit:
       # 不要缩成 --filter=@vben/web-antd —— 那样其他 4 个 apps 改 packages/ 时不会触发 typecheck,
       # 下游业务用 ele/naive/tdesign 的时候会炸。
       run: pnpm exec turbo run typecheck --filter=...[HEAD] --filter='!@vben/playground' --continue
+    # i18n 门禁：语言包中英对称 + 占位符一致 + $t 静态键引用完整性。
+    # glob 只当触发条件，run 里刻意不带 {staged_files}：对称性和引用完整性都是
+    # "整包"语义——改 A 页的 $t 键、删 B 包的键，只喂 A 的文件列表就检不出来。
+    # packages/@core 的 $t 属 useSimpleLocale 自带小词典，脚本内已排除该层。
+    # 耗时 ~4s（实测），远低于 checkType 缓存失效时的量级。
+    i18n:
+      glob: "*.{json,ts,tsx,vue}"
+      exclude: ".qoder/**"
+      run: node scripts/i18n-check.mjs
 
 post-merge:
   commands:
