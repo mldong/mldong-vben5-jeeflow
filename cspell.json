@@ -25,8 +25,10 @@
     "esno",
     "etag",
     "execa",
+    "gitee",
     "iconify",
     "iconoir",
+    "indexeddb",
     "intlify",
     "isequal",
     "jspm",
@@ -35,7 +37,9 @@
     "minh",
     "minw",
     "mkdist",
+    "mldong",
     "mockjs",
+    "myapp",
     "naiveui",
     "napi",
     "nocheck",
@@ -50,6 +54,7 @@
     "pinia",
     "prefixs",
     "publint",
+    "qoder",
     "qrcode",
     "reka",
     "rollup",
@@ -60,6 +65,7 @@
     "tabler",
     "taze",
     "tdesign",
+    "trae",
     "tsdown",
     "tsgolint",
     "turborepo",
@@ -76,6 +82,10 @@
     "vnode",
     "vueuse",
     "yxxx"
+  ],
+  "ignoreWords": [
+    "evnt",
+    "itemm"
   ],
   "ignorePaths": [
     "**/*-dist/**",
