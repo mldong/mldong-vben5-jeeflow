@@ -38,7 +38,7 @@
     "build:antdv-next": "pnpm run build --filter=@vben/web-antdv-next",
     "build:mock": "cross-env NODE_OPTIONS=--max-old-space-size=8192 turbo build:mock",
     "changeset": "pnpm exec changeset",
-    "check": "pnpm run check:circular && pnpm run check:dep && pnpm run check:type && pnpm check:cspell",
+    "check": "pnpm run check:circular && pnpm run check:dep && pnpm run check:i18n && pnpm run check:type && pnpm check:cspell",
     "check:circular": "vsh check-circular",
     "check:cspell": "cspell lint \"**/*.ts\" \"**/README.md\" \".changeset/*.md\" --no-progress",
     "check:dep": "vsh check-dep",
