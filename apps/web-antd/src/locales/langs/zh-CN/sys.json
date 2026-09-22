@@ -225,7 +225,10 @@
     "typeOther": "其他",
     "syncRouteList": "同步路由清单",
     "viewRouteConfig": "查看路由配置",
-    "syncRouteSuccess": "路由同步成功！"
+    "syncRouteSuccess": "路由同步成功！",
+    "i18nGroup": "多语言名称",
+    "nameI18n": "名称（{lang}）",
+    "syncI18nMissing": "已同步，{n} 项菜单名缺少译文，已按中文/原值兜底"
   },
   "config": {
     "clickExpandLeft": "点击展开左侧",

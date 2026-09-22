@@ -225,7 +225,10 @@
     "typeOther": "Other",
     "syncRouteList": "Sync Route List",
     "viewRouteConfig": "View Route Config",
-    "syncRouteSuccess": "Routes synced successfully!"
+    "syncRouteSuccess": "Routes synced successfully!",
+    "i18nGroup": "Multilingual Names",
+    "nameI18n": "Name ({lang})",
+    "syncI18nMissing": "Synced. {n} menu name translation(s) missing; fell back to zh-CN/original value"
   },
   "config": {
     "clickExpandLeft": "Click to expand",

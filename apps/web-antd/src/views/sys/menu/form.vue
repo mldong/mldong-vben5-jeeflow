@@ -39,6 +39,10 @@ const [Modal, modalApi] = useVbenModal({
     formApi.validate().then(async (e: any) => {
       if (e.valid) {
         const values = await formApi.getValues();
+        // ext.i18n 全空则移除该键，避免落库空对象（仅清理本功能新增键，零转换）
+        if (values.ext?.i18n && !Object.values(values.ext.i18n).some(Boolean)) {
+          delete values.ext.i18n;
+        }
         modalApi.setState({ loading: true, confirmLoading: true });
         const submitApi = record.value?.id ? sysMenuUpdate : sysMenuSave;
         submitApi(values)

@@ -14,19 +14,33 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { menuSyncRoute } from '#/api/sys/menu';
 import Icon from '#/components/icon/icon.vue';
 import { TableAction } from '#/components/table-action';
+import { buildI18nMap } from '#/util/menu-i18n';
 import { omit } from '#/util/tool';
 
 import ViewRouteConfig from './view-route-config.vue';
 
 const accessStore = useAccessStore();
+// 同步时收集的 i18n 漏译记录（key 在中文包可解析、目标语言查不到）
+const i18nMissing: { key: string; lang: string }[] = [];
+const collectMissing = (result: ReturnType<typeof buildI18nMap>) => {
+  for (const item of result.missing) {
+    if (!i18nMissing.some((m) => m.key === item.key && m.lang === item.lang)) {
+      i18nMissing.push(item);
+    }
+  }
+};
 const transformBtns = (btns: any) => {
   if (!btns || Object.keys(btns).length === 0) return undefined;
   return Object.keys(btns).map((key) => {
+    const name = btns[key];
+    const built = buildI18nMap(name);
+    collectMissing(built);
     return {
       code: key,
-      name: btns[key],
+      name,
       type: key.startsWith('btn:') ? 3 : 4,
       isSync: 1,
+      ext: { i18n: built.map },
     };
   });
 };
@@ -47,6 +61,8 @@ const transformRoute = (asyncRoutes: any) => {
       icon = element.meta?.icon?.name?.replace('Icon-', '');
     }
     const componentName = element?.meta?.component;
+    const builtTitle = buildI18nMap(element.meta.title);
+    collectMissing(builtTitle);
     res.push({
       code: element.name,
       name: element.meta.title,
@@ -69,6 +85,7 @@ const transformRoute = (asyncRoutes: any) => {
       ext: {
         ...omit(element.meta, ['title']),
         redirect: element.redirect,
+        i18n: builtTitle.map,
       },
       children,
     });
@@ -160,6 +177,11 @@ const handleUpdateRoute = () => {
   menuSyncRoute(treeData)
     .then(() => {
       message.success($t('sys.menu.syncRouteSuccess'));
+      if (i18nMissing.length > 0) {
+        message.warning(
+          $t('sys.menu.syncI18nMissing', { n: i18nMissing.length }),
+        );
+      }
     })
     .finally(() => {
       loading.value = false;
