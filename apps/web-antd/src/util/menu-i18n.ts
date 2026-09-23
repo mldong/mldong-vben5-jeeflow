@@ -18,20 +18,26 @@ const langModules = import.meta.glob('../locales/langs/**/*.json', {
   eager: true,
 });
 
-/** 每个语言的合并语言包（同目录多个 JSON 为命名空间，浅合并到一层 map 的顶层 key 下） */
+/** 每个语言的合并语言包（key = 文件名命名空间，与 vben i18n 挂载方式一致：
+ * page.json → packs['page']，sys.json → packs['sys']） */
 const packs: Partial<Record<LangValue, Record<string, any>>> = {};
 for (const [path, mod] of Object.entries(langModules)) {
   const match = path.match(/langs\/([^/]+)\/([^/]+)\.json$/);
   if (!match) continue;
-  const lang = match[1] as LangValue;
+  const rawLang = match[1];
+  const namespace = match[2];
+  if (!rawLang || !namespace) continue;
+  const lang = rawLang as LangValue;
   const body = (mod as { default?: any })?.default;
   if (!body || typeof body !== 'object') continue;
-  const existing = packs[lang];
-  if (existing) {
+  const langMap = packs[lang] ?? {};
+  const existing = langMap[namespace];
+  if (existing && typeof existing === 'object') {
     Object.assign(existing, body);
   } else {
-    packs[lang] = { ...body };
+    langMap[namespace] = body;
   }
+  packs[lang] = langMap;
 }
 
 /** 支持语言列表（与右上角语言下拉同源：SUPPORT_LANGUAGES） */
