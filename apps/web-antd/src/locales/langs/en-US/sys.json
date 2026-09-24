@@ -126,7 +126,8 @@
     "addDict": "Add Dict",
     "editDict": "Edit Dict",
     "selectPlaceholder": "Please select",
-    "nameSearchPlaceholder": "Please enter position name"
+    "nameSearchPlaceholder": "Please enter position name",
+    "nameI18n": "Name ({lang})"
   },
   "dictItem": {
     "name": "Item Name",
