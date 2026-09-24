@@ -91,7 +91,8 @@
     "autoSortRule3": "不同层级之间间隔为 10000",
     "autoSortConfirm": "确定要执行自动调整排序吗？",
     "sortUpdateSuccess": "更新排序成功",
-    "reSortSuccess": "重排序成功"
+    "reSortSuccess": "重排序成功",
+    "nameI18n": "名称（{lang}）"
   },
   "post": {
     "postName": "岗位名称",
@@ -103,7 +104,8 @@
     "postDetail": "岗位详情",
     "addPost": "新增岗位",
     "editPost": "编辑岗位",
-    "selectPlaceholder": "请选择"
+    "selectPlaceholder": "请选择",
+    "nameI18n": "名称（{lang}）"
   },
   "dict": {
     "groupCode": "所属分组",
@@ -126,7 +128,7 @@
     "addDict": "新增字典",
     "editDict": "编辑字典",
     "selectPlaceholder": "请选择",
-    "nameSearchPlaceholder": "请输入岗位名称",
+    "nameSearchPlaceholder": "请输入字典名称",
     "nameI18n": "名称（{lang}）"
   },
   "dictItem": {
@@ -141,7 +143,8 @@
     "addDictItem": "新增字典项",
     "editDictItem": "编辑字典项",
     "selectPlaceholder": "请选择",
-    "nameSearchPlaceholder": "请输入岗位名称"
+    "nameSearchPlaceholder": "请输入岗位名称",
+    "nameI18n": "名称（{lang}）"
   },
   "role": {
     "roleId": "角色ID",
@@ -168,7 +171,8 @@
     "removeUser": "移除用户",
     "removeUserConfirm": "确定移除用户吗？",
     "collapse": "折叠",
-    "expand": "展开"
+    "expand": "展开",
+    "nameI18n": "名称（{lang}）"
   },
   "menu": {
     "menuId": "菜单ID",

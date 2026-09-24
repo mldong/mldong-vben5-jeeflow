@@ -92,7 +92,8 @@
     "positionAction": "行操作",
     "positionActionMore": "行操作更多",
     "defaultAuthLabel": "权限码{n}",
-    "defaultButtonLabel": "按钮{n}"
+    "defaultButtonLabel": "按钮{n}",
+    "nameI18n": "名称（{lang}）"
   },
   "schemaField": {
     "adjustKeysSort": "调整搜索/列表排序",
@@ -156,7 +157,8 @@
     "viewHide": "详情隐藏",
     "autoHeight": "自适应高度",
     "minRows": "最小行",
-    "maxRows": "最大行"
+    "maxRows": "最大行",
+    "nameI18n": "名称（{lang}）"
   },
   "fieldType": {
     "registry": {
@@ -487,7 +489,8 @@
     "id": "数据模型分组ID",
     "addTitle": "新增模型分组",
     "editTitle": "编辑模型分组",
-    "detailTitle": "模型分组详情"
+    "detailTitle": "模型分组详情",
+    "nameI18n": "名称（{lang}）"
   },
   "designer": {
     "searchControls": "搜索控件...",

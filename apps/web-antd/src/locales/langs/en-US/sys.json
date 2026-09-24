@@ -91,7 +91,8 @@
     "autoSortRule3": "Different levels are spaced 10000 apart",
     "autoSortConfirm": "Are you sure you want to apply auto sorting?",
     "sortUpdateSuccess": "Sort order updated",
-    "reSortSuccess": "Re-sorted successfully"
+    "reSortSuccess": "Re-sorted successfully",
+    "nameI18n": "Name ({lang})"
   },
   "post": {
     "postName": "Position Name",
@@ -103,7 +104,8 @@
     "postDetail": "Position Detail",
     "addPost": "Add Position",
     "editPost": "Edit Position",
-    "selectPlaceholder": "Please select"
+    "selectPlaceholder": "Please select",
+    "nameI18n": "Name ({lang})"
   },
   "dict": {
     "groupCode": "Group",
@@ -126,7 +128,7 @@
     "addDict": "Add Dict",
     "editDict": "Edit Dict",
     "selectPlaceholder": "Please select",
-    "nameSearchPlaceholder": "Please enter position name",
+    "nameSearchPlaceholder": "Please enter dict name",
     "nameI18n": "Name ({lang})"
   },
   "dictItem": {
@@ -141,7 +143,8 @@
     "addDictItem": "Add Dict Item",
     "editDictItem": "Edit Dict Item",
     "selectPlaceholder": "Please select",
-    "nameSearchPlaceholder": "Please enter position name"
+    "nameSearchPlaceholder": "Please enter position name",
+    "nameI18n": "Name ({lang})"
   },
   "role": {
     "roleId": "Role ID",
@@ -168,7 +171,8 @@
     "removeUser": "Remove User",
     "removeUserConfirm": "Are you sure you want to remove the user?",
     "collapse": "Collapse",
-    "expand": "Expand"
+    "expand": "Expand",
+    "nameI18n": "Name ({lang})"
   },
   "menu": {
     "menuId": "Menu ID",

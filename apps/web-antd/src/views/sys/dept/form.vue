@@ -24,7 +24,13 @@ const [Modal, modalApi] = useVbenModal({
     isUpdate.value = modalApi.getData()?.isUpdate ?? false;
     record.value = isOpen ? modalApi.getData()?.record || {} : {};
     gridApi.value = isOpen ? modalApi.getData()?.gridApi : null;
-    if (isOpen && isUpdate.value) {
+    if (!isOpen) {
+      return;
+    }
+    // setValues 是 merge 语义：detail 不带 ext 键时不会覆盖表单里的旧值，
+    // 故先重置再回填，不依赖弹窗 destroyOnClose 的隐式保护
+    formApi.resetForm();
+    if (isUpdate.value) {
       sysDeptDetail({
         id: record.value?.id,
       }).then((data) => {
@@ -32,12 +38,13 @@ const [Modal, modalApi] = useVbenModal({
           data.sort = Number(data.sort);
         }
         data.leaderIds = parseLeaderIds(data.leaderIds);
-        formApi.setValues(data);
+        formApi.setValues({ ...data, ext: data.ext ?? {} });
       });
     } else {
       formApi.setValues({
         ...record.value,
         leaderIds: parseLeaderIds(record.value?.leaderIds),
+        ext: record.value?.ext ?? {},
       });
     }
   },
@@ -46,6 +53,17 @@ const [Modal, modalApi] = useVbenModal({
       if (e.valid) {
         gridApi.value?.resetExpandRowKeys();
         const values = await formApi.getValues();
+        // 空值语言键不落库；ext.i18n 全空则移除整键，但 ext 整包照常回传
+        if (values.ext?.i18n) {
+          for (const lang of Object.keys(values.ext.i18n)) {
+            if (!values.ext.i18n[lang]) {
+              delete values.ext.i18n[lang];
+            }
+          }
+          if (Object.keys(values.ext.i18n).length === 0) {
+            delete values.ext.i18n;
+          }
+        }
         modalApi.setState({ loading: true, confirmLoading: true });
         const submitApi = record.value?.id ? sysDeptUpdate : sysDeptSave;
         submitApi({

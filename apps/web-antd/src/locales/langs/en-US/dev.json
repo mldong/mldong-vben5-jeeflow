@@ -92,7 +92,8 @@
     "positionAction": "Row Actions",
     "positionActionMore": "Row Actions More",
     "defaultAuthLabel": "Auth Code {n}",
-    "defaultButtonLabel": "Button {n}"
+    "defaultButtonLabel": "Button {n}",
+    "nameI18n": "Name ({lang})"
   },
   "schemaField": {
     "adjustKeysSort": "Adjust Search/List Sort",
@@ -156,7 +157,8 @@
     "viewHide": "Hidden in Details",
     "autoHeight": "Auto Height",
     "minRows": "Min Rows",
-    "maxRows": "Max Rows"
+    "maxRows": "Max Rows",
+    "nameI18n": "Name ({lang})"
   },
   "fieldType": {
     "registry": {
@@ -487,7 +489,8 @@
     "id": "Schema Group ID",
     "addTitle": "Add Schema Group",
     "editTitle": "Edit Schema Group",
-    "detailTitle": "Schema Group Details"
+    "detailTitle": "Schema Group Details",
+    "nameI18n": "Name ({lang})"
   },
   "designer": {
     "searchControls": "Search controls...",

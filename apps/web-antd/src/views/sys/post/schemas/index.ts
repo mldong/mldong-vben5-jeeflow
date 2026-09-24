@@ -2,6 +2,7 @@ import type { VxeGridProps } from '@vben/plugins/vxe-table';
 
 import type { VbenFormProps } from '#/adapter/form';
 
+import { SUPPORT_LANGUAGES } from '@vben/constants';
 import { $t } from '@vben/locales';
 
 // 表格参数定义
@@ -234,5 +235,17 @@ export const formSchamas: VbenFormProps = {
     //     },
     //   },
     // },
+    ...SUPPORT_LANGUAGES.map((lang) => ({
+      fieldName: `ext.i18n.${lang.value}`,
+      label: $t('sys.post.nameI18n', { lang: lang.value }),
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('common.pleaseInput', {
+          field: $t('sys.post.nameI18n', { lang: lang.value }),
+        }),
+        allowClear: true,
+      },
+      formItemClass: 'md:col-span-12 sm:col-span-1',
+    })),
   ],
 };
