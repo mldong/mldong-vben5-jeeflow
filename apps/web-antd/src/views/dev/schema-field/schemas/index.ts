@@ -5,6 +5,7 @@ import type { VbenFormProps } from '#/adapter/form';
 import { computed } from 'vue';
 
 import { useAccess } from '@vben/access';
+import { SUPPORT_LANGUAGES } from '@vben/constants';
 import { $t } from '@vben/locales';
 
 import { componentPropsData, componentSelectOptions } from '../data';
@@ -689,5 +690,18 @@ export const formSchamas: VbenFormProps = {
         };
       },
     },
+    // §4：同 dev_schema——不声明进台账 schema 的话，台账一次保存就把设计器填的多语言抹平
+    ...SUPPORT_LANGUAGES.map((lang) => ({
+      fieldName: `ext.i18n.${lang.value}`,
+      label: $t('dev.schemaField.nameI18n', { lang: lang.value }),
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('common.pleaseInput', {
+          field: $t('dev.schemaField.nameI18n', { lang: lang.value }),
+        }),
+        allowClear: true,
+      },
+      formItemClass: 'md:col-span-12 sm:col-span-1',
+    })),
   ],
 };
