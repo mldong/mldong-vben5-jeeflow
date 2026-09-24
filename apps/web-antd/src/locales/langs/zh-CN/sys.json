@@ -143,7 +143,7 @@
     "addDictItem": "新增字典项",
     "editDictItem": "编辑字典项",
     "selectPlaceholder": "请选择",
-    "nameSearchPlaceholder": "请输入岗位名称",
+    "nameSearchPlaceholder": "请输入字典项名称",
     "nameI18n": "名称（{lang}）"
   },
   "role": {

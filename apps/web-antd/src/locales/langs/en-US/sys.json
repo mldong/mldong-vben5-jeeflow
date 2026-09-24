@@ -143,7 +143,7 @@
     "addDictItem": "Add Dict Item",
     "editDictItem": "Edit Dict Item",
     "selectPlaceholder": "Please select",
-    "nameSearchPlaceholder": "Please enter position name",
+    "nameSearchPlaceholder": "Please enter dict item name",
     "nameI18n": "Name ({lang})"
   },
   "role": {
