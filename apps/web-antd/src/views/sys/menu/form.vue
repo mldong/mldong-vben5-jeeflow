@@ -58,6 +58,11 @@ const [Modal, modalApi] = useVbenModal({
             delete values.ext.i18n;
           }
         }
+        // 根级菜单「所属上级」留空时 getValues() 不带 parentId 键，而各栈把它判成必填
+        // （框架缺陷 2026-09-25 拍 B：后端不放宽，前端统一送 '0' 表示根级）
+        if (!values.parentId) {
+          values.parentId = '0';
+        }
         modalApi.setState({ loading: true, confirmLoading: true });
         const submitApi = record.value?.id ? sysMenuUpdate : sysMenuSave;
         submitApi(values)
