@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { VxeGridListeners, VxeGridProps } from '#/adapter/vxe-table';
 
-import { h, ref } from 'vue';
+import { computed, h, ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
 import { $t } from '@vben/locales';
-import { useAccessStore } from '@vben/stores';
+import { preferences } from '@vben/preferences';
+import { useAccessStore, useUserStore } from '@vben/stores';
 import { cloneDeep } from '@vben/utils';
 
 import { message, Tag } from 'ant-design-vue';
@@ -20,6 +21,27 @@ import { omit } from '#/util/tool';
 import ViewRouteConfig from './view-route-config.vue';
 
 const accessStore = useAccessStore();
+const userStore = useUserStore();
+// 同步路由是破坏性全量替换（is_sync=1 且不在载荷内的行会被软删），仅在「超级管理员 + 前端模式」下可用：
+// 前端模式下本地路由模块是唯一真相源（title 为 i18n key，同步可生成正确双语）；
+// 后端/混合模式下后端中文 title 会覆盖前端 key，且后端菜单树可能含前端没有的低代码/手工菜单，同步会误删。
+const isSuperAdmin = computed(() => userStore.userInfo?.adminType === 1);
+const isFrontendMode = computed(
+  () => preferences.app.accessMode === 'frontend',
+);
+const syncDisabled = computed(
+  () => !isSuperAdmin.value || !isFrontendMode.value,
+);
+const syncTooltip = computed(() => {
+  if (!syncDisabled.value) return undefined;
+  const reasons: string[] = [];
+  if (!isSuperAdmin.value)
+    reasons.push($t('sys.menu.syncDisableNotSuperAdmin'));
+  if (!isFrontendMode.value)
+    reasons.push($t('sys.menu.syncDisableNotFrontend'));
+  const sep = preferences.app.locale === 'zh-CN' ? '；' : '; ';
+  return reasons.join(sep);
+});
 // 同步时收集的 i18n 漏译记录（key 在中文包可解析、目标语言查不到）
 const i18nMissing: { key: string; lang: string }[] = [];
 const collectMissing = (result: ReturnType<typeof buildI18nMap>) => {
@@ -229,6 +251,8 @@ const handleOpenViewRouteConfig = () => {
               icon: 'ant-design:sync-outlined',
               auth: ['admin'],
               loading: loading as any,
+              disabled: syncDisabled,
+              tooltip: syncTooltip,
               onClick: handleUpdateRoute.bind(null),
             },
             {

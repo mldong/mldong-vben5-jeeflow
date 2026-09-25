@@ -229,6 +229,8 @@
     "typeApi": "API",
     "typeOther": "Other",
     "syncRouteList": "Sync Route List",
+    "syncDisableNotSuperAdmin": "Only super admins can sync routes",
+    "syncDisableNotFrontend": "Route sync is only available in frontend mode (in backend/mixed mode, sync overwrites the menu with the current tree and may delete low-code/manual menus)",
     "viewRouteConfig": "View Route Config",
     "syncRouteSuccess": "Routes synced successfully!",
     "i18nGroup": "Multilingual Names",

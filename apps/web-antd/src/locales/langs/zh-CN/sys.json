@@ -229,6 +229,8 @@
     "typeApi": "接口",
     "typeOther": "其他",
     "syncRouteList": "同步路由清单",
+    "syncDisableNotSuperAdmin": "仅超级管理员可同步路由",
+    "syncDisableNotFrontend": "仅前端模式下可同步路由（后端/混合模式下同步会用当前菜单树全量覆盖，可能误删低代码/手工菜单）",
     "viewRouteConfig": "查看路由配置",
     "syncRouteSuccess": "路由同步成功！",
     "i18nGroup": "多语言名称",
