@@ -566,17 +566,19 @@ export const formSchamas: VbenFormProps = {
     },
     // §4：多语言控件必须声明在台账表单 schema 里——台账提交的是 getValues() 白名单载荷，
     // 未在 schema 声明的 ext 子键会在回填阶段被丢掉 ⇒ 设计器里填了、台账保存一下就被抹平
-    ...SUPPORT_LANGUAGES.map((lang) => ({
-      fieldName: `ext.i18n.${lang.value}`,
-      label: $t('dev.schema.nameI18n', { lang: lang.value }),
-      component: 'Input',
-      componentProps: {
-        placeholder: $t('common.pleaseInput', {
-          field: $t('dev.schema.nameI18n', { lang: lang.value }),
-        }),
-        allowClear: true,
-      },
-      formItemClass: 'md:col-span-12 sm:col-span-1',
-    })),
+    ...(SUPPORT_LANGUAGES.length > 1
+      ? SUPPORT_LANGUAGES.map((lang) => ({
+          fieldName: `ext.i18n.${lang.value}`,
+          label: $t('dev.schema.nameI18n', { lang: lang.value }),
+          component: 'Input',
+          componentProps: {
+            placeholder: $t('common.pleaseInput', {
+              field: $t('dev.schema.nameI18n', { lang: lang.value }),
+            }),
+            allowClear: true,
+          },
+          formItemClass: 'md:col-span-12 sm:col-span-1',
+        }))
+      : []),
   ],
 };

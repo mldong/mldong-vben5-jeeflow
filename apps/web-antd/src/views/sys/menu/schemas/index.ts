@@ -654,32 +654,36 @@ export const formSchamas: VbenFormProps = {
         },
       },
     },
-    {
-      fieldName: 'i18nGroup',
-      component: 'Divider',
-      label: $t('sys.menu.i18nGroup'),
-      formItemClass: 'md:col-span-12 sm:col-span-1',
-      componentProps: {},
-      hideLabel: true,
-      renderComponentContent: () => {
-        return {
-          default: () => {
-            return $t('sys.menu.i18nGroup');
+    ...(SUPPORT_LANGUAGES.length > 1
+      ? [
+          {
+            fieldName: 'i18nGroup',
+            component: 'Divider',
+            label: $t('sys.menu.i18nGroup'),
+            formItemClass: 'md:col-span-12 sm:col-span-1',
+            componentProps: {},
+            hideLabel: true,
+            renderComponentContent: () => {
+              return {
+                default: () => {
+                  return $t('sys.menu.i18nGroup');
+                },
+              };
+            },
           },
-        };
-      },
-    },
-    ...SUPPORT_LANGUAGES.map((lang) => ({
-      fieldName: `ext.i18n.${lang.value}`,
-      label: $t('sys.menu.nameI18n', { lang: lang.value }),
-      component: 'Input',
-      componentProps: {
-        placeholder: $t('common.pleaseInput', {
-          field: $t('sys.menu.nameI18n', { lang: lang.value }),
-        }),
-        allowClear: true,
-      },
-      formItemClass: 'md:col-span-6 sm:col-span-1',
-    })),
+          ...SUPPORT_LANGUAGES.map((lang) => ({
+            fieldName: `ext.i18n.${lang.value}`,
+            label: $t('sys.menu.nameI18n', { lang: lang.value }),
+            component: 'Input',
+            componentProps: {
+              placeholder: $t('common.pleaseInput', {
+                field: $t('sys.menu.nameI18n', { lang: lang.value }),
+              }),
+              allowClear: true,
+            },
+            formItemClass: 'md:col-span-6 sm:col-span-1',
+          })),
+        ]
+      : []),
   ],
 };
