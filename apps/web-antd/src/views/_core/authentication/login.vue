@@ -23,16 +23,19 @@ getCaptchaOpenFlag().then((res: any) => {
 });
 const sm2PublicKey = ref('');
 const sm2Mode = ref<0 | 1>(1);
-if (import.meta.env.VITE_APP_SM2_ENCRYPT === 'true') {
-  getSm2PublicKey().then((res: any) => {
-    if (res?.code === 0) {
-      sm2PublicKey.value = res.data.publicKey;
-      if (res.data.mode === 0) {
-        sm2Mode.value = 0;
-      }
-    }
-  });
-}
+const sm2KeyReady =
+  import.meta.env.VITE_APP_SM2_ENCRYPT === 'true'
+    ? getSm2PublicKey()
+        .then((res: any) => {
+          if (res?.code === 0) {
+            sm2PublicKey.value = res.data.publicKey;
+            if (res.data.mode === 0) {
+              sm2Mode.value = 0;
+            }
+          }
+        })
+        .catch(() => {})
+    : null;
 
 const defaultUserName = ['development', 'mock'].includes(import.meta.env.MODE)
   ? 'admin'
@@ -129,26 +132,36 @@ const formSchema = computed((): VbenFormSchema[] => {
         },
       ];
 });
-const handleSubmit = (data: any) => {
-  if (sm2PublicKey.value) {
-    data.password = sm2Encrypt(
-      data.password,
-      sm2PublicKey.value,
-      sm2Mode.value,
-    );
+const submitting = ref(false);
+const handleSubmit = async (data: any) => {
+  if (submitting.value || authStore.loginLoading) {
+    return;
   }
-  authStore.authLogin(data).catch(() => {
-    if (captchaFlag.value) {
-      imageCaptchaRef.value?.refresh();
+  submitting.value = true;
+  try {
+    await sm2KeyReady;
+    if (sm2PublicKey.value) {
+      data.password = sm2Encrypt(
+        data.password,
+        sm2PublicKey.value,
+        sm2Mode.value,
+      );
     }
-  });
+    await authStore.authLogin(data).catch(() => {
+      if (captchaFlag.value) {
+        imageCaptchaRef.value?.refresh();
+      }
+    });
+  } finally {
+    submitting.value = false;
+  }
 };
 </script>
 
 <template>
   <AuthenticationLogin
     :form-schema="formSchema"
-    :loading="authStore.loginLoading"
+    :loading="submitting || authStore.loginLoading"
     :show-code-login="false"
     :show-forget-password="false"
     :show-qrcode-login="false"
