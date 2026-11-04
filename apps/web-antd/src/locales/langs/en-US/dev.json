@@ -283,8 +283,8 @@
       "optionRadioGroup": "Radio Group",
       "isBtnLabel": "Render as Buttons"
     },
-    "AiEditor": {
-      "label": "AI Editor",
+    "Editor": {
+      "label": "Rich Text Editor",
       "heightLabel": "Editor Height",
       "heightPlaceholder": "Editor height, e.g. 500px",
       "widthLabel": "Editor Width",

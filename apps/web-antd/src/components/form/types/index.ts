@@ -13,7 +13,6 @@ export type CustomComponentType =
   | 'IconPicker';
 
 // 组件配置类型（按字母顺序）
-export type { AiEditorComponentConfig } from './ai-editor';
 export type { ApiCascaderComponentConfig } from './api-cascader';
 export type { ApiCheckboxClassGroupComponentConfig } from './api-checkbox-class-group';
 export type { ApiCheckboxGroupComponentConfig } from './api-checkbox-group';
@@ -33,6 +32,7 @@ export type { CommonComponentOptionsItem as ComponentOptionsItem } from './commo
 export type { DatePickerComponentConfig } from './date-picker';
 export type { DividerComponentConfig } from './divider';
 export type { EditTableComponentConfig } from './edit-table';
+export type { EditorComponentConfig } from './editor';
 export type { IconPickerComponentConfig } from './icon-picker';
 export type { InputComponentConfig } from './input';
 export type { InputNumberComponentConfig } from './input-number';

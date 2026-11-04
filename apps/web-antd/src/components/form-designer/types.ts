@@ -5,7 +5,6 @@
 
 // 从表单组件目录引入并导出所有组件配置类型
 import type {
-  AiEditorComponentConfig,
   ApiCascaderComponentConfig,
   ApiCheckboxClassGroupComponentConfig,
   ApiCheckboxGroupComponentConfig,
@@ -21,6 +20,7 @@ import type {
   ComponentOptionsItem,
   DatePickerComponentConfig,
   DividerComponentConfig,
+  EditorComponentConfig,
   EditTableComponentConfig,
   IconPickerComponentConfig,
   InputComponentConfig,
@@ -39,7 +39,6 @@ import type {
 } from '../form/types';
 
 export type {
-  AiEditorComponentConfig,
   ApiCascaderComponentConfig,
   ApiCheckboxClassGroupComponentConfig,
   ApiCheckboxGroupComponentConfig,
@@ -55,6 +54,7 @@ export type {
   ComponentOptionsItem,
   DatePickerComponentConfig,
   DividerComponentConfig,
+  EditorComponentConfig,
   EditTableComponentConfig,
   IconPickerComponentConfig,
   InputComponentConfig,
@@ -135,7 +135,6 @@ export interface SchemaFieldExtCommon
 
 /** 组件名联合类型 */
 export type ComponentType =
-  | 'AiEditor'
   | 'ApiCascader'
   | 'ApiCheckboxClassGroup'
   | 'ApiCheckboxGroup'
@@ -150,6 +149,7 @@ export type ComponentType =
   | 'CheckboxGroup'
   | 'DatePicker'
   | 'Divider'
+  | 'Editor'
   | 'EditTable'
   | 'IconPicker'
   | 'Input'
@@ -168,7 +168,6 @@ export type ComponentType =
 
 /** 组件配置映射表（Record 形式，更易维护和扩展） */
 export interface ComponentConfigMap {
-  AiEditor: AiEditorComponentConfig;
   ApiCascader: ApiCascaderComponentConfig;
   ApiCheckboxClassGroup: ApiCheckboxClassGroupComponentConfig;
   ApiCheckboxGroup: ApiCheckboxGroupComponentConfig;
@@ -183,6 +182,7 @@ export interface ComponentConfigMap {
   CheckboxGroup: CheckboxGroupComponentConfig;
   DatePicker: DatePickerComponentConfig;
   Divider: DividerComponentConfig;
+  Editor: EditorComponentConfig;
   EditTable: EditTableComponentConfig;
   IconPicker: IconPickerComponentConfig;
   Input: InputComponentConfig;

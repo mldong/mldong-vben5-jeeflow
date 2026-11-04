@@ -283,8 +283,8 @@
       "optionRadioGroup": "单选框组",
       "isBtnLabel": "是否按钮"
     },
-    "AiEditor": {
-      "label": "AI编辑器",
+    "Editor": {
+      "label": "富文本编辑器",
       "heightLabel": "编辑器高度",
       "heightPlaceholder": "请输入编辑器高度，如 500px",
       "widthLabel": "编辑器宽度",

@@ -14,7 +14,7 @@ const groupMap: Record<string, string> = {
   InputPassword: $t('dev.fieldType.registry.basicInput'),
   Textarea: $t('dev.fieldType.registry.basicInput'),
   Switch: $t('dev.fieldType.registry.basicInput'),
-  AiEditor: $t('dev.fieldType.registry.basicInput'),
+  Editor: $t('dev.fieldType.registry.basicInput'),
   Select: $t('dev.fieldType.registry.selector'),
   RadioGroup: $t('dev.fieldType.registry.selector'),
   CheckboxGroup: $t('dev.fieldType.registry.selector'),

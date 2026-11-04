@@ -1,24 +1,12 @@
-<script setup lang="ts">
-import { AiEditor } from '#/components/form';
+<script lang="ts" setup>
+import EditorView from './editor.vue';
 
+// 历史数据里组件名记为 AiEditor，保留别名指向新的 wangEditor 只读实现
 defineOptions({
-  inheritAttrs: false,
-});
-defineProps({
-  value: {
-    type: String,
-    default: '',
-  },
+  name: 'AiEditor',
 });
 </script>
+
 <template>
-  <AiEditor
-    v-bind="$attrs"
-    :value="value"
-    :editor-config="{
-      editable: false,
-      toolbarKeys: [],
-    }"
-  />
+  <EditorView v-bind="$attrs" />
 </template>
-<style lang="less" scoped></style>
