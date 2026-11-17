@@ -173,44 +173,13 @@ defineExpose(DrawerApi);
 > - 列表页 → `Skill('vben5-grid')` + `Skill('crud')`
 > - 表单页 → `Skill('vben5-form')`
 
-### 列表页骨架
+### CRUD 开发入口
 
-```vue
-<script lang="ts" setup>
-import { Page } from '@vben/common-ui';
-import { useVbenVxeGrid, useVbenForm } from '#/adapter/vxe-table';
-import { formSchemas, gridSchemas, searchFormSchemas } from './schemas';
+默认按真实接口契约和仓内源码范例直接编写，不先导入或维护后端数据模型，不运行旧生成器。读取 `.qoder/skills/crud/SKILL.md`；普通范例为仓库根下的 `apps/web-antd/src/views/sys/post/` 与 `apps/web-antd/src/api/sys/post.ts`。
 
-const [Form, formApi] = useVbenForm({ ...formSchemas });
-const [Grid, gridApi] = useVbenVxeGrid({
-  ...gridSchemas,
-  proxyConfig: {
-    ajax: {
-      query: async ({ page }, formValues) => {
-        return await xxxPage({
-          pageNum: page.currentPage,
-          pageSize: page.pageSize,
-          ...formValues,
-        });
-      },
-    },
-  },
-});
-</script>
+本地 schemas 是前端组件配置；字典、业务 API、菜单权限仍按真实契约接入。缺失接口、字典或权限依据时先确认，不按字段名称发明。动态表单与设计器继续使用原有元数据机制。
 
-<template>
-  <Page auto-content-height>
-    <Grid>
-      <template #toolbar-buttons>
-        <!-- 工具栏按钮 -->
-      </template>
-      <template #ACTION="{ row }">
-        <!-- 行操作按钮 -->
-      </template>
-    </Grid>
-  </Page>
-</template>
-```
+useVbenForm 从 `#/adapter/form` 导入，useVbenVxeGrid 从 `#/adapter/vxe-table` 导入，搜索通过同一个 Grid 的 formOptions 接入。不要另维护与源码脱节的完整页面骨架。
 
 **详细说明**：[查看完整页面规范](./page-standards.md)
 

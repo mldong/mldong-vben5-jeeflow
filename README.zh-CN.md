@@ -37,8 +37,8 @@ mldong-vben5 框架内置了完整的 **Qoder AI 技能与规则库**，让 AI �
 
 | 技能 | 说明 | 触发场景 |
 | --- | --- | --- |
-| **crud** | CRUD 代码生成 | 需要为数据库表生成完整 CRUD 代码时 |
-| **schemas-optimization** | Schemas 智能优化 | 代码生成后优化元数据配置 |
+| **crud** | 参考源码范例开发 CRUD | 根据真实接口契约，由 AI 编写列表、表单、详情及路由权限，无需先维护后端元数据 |
+| **schemas-optimization** | 本地 Schemas 优化 | 按真实字段契约调整表格、搜索和表单配置 |
 | **vben5-form** | Vben5 表单组件指南 | 复杂表单开发和布局控制 |
 | **vben5-grid** | Vben5 表格组件指南 | 数据列表和搜索表单开发 |
 

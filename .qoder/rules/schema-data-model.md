@@ -5,7 +5,9 @@ description: 数据模型(dev/schema)三层数据结构定义，包括SchemaGrou
 
 # 数据模型数据结构规范
 
-> 定义 `/dev/schema` 相关模块的数据结构，是数据模型配置转 vben5 form/grid 的核心契约
+> 定义 `/dev/schema` 相关模块的数据结构，是数据模型配置转 vben5 form/grid 的核心契约。
+>
+> 仅用于数据模型管理、可视化设计器和运行时动态页面；普通 CRUD 直接编写本地 schemas，按 `.qoder/skills/crud/SKILL.md` 读取接口契约与源码范例，不要求先维护这里的元数据。
 
 ## 🏗️ 三层架构
 

@@ -1336,7 +1336,7 @@ import { z } from 'zod'; // 错误！应该从 #/adapter/form 导入
 
 ### ⚠️ 重要说明
 
-**不要使用 `trigger` 函数！** `dependencies` 不支持 `trigger` 属性，也不能调用 `formApi.updateSchema()`。
+当前 `FormItemDependencies` 支持 `trigger`，`formApi.updateSchema()` 也已实现；类型与行为以 `packages/@core/ui-kit/form-ui/src/types.ts`、`form-api.ts` 为准。显示、必填和组件属性联动优先使用 show / required / componentProps，无需为这些场景在 trigger 中重写 schema。
 
 ### 示例1：显示/隐藏控制
 
@@ -1412,24 +1412,17 @@ import { z } from 'zod'; // 错误！应该从 #/adapter/form 导入
 }
 ```
 
-### ❌ 常见错误
+### 优先使用声明式联动
 
 ```typescript
-// ❌ 错误：不要使用 trigger 函数
-dependencies: {
-  triggerFields: ['leaveType'],
-  trigger(values, formApi) {  // 错误！不支持 trigger
-    formApi.updateSchema([...]);  // 错误！
-  },
-}
-
-// ✅ 正确：使用 show、required、componentProps 等属性
 dependencies: {
   triggerFields: ['leaveType'],
   show: (values) => values.leaveType === 'other',
   required: (values) => values.leaveType === 'other',
 }
 ```
+
+需要额外副作用时再使用 trigger；使用 updateSchema 前核对其参数及变化是否会再次触发同一依赖，避免循环更新。
 
 ### ⚠️ TypeScript 类型注解
 

@@ -1,324 +1,51 @@
 ---
 trigger: glob
-glob: src/views/**/*.vue
+glob: apps/web-antd/src/views/**/*.vue
 ---
 
 # 页面开发规范
 
-> 列表页、表单页、详情页的开发规范
+普通 CRUD 使用“真实接口契约 + 仓内源码范例 + AI 直接编写”流程，不以导入后端数据模型或执行代码生成器为前提。
 
-## 📄 列表页（list.vue）
+## 读取入口
 
-### 基本结构
+路径均相对仓库根目录。完整流程读取 `.qoder/skills/crud/SKILL.md`，组件细节按需读取 vben5-form、vben5-grid、vben5-modal-drawer、vben5-route 技能；工具未注册时直接读取对应文件。
 
-```vue
-<script lang="ts" setup>
-import { ref } from 'vue';
-import { Page } from '@vben/common-ui';
-import { useVbenVxeGrid, useVbenForm } from '#/adapter/vxe-table';
-import { message } from 'ant-design-vue';
-import { TableAction } from '#/components/table-action';
-import {
-  sysRolePage,
-  sysRoleSave,
-  sysRoleUpdate,
-  sysRoleRemove,
-} from '#/api/sys/role';
-import { formSchemas, gridSchemas, searchFormSchemas } from './schemas';
+| 页面     | 源码范例                                            |
+| -------- | --------------------------------------------------- |
+| 列表     | `apps/web-antd/src/views/sys/post/index.vue`        |
+| 表单     | `apps/web-antd/src/views/sys/post/form.vue`         |
+| 详情     | `apps/web-antd/src/views/sys/post/detail.vue`       |
+| 本地配置 | `apps/web-antd/src/views/sys/post/schemas/index.ts` |
+| API      | `apps/web-antd/src/api/sys/post.ts`                 |
+| 路由     | `apps/web-antd/src/router/routes/modules/sys.ts`    |
 
-// 表单
-const formOptions: VbenFormProps = {
-  ...searchFormSchemas,
-  collapsed: true,
-};
+不另抄一份完整页面骨架；每次以当前源码及目标业务契约为准，避免范例副本与组件实现分叉。
 
-// 表格
-const gridOptions: VxeGridProps<any> = {
-  ...gridSchemas,
-  toolbarConfig: {
-    ...gridSchemas.toolbarConfig,
-    slots: {
-      buttons: 'toolbar-buttons',
-    },
-  },
-  border: false,
-  height: 'auto',
-  keepSource: true,
-  pagerConfig: {},
-  proxyConfig: {
-    ajax: {
-      query: async ({ page }, formValues) => {
-        return await sysRolePage({
-          pageNum: page.currentPage,
-          pageSize: page.pageSize,
-          ...formValues,
-        });
-      },
-    },
-  },
-};
+## 列表
 
-const [SearchForm, formApi] = useVbenForm(formOptions);
-const [Grid, gridApi] = useVbenVxeGrid({ gridOptions });
+- 使用 Page 和 useVbenVxeGrid，搜索通过 Grid 的 formOptions 接入。
+- useVbenForm 从 `#/adapter/form` 导入，useVbenVxeGrid 从 `#/adapter/vxe-table` 导入。
+- 按真实 API 填分页与搜索参数；常规范例为 pageNum / pageSize，响应为 rows / recordCount。
+- 工具栏使用 Grid 的 toolbar-actions 插槽；工具栏与行操作使用 TableAction，保留真实权限校验，不以 admin 或 ignoreAccess 兜底。
+- 删除先确认，批量删除只提交选中项，按现有 gridRefreshRemove 刷新末页。
 
-// 新增
-const handleAdd = () => {
-  formRef.value.setData({ isUpdate: false });
-  formRef.value.open();
-};
+## 表单与详情
 
-// 编辑
-const handleEdit = (record: any) => {
-  formRef.value.setData({ isUpdate: true, record });
-  formRef.value.open();
-};
+- 使用 useVbenModal / useVbenDrawer，通过 setData / open / defineExpose 通信。
+- 表单禁点遮罩关闭；每次打开先 resetForm，再加载详情或新增默认值。
+- 详情加载失败不可提交残缺编辑值，保存失败保留输入并恢复操作状态。
+- 新增成功 reload、编辑成功 query，按原有约定关闭表单。
+- 详情使用现有只读转换工具，切换记录时清理可选字段的旧值。
 
-// 删除
-const handleDelete = (record: any) => {
-  sysRoleRemove({ id: record.id }).then(() => {
-    message.success('删除成功');
-    gridApi.query();
-  });
-};
+## 数据与路由
 
-// 批量删除
-const handleBatchDelete = () => {
-  const rows = gridApi.grid.getCheckboxRecords();
-  if (rows.length === 0) {
-    message.warning('请选择要删除的数据');
-    return;
-  }
-  const ids = rows.map((r: any) => r.id);
-  sysRoleRemove({ ids }).then(() => {
-    message.success('删除成功');
-    gridApi.query();
-  });
-};
-</script>
+- 本地 schemas 直接声明表格、搜索、表单配置，不要求 dev/schema 记录存在。
+- 字段类型、必填、字典编码、关联接口和权限码必须有契约依据，不根据名称猜测。
+- 沿用当前国际化方案；范例的业务语言键、权限及字段不直接复制到新模块。
+- 路由配置与后端菜单同步分开核验；写后端菜单前确认环境和授权。
+- 动态表单 / 设计器保留原机制，不因普通 CRUD 改造删除动态元数据能力。
 
-<template>
-  <Page auto-content-height>
-    <Grid>
-      <template #toolbar-buttons>
-        <TableAction
-          :actions="[
-            {
-              label: '新增',
-              type: 'primary',
-              icon: 'ant-design:plus-outlined',
-              auth: ['admin', 'sys:role:save'],
-              onClick: handleAdd,
-            },
-          ]"
-        />
-      </template>
+## 验证
 
-      <template #ACTION="{ row }">
-        <TableAction
-          :actions="[
-            {
-              label: '编辑',
-              type: 'link',
-              size: 'small',
-              auth: ['admin', 'sys:role:update'],
-              onClick: () => handleEdit(row),
-            },
-            {
-              label: '删除',
-              type: 'link',
-              size: 'small',
-              danger: true,
-              auth: ['admin', 'sys:role:remove'],
-              onClick: () => handleDelete(row),
-            },
-          ]"
-        />
-      </template>
-    </Grid>
-  </Page>
-</template>
-```
-
-## 📝 表单页（form.vue）
-
-### 基本结构
-
-```vue
-<script lang="ts" setup>
-import { ref } from 'vue';
-import { useVbenModal } from '@vben/common-ui';
-import { useVbenForm } from '#/adapter/vxe-table';
-import { message } from 'ant-design-vue';
-import { sysRoleSave, sysRoleUpdate, sysRoleDetail } from '#/api/sys/role';
-import { formSchemas } from './schemas';
-
-const isUpdate = ref(false);
-const record = ref();
-
-const [Form, formApi] = useVbenForm({
-  ...formSchemas,
-  showDefaultActions: false,
-});
-
-const [Modal, modalApi] = useVbenModal({
-  closeOnClickModal: false,
-  onOpenChange(isOpen) {
-    isUpdate.value = modalApi.getData()?.isUpdate ?? false;
-    if (isOpen && isUpdate.value) {
-      const data = modalApi.getData();
-      record.value = data.record;
-      sysRoleDetail({ id: record.value.id }).then((data) => {
-        formApi.setValues(data);
-      });
-    }
-  },
-  onConfirm() {
-    formApi.validate().then(async (e: any) => {
-      if (e.valid) {
-        const values = await formApi.getValues();
-        modalApi.setState({ loading: true, confirmLoading: true });
-
-        const submitApi = record.value?.id ? sysRoleUpdate : sysRoleSave;
-        submitApi(values).then(() => {
-          message.success('保存成功');
-          modalApi.close();
-        });
-      }
-    });
-  },
-});
-
-defineExpose(modalApi);
-</script>
-
-<template>
-  <Modal :title="isUpdate ? '编辑角色' : '新增角色'">
-    <Form />
-  </Modal>
-</template>
-```
-
-## 👁️ 详情页（detail.vue）
-
-### 基本结构
-
-```vue
-<script lang="ts" setup>
-import { ref } from 'vue';
-import { useVbenDrawer } from '@vben/common-ui';
-import { useVbenForm } from '#/adapter/vxe-table';
-import { sysRoleDetail } from '#/api/sys/role';
-import { detailSchemas } from './schemas';
-
-const record = ref();
-
-const [View, viewApi] = useVbenForm({
-  ...detailSchemas,
-  showDefaultActions: false,
-  layout: 'horizontal',
-  wrapperClass: 'grid-cols-1',
-});
-
-const [Drawer, DrawerApi] = useVbenDrawer({
-  onOpenChange(isOpen) {
-    record.value = isOpen ? DrawerApi.getData()?.record : {};
-    if (isOpen && record.value?.id) {
-      sysRoleDetail({ id: record.value.id }).then((data) => {
-        viewApi.setValues(data);
-      });
-    }
-  },
-});
-
-defineExpose(DrawerApi);
-</script>
-
-<template>
-  <Drawer title="角色详情">
-    <View />
-  </Drawer>
-</template>
-```
-
-## 📊 Schema 文件组织
-
-### 目录结构
-
-```
-src/views/sys/role/
-├── index.vue
-├── list.vue
-├── form.vue
-├── detail.vue
-└── schemas/
-    ├── index.ts           # 导出所有 schemas
-    ├── search-form.ts     # 搜索表单
-    ├── form.ts            # 新增/编辑表单
-    ├── detail.ts          # 详情页
-    └── grid.ts            # 表格列
-```
-
-### schemas/index.ts
-
-```typescript
-export * from './search-form';
-export * from './form';
-export * from './detail';
-export * from './grid';
-```
-
-## 🎯 核心要点
-
-### 列表页
-
-- ✅ 使用 `useVbenVxeGrid` 和 `useVbenForm`
-- ✅ 查询接口统一使用 `post<any>`
-- ✅ 工具栏按钮使用 `TableAction`
-- ✅ 行操作按钮使用 `TableAction`
-- ✅ 权限控制使用 `auth` 属性
-
-### 表单页
-
-- ✅ 使用 `useVbenModal`
-- ✅ 通过 `modalApi.getData()` 获取传递的数据
-- ✅ 通过 `modalApi.setState()` 设置加载状态
-- ✅ 通过 `modalApi.close()` 关闭弹窗
-- ✅ 使用 `defineExpose(modalApi)` 暴露 API
-
-### 详情页
-
-- ✅ 使用 `useVbenDrawer`
-- ✅ 通过 `DrawerApi.getData()` 获取传递的数据
-- ✅ 查看模式禁用编辑
-- ✅ 使用 `defineExpose(DrawerApi)` 暴露 API
-
-## 📋 权限控制
-
-### 工具栏按钮权限
-
-```typescript
-{
-  label: '新增',
-  auth: ['admin', 'sys:role:save'],
-}
-```
-
-### 行操作按钮权限
-
-```typescript
-{
-  label: '编辑',
-  auth: ['admin', 'sys:role:update'],
-}
-```
-
-### 权限码格式
-
-```
-['admin', '{appCode}:{module}:{action}']
-
-示例：
-['admin', 'sys:role:save']      // 新增
-['admin', 'sys:role:update']    // 修改
-['admin', 'sys:role:remove']    // 删除
-```
+执行相关类型 / 静态检查，启动 dev server 并在浏览器验证增删改查、搜索分页、必填校验、失败恢复、编辑后新增不串值和已有页面回归；UI 保存后回读真实 API，不能只靠页面截图或 mock 宣称联调通过。

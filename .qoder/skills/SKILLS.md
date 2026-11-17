@@ -18,7 +18,7 @@
 
 | 序号 | 技能名称 | 目录 | 对应文档 | 说明 |
 | --- | --- | --- | --- | --- |
-| 1 | crud | `crud/` | 代码生成器 | CRUD 代码生成 + 元数据优化 |
+| 1 | crud | `crud/` | CRUD 源码范例 | 真实接口契约 + AI 直接编写页面 |
 | 2 | schemas-optimization | `schemas-optimization/` | Schemas 优化 | Schemas 智能优化 |
 | 3 | vben5-form | `vben5-form/` | Vben5 表单 | Vben5 表单组件使用指南 |
 | 4 | vben5-grid | `vben5-grid/` | Vben5 表格 | Vben5 表格组件使用指南 |
@@ -43,7 +43,7 @@
 当你在 AI 编辑器中需要执行特定任务时，可以直接引用技能名称：
 
 ```
-请使用 crud 技能帮我生成 biz_student 表的 CRUD 代码
+请使用 crud 技能，依据已提供的学生接口契约，参考项目中的普通 CRUD 页面实现学生管理
 ```
 
 AI 助手会自动加载对应的技能文件并按照规范执行。
@@ -65,30 +65,33 @@ AI 助手会自动加载对应的技能文件并按照规范执行。
 
 ### 1. crud
 
-**功能**：生成符合 mldong 项目规范的前端 CRUD 代码
+**功能**：根据真实接口契约与仓内 CRUD 源码范例，由 AI 直接编写页面，不要求导入或维护后端数据模型
 
 **使用场景**：
 
-- 为数据库表生成前端 CRUD 页面
-- 手动编写新增模块的列表页、表单页、详情页
-- 优化生成的 Schemas 配置
+- 按业务需求和接口契约开发 CRUD 模块
+- 参考普通、树形或主从页面编写列表、表单与详情
+- 在已有模块上按需求增量修改，不覆盖重生成
 
-**输出**：
+**输出**（按需求创建）：
 
 - index.vue（列表页）
 - form.vue（表单页）
 - detail.vue（详情页）
-- schemas/index.ts（元数据配置）
-- api/{module}/{name}.ts（API 接口）
+- schemas/index.ts（本地组件配置）
+- api/{module}/{name}.ts（真实 API 封装）
+- 路由、菜单及按钮权限配置与相关语言键
+
+旧生成器只在用户明确选择元数据生成方式时使用；动态表单和设计器机制保留。
 
 ### 2. schemas-optimization
 
-**功能**：智能优化代码生成器生成的 Schemas 配置
+**功能**：依据真实字段契约优化本地 Schemas 配置
 
 **使用场景**：
 
-- 代码生成后优化 schemas/index.ts
-- 智能识别字段类型（字典、日期、数字等）
+- 调整已有 schemas/index.ts，不限制其创建方式
+- 核对字典编码、字段类型及搜索支持面，不按字段名猜测
 - 统一组件使用规范
 
 **输出**：
@@ -278,7 +281,8 @@ touch .qoder/skills/{skill-name}/SKILL.md
 ## 🔗 相关文档
 
 - [快速开始](../../README.md)
-- [代码生成器](../../generate/)
+- [CRUD 开发流程](crud/SKILL.md)（默认入口）
+- [旧代码生成器](../../generate/)（仅显式选择元数据生成时使用）
 - [规则索引](../rules/RULES.md) - 🆕 项目规范索引
 - [编码规范](../rules/coding-standards.md) - 目录结构、命名、CRUD开发规范
 - [多平台构建指南](../BUILD_GUIDE.md) - 一键生成多个 AI 编辑器格式

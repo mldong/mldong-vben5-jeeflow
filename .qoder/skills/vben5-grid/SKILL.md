@@ -7,6 +7,8 @@ description: Vben5表格组件使用指南（基于VXE Table），包括useVbenV
 
 本文档提供 Vben5 框架表格组件（基于 VXE Table）的完整使用指南，包括表格配置、搜索表单、工具栏、分页等。
 
+新页面优先使用 `toolbar-actions` / `toolbar-tools` 插槽；仅定义自命名的 toolbar-buttons 不会触发包装组件的工具栏显示条件。现有页面的自定义插槽组合不要只复制一半，判据见 `packages/effects/plugins/src/vxe-table/use-vxe-grid.vue` 的 showToolbar。组件扩展属性与原生 VxeGridProps 不完全相同，必须用当前导出类型检查，不用类型断言绕过。
+
 ## 📋 目录
 
 - [基础用法](#基础用法)
@@ -88,7 +90,6 @@ const gridOptions: VxeGridProps = {
     export: false, // 导出按钮
     custom: true, // 自定义列按钮
     zoom: true, // 最大化按钮
-    search: true, // 搜索表单切换按钮
   },
 
   // 边框
@@ -774,7 +775,7 @@ const handleDelete = (row: any) => {
 3. **分页参数映射**：
    - `page.currentPage` → `pageNum`
    - `page.pageSize` → `pageSize`
-4. **后端返回格式**：`{ records: [...], total: 100 }`
+4. **后端返回格式**：`{ rows: [...], recordCount: 100 }`（requestClient 已解包）
 5. **类型定义**：使用 `VxeGridProps<any>` 泛型
 
 ### 场曷2：树形表格（id、parentId 转换）
@@ -1259,8 +1260,8 @@ const [Grid, gridApi] = useVbenVxeGrid({
 
    ```typescript
    {
-     records: [...],  // 当前页数据
-     total: 100       // 总记录数
+     rows: [...],         // 当前页数据
+     recordCount: 100     // 总记录数
    }
    ```
 
