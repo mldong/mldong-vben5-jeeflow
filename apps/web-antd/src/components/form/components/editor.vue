@@ -166,4 +166,9 @@ defineExpose({
   border: 1px solid #d9d9d9;
   border-radius: 4px;
 }
+
+/* 全屏容器只给 position:fixed 不给层级，会被布局头部/侧栏（z-index 200/201）盖住顶左两条边带 */
+.w-e-full-screen-container {
+  z-index: 1000;
+}
 </style>
