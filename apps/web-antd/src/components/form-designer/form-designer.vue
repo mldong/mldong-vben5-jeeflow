@@ -723,6 +723,9 @@ const handleFullscreen = () => {
 </template>
 <style lang="less">
 .m-form-designer {
+  // 设计区域内部的下层不越过本节点参与排序，否则绝对定位元素会浮到 teleport 到 body 的抽屉/弹层之上
+  isolation: isolate;
+
   :deep(.ant-collapse-content-box) {
     padding: 2px;
   }
@@ -776,7 +779,8 @@ const handleFullscreen = () => {
       color: var(--m-designer-remove-color, #999);
       font-size: 18px;
       font-weight: bold;
-      z-index: 9999;
+      // 只须压过 .m-drag-row-click-handler(z-index:0)；根节点已 isolation，别用大数外溢到抽屉/弹层之上
+      z-index: 10;
       border-radius: 2px;
       transition: all 0.2s ease;
 
