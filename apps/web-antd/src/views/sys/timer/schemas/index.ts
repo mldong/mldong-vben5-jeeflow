@@ -182,13 +182,6 @@ export const formSchamas: VbenFormProps = {
       },
       formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
-      dependencies: {
-        disabled(values) {
-          // 运行状态不允许修改
-          return values.state === 1;
-        },
-        triggerFields: ['state'],
-      },
     },
     {
       fieldName: 'remark',

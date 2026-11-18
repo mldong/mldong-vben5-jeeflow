@@ -92,7 +92,7 @@ const handleDetail = (record: any) => {
   });
   detailFormRef.value.open();
 };
-// 删除
+// 重置：恢复代码默认表达式与备注，保持启停状态，不清执行历史
 const handleReset = (row: any) => {
   let ids = [];
   if (row) {
@@ -100,8 +100,25 @@ const handleReset = (row: any) => {
   } else {
     ids = gridApi.grid.getCheckboxRecords().map((item) => item.id);
   }
-  sysTimerReset({ ids }).then(() => {
-    message.success($t('sys.timer.resetSuccess'));
+  // 空清单不暗扩为全量：后端明确拒绝，这里也不发这个请求
+  if (ids.length === 0) {
+    message.warning($t('sys.timer.resetNoSelection'));
+    return;
+  }
+  sysTimerReset({ ids }).then((result: any) => {
+    const failCount = result?.failCount ?? 0;
+    const total = result?.total ?? ids.length;
+    if (failCount > 0) {
+      const detail = (result?.items || [])
+        .filter((item: any) => !item.success)
+        .map((item: any) => `${item.id}：${item.msg || ''}`)
+        .join('；');
+      message.warning(
+        $t('sys.timer.resetPartialFail', { fail: failCount, total, detail }),
+      );
+    } else {
+      message.success($t('sys.timer.resetSuccess'));
+    }
     gridApi.reload();
   });
 };
@@ -118,7 +135,14 @@ const handleStop = (row: any) => {
   });
 };
 const handleExecute = (row: any) => {
-  sysTimerExecute({ id: row.id }).then(() => {
+  sysTimerExecute({ id: row.id }).then((result: any) => {
+    // 同步等到执行边界返回；未真正执行（锁被占用/同任务在途）不能报"执行成功"
+    if (result && result.executed === false) {
+      message.warning(
+        $t('sys.timer.executeSkipped', { reason: result.reason || '' }),
+      );
+      return;
+    }
     message.success($t('sys.timer.executeSuccess'));
     // gridApi.reload();
   });
