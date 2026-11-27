@@ -328,6 +328,10 @@
       "viewLabelKeyLabel": "Display Key",
       "viewLabelKeyHelp": "An optimization: the DB usually stores only the id, while list and detail pages need to show the matching text",
       "immediateText": "Fetch immediately; otherwise the request is triggered on first interaction",
+      "multipleText": "Multiple tree selection",
+      "treeCheckableText": "Show node checkboxes",
+      "checkStrictlyText": "Select parent and child nodes independently",
+      "stringValueText": "Submit multiple values as a comma-separated string",
       "paramsLabel": "Request Params"
     },
     "ApiRadioGroup": {
