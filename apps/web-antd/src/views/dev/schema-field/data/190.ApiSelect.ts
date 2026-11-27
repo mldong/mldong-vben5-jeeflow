@@ -97,6 +97,22 @@ export default {
       detailSpan: 6,
     },
     {
+      fieldName: 'ext.stringValue',
+      labelWidth: 110,
+      hideLabel: true,
+      component: 'Checkbox',
+      renderComponentContent() {
+        return {
+          default: () => {
+            return $t('dev.fieldType.ApiSelect.stringValueText');
+          },
+        };
+      },
+      defaultValue: false,
+      formItemClass: 'col-span-6',
+      detailSpan: 6,
+    },
+    {
       fieldName: 'ext.params',
       label: $t('dev.fieldType.ApiSelect.paramsLabel'),
       component: 'RequestParams',

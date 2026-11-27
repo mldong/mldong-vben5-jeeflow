@@ -319,6 +319,7 @@
       "modeLabel": "Mode",
       "immediateText": "Fetch immediately; otherwise the request is triggered on first interaction",
       "numberToStringText": "Convert number values to strings",
+      "stringValueText": "Submit multiple values as a comma-separated string",
       "paramsLabel": "Request Params"
     },
     "ApiTreeSelect": {

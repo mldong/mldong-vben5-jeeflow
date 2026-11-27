@@ -1,55 +1,81 @@
 <script setup lang="ts">
 import type { SelectValue } from 'ant-design-vue/es/select';
 
-import { computed, ref, watch } from 'vue';
+import { computed, ref, useAttrs, watch } from 'vue';
 
 import { ApiComponent } from '@vben/common-ui';
 
 import { useQuery } from '@tanstack/vue-query';
-import { useDebounceFn } from '@vueuse/core';
+import { objectOmit, useDebounceFn } from '@vueuse/core';
 import { Select } from 'ant-design-vue';
 
 import { createApiFunction } from '#/util/tool';
+
+import { toSelectValue, toSubmittedValue } from './api-select-value';
+
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
   defineProps<{
     api: ((arg?: any) => Promise<any[] | Record<string, any>>) | string;
     cache?: boolean;
+    delimiter?: string;
     keywords?: string; // 关键字
+    mode?: 'combobox' | 'multiple' | 'tags';
     params?: Record<string, any>;
     // 请求方式
     requestMethod?: 'get' | 'post';
     searchKeys?: string; // 关键字对应的列名
     showSearch?: boolean;
+    stringValue?: boolean;
     value?: SelectValue;
   }>(),
   {
+    cache: false,
+    delimiter: ',',
     keywords: undefined,
+    mode: undefined,
     params: {} as any,
     requestMethod: 'post',
-    showSearch: false,
     searchKeys: undefined,
+    showSearch: false,
+    stringValue: false,
     value: undefined,
-    cache: false,
   },
 );
 
 const emit = defineEmits<{
   (e: 'update:value', value: SelectValue | undefined): void;
 }>();
+const attrs = useAttrs();
+const componentAttrs = computed(() =>
+  objectOmit(attrs, ['modelValue', 'onUpdate:modelValue']),
+);
+
+const usesStringValue = computed(
+  () =>
+    props.stringValue && (props.mode === 'multiple' || props.mode === 'tags'),
+);
 
 const value = computed({
   get() {
-    return props.value;
+    return usesStringValue.value
+      ? (toSelectValue(props.value, props.delimiter) as SelectValue)
+      : props.value;
   },
   set(val) {
-    emit('update:value', val);
+    emit(
+      'update:value',
+      usesStringValue.value
+        ? (toSubmittedValue(val, props.delimiter) as SelectValue)
+        : val,
+    );
   },
 });
 
 defineExpose({
   getValue() {
-    return value.value;
+    return props.value;
   },
 });
 const searchValue = ref('');
@@ -102,6 +128,7 @@ async function fetchOptions() {
 </script>
 <template>
   <ApiComponent
+    v-bind="componentAttrs"
     :api="
       props.cache && !props.showSearch
         ? fetchOptions
@@ -123,6 +150,7 @@ async function fetchOptions() {
     }"
     :filter-option="showSearch ? false : undefined"
     :component="Select"
+    :mode="mode"
   />
 </template>
 <style lang="scss" scoped></style>
