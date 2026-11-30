@@ -27,6 +27,7 @@ async function generateRoutesByBackend(
     layoutMap = {},
     pageMap = {},
     forbiddenComponent,
+    routes: frontendRoutes = [],
   } = options;
 
   try {
@@ -42,6 +43,7 @@ async function generateRoutesByBackend(
     }
 
     let routes = convertRoutes(menuRoutes, layoutMap, normalizePageMap);
+    routes = fillMissingComponents(routes, frontendRoutes);
 
     if (forbiddenComponent) {
       routes = mapTree(routes, (route) => {
@@ -89,6 +91,42 @@ function convertRoutes(
       }
     }
 
+    return route;
+  });
+}
+
+function fillMissingComponents(
+  routes: RouteRecordRaw[],
+  frontendRoutes: RouteRecordRaw[],
+): RouteRecordRaw[] {
+  const byName = new Map<string | symbol, RouteRecordRaw['component']>();
+  const byPath = new Map<string, RouteRecordRaw['component']>();
+
+  const collect = (items: RouteRecordRaw[]) => {
+    for (const item of items) {
+      if (item.name) {
+        byName.set(item.name, item.component);
+      }
+      if (item.path) {
+        byPath.set(item.path, item.component);
+      }
+      if (item.children) {
+        collect(item.children);
+      }
+    }
+  };
+  collect(frontendRoutes);
+
+  return mapTree(routes, (route) => {
+    if (route.component) {
+      return route;
+    }
+    const component =
+      (route.name && byName.get(route.name)) ||
+      (route.path && byPath.get(route.path));
+    if (component) {
+      route.component = component;
+    }
     return route;
   });
 }
