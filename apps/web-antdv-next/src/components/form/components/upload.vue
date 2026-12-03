@@ -80,9 +80,9 @@ const props = defineProps({
     default: 5 * 1024 * 1024, // 默认5MB
   },
   maxSize: {
-    // 最大文件大小
+    // 最大文件大小（单位MB，与设计器"单文件大小"口径一致）
     type: Number,
-    default: 5 * 1024 * 1024 * 1024, // 默认5GB
+    default: 5 * 1024, // 默认5120MB
   },
   objectType: {
     // 对象类型
@@ -287,8 +287,8 @@ const handleRemove = (file: any) => {
 };
 const beforeUpload = async (file: File) => {
   // 文件大小校验
-  if (file.size > props.maxSize) {
-    message.error(`文件大小不能超过${props.maxSize / 1024 / 1024}MB`);
+  if (file.size / 1024 / 1024 > props.maxSize) {
+    message.error(`文件大小不能超过${props.maxSize}MB`);
     return Upload.LIST_IGNORE;
   }
 
