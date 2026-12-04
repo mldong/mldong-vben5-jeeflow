@@ -16,6 +16,11 @@ import {
   initiateMultipartUpload,
   uploadPart,
 } from '#/api/sys/file-info';
+import FilePreview from '#/components/file-preview/index.vue';
+import {
+  PREVIEW_UNSUPPORTED_HINT,
+  previewSupported,
+} from '#/components/file-preview/preview';
 import { Icon } from '#/components/icon';
 import { $t } from '#/locales';
 import { omit } from '#/util/tool';
@@ -106,6 +111,21 @@ const totalChunks = ref<number>(0); // 总分片数
 const isUploading = ref(false); // 上传状态标志
 const uploadProgress = ref<number>(0); // 上传进度
 const attrs = useAttrs();
+// 条目预览抽屉：点文件名/缩略图触发（antd Upload preview 事件）
+const previewState = ref<any>({ open: false });
+const handleItemPreview = (file: any) => {
+  const ext = (file.name || '').split('.').pop()?.toLowerCase() || '';
+  if (!previewSupported(ext)) {
+    message.warning(PREVIEW_UNSUPPORTED_HINT);
+    return;
+  }
+  previewState.value = {
+    open: true,
+    fileInfoId: String(file.fileInfoId || file.uid || ''),
+    url: file.url,
+    filename: file.name,
+  };
+};
 const bindProps = computed(() => {
   return {
     ...omit(attrs, ['onChange', 'onInput', 'onBlur', 'name']),
@@ -364,6 +384,7 @@ onMounted(() => {
     }"
     @change="handleChange"
     @remove="handleRemove"
+    @preview="handleItemPreview"
   >
     <template #default>
       <Icon
@@ -386,6 +407,12 @@ onMounted(() => {
       <slot :name="item" v-bind="scopedData || {}"></slot>
     </template>
   </Upload>
+  <FilePreview
+    v-model:open="previewState.open"
+    :file-info-id="previewState.fileInfoId"
+    :url="previewState.url"
+    :filename="previewState.filename"
+  />
   <!-- 分片上传进度展示 -->
   <div v-if="isUploading" class="upload-progress">
     <div class="progress-info">

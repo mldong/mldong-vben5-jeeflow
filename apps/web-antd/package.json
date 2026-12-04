@@ -51,6 +51,7 @@
     "@wangeditor-next/plugin-attachment": "catalog:",
     "ant-design-vue": "catalog:",
     "dayjs": "catalog:",
+    "markdown-it": "^15.0.3",
     "pinia": "catalog:",
     "sm-crypto": "catalog:",
     "sortablejs": "catalog:",
@@ -58,6 +59,7 @@
     "vue-router": "catalog:"
   },
   "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
     "@types/sortablejs": "catalog:"
   }
 }
