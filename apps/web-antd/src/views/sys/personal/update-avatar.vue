@@ -54,6 +54,7 @@ const handleChange = (info: UploadChangeParam) => {
 <template>
   <Upload
     :action="getAction"
+    :data="{ objectType: 'avatar' }"
     :headers="headers"
     :max-count="1"
     :show-upload-list="false"
