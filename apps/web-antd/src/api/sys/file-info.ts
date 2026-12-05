@@ -8,6 +8,13 @@ export async function uploadFile(data: any) {
   return requestClient.upload('/sys/fileInfo/upload', data);
 }
 /**
+ * 签发外部预览直链（kkFileView，框架 issue 2026-12-05）
+ * @param data { fileInfoId }
+ */
+export async function sysFileInfoPreviewLink(data: any) {
+  return requestClient.post('/sys/fileInfo/previewLink', data);
+}
+/**
  * 通过文件id集合获取文件信息
  * @param data
  */

@@ -19,6 +19,7 @@ import {
 } from './preview';
 
 const props = defineProps<{
+  externalPreviewUrl?: string;
   fileInfoId?: string;
   filename?: string;
   open: boolean;
@@ -35,6 +36,8 @@ const text = ref('');
 const blobUrl = ref('');
 
 function resolveKind() {
+  // 后端对内置不支持的类型下发 kkFileView 地址，直接走外部预览
+  if (props.externalPreviewUrl) return 'external';
   const guessed = guessKind(props.filename);
   // 后端把 md 归在 text（previewType='text'），按文件名升级成 md 渲染
   if (
@@ -54,6 +57,8 @@ async function load() {
   blobUrl.value = '';
   resetZoom();
   kind.value = resolveKind();
+  // 外部预览不需要取流，直接由 iframe 加载预览服务页面
+  if (props.externalPreviewUrl) return;
   if (!props.fileInfoId && !props.url) {
     error.value = '没有可预览的内容';
     return;
@@ -90,7 +95,7 @@ async function load() {
 }
 
 watch(
-  () => [props.open, props.fileInfoId, props.url],
+  () => [props.open, props.fileInfoId, props.url, props.externalPreviewUrl],
   () => {
     if (props.open) load();
   },
@@ -233,6 +238,12 @@ function handleDownload() {
           <iframe
             v-else-if="kind === 'pdf' && blobUrl"
             :src="blobUrl"
+            class="h-full w-full border-0"
+            title="文档预览"
+          ></iframe>
+          <iframe
+            v-else-if="kind === 'external' && externalPreviewUrl"
+            :src="externalPreviewUrl"
             class="h-full w-full border-0"
             title="文档预览"
           ></iframe>

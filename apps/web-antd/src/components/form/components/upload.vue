@@ -14,6 +14,7 @@ import {
   completeMultipartUpload,
   getFileInfoByIds,
   initiateMultipartUpload,
+  sysFileInfoPreviewLink,
   uploadPart,
 } from '#/api/sys/file-info';
 import FilePreview from '#/components/file-preview/index.vue';
@@ -113,10 +114,31 @@ const uploadProgress = ref<number>(0); // 上传进度
 const attrs = useAttrs();
 // 条目预览抽屉：点文件名/缩略图触发（antd Upload preview 事件）
 const previewState = ref<any>({ open: false });
-const handleItemPreview = (file: any) => {
+const handleItemPreview = async (file: any) => {
   const ext = (file.name || '').split('.').pop()?.toLowerCase() || '';
   if (!previewSupported(ext)) {
-    message.warning(PREVIEW_UNSUPPORTED_HINT);
+    // 内置不支持的类型：向后端签外部预览直链（框架 issue 2026-12-05）
+    const fileInfoId = String(file.fileInfoId || file.uid || '');
+    let externalPreviewUrl = '';
+    if (fileInfoId) {
+      try {
+        const data = await sysFileInfoPreviewLink({ fileInfoId });
+        externalPreviewUrl = data?.externalPreviewUrl || '';
+      } catch {
+        // 未配置预览服务或签发失败：回落到原有提示
+      }
+    }
+    if (!externalPreviewUrl) {
+      message.warning(PREVIEW_UNSUPPORTED_HINT);
+      return;
+    }
+    previewState.value = {
+      open: true,
+      // 抽屉里的「下载原文件」仍走受控下载，要把 id 一起带上
+      fileInfoId,
+      filename: file.name,
+      externalPreviewUrl,
+    };
     return;
   }
   previewState.value = {
@@ -409,6 +431,7 @@ onMounted(() => {
   </Upload>
   <FilePreview
     v-model:open="previewState.open"
+    :external-preview-url="previewState.externalPreviewUrl"
     :file-info-id="previewState.fileInfoId"
     :url="previewState.url"
     :filename="previewState.filename"
