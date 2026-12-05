@@ -28,22 +28,34 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
     baseURL,
   });
 
+  // 同一批在途/轮询请求可能同时拿到 99990403：登出与过期提示都只做一次
+  let reAuthenticating: null | Promise<void> = null;
+  let authExpiredNotified = false;
+
   /**
    * 重新认证逻辑
    */
-  async function doReAuthenticate() {
-    console.warn('Access token or refresh token is invalid or expired. ');
+  function doReAuthenticate() {
+    if (reAuthenticating) return reAuthenticating;
     const accessStore = useAccessStore();
-    const authStore = useAuthStore();
-    accessStore.setAccessToken(null);
-    if (
-      preferences.app.loginExpiredMode === 'modal' &&
-      accessStore.isAccessChecked
-    ) {
-      accessStore.setLoginExpired(true);
-    } else {
-      await authStore.logout();
-    }
+    // 已登出（token 已清空）时不再重复登出，打断过期响应的自循环
+    if (!accessStore.accessToken) return Promise.resolve();
+    reAuthenticating = (async () => {
+      console.warn('Access token or refresh token is invalid or expired. ');
+      const authStore = useAuthStore();
+      accessStore.setAccessToken(null);
+      if (
+        preferences.app.loginExpiredMode === 'modal' &&
+        accessStore.isAccessChecked
+      ) {
+        accessStore.setLoginExpired(true);
+      } else {
+        await authStore.logout();
+      }
+    })().finally(() => {
+      reAuthenticating = null;
+    });
+    return reAuthenticating;
   }
 
   /**
@@ -67,6 +79,10 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
   client.addRequestInterceptor({
     fulfilled: async (config) => {
       const accessStore = useAccessStore();
+      if (accessStore.accessToken) {
+        // 重新登录后允许下一次过期再提示一次
+        authExpiredNotified = false;
+      }
 
       config.headers.Authorization = formatToken(accessStore.accessToken);
       config.headers['Accept-Language'] = preferences.app.locale;
@@ -111,7 +127,10 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
       if (_error?.data?.code === 0) {
         message.error(msg);
       } else if (_error?.data?.code === 99_990_403) {
-        message.error($t('common.loginExpired'));
+        if (useAccessStore().accessToken && !authExpiredNotified) {
+          authExpiredNotified = true;
+          message.error($t('common.loginExpired'));
+        }
         doReAuthenticate();
       } else {
         message.error(_error?.data?.msg || msg);
