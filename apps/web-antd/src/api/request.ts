@@ -127,7 +127,8 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
       if (_error?.data?.code === 0) {
         message.error(msg);
       } else if (_error?.data?.code === 99_990_403) {
-        if (useAccessStore().accessToken && !authExpiredNotified) {
+        // 同一会话的过期响应可能并发到达：只提示一次，重新登录后复位
+        if (!authExpiredNotified) {
           authExpiredNotified = true;
           message.error($t('common.loginExpired'));
         }
