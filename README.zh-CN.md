@@ -115,7 +115,7 @@ __tests__/      # 端到端测试
 - [配套后端-GoFrame 版](https://gitee.com/mldong/mldong-goframe)
 - [工作流设计器](https://gitee.com/mldong/flow-designer)
 - [mldong 官网](https://www.mldong.com)：mldong 官方站点，介绍 jeeflow 多语言工作流引擎及配套的 mldong 快速开发框架。
-- [Jeeflow 文档](https://jeeflow-doc.mldong.com)：jeeflow 工作流引擎（多语言实现）文档站；本仓库 `feature/wf` 分支的工作流模块涉及 jeeflow 后端对接。
+- [Jeeflow 文档](https://jeeflow-doc.mldong.com)：jeeflow 工作流引擎（多语言实现）文档站。
 
 ## 贡献
 
