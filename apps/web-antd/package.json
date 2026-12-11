@@ -29,6 +29,7 @@
   "dependencies": {
     "@ant-design/icons-vue": "catalog:",
     "@iconify/json": "catalog:",
+    "@mldong/jeeflow-ui": "1.6.1",
     "@tanstack/vue-query": "catalog:",
     "@types/sm-crypto": "catalog:",
     "@vben/access": "workspace:*",
@@ -52,6 +53,7 @@
     "ant-design-vue": "catalog:",
     "dayjs": "catalog:",
     "markdown-it": "^15.0.3",
+    "mldong-flow-designer-dingtalk": "^3.2.8",
     "pinia": "catalog:",
     "sm-crypto": "catalog:",
     "sortablejs": "catalog:",

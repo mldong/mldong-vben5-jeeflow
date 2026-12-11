@@ -138,6 +138,17 @@
   "message": {
     "title": "Messages"
   },
+  "wf": {
+    "title": "Workflow",
+    "processDesign": "Process Design",
+    "processDefine": "Process Definitions",
+    "applyList": "Apply",
+    "processInstance": "My Applications",
+    "todoList": "My To-Dos",
+    "doneList": "My Completed",
+    "ccList": "CC to Me",
+    "surrogate": "My Delegations"
+  },
   "sys": {
     "title": "System Settings",
     "user": "Users",

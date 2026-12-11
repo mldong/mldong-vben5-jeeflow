@@ -19,6 +19,8 @@ import { initSetupVbenForm } from './adapter/form';
 import App from './app.vue';
 import { router } from './router';
 
+import '@mldong/jeeflow-ui/dist/style.css';
+
 (async () => {
   if ((import.meta as any).env.VITE_APP_ICON_OFFLINE === 'true') {
     await import('#/util/load-icon');

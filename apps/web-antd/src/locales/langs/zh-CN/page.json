@@ -138,6 +138,17 @@
   "message": {
     "title": "消息中心"
   },
+  "wf": {
+    "title": "工作流程",
+    "processDesign": "流程设计",
+    "processDefine": "流程定义",
+    "applyList": "发起申请",
+    "processInstance": "我发起的",
+    "todoList": "我的待办",
+    "doneList": "我的已办",
+    "ccList": "我的抄送",
+    "surrogate": "我的委托"
+  },
   "sys": {
     "title": "系统设置",
     "user": "用户管理",

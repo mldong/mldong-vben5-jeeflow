@@ -4,8 +4,10 @@ import { computed } from 'vue';
 import { useAntdDesignTokens } from '@vben/hooks';
 import { preferences, usePreferences } from '@vben/preferences';
 
+import { JeeflowUiProvider } from '@mldong/jeeflow-ui';
 import { App, ConfigProvider, theme } from 'ant-design-vue';
 
+import { jeeflowConfig } from '#/jeeflow/config';
 import { antdLocale } from '#/locales';
 
 defineOptions({ name: 'App' });
@@ -33,7 +35,9 @@ const tokenTheme = computed(() => {
 <template>
   <ConfigProvider :locale="antdLocale" :theme="tokenTheme">
     <App>
-      <RouterView />
+      <JeeflowUiProvider :config="jeeflowConfig">
+        <RouterView />
+      </JeeflowUiProvider>
     </App>
   </ConfigProvider>
 </template>
