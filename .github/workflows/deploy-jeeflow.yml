@@ -31,12 +31,17 @@ jobs:
       - name: Build web-antd
         run: pnpm build:antd
       # 产物级断言：build 绿但 index 缺 assets 引用时，部署出去就是一个白屏。
+      # vben5 入口是 /jse/index-index-*.js，运行时配置是 /_app.config.js（不在 assets 下）。
       - name: Assert dist
         run: |
           test -f apps/web-antd/dist/index.html
-          asset="$(grep -oE "/assets/[A-Za-z0-9._-]+\.js" apps/web-antd/dist/index.html | head -n1)"
+          test -f apps/web-antd/dist/_app.config.js
+          grep -q '"VITE_GLOB_API_URL":"/api"' apps/web-antd/dist/_app.config.js
+          asset="$(grep -oE 'src="[^"]+\.js"' apps/web-antd/dist/index.html | head -n1 | sed -E 's/^src="//; s/"$//')"
           test -n "$asset"
+          test -f "apps/web-antd/dist${asset}"
           echo "entry asset: $asset"
+          ls -la apps/web-antd/dist | head
       - uses: actions/upload-artifact@v4
         with:
           name: web-antd-dist
@@ -67,7 +72,7 @@ jobs:
           rm: true
       # 部署后冒烟（与 jeeflow-ui 的 demo 冒烟同口径）：rm: true 先清空再铺，
       # scp 半途失败＝站点裸奔。只认线上真相：index 200、入口 js 200 且 >100 KB、
-      # 引用的 css 200 且 >10 KB、/api/ 经同源反代确实打到 goframe 后端。
+      # 运行时 _app.config.js 指向 /api、/api/ 经同源反代确实打到 goframe 后端。
       - name: Post-deploy smoke
         continue-on-error: false
         run: |
@@ -80,8 +85,8 @@ jobs:
             fi
             echo "index http=$code bytes=$(wc -c <"$idx")"
             if [ "$code" != "200" ]; then echo "FAIL index: http=$code"; exit 1; fi
-            asset="$(grep -oE "/assets/[A-Za-z0-9._-]+\.js" "$idx" | head -n1)"
-            if [ -z "$asset" ]; then echo "FAIL index: HTML 里没有 /assets/*.js 引用"; head -c 400 "$idx"; exit 1; fi
+            asset="$(grep -oE "src=\"[^\"]+\.js\"" "$idx" | head -n1 | sed -E "s/^src=\"//; s/\"$//")"
+            if [ -z "$asset" ]; then echo "FAIL index: HTML 里没有入口 .js 引用"; head -c 400 "$idx"; exit 1; fi
             js="$(mktemp)"
             if ! jcode="$(curl -sS --max-time 20 -o "$js" -w "%{http_code}" "$base$asset")"; then
               echo "FAIL asset $asset: 连接层失败"; exit 1
@@ -90,13 +95,13 @@ jobs:
             echo "asset $asset http=$jcode bytes=$jsize"
             if [ "$jcode" != "200" ]; then echo "FAIL asset $asset: http=$jcode"; exit 1; fi
             if [ "$jsize" -le 100000 ]; then echo "FAIL asset $asset: bytes=$jsize <=100000（疑似 rm 清走后没铺上）"; exit 1; fi
-            css="$(grep -oE "/assets/[A-Za-z0-9._-]+\.css" "$idx" | head -n1)"
-            if [ -n "$css" ]; then
-              cssf="$(mktemp)"
-              ccode="$(curl -sS --max-time 20 -o "$cssf" -w "%{http_code}" "$base$css")" || { echo "FAIL css 连接层失败"; exit 1; }
-              csize="$(wc -c <"$cssf")"
-              echo "css $css http=$ccode bytes=$csize"
-              if [ "$ccode" != "200" ] || [ "$csize" -le 10000 ]; then echo "FAIL css: http=$ccode bytes=$csize"; exit 1; fi
+            conf="$(mktemp)"
+            if ! ccode="$(curl -sS --max-time 20 -o "$conf" -w "%{http_code}" "$base/_app.config.js")"; then
+              echo "FAIL _app.config.js: 连接层失败"; exit 1
+            fi
+            echo "app.config http=$ccode body=$(head -c 120 "$conf")"
+            if [ "$ccode" != "200" ] || ! grep -q "\"VITE_GLOB_API_URL\":\"/api\"" "$conf"; then
+              echo "FAIL _app.config.js: 运行期接口地址不对"; exit 1
             fi
             api="$(mktemp)"
             if ! acode="$(curl -sS --max-time 20 -o "$api" -w "%{http_code}" "$base/api/sys/login")"; then
