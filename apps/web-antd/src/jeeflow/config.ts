@@ -8,10 +8,12 @@ import type {
 
 import { useAccessStore, useUserStore } from '@vben/stores';
 
+import { devSchemaGetByTableName } from '#/api/dev/schema';
 import { sysDeptTree } from '#/api/sys/dept';
 import { getByDictType } from '#/api/sys/dict';
 import { uploadFile } from '#/api/sys/file-info';
 import { sysUserPage } from '#/api/sys/user';
+import VbenSchemaForm from '#/jeeflow/VbenSchemaForm.vue';
 
 function toUserRow(row: Record<string, any>): JeeflowUserRow {
   return {
@@ -19,6 +21,12 @@ function toUserRow(row: Record<string, any>): JeeflowUserRow {
     userId: String(row.userId ?? row.id ?? ''),
     realName: String(row.realName ?? row.userName ?? ''),
   };
+}
+
+function toCamelCase(value: unknown): string {
+  return String(value ?? '').replaceAll(/_([a-z])/g, (_, c: string) =>
+    c.toUpperCase(),
+  );
 }
 
 async function pageUsers(
@@ -50,6 +58,9 @@ export const jeeflowConfig: JeeflowUiProviderConfig = {
     return codes.some((code) => owned.includes(code));
   },
   permissionMode: 'open',
+  schemaForm: {
+    component: VbenSchemaForm,
+  },
   adapters: {
     listUsers: async (keyword) => {
       const page = await pageUsers({ keyword, pageNum: 1, pageSize: 20 });
@@ -67,6 +78,23 @@ export const jeeflowConfig: JeeflowUiProviderConfig = {
       return (data?.rows ?? []).map((row: Record<string, any>) =>
         toUserRow(row),
       );
+    },
+    getSchema: async (tableName) => {
+      const res = await devSchemaGetByTableName({ tableName }, 'body');
+      if (res?.code !== 0 || !Array.isArray(res?.data?.columns)) return null;
+      const columns = res.data.columns
+        .filter((col: Record<string, any>) => col.ext?.viewHide !== 1)
+        .map((col: Record<string, any>) => ({
+          ...col,
+          fieldName: String(col.fieldCamelName || toCamelCase(col.fieldName)),
+          remark: String(col.remark ?? col.fieldName ?? ''),
+          component: String(col.component || 'Input'),
+          ext: col.ext ?? {},
+        }))
+        .filter((col: Record<string, any>) => col.fieldName);
+      return columns.length > 0
+        ? { layout: res.data.ext?.layout, columns }
+        : null;
     },
     getDict: async (code) => {
       const rows = await getByDictType({ dictType: code });

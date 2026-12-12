@@ -29,7 +29,7 @@
   "dependencies": {
     "@ant-design/icons-vue": "catalog:",
     "@iconify/json": "catalog:",
-    "@mldong/jeeflow-ui": "1.6.1",
+    "@mldong/jeeflow-ui": "^1.7.0",
     "@tanstack/vue-query": "catalog:",
     "@types/sm-crypto": "catalog:",
     "@vben/access": "workspace:*",

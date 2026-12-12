@@ -8,6 +8,7 @@ import { JeeflowUiProvider } from '@mldong/jeeflow-ui';
 import { App, ConfigProvider, theme } from 'ant-design-vue';
 
 import { jeeflowConfig } from '#/jeeflow/config';
+import JeeflowFormRegistrar from '#/jeeflow/JeeflowFormRegistrar.vue';
 import { antdLocale } from '#/locales';
 
 defineOptions({ name: 'App' });
@@ -36,7 +37,9 @@ const tokenTheme = computed(() => {
   <ConfigProvider :locale="antdLocale" :theme="tokenTheme">
     <App>
       <JeeflowUiProvider :config="jeeflowConfig">
-        <RouterView />
+        <JeeflowFormRegistrar>
+          <RouterView />
+        </JeeflowFormRegistrar>
       </JeeflowUiProvider>
     </App>
   </ConfigProvider>
