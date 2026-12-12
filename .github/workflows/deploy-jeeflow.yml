@@ -1,0 +1,110 @@
+name: Deploy jeeflow shell
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+# 本仓上游 workbench 工作流只认 vbenjs 官方仓（release-tag 的 if 守卫），
+# 故 v*.*.* 在本仓只由本文件消费。连打两枚 tag 时不让两次 deploy 交叠。
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-jeeflow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build web-antd
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build web-antd
+        run: pnpm build:antd
+      # 产物级断言：build 绿但 index 缺 assets 引用时，部署出去就是一个白屏。
+      - name: Assert dist
+        run: |
+          test -f apps/web-antd/dist/index.html
+          asset="$(grep -oE "/assets/[A-Za-z0-9._-]+\.js" apps/web-antd/dist/index.html | head -n1)"
+          test -n "$asset"
+          echo "entry asset: $asset"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-antd-dist
+          path: apps/web-antd/dist/
+          retention-days: 7
+
+  deploy:
+    name: Deploy to vben5-jeeflow
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      SITE_BASE_URL: https://vben5-jeeflow.mldong.com
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-antd-dist
+          path: dist/
+      - name: Deploy to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: root
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          source: dist/
+          target: /java_projects/jeeflow/vben5-jeeflow-ui/
+          strip_components: 1
+          overwrite: true
+          rm: true
+      # 部署后冒烟（与 jeeflow-ui 的 demo 冒烟同口径）：rm: true 先清空再铺，
+      # scp 半途失败＝站点裸奔。只认线上真相：index 200、入口 js 200 且 >100 KB、
+      # 引用的 css 200 且 >10 KB、/api/ 经同源反代确实打到 goframe 后端。
+      - name: Post-deploy smoke
+        continue-on-error: false
+        run: |
+          timeout 150 bash -c '
+            set -uo pipefail
+            base="${SITE_BASE_URL}"
+            idx="$(mktemp)"
+            if ! code="$(curl -sS --max-time 20 -o "$idx" -w "%{http_code}" "$base/")"; then
+              echo "FAIL index: 连接层失败（查 runner 出网/DNS），http=${code:-n/a}"; exit 1
+            fi
+            echo "index http=$code bytes=$(wc -c <"$idx")"
+            if [ "$code" != "200" ]; then echo "FAIL index: http=$code"; exit 1; fi
+            asset="$(grep -oE "/assets/[A-Za-z0-9._-]+\.js" "$idx" | head -n1)"
+            if [ -z "$asset" ]; then echo "FAIL index: HTML 里没有 /assets/*.js 引用"; head -c 400 "$idx"; exit 1; fi
+            js="$(mktemp)"
+            if ! jcode="$(curl -sS --max-time 20 -o "$js" -w "%{http_code}" "$base$asset")"; then
+              echo "FAIL asset $asset: 连接层失败"; exit 1
+            fi
+            jsize="$(wc -c <"$js")"
+            echo "asset $asset http=$jcode bytes=$jsize"
+            if [ "$jcode" != "200" ]; then echo "FAIL asset $asset: http=$jcode"; exit 1; fi
+            if [ "$jsize" -le 100000 ]; then echo "FAIL asset $asset: bytes=$jsize <=100000（疑似 rm 清走后没铺上）"; exit 1; fi
+            css="$(grep -oE "/assets/[A-Za-z0-9._-]+\.css" "$idx" | head -n1)"
+            if [ -n "$css" ]; then
+              cssf="$(mktemp)"
+              ccode="$(curl -sS --max-time 20 -o "$cssf" -w "%{http_code}" "$base$css")" || { echo "FAIL css 连接层失败"; exit 1; }
+              csize="$(wc -c <"$cssf")"
+              echo "css $css http=$ccode bytes=$csize"
+              if [ "$ccode" != "200" ] || [ "$csize" -le 10000 ]; then echo "FAIL css: http=$ccode bytes=$csize"; exit 1; fi
+            fi
+            api="$(mktemp)"
+            if ! acode="$(curl -sS --max-time 20 -o "$api" -w "%{http_code}" "$base/api/sys/login")"; then
+              echo "FAIL api: 连接层失败"; exit 1
+            fi
+            echo "api /api/sys/login http=$acode body=$(head -c 120 "$api")"
+            if [ "$acode" = "502" ] || [ "$acode" = "504" ]; then echo "FAIL api: 反代未打到后端 http=$acode"; exit 1; fi
+            if ! grep -q "\"code\"" "$api"; then echo "FAIL api: 响应体不是 goframe 形态"; exit 1; fi
+            echo "post-deploy smoke OK"
+          '
