@@ -27,6 +27,11 @@ export const overridesPreferences = defineOverridesPreferences({
     mode: 'light',
     semiDarkSidebar: true,
   },
+  // 页面过渡在文档不可见/导航被打断时会卡在 fade-slide 起点（内容容器停在 opacity:0），
+  // 表现为间歇性空白、刷新才恢复；壳里关闭内容过渡，换页改成直接渲染。
+  transition: {
+    enable: false,
+  },
 });
 
 export const preferencesExtension =

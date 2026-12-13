@@ -1,4 +1,4 @@
-import { initPreferences } from '@vben/preferences';
+import { initPreferences, updatePreferences } from '@vben/preferences';
 import { unmountGlobalLoading } from '@vben/utils';
 
 import { overridesPreferences, preferencesExtension } from './preferences';
@@ -19,6 +19,10 @@ async function initApplication() {
     namespace,
     overrides: overridesPreferences,
   });
+
+  // 缓存偏好优先级高于 overrides：只改 overrides 对已有缓存的浏览器不生效。
+  // 页面过渡会卡 fade-slide 起点致内容空白，这里每次启动强制关闭（见 preferences.ts）。
+  updatePreferences({ transition: { enable: false } });
 
   // 启动应用并挂载
   // vue应用主要逻辑及视图
