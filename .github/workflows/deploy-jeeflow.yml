@@ -19,7 +19,7 @@ jobs:
     name: Build web-antd
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       # 版本由 package.json 的 packageManager 决定，这里再写 version 会报多版本冲突。
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
