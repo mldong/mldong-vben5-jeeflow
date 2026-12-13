@@ -8,6 +8,13 @@ export async function sysUserPage(data: any) {
   return requestClient.post<any>('/sys/user/page', data);
 }
 /**
+ * 用户下拉（label=realName / value=id；只查 sys_user，不 join 部门岗位）
+ * @param data
+ */
+export async function sysUserSelect(data: any) {
+  return requestClient.post<any>('/sys/user/select', data);
+}
+/**
  * 添加用户
  * @param data 参数
  */

@@ -12,7 +12,7 @@ import { devSchemaGetByTableName } from '#/api/dev/schema';
 import { sysDeptTree } from '#/api/sys/dept';
 import { getByDictType } from '#/api/sys/dict';
 import { uploadFile } from '#/api/sys/file-info';
-import { sysUserPage } from '#/api/sys/user';
+import { sysUserPage, sysUserSelect } from '#/api/sys/user';
 import VbenSchemaForm from '#/jeeflow/VbenSchemaForm.vue';
 
 function toUserRow(row: Record<string, any>): JeeflowUserRow {
@@ -70,14 +70,17 @@ export const jeeflowConfig: JeeflowUiProviderConfig = {
     pageUsers,
     getUsersByIds: async (ids) => {
       if (ids.length === 0) return [];
-      const data = await sysUserPage({
+      // 不能走 /sys/user/page：page 的 SQL join 了 dept/post，通用条件 m_IN_id
+      // 拼出裸 id IN，三张表同名致 ambiguous（Java 栈 500）。
+      const rows = await sysUserSelect({
         pageNum: 1,
         pageSize: ids.length,
         m_IN_id: ids,
       });
-      return (data?.rows ?? []).map((row: Record<string, any>) =>
-        toUserRow(row),
-      );
+      return (rows ?? []).map((row: Record<string, any>) => ({
+        userId: String(row.value ?? row.id ?? ''),
+        realName: String(row.label ?? row.realName ?? ''),
+      }));
     },
     getSchema: async (tableName) => {
       const res = await devSchemaGetByTableName({ tableName }, 'body');
