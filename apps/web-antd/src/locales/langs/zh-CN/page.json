@@ -122,7 +122,8 @@
     "devSchemaFieldRemove": "删除模型字段",
     "devSchemaFieldUpdateSort": "更新模型字段排序",
     "devSchemaUpdateSearchFormKeys": "更新搜索表单字段Key",
-    "devSchemaUpdateListKeys": "更新列表字段Key"
+    "devSchemaUpdateListKeys": "更新列表字段Key",
+    "wfProcessInstanceUpdateCCStatus": "标记抄送已读"
   },
   "dashboard": {
     "title": "概览",

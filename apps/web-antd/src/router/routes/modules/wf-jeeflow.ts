@@ -99,6 +99,12 @@ const routes: RouteRecordRaw[] = [
           order: 260,
           perms: ['admin', 'wf:processInstance:ccList'],
           component: '/wf/process-instance/cc-list',
+          // JfCcListPage 打开详情即调 updateCCStatus，门面按 wf:{action} 严格判权、无 OR 别名
+          btns: {
+            'wf:processInstance:updateCCStatus': $t(
+              'page.btn.wfProcessInstanceUpdateCCStatus',
+            ),
+          },
         },
       },
       {

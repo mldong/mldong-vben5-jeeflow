@@ -122,7 +122,8 @@
     "devSchemaFieldSave": "Add model field",
     "devSchemaFieldUpdate": "Update model field",
     "devSchemaFieldRemove": "Remove model field",
-    "devSchemaFieldUpdateSort": "Update model field sort"
+    "devSchemaFieldUpdateSort": "Update model field sort",
+    "wfProcessInstanceUpdateCCStatus": "Mark cc as read"
   },
   "dashboard": {
     "title": "Dashboard",
