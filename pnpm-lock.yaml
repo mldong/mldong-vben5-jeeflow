@@ -683,8 +683,8 @@ importers:
         specifier: 'catalog:'
         version: 2.2.476
       '@mldong/jeeflow-ui':
-        specifier: ^1.7.3
-        version: 1.7.3(mldong-flow-designer-dingtalk@3.2.10(vue@3.5.34(typescript@6.0.3)))(vue@3.5.34(typescript@6.0.3))
+        specifier: ^1.7.4
+        version: 1.7.4(mldong-flow-designer-dingtalk@3.2.10(vue@3.5.34(typescript@6.0.3)))(vue@3.5.34(typescript@6.0.3))
       '@tanstack/vue-query':
         specifier: 'catalog:'
         version: 5.100.11(vue@3.5.34(typescript@6.0.3))
@@ -4135,8 +4135,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@mldong/jeeflow-ui@1.7.3':
-    resolution: {integrity: sha512-J9p2dpgncpcYfLezraebEy5kTNkKOwOisi6P/4hbtcRaRonxxvC2+I/QSHOWEnkn7wogkH8pUGwimO2uOPdR8w==}
+  '@mldong/jeeflow-ui@1.7.4':
+    resolution: {integrity: sha512-tL7dYWRD8e35GVmSnEHmPBd7/b0WHMMekYa9sce3/jINxJbGF3gvB0PumUqvPyr9HUp5sC/1zKspqgm3O6tsOg==}
     peerDependencies:
       mldong-flow-designer-dingtalk: ^3.2.10
       vue: ^3.5.34
@@ -13865,7 +13865,7 @@ snapshots:
       - encoding
       - supports-color
 
-  '@mldong/jeeflow-ui@1.7.3(mldong-flow-designer-dingtalk@3.2.10(vue@3.5.34(typescript@6.0.3)))(vue@3.5.34(typescript@6.0.3))':
+  '@mldong/jeeflow-ui@1.7.4(mldong-flow-designer-dingtalk@3.2.10(vue@3.5.34(typescript@6.0.3)))(vue@3.5.34(typescript@6.0.3))':
     dependencies:
       mldong-flow-designer-dingtalk: 3.2.10(vue@3.5.34(typescript@6.0.3))
       vue: 3.5.34(typescript@6.0.3)
