@@ -71,18 +71,26 @@ export default {
       component: 'Select',
       formItemClass: 'col-span-6',
       detailSpan: 6,
-      defaultValue: 'all',
+      defaultValue: 'ALL',
       componentProps: {
         class: 'w-full',
         options: [
-          { label: $t('dev.fieldType.UserSelect.optionAll'), value: 'all' },
+          { label: $t('dev.fieldType.UserSelect.optionAll'), value: 'ALL' },
           {
             label: $t('dev.fieldType.UserSelect.optionCurrent'),
-            value: 'current',
+            value: 'CURRENT_DEPT',
           },
           {
-            label: $t('dev.fieldType.UserSelect.optionCurrentAndParent'),
-            value: 'currentAndParent',
+            label: $t('dev.fieldType.UserSelect.optionCurrentAndChildren'),
+            value: 'CURRENT_DEPT_AND_CHILDREN',
+          },
+          {
+            label: $t('dev.fieldType.UserSelect.optionSpecifiedDept'),
+            value: 'SPECIFIED_DEPT',
+          },
+          {
+            label: $t('dev.fieldType.UserSelect.optionSpecifiedUser'),
+            value: 'SPECIFIED_USER',
           },
         ],
       },

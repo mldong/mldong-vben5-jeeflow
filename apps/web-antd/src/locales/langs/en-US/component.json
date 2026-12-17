@@ -62,6 +62,9 @@
   "userSelect": {
     "clear": "Clear",
     "deptSearch": "Search departments",
+    "emptyScope": "No users are available in the selected scope",
+    "loadFailed": "Failed to load users",
+    "missingCurrentDept": "The current user has no department and cannot be filtered by department",
     "pleaseSelect": "Please select",
     "selected": "Selected:",
     "title": "Select users",

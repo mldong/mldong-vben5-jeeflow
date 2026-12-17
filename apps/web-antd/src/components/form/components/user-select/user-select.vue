@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { UserScopeInput } from './user-scope';
+
 import { computed, ref, watch } from 'vue';
 
 import { Select } from 'ant-design-vue';
@@ -27,6 +29,8 @@ const props = withDefaults(defineProps<Props>(), {
   columns: undefined,
   deptField: 'm_t_IN_deptId',
   searchKeys: 'userName,realName',
+  scope: undefined,
+  currentDeptId: undefined,
 });
 const emit = defineEmits<{
   (e: 'update:value', value: any): void;
@@ -70,6 +74,10 @@ interface Props {
   deptField?: string;
   // 搜索字段（逗号分隔，默认 userName,realName）
   searchKeys?: string;
+  // 人员范围；缺省为全部
+  scope?: UserScopeInput;
+  // 当前登录用户部门，运行时范围使用
+  currentDeptId?: string;
 }
 
 // 抽屉/弹窗实例
@@ -240,6 +248,8 @@ const handleConfirm = (users: any[]) => {
       :columns="columns"
       :dept-field="deptField"
       :search-keys="searchKeys"
+      :scope="scope"
+      :current-dept-id="currentDeptId"
       @confirm="handleConfirm"
     />
 
@@ -259,6 +269,8 @@ const handleConfirm = (users: any[]) => {
       :columns="columns"
       :dept-field="deptField"
       :search-keys="searchKeys"
+      :scope="scope"
+      :current-dept-id="currentDeptId"
       @confirm="handleConfirm"
     />
   </div>

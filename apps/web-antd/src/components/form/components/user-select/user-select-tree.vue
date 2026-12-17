@@ -5,23 +5,26 @@ import { Tree } from 'ant-design-vue';
 
 import { sysDeptTree } from '#/api/sys/dept';
 
-const props = defineProps({
-  value: {
-    type: Array,
-    default() {
-      return [];
-    },
+const props = withDefaults(
+  defineProps<{
+    deptData?: any[];
+    disabled?: boolean;
+    loadRemote?: boolean;
+    searchValue?: string;
+    value?: (number | string)[];
+  }>(),
+  {
+    value: () => [],
+    searchValue: '',
+    deptData: undefined,
+    loadRemote: true,
+    disabled: false,
   },
-  // 外部传入的搜索值
-  searchValue: {
-    type: String,
-    default: '',
-  },
-});
+);
 
 const emit = defineEmits(['update:value', 'check']);
 
-const treeData = ref([]);
+const treeData = ref<any[]>([]);
 const expandedKeys = ref<(number | string)[]>([]);
 const checkedKeys = ref<(number | string)[]>([]);
 const autoExpandParent = ref<boolean>(true);
@@ -44,13 +47,26 @@ const flattenTree = (tree: Array<any>): any[] => {
   return result;
 };
 
+watch(
+  () => props.deptData,
+  (value) => {
+    if (value === undefined) return;
+    treeData.value = value || [];
+    listData.value = flattenTree(treeData.value);
+    if (treeData.value.length > 0 && expandedKeys.value.length === 0) {
+      expandedKeys.value = [treeData.value[0]?.id].filter(Boolean);
+    }
+  },
+  { immediate: true },
+);
+
 onMounted(() => {
+  if (!props.loadRemote || props.deptData !== undefined) return;
   sysDeptTree({}).then((res) => {
-    treeData.value = res;
-    listData.value = flattenTree(res);
-    // 默认展开第一层
-    if (res && res.length > 0) {
-      expandedKeys.value = [res[0].id];
+    treeData.value = res || [];
+    listData.value = flattenTree(treeData.value);
+    if (treeData.value.length > 0) {
+      expandedKeys.value = [treeData.value[0]?.id].filter(Boolean);
     }
   });
 });
@@ -141,6 +157,8 @@ watch(treeData, (newTreeData) => {
 <template>
   <Tree
     checkable
+    check-strictly
+    :disabled="disabled"
     :tree-data="treeData"
     :show-line="true"
     @expand="onExpand"
