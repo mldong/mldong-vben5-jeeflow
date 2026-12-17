@@ -39,6 +39,62 @@ export default {
       formItemClass: 'col-span-12',
       detailSpan: 12,
     },
+    {
+      fieldName: 'ext.multiple',
+      labelWidth: 110,
+      hideLabel: true,
+      component: 'Checkbox',
+      renderComponentContent() {
+        return {
+          default: () => $t('dev.fieldType.ApiTreeSelect.multipleText'),
+        };
+      },
+      defaultValue: false,
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+    },
+    {
+      fieldName: 'ext.treeCheckable',
+      labelWidth: 110,
+      hideLabel: true,
+      component: 'Checkbox',
+      renderComponentContent() {
+        return {
+          default: () => $t('dev.fieldType.ApiTreeSelect.treeCheckableText'),
+        };
+      },
+      defaultValue: false,
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+    },
+    {
+      fieldName: 'ext.checkStrictly',
+      labelWidth: 110,
+      hideLabel: true,
+      component: 'Checkbox',
+      renderComponentContent() {
+        return {
+          default: () => $t('dev.fieldType.ApiTreeSelect.checkStrictlyText'),
+        };
+      },
+      defaultValue: false,
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+    },
+    {
+      fieldName: 'ext.stringValue',
+      labelWidth: 110,
+      hideLabel: true,
+      component: 'Checkbox',
+      renderComponentContent() {
+        return {
+          default: () => $t('dev.fieldType.ApiTreeSelect.stringValueText'),
+        };
+      },
+      defaultValue: false,
+      formItemClass: 'col-span-12',
+      detailSpan: 12,
+    },
     // {
     //   fieldName: 'ext.replaceFields',
     //   labelWidth: '110px',

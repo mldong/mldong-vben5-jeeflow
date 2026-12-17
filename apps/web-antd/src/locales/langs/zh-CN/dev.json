@@ -319,6 +319,7 @@
       "modeLabel": "模式",
       "immediateText": "是否立即请求接口，否则将在第一次点击时候触发请求",
       "numberToStringText": "是否将number值转化为string",
+      "stringValueText": "多选值提交为逗号分隔字符串",
       "paramsLabel": "请求参数"
     },
     "ApiTreeSelect": {
@@ -327,6 +328,10 @@
       "viewLabelKeyLabel": "回显的key",
       "viewLabelKeyHelp": "算是一种优化，数据库一般只存储id，前端列表和详情页需要回显成对应的文本",
       "immediateText": "是否立即请求接口，否则将在第一次点击时候触发请求",
+      "multipleText": "树形多选",
+      "treeCheckableText": "显示节点勾选框",
+      "checkStrictlyText": "父子节点独立选择",
+      "stringValueText": "多选值提交为逗号分隔字符串",
       "paramsLabel": "请求参数"
     },
     "ApiRadioGroup": {
