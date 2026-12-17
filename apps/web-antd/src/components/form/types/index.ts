@@ -10,7 +10,10 @@ export type CustomComponentType =
   | 'ApiRadioGroup'
   | 'ApiSelect'
   | 'ApiTreeSelect'
-  | 'IconPicker';
+  | 'ConfigJsonEditor'
+  | 'ConfigValueEditor'
+  | 'IconPicker'
+  | 'SsoConfigEditor';
 
 // 组件配置类型（按字母顺序）
 export type { ApiCascaderComponentConfig } from './api-cascader';

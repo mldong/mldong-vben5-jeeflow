@@ -170,13 +170,14 @@ export const formSchamas: VbenFormProps = {
     {
       fieldName: 'content',
       label: $t('sys.config.content'),
-      component: 'Textarea',
-      componentProps: {
+      component: 'ConfigValueEditor',
+      componentProps: (values: any) => ({
+        code: values?.code,
         placeholder: $t('common.pleaseInput', {
           field: $t('sys.config.content'),
         }),
         allowClear: true,
-      },
+      }),
       formItemClass: 'md:col-span-12 sm:col-span-1',
       rules: 'required',
     },

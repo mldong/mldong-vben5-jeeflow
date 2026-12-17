@@ -101,6 +101,14 @@ const coreRoutes: RouteRecordRaw[] = [
       title: $t('page.auth.redirectCallback'),
     },
   },
+  {
+    name: 'SsoCallback',
+    path: '/auth/sso',
+    component: () => import('#/views/_core/authentication/sso-callback.vue'),
+    meta: {
+      title: $t('page.auth.ssoCallback'),
+    },
+  },
 ];
 
 export { coreRoutes, fallbackNotFoundRoute };

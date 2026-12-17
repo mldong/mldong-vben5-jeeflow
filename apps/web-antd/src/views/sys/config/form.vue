@@ -13,6 +13,7 @@ import {
   sysConfigUpdate,
 } from '#/api/sys/config';
 
+import { validateConfigValue } from './config-value-registry';
 import { formSchamas } from './schemas';
 
 const record = ref();
@@ -42,6 +43,11 @@ const [Modal, modalApi] = useVbenModal({
     formApi.validate().then(async (e: any) => {
       if (e.valid) {
         const values = await formApi.getValues();
+        const validateError = validateConfigValue(values.code, values.content);
+        if (validateError) {
+          message.error(validateError);
+          return;
+        }
         modalApi.setState({ loading: true, confirmLoading: true });
         const submitApi = record.value?.id ? sysConfigUpdate : sysConfigSave;
         submitApi(values)
