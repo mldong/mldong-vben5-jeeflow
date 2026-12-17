@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import type { UserScopeInput } from './user-scope';
+
+import { computed, onMounted, ref, watch } from 'vue';
 
 import { useAccess } from '@vben/access';
 import { useVbenModal } from '@vben/common-ui';
 
-import { Button, InputSearch, Table } from 'ant-design-vue';
+import { Alert, Button, InputSearch, Table } from 'ant-design-vue';
 
 import { requestClient } from '#/api/request';
 import { sysDeptTree } from '#/api/sys/dept';
@@ -12,6 +14,11 @@ import { sysUserPage } from '#/api/sys/user';
 import { Icon } from '#/components/icon';
 import { $t } from '#/locales';
 
+import {
+  isUserInScope,
+  normalizeUserScope,
+  resolveUserScope,
+} from './user-scope';
 import UserSelectTree from './user-select-tree.vue';
 
 interface Props {
@@ -39,6 +46,8 @@ interface Props {
   deptField?: string;
   // 搜索字段（逗号分隔，默认 userName,realName）
   searchKeys?: string;
+  scope?: UserScopeInput;
+  currentDeptId?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -53,6 +62,8 @@ const props = withDefaults(defineProps<Props>(), {
   columns: undefined,
   deptField: 'm_t_IN_deptId',
   searchKeys: 'userName,realName',
+  scope: undefined,
+  currentDeptId: undefined,
 });
 
 const emit = defineEmits<{
@@ -102,8 +113,29 @@ const loadDeptList = async () => {
 const selectedRowKeys = ref<(number | string)[]>([]);
 const selectedRows = ref<any[]>([]);
 
-// 部门树选中
-const selectedDeptIdList = ref<(number | string)[]>([]);
+// 全部范围下的临时部门筛选；其它范围由节点配置锁定
+const manualDeptIdList = ref<(number | string)[]>([]);
+const scopeType = computed(() => normalizeUserScope(props.scope).type || 'ALL');
+const resolvedScope = computed(() =>
+  resolveUserScope(props.scope, props.currentDeptId, deptList.value),
+);
+const selectedDeptIdList = computed(() =>
+  scopeType.value === 'ALL'
+    ? manualDeptIdList.value
+    : resolvedScope.value.deptIds,
+);
+const showDeptTree = computed(
+  () => props.showDeptTree && scopeType.value !== 'SPECIFIED_USER',
+);
+const treeDisabled = computed(() => scopeType.value !== 'ALL');
+const scopeEmpty = computed(
+  () =>
+    resolvedScope.value.restricted &&
+    resolvedScope.value.deptIds.length === 0 &&
+    resolvedScope.value.userIds.length === 0,
+);
+const loadError = ref('');
+const opened = ref(false);
 // 部门搜索
 const deptSearchValue = ref('');
 // 用户搜索
@@ -150,7 +182,13 @@ const pagination = ref({
 // 统一的用户列表加载函数（支持自定义 API）
 const loadUsers = async () => {
   loading.value = true;
+  loadError.value = '';
   try {
+    if (scopeEmpty.value) {
+      userList.value = [];
+      pagination.value.total = 0;
+      return;
+    }
     const searchParams = {
       keywords: userSearchValue.value || undefined,
       searchKeys: props.searchKeys,
@@ -161,15 +199,20 @@ const loadUsers = async () => {
       selectedDeptIdList.value.length > 0
         ? { [props.deptField]: selectedDeptIdList.value }
         : {};
+    const userFilterParam =
+      resolvedScope.value.userIds.length > 0
+        ? { m_IN_id: resolvedScope.value.userIds }
+        : {};
 
     // 自定义 API 优先
     if (props.api) {
       const requestParams = {
         pageNum: pagination.value.current,
         pageSize: pagination.value.pageSize,
-        ...deptFilterParam,
-        ...searchParams,
         ...props.params, // 合并自定义静态参数
+        ...deptFilterParam,
+        ...userFilterParam,
+        ...searchParams,
       };
 
       const res: any =
@@ -188,6 +231,7 @@ const loadUsers = async () => {
         pageNum: pagination.value.current,
         pageSize: pagination.value.pageSize,
         ...deptFilterParam,
+        ...userFilterParam,
         ...searchParams,
       });
       if (res) {
@@ -202,6 +246,10 @@ const loadUsers = async () => {
         m_IN_deptId:
           selectedDeptIdList.value.length > 0
             ? selectedDeptIdList.value
+            : undefined,
+        m_IN_id:
+          resolvedScope.value.userIds.length > 0
+            ? resolvedScope.value.userIds
             : undefined,
         ...searchParams,
         // extFieldNames 只能返回单表数据，不包含关联的 deptName
@@ -236,6 +284,10 @@ const loadUsers = async () => {
               selectedDeptIdList.value.length > 0
                 ? selectedDeptIdList.value
                 : undefined,
+            m_IN_id:
+              resolvedScope.value.userIds.length > 0
+                ? resolvedScope.value.userIds
+                : undefined,
             ...searchParams,
             extFieldNames: 'userName,deptId',
           });
@@ -261,14 +313,28 @@ const loadUsers = async () => {
         lastPageDataLength.value = res.length;
       }
     }
+  } catch {
+    userList.value = [];
+    pagination.value.total = 0;
+    loadError.value = $t('component.userSelect.loadFailed');
   } finally {
     loading.value = false;
   }
 };
 
+watch(
+  () => resolvedScope.value.deptIds.join(','),
+  () => {
+    if (!opened.value) return;
+    pagination.value.current = 1;
+    loadUsers();
+  },
+);
+
 // 部门树选择变化
 const handleDeptCheck = (deptIds: (number | string)[]) => {
-  selectedDeptIdList.value = deptIds;
+  if (scopeType.value !== 'ALL') return;
+  manualDeptIdList.value = deptIds;
   pagination.value.current = 1;
   loadUsers();
 };
@@ -342,14 +408,20 @@ const handleClearAll = () => {
   selectedRows.value = [];
 };
 
+const filterSelectedUsers = (users: any[]) =>
+  users.filter((user) =>
+    isUserInScope(user, resolvedScope.value, props.valueField),
+  );
+
 // 创建 Modal
 const [Modal, modalApi] = useVbenModal({
   async onOpenChange(isOpen) {
+    opened.value = isOpen;
     if (isOpen) {
       const data = modalApi.getData<{ selectedUsers?: any[] }>();
       if (data?.selectedUsers) {
-        selectedRows.value = [...data.selectedUsers];
-        selectedRowKeys.value = data.selectedUsers.map(
+        selectedRows.value = filterSelectedUsers([...data.selectedUsers]);
+        selectedRowKeys.value = selectedRows.value.map(
           (u) => u[props.valueField],
         );
       }
@@ -358,7 +430,7 @@ const [Modal, modalApi] = useVbenModal({
     }
   },
   onConfirm() {
-    emit('confirm', selectedRows.value);
+    emit('confirm', filterSelectedUsers(selectedRows.value));
     modalApi.close();
   },
 });
@@ -401,6 +473,9 @@ onMounted(() => {
         <UserSelectTree
           :value="selectedDeptIdList"
           :search-value="deptSearchValue"
+          :dept-data="deptList"
+          :load-remote="false"
+          :disabled="treeDisabled"
           @check="handleDeptCheck"
         />
       </div>
@@ -443,6 +518,28 @@ onMounted(() => {
             {{ $t('component.userSelect.clear') }}
           </Button>
         </div>
+
+        <Alert
+          v-if="resolvedScope.missingCurrentDept"
+          type="warning"
+          show-icon
+          class="mb-2"
+          :message="$t('component.userSelect.missingCurrentDept')"
+        />
+        <Alert
+          v-else-if="scopeEmpty"
+          type="info"
+          show-icon
+          class="mb-2"
+          :message="$t('component.userSelect.emptyScope')"
+        />
+        <Alert
+          v-else-if="loadError"
+          type="error"
+          show-icon
+          class="mb-2"
+          :message="loadError"
+        />
 
         <!-- 用户表格 -->
         <Table

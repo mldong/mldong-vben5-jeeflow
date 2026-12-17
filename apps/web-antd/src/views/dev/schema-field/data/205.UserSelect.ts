@@ -41,23 +41,56 @@ export default {
       defaultValue: false,
     },
     {
+      fieldName: 'ext.valueField',
+      label: $t('dev.fieldType.UserSelect.valueFieldLabel'),
+      component: 'Input',
+      formItemClass: 'col-span-6',
+      detailSpan: 6,
+      defaultValue: 'id',
+      help: $t('dev.fieldType.UserSelect.valueFieldHelp'),
+    },
+    {
+      fieldName: 'ext.valueMode',
+      label: $t('dev.fieldType.UserSelect.valueModeLabel'),
+      component: 'Select',
+      formItemClass: 'col-span-6',
+      detailSpan: 6,
+      defaultValue: 'id',
+      componentProps: {
+        class: 'w-full',
+        options: [
+          { label: $t('dev.fieldType.UserSelect.optionId'), value: 'id' },
+          { label: $t('dev.fieldType.UserSelect.optionField'), value: 'field' },
+        ],
+      },
+      help: $t('dev.fieldType.UserSelect.valueModeHelp'),
+    },
+    {
       fieldName: 'ext.scope',
       label: $t('dev.fieldType.UserSelect.scopeLabel'),
       component: 'Select',
       formItemClass: 'col-span-6',
       detailSpan: 6,
-      defaultValue: 'all',
+      defaultValue: 'ALL',
       componentProps: {
         class: 'w-full',
         options: [
-          { label: $t('dev.fieldType.UserSelect.optionAll'), value: 'all' },
+          { label: $t('dev.fieldType.UserSelect.optionAll'), value: 'ALL' },
           {
             label: $t('dev.fieldType.UserSelect.optionCurrent'),
-            value: 'current',
+            value: 'CURRENT_DEPT',
           },
           {
-            label: $t('dev.fieldType.UserSelect.optionCurrentAndParent'),
-            value: 'currentAndParent',
+            label: $t('dev.fieldType.UserSelect.optionCurrentAndChildren'),
+            value: 'CURRENT_DEPT_AND_CHILDREN',
+          },
+          {
+            label: $t('dev.fieldType.UserSelect.optionSpecifiedDept'),
+            value: 'SPECIFIED_DEPT',
+          },
+          {
+            label: $t('dev.fieldType.UserSelect.optionSpecifiedUser'),
+            value: 'SPECIFIED_USER',
           },
         ],
       },

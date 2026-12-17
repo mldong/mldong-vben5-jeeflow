@@ -1,3 +1,5 @@
+import type { UserScopeInput } from '../components/user-select/user-scope';
+
 /**
  * UserSelect 组件类型定义
  *
@@ -5,6 +7,12 @@
  * - UserSelectComponentConfig: 设计器 ext 配置格式
  * - UserSelectProps: Vue 组件 props 类型
  */
+
+export type {
+  UserScope,
+  UserScopeInput,
+  UserScopeType,
+} from '../components/user-select/user-scope';
 
 /** UserSelect 组件配置（设计器 ext 存储格式） */
 export interface UserSelectComponentConfig {
@@ -51,4 +59,10 @@ export interface UserSelectProps extends UserSelectComponentConfig {
   value?: any;
   /** 值字段（默认 id；候选接口返回 userId 时传 userId） */
   valueField?: string;
+  /** 值语义：id=值始终是用户ID（valueField 只是候选行里的字段名，如 userId）；field=值取自 valueField 对应字段（如 userName） */
+  valueMode?: 'field' | 'id';
+  /** 人员范围；缺省为全部 */
+  scope?: UserScopeInput;
+  /** 当前登录用户部门，运行时范围使用 */
+  currentDeptId?: string;
 }

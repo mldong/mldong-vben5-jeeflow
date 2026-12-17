@@ -62,6 +62,9 @@
   "userSelect": {
     "clear": "清空",
     "deptSearch": "部门搜索",
+    "emptyScope": "当前人员范围没有可选用户",
+    "loadFailed": "用户列表加载失败",
+    "missingCurrentDept": "当前用户未配置部门，无法按部门筛选",
     "pleaseSelect": "请选择",
     "selected": "已选:",
     "title": "选择用户",
