@@ -21,6 +21,7 @@ const props = withDefaults(defineProps<Props>(), {
   params: undefined,
   requestMethod: 'get',
   valueField: 'id',
+  valueMode: 'id',
   labelField: 'realName',
   showDeptTree: true,
   columns: undefined,
@@ -57,6 +58,8 @@ interface Props {
   requestMethod?: 'get' | 'post';
   // 值字段（默认 id；候选接口返回 userId 时传 userId）
   valueField?: string;
+  // 值语义：id=值始终是用户ID（valueField 只是候选行里的字段名，如 userId）；field=值取自 valueField 对应字段（如 userName）
+  valueMode?: 'field' | 'id';
   // 显示字段（默认 realName，用于回显/已选标签）
   labelField?: string;
   // 是否显示左侧部门树（默认 true；候选接口无部门数据可关）
@@ -91,18 +94,26 @@ const loadUserDetails = async (ids: string | string[]) => {
     return;
   }
   const idList = Array.isArray(ids) ? ids : [ids];
+  const valueField = props.valueField;
+  const byField = props.valueMode === 'field';
 
   try {
+    const extFieldNames = ['userName', 'deptId', 'mobilePhone'];
+    if (byField && !extFieldNames.includes(valueField)) {
+      extFieldNames.push(valueField);
+    }
     const res = await requestClient.post('/sys/user/select', {
       pageNum: 1,
       pageSize: idList.length,
-      m_IN_id: idList,
-      extFieldNames: 'userName,deptId,mobilePhone',
+      [`m_IN_${byField ? valueField : 'id'}`]: idList,
+      extFieldNames: extFieldNames.join(','),
     });
     if (res) {
       // 转换 select 接口格式为通用格式（值挂到 valueField 键上）
       selectedUsers.value = res.map((item: any) => ({
-        [props.valueField]: item.value,
+        [valueField]: byField
+          ? (item.ext?.[valueField] ?? item.value)
+          : item.value,
         userName: item.ext?.userName || '',
         realName: item.label,
         nickName: item.label,
@@ -111,8 +122,29 @@ const loadUserDetails = async (ids: string | string[]) => {
       }));
       // 如果返回的用户数量少于请求的数量，说明有些用户不存在
       if (res.length < idList.length) {
-        const existIds = res.map((item: any) => item.value);
-        currentValue.value = props.multiple ? existIds : undefined;
+        if (byField) {
+          // 字段语义（如 userName）：查不到的项保留原值，不覆盖已配置值
+          const existed = new Set(
+            selectedUsers.value.map((item: any) => String(item[valueField])),
+          );
+          const missing = idList.filter(
+            (val: any) => !existed.has(String(val)),
+          );
+          if (missing.length > 0) {
+            selectedUsers.value = [
+              ...selectedUsers.value,
+              ...missing.map((val: any) => ({
+                [valueField]: val,
+                userName: valueField === 'userName' ? val : '',
+                realName: String(val),
+                nickName: String(val),
+              })),
+            ];
+          }
+        } else {
+          const existIds = res.map((item: any) => item.value);
+          currentValue.value = props.multiple ? existIds : undefined;
+        }
       }
     } else {
       selectedUsers.value = [];

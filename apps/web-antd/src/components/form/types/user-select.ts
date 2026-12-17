@@ -51,4 +51,6 @@ export interface UserSelectProps extends UserSelectComponentConfig {
   value?: any;
   /** 值字段（默认 id；候选接口返回 userId 时传 userId） */
   valueField?: string;
+  /** 值语义：id=值始终是用户ID（valueField 只是候选行里的字段名，如 userId）；field=值取自 valueField 对应字段（如 userName） */
+  valueMode?: 'field' | 'id';
 }

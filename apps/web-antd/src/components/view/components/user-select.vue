@@ -6,15 +6,21 @@ import { Tag } from 'ant-design-vue';
 import { requestClient } from '#/api/request';
 
 interface Props {
-  // 值：单选为用户ID，多选为用户ID数组
+  // 值：单选为用户ID，多选为用户ID数组（valueMode='field' 时为 valueField 对应字段值，如 userName）
   value?: any;
   // 分隔符
   separator?: string;
+  // 值字段（默认 id；valueMode='field' 时按该字段查询与回显，如 userName）
+  valueField?: string;
+  // 值语义：id=值始终是用户ID；field=值取自 valueField 对应字段（如 userName）
+  valueMode?: 'field' | 'id';
 }
 
 const props = withDefaults(defineProps<Props>(), {
   value: undefined,
   separator: ',',
+  valueField: 'id',
+  valueMode: 'id',
 });
 
 const userNames = ref<string[]>([]);
@@ -33,28 +39,49 @@ const loadUserDetails = async () => {
     return;
   }
 
+  const byField = props.valueMode === 'field';
   try {
+    const extFieldNames = ['userName'];
+    if (
+      byField &&
+      props.valueField !== 'userName' &&
+      !extFieldNames.includes(props.valueField)
+    ) {
+      extFieldNames.push(props.valueField);
+    }
     // 使用 select 接口批量查询
     const res = await requestClient.post('/sys/user/select', {
       pageNum: 1,
       pageSize: ids.length,
-      m_IN_id: ids,
-      extFieldNames: 'userName',
+      [`m_IN_${byField ? props.valueField : 'id'}`]: ids,
+      extFieldNames: extFieldNames.join(','),
     });
 
     if (res && res.length > 0) {
       // 按原顺序排列
       const nameMap = new Map<string, string>(
-        res.map((item: any) => [item.value, item.label as string]),
+        res.map((item: any) => [
+          String(
+            byField ? (item.ext?.[props.valueField] ?? item.value) : item.value,
+          ),
+          item.label as string,
+        ]),
       );
       userNames.value = ids
-        .map((id) => nameMap.get(id as string))
+        .map((id) => {
+          const name = nameMap.get(String(id));
+          if (name !== undefined) {
+            return name;
+          }
+          // 字段语义：查不到的项保留原值展示，不吞掉已配置值
+          return byField ? String(id) : undefined;
+        })
         .filter((name): name is string => name !== undefined);
     } else {
-      userNames.value = [];
+      userNames.value = byField ? ids.map(String) : [];
     }
   } catch {
-    userNames.value = [];
+    userNames.value = byField ? ids.map(String) : [];
   }
 };
 
