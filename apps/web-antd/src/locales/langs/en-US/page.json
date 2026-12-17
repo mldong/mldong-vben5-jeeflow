@@ -6,6 +6,7 @@
     "qrcodeLogin": "Qr Code Login",
     "forgetPassword": "Forget Password",
     "redirectCallback": "Login Callback",
+    "ssoCallback": "Single Sign-On",
     "profile": "Profile"
   },
   "btn": {

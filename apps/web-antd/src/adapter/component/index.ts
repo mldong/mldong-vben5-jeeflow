@@ -606,6 +606,8 @@ export type ComponentType =
   | 'Cascader'
   | 'Checkbox'
   | 'CheckboxGroup'
+  | 'ConfigJsonEditor'
+  | 'ConfigValueEditor'
   | 'DatePicker'
   | 'DefaultButton'
   | 'Divider'
@@ -621,6 +623,7 @@ export type ComponentType =
   | 'Rate'
   | 'Select'
   | 'Space'
+  | 'SsoConfigEditor'
   | 'Switch'
   | 'Textarea'
   | 'TimePicker'
@@ -639,6 +642,13 @@ export interface ComponentPropsMap {
   Cascader: CascaderProps;
   Checkbox: CheckboxProps;
   CheckboxGroup: CheckboxGroupProps;
+  ConfigJsonEditor: { placeholder?: string; value?: string };
+  ConfigValueEditor: {
+    allowClear?: boolean;
+    code?: string;
+    placeholder?: string;
+    value?: string;
+  };
   DatePicker: DatePickerProps;
   DefaultButton: ButtonProps;
   Divider: DividerProps;
@@ -653,6 +663,7 @@ export interface ComponentPropsMap {
   RangePicker: RangePickerProps;
   Rate: RateProps;
   Select: SelectProps;
+  SsoConfigEditor: { value?: string };
   Space: SpaceProps;
   Switch: SwitchProps;
   Textarea: TextAreaProps;

@@ -1,6 +1,6 @@
 import { useAccessStore } from '@vben/stores';
 
-import { requestClient } from '#/api/request';
+import { baseRequestClient, requestClient } from '#/api/request';
 
 export namespace AuthApi {
   /** 登录接口参数 */
@@ -22,6 +22,12 @@ export namespace AuthApi {
   export type LoginResult = TokenResult;
 
   export type RefreshTokenResult = TokenResult;
+
+  /** 单点登录取票返回值 */
+  export interface SsoTicketResult {
+    ticket: string;
+    url: string;
+  }
 }
 
 /**
@@ -76,4 +82,35 @@ export async function getSm2PublicKey() {
     {},
     { responseReturn: 'body' },
   );
+}
+
+/**
+ * 单点登录取票（需登录；返回一次性 ticket 与接收方完整跳转地址）
+ */
+export async function getSsoTicketApi(data: {
+  redirect?: string;
+  target: string;
+}) {
+  return requestClient.post<AuthApi.SsoTicketResult>('/sys/sso/ticket', data);
+}
+
+/**
+ * 单点登录换票（走 baseRequestClient：不带旧 token，也不触发 requestClient 的 401/刷新拦截）
+ * 后端业务失败也是 HTTP 200，必须读取响应体 code。
+ */
+export async function exchangeSsoTicketApi(data: { ticket: string }) {
+  let response: any;
+  try {
+    response = await baseRequestClient.post('/sys/sso/exchange', data);
+  } catch (error: any) {
+    const body = error?.data ?? error?.response?.data ?? error;
+    throw new Error(body?.msg || '单点登录失败，请从来源系统重新发起', {
+      cause: error,
+    });
+  }
+  const body = response?.data ?? response;
+  if (body?.code !== 0 || !body?.data) {
+    throw new Error(body?.msg || '单点登录失败，请从来源系统重新发起');
+  }
+  return body.data as AuthApi.LoginResult;
 }
