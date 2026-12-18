@@ -9,6 +9,7 @@ import { $t } from '#/locales';
 import { getConfigValueKind } from '#/views/sys/config/config-value-registry';
 
 import ConfigJsonEditor from './config-json-editor.vue';
+import PwdConfigEditor from './pwd-config-editor.vue';
 import SsoConfigEditor from './sso-config-editor.vue';
 
 const props = withDefaults(
@@ -68,6 +69,9 @@ function updateValue(value: any) {
   <div class="w-full">
     <template v-if="kind === 'sso'">
       <SsoConfigEditor :value="rawValue" @update:value="updateValue" />
+    </template>
+    <template v-else-if="kind === 'pwd'">
+      <PwdConfigEditor :value="rawValue" @update:value="updateValue" />
     </template>
     <template v-else-if="kind === 'json'">
       <ConfigJsonEditor :value="rawValue" @update:value="updateValue" />

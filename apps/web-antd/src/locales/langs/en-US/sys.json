@@ -469,6 +469,15 @@
       "ttlInvalid": "ticketTtlSeconds must be a number between 1 and 600",
       "trustedSystemsInvalid": "trustedSystems must be an array",
       "trustedSystemsItemInvalid": "Each item in trustedSystems must be an object"
+    },
+    "pwd": {
+      "required": "Please enter the PWD_CONFIG value",
+      "jsonInvalid": "PWD_CONFIG is not valid JSON",
+      "objectRequired": "PWD_CONFIG must be a JSON object",
+      "booleanFieldInvalid": "{field} must be a boolean",
+      "integerMinInvalid": "{field} must be an integer greater than or equal to {min}",
+      "integerRangeInvalid": "{field} must be an integer between {min} and {max}",
+      "stringArrayInvalid": "{field} must be an array of strings"
     }
   },
   "configJsonEditor": {
@@ -563,5 +572,54 @@
     "flowReceiver3": "Framework exchanges ticket",
     "flowReceiver4": "Writes login state",
     "flowReceiver5": "Redirects to target page"
+  },
+  "pwdEditor": {
+    "enableTip": "Password security is off by default. Enable PWD_ENABLED (set to true) in system config for this policy to take effect.",
+    "viewJson": "View JSON",
+    "copyJson": "Copy JSON",
+    "copySuccess": "Copied to clipboard",
+    "copyFailed": "Copy failed, please copy manually",
+    "strengthTitle": "Password Strength",
+    "strengthEnabled": "Enable password strength check",
+    "strengthEnabledTip": "When disabled, length, character classes, repeated characters and username checks are skipped",
+    "minLength": "Minimum Length",
+    "minLengthTip": "1-128 characters",
+    "requiredClasses": "Required Character Classes",
+    "requiredClassesTip": "How many of lowercase, uppercase, digits and special characters are required (0-4)",
+    "maxRepeat": "Max Consecutive Repeated Characters",
+    "maxRepeatTip": "0 means unlimited",
+    "forbidUsername": "Forbid username in password",
+    "ageTitle": "Expiration",
+    "maxAgeDays": "Password Validity (days)",
+    "maxAgeDaysTip": "0 means no expiration",
+    "warnDays": "Warn Before Expiry (days)",
+    "warnDaysTip": "0 means no warning",
+    "historyTitle": "Password History",
+    "historyCount": "Recent Passwords Not Reusable",
+    "historyCountTip": "0 means neither check nor record history",
+    "lockTitle": "Login Failure Lockout",
+    "failLimit": "Consecutive Failure Threshold",
+    "failLimitTip": "0 means no temporary lockout",
+    "lockMinutes": "Temporary Lock Duration (minutes)",
+    "loginTitle": "Password Login Switch",
+    "loginPwdEnabled": "Allow Password Login",
+    "loginPwdEnabledTip": "When disabled, only super admin, exempt accounts and exempt roles can log in with password",
+    "exemptAccounts": "Exempt Accounts",
+    "exemptAccountsPlaceholder": "Select exempt accounts",
+    "exemptAccountsTip": "Matched by username (valueField=userName)",
+    "exemptRoles": "Exempt Roles",
+    "exemptRolesPlaceholder": "Select exempt roles",
+    "exemptRolesTip": "Matched by role code (role.code)"
+  },
+  "forcePwd": {
+    "title": "Change Password Required",
+    "mustChangeDesc": "Your password is still the initial default password. Please change it before continuing.",
+    "pwdExpiredDesc": "Your password has expired. Please change it before continuing.",
+    "defaultDesc": "For account security, please change your password first.",
+    "warnTitle": "Password Expiring Soon",
+    "warnDesc": "Your password will expire in {days} day(s). Please change it in time.",
+    "submit": "Confirm",
+    "success": "Password changed successfully",
+    "newPasswordHelp": "Password strength requirements follow the server policy; detailed errors are returned by the server."
   }
 }

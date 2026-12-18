@@ -7,7 +7,8 @@
     "forgetPassword": "忘记密码",
     "redirectCallback": "登录回调",
     "ssoCallback": "单点登录",
-    "profile": "个人中心"
+    "profile": "个人中心",
+    "forceUpdatePassword": "强制修改密码"
   },
   "btn": {
     "sysUserPage": "分页查询用户",

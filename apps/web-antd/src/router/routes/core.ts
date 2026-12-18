@@ -109,6 +109,17 @@ const coreRoutes: RouteRecordRaw[] = [
       title: $t('page.auth.ssoCallback'),
     },
   },
+  {
+    name: 'ForceUpdatePassword',
+    path: '/sys/force-update-password',
+    component: () => import('#/views/sys/personal/force-update-password.vue'),
+    meta: {
+      hideInBreadcrumb: true,
+      hideInMenu: true,
+      hideInTab: true,
+      title: $t('page.auth.forceUpdatePassword'),
+    },
+  },
 ];
 
 export { coreRoutes, fallbackNotFoundRoute };
