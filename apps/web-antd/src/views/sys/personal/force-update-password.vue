@@ -111,6 +111,10 @@ const [BasicForm, formApi] = useVbenForm({
   ],
 });
 
+async function handleLogout() {
+  await authStore.logout(false);
+}
+
 async function handleSubmit() {
   const { valid } = await formApi.validate();
   if (!valid) {
@@ -150,8 +154,13 @@ onMounted(async () => {
     <div
       class="w-full max-w-[560px] rounded-lg border border-border bg-background p-6 shadow-sm"
     >
-      <div class="mb-4 text-lg font-medium">
-        {{ $t('sys.forcePwd.title') }}
+      <div class="mb-4 flex items-center justify-between">
+        <div class="text-lg font-medium">
+          {{ $t('sys.forcePwd.title') }}
+        </div>
+        <Button type="link" size="small" @click="handleLogout">
+          {{ $t('sys.forcePwd.logout') }}
+        </Button>
       </div>
       <Alert class="mb-4" :message="reasonText" show-icon type="warning" />
       <BasicForm />

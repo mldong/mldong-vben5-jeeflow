@@ -620,6 +620,7 @@
     "warnDesc": "Your password will expire in {days} day(s). Please change it in time.",
     "submit": "Confirm",
     "success": "Password changed successfully",
-    "newPasswordHelp": "Password strength requirements follow the server policy; detailed errors are returned by the server."
+    "newPasswordHelp": "Password strength requirements follow the server policy; detailed errors are returned by the server.",
+    "logout": "Sign out"
   }
 }

@@ -620,6 +620,7 @@
     "warnDesc": "密码将于 {days} 天后过期，请及时修改",
     "submit": "确认修改",
     "success": "密码修改成功",
-    "newPasswordHelp": "密码强度要求以服务端策略为准，不满足时将返回具体原因。"
+    "newPasswordHelp": "密码强度要求以服务端策略为准，不满足时将返回具体原因。",
+    "logout": "退出登录"
   }
 }
