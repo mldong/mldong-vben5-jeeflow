@@ -45,11 +45,26 @@ function setupCommonGuard(router: Router) {
  * 权限访问守卫配置
  * @param router
  */
+const FORCE_UPDATE_PASSWORD_PATH = '/sys/force-update-password';
+
+function isPwdForceChange(userInfo: any): boolean {
+  return Boolean(userInfo?.mustChangePwd || userInfo?.pwdExpired);
+}
+
 function setupAccessGuard(router: Router) {
   router.beforeEach(async (to, from) => {
     const accessStore = useAccessStore();
     const userStore = useUserStore();
     const authStore = useAuthStore();
+
+    // 口令安全：已登录且命中强制改密/密码过期，仅放行强制改密页
+    if (
+      accessStore.accessToken &&
+      isPwdForceChange(userStore.userInfo) &&
+      to.path !== FORCE_UPDATE_PASSWORD_PATH
+    ) {
+      return { path: FORCE_UPDATE_PASSWORD_PATH, replace: true };
+    }
 
     // 基本路由，这些路由不需要进入权限拦截
     if (coreRouteNames.includes(to.name as string)) {
@@ -96,6 +111,9 @@ function setupAccessGuard(router: Router) {
 
     // 当前登录用户拥有的角色标识列表
     const userInfo = userStore.userInfo || (await authStore.fetchUserInfo());
+    if (isPwdForceChange(userInfo)) {
+      return { path: FORCE_UPDATE_PASSWORD_PATH, replace: true };
+    }
     const userRoles = userInfo.roleCodes ?? [];
     // 重新获取权限码
     const accessCodes = userStore.accessCodes;

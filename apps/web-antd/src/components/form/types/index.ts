@@ -13,6 +13,7 @@ export type CustomComponentType =
   | 'ConfigJsonEditor'
   | 'ConfigValueEditor'
   | 'IconPicker'
+  | 'PwdConfigEditor'
   | 'SsoConfigEditor';
 
 // 组件配置类型（按字母顺序）

@@ -33,7 +33,8 @@ export const useAuthStore = defineStore('auth', () => {
     let userInfo: null | UserInfo = null;
     try {
       loginLoading.value = true;
-      const { token, refreshToken } = await loginApi(params);
+      const { token, refreshToken, mustChangePwd, pwdExpired, warnExpire } =
+        await loginApi(params);
       const accessToken = token;
       // 如果成功获取到 accessToken
       if (accessToken) {
@@ -48,18 +49,40 @@ export const useAuthStore = defineStore('auth', () => {
         ]);
 
         userInfo = fetchUserInfoResult;
+        const infoAny = userInfo as any;
+        // 口令安全：/sys/user/info 随带三字段；登录响应兜底补齐
+        if (infoAny.mustChangePwd === undefined) {
+          infoAny.mustChangePwd = Boolean(mustChangePwd);
+        }
+        if (infoAny.pwdExpired === undefined) {
+          infoAny.pwdExpired = Boolean(pwdExpired);
+        }
+        if (infoAny.warnExpire === undefined) {
+          infoAny.warnExpire = warnExpire ?? null;
+        }
 
         userStore.setUserInfo(userInfo);
         accessStore.setAccessCodes(accessCodes);
         userStore.setAccessCodes(accessCodes);
+        const forced = Boolean(infoAny.mustChangePwd || infoAny.pwdExpired);
+        const warnDays = Number(infoAny.warnExpire ?? 0);
+        if (!forced && warnDays > 0) {
+          notification.warning({
+            description: $t('sys.forcePwd.warnDesc', { days: warnDays }),
+            duration: 5,
+            message: $t('sys.forcePwd.warnTitle'),
+          });
+        }
         if (accessStore.loginExpired) {
           accessStore.setLoginExpired(false);
+        } else if (onSuccess) {
+          await onSuccess?.();
+        } else if (forced) {
+          await router.push('/sys/force-update-password');
         } else {
-          onSuccess
-            ? await onSuccess?.()
-            : await router.push(
-                userInfo.homePath || preferences.app.defaultHomePath,
-              );
+          await router.push(
+            userInfo.homePath || preferences.app.defaultHomePath,
+          );
         }
 
         if (userInfo?.realName) {

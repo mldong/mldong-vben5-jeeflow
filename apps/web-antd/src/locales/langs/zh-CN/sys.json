@@ -469,6 +469,15 @@
       "ttlInvalid": "ticketTtlSeconds 必须是 1~600 的数字",
       "trustedSystemsInvalid": "trustedSystems 必须是数组",
       "trustedSystemsItemInvalid": "trustedSystems 的每一项必须是对象"
+    },
+    "pwd": {
+      "required": "请输入 PWD_CONFIG 配置",
+      "jsonInvalid": "PWD_CONFIG 不是合法的 JSON",
+      "objectRequired": "PWD_CONFIG 必须是 JSON 对象",
+      "booleanFieldInvalid": "{field} 必须是布尔值",
+      "integerMinInvalid": "{field} 必须是不小于 {min} 的整数",
+      "integerRangeInvalid": "{field} 必须是 {min}~{max} 的整数",
+      "stringArrayInvalid": "{field} 必须是字符串数组"
     }
   },
   "configJsonEditor": {
@@ -563,5 +572,55 @@
     "flowReceiver3": "框架换票",
     "flowReceiver4": "写入登录态",
     "flowReceiver5": "跳转业务页"
+  },
+  "pwdEditor": {
+    "enableTip": "口令安全默认关闭；需在参数配置中同时开启 PWD_ENABLED（设为 true）后本配置才会生效。",
+    "viewJson": "查看 JSON",
+    "copyJson": "复制 JSON",
+    "copySuccess": "已复制到剪贴板",
+    "copyFailed": "复制失败，请手动复制",
+    "strengthTitle": "密码强度",
+    "strengthEnabled": "启用密码强度校验",
+    "strengthEnabledTip": "关闭后不校验长度、字符类别、连续重复与用户名包含",
+    "minLength": "最小长度",
+    "minLengthTip": "1~128 位",
+    "requiredClasses": "必需字符类别数",
+    "requiredClassesTip": "大写字母、小写字母、数字、特殊符号 4 类中至少包含几类（0~4）",
+    "maxRepeat": "最大连续重复字符数",
+    "maxRepeatTip": "0 表示不限制",
+    "forbidUsername": "禁止密码包含用户名",
+    "ageTitle": "有效期",
+    "maxAgeDays": "密码有效期（天）",
+    "maxAgeDaysTip": "0 表示不限制有效期",
+    "warnDays": "到期前提醒天数",
+    "warnDaysTip": "0 表示不提醒",
+    "historyTitle": "历史密码",
+    "historyCount": "不可重用最近历史条数",
+    "historyCountTip": "0 表示不检查也不记录历史密码",
+    "lockTitle": "登录失败锁定",
+    "failLimit": "连续失败锁定阈值",
+    "failLimitTip": "0 表示不触发临时锁定",
+    "lockMinutes": "临时锁定时长（分钟）",
+    "loginTitle": "密码登录开关",
+    "loginPwdEnabled": "允许密码登录",
+    "loginPwdEnabledTip": "关闭后仅超管、豁免账号与豁免角色可密码登录",
+    "exemptAccounts": "豁免账号",
+    "exemptAccountsPlaceholder": "请选择豁免账号",
+    "exemptAccountsTip": "按用户名匹配（valueField=userName）",
+    "exemptRoles": "豁免角色",
+    "exemptRolesPlaceholder": "请选择豁免角色",
+    "exemptRolesTip": "按角色编码匹配（role.code）"
+  },
+  "forcePwd": {
+    "title": "强制修改密码",
+    "mustChangeDesc": "当前密码为初始默认密码，请先修改密码后继续使用系统。",
+    "pwdExpiredDesc": "当前密码已超过有效期，请修改密码后继续使用系统。",
+    "defaultDesc": "为保障账号安全，请先修改密码。",
+    "warnTitle": "密码即将过期",
+    "warnDesc": "密码将于 {days} 天后过期，请及时修改",
+    "submit": "确认修改",
+    "success": "密码修改成功",
+    "newPasswordHelp": "密码强度要求以服务端策略为准，不满足时将返回具体原因。",
+    "logout": "退出登录"
   }
 }

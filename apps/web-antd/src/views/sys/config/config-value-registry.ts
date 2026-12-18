@@ -1,6 +1,8 @@
 import { $t } from '#/locales';
 
-export type ConfigValueKind = 'boolean' | 'json' | 'number' | 'sso';
+import { validatePwdConfigPayload } from './pwd-config';
+
+export type ConfigValueKind = 'boolean' | 'json' | 'number' | 'pwd' | 'sso';
 
 const registry = new Map<string, ConfigValueKind>();
 
@@ -69,6 +71,47 @@ function validateSsoConfig(value: unknown): null | string {
   return null;
 }
 
+function validatePwdConfig(value: unknown): null | string {
+  const error = validatePwdConfigPayload(value);
+  if (!error) {
+    return null;
+  }
+  switch (error.type) {
+    case 'booleanFieldInvalid': {
+      return $t('sys.configValue.pwd.booleanFieldInvalid', {
+        field: error.field,
+      });
+    }
+    case 'integerMinInvalid': {
+      return $t('sys.configValue.pwd.integerMinInvalid', {
+        field: error.field,
+        min: error.min,
+      });
+    }
+    case 'integerRangeInvalid': {
+      return $t('sys.configValue.pwd.integerRangeInvalid', {
+        field: error.field,
+        max: error.max,
+        min: error.min,
+      });
+    }
+    case 'jsonInvalid': {
+      return $t('sys.configValue.pwd.jsonInvalid');
+    }
+    case 'objectRequired': {
+      return $t('sys.configValue.pwd.objectRequired');
+    }
+    case 'required': {
+      return $t('sys.configValue.pwd.required');
+    }
+    case 'stringArrayInvalid': {
+      return $t('sys.configValue.pwd.stringArrayInvalid', {
+        field: error.field,
+      });
+    }
+  }
+}
+
 export function validateConfigValue(
   code: string | undefined,
   value: unknown,
@@ -77,11 +120,16 @@ export function validateConfigValue(
   if (kind === 'sso') {
     return validateSsoConfig(value);
   }
+  if (kind === 'pwd') {
+    return validatePwdConfig(value);
+  }
   return null;
 }
 
 registerConfigValueKind('SSO_ENABLED', 'boolean');
 registerConfigValueKind('SSO_CONFIG', 'sso');
+registerConfigValueKind('PWD_ENABLED', 'boolean');
+registerConfigValueKind('PWD_CONFIG', 'pwd');
 registerConfigValueKind('MOLE_CAPTCHA_OPEN', 'boolean');
 registerConfigValueKind('MOLE_SM2_OPEN_FLAG', 'boolean');
 registerConfigValueKind('RESUBMIT_LIMIT_OPEN', 'boolean');

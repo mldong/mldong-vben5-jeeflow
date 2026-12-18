@@ -13,9 +13,12 @@ export namespace AuthApi {
    * 登录/刷新接口返回值（UC-0113 全量轮转，登录与 refresh 同结构）
    */
   export interface TokenResult {
+    mustChangePwd?: boolean;
+    pwdExpired?: boolean;
     refreshToken: string;
     token: string;
     userId?: number | string;
+    warnExpire?: null | number;
   }
 
   /** 登录接口返回值 */

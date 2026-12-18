@@ -617,6 +617,7 @@ export type ComponentType =
   | 'InputPassword'
   | 'Mentions'
   | 'PrimaryButton'
+  | 'PwdConfigEditor'
   | 'Radio'
   | 'RadioGroup'
   | 'RangePicker'
@@ -658,6 +659,7 @@ export interface ComponentPropsMap {
   InputPassword: InputProps;
   Mentions: MentionsProps;
   PrimaryButton: ButtonProps;
+  PwdConfigEditor: { value?: string };
   Radio: RadioProps;
   RadioGroup: RadioGroupProps;
   RangePicker: RangePickerProps;
