@@ -1,8 +1,15 @@
 import { $t } from '#/locales';
 
+import { validateHomePathConfigPayload } from './home-path-config';
 import { validatePwdConfigPayload } from './pwd-config';
 
-export type ConfigValueKind = 'boolean' | 'json' | 'number' | 'pwd' | 'sso';
+export type ConfigValueKind =
+  | 'boolean'
+  | 'homePath'
+  | 'json'
+  | 'number'
+  | 'pwd'
+  | 'sso';
 
 const registry = new Map<string, ConfigValueKind>();
 
@@ -112,6 +119,48 @@ function validatePwdConfig(value: unknown): null | string {
   }
 }
 
+function validateHomePathConfig(value: unknown): null | string {
+  const error = validateHomePathConfigPayload(value);
+  if (!error) {
+    return null;
+  }
+  switch (error.type) {
+    case 'defaultHomePathInvalid': {
+      return $t('sys.configValue.homePath.defaultHomePathInvalid');
+    }
+    case 'homePathInvalid': {
+      return $t('sys.configValue.homePath.homePathInvalid', {
+        index: error.index + 1,
+      });
+    }
+    case 'jsonInvalid': {
+      return $t('sys.configValue.homePath.jsonInvalid');
+    }
+    case 'listInvalid': {
+      return $t('sys.configValue.homePath.listInvalid', {
+        field: error.field,
+        index: error.index + 1,
+      });
+    }
+    case 'objectRequired': {
+      return $t('sys.configValue.homePath.objectRequired');
+    }
+    case 'ruleInvalid': {
+      return $t('sys.configValue.homePath.ruleInvalid', {
+        index: error.index + 1,
+      });
+    }
+    case 'rulesArrayInvalid': {
+      return $t('sys.configValue.homePath.rulesArrayInvalid');
+    }
+    case 'selectorRequired': {
+      return $t('sys.configValue.homePath.selectorRequired', {
+        index: error.index + 1,
+      });
+    }
+  }
+}
+
 export function validateConfigValue(
   code: string | undefined,
   value: unknown,
@@ -123,6 +172,9 @@ export function validateConfigValue(
   if (kind === 'pwd') {
     return validatePwdConfig(value);
   }
+  if (kind === 'homePath') {
+    return validateHomePathConfig(value);
+  }
   return null;
 }
 
@@ -130,6 +182,7 @@ registerConfigValueKind('SSO_ENABLED', 'boolean');
 registerConfigValueKind('SSO_CONFIG', 'sso');
 registerConfigValueKind('PWD_ENABLED', 'boolean');
 registerConfigValueKind('PWD_CONFIG', 'pwd');
+registerConfigValueKind('HOME_PATH_CONFIG', 'homePath');
 registerConfigValueKind('MOLE_CAPTCHA_OPEN', 'boolean');
 registerConfigValueKind('MOLE_SM2_OPEN_FLAG', 'boolean');
 registerConfigValueKind('RESUBMIT_LIMIT_OPEN', 'boolean');

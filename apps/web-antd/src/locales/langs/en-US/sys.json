@@ -478,6 +478,16 @@
       "integerMinInvalid": "{field} must be an integer greater than or equal to {min}",
       "integerRangeInvalid": "{field} must be an integer between {min} and {max}",
       "stringArrayInvalid": "{field} must be an array of strings"
+    },
+    "homePath": {
+      "jsonInvalid": "HOME_PATH_CONFIG is not valid JSON",
+      "objectRequired": "HOME_PATH_CONFIG must be a JSON object",
+      "defaultHomePathInvalid": "defaultHomePath must be an in-site absolute path (single leading /, no whitespace or backslash, at most 255 chars)",
+      "rulesArrayInvalid": "rules must be an array",
+      "ruleInvalid": "Rule #{index} must be an object",
+      "listInvalid": "Rule #{index} field {field} must be an array of strings",
+      "homePathInvalid": "Rule #{index} homePath must be an in-site absolute path (single leading /, no whitespace or backslash, at most 255 chars)",
+      "selectorRequired": "Rule #{index} requires at least one user, post, dept or role selector"
     }
   },
   "configJsonEditor": {
@@ -610,6 +620,41 @@
     "exemptRoles": "Exempt Roles",
     "exemptRolesPlaceholder": "Select exempt roles",
     "exemptRolesTip": "Matched by role code (role.code)"
+  },
+  "homePathEditor": {
+    "tip": "After login, rules are matched by tier priority User > Post > Dept > Role; the first matched rule returns its home path, otherwise the default home path is used. Depts match the direct dept code only.",
+    "viewJson": "View JSON",
+    "copyJson": "Copy JSON",
+    "copySuccess": "Copied to clipboard",
+    "copyFailed": "Copy failed, please copy manually",
+    "defaultTitle": "Default Home Path (defaultHomePath)",
+    "defaultHomePathPlaceholder": "Leave empty to use the frontend default home, e.g. /portal",
+    "defaultHomePathTip": "Used when no rule matches; leave empty to fall back to the frontend default home; must be an in-site absolute path (single leading /)",
+    "emptyTier": "No rules",
+    "addRule": "Add Rule",
+    "ruleNamePlaceholder": "Note (display only, e.g. user alice)",
+    "ruleHomePathPlaceholder": "Home path when matched, e.g. /dsh/console",
+    "moveUp": "Up",
+    "moveDown": "Down",
+    "remove": "Remove",
+    "tierUsers": "User Tier",
+    "tierUsersDesc": "Rules with users, highest priority",
+    "tierPosts": "Post Tier",
+    "tierPostsDesc": "Rules without users and with posts",
+    "tierDepts": "Dept Tier",
+    "tierDeptsDesc": "Rules without users/posts and with depts (direct dept only)",
+    "tierRoles": "Role Tier",
+    "tierRolesDesc": "Rules with roles only, lowest priority",
+    "tierUnassigned": "No Selector",
+    "tierUnassignedDesc": "A rule joins a tier once at least one user, post, dept or role is selected; it must be filled before saving",
+    "usersLabel": "Users (users)",
+    "usersPlaceholder": "Select by username (userName)",
+    "postsLabel": "Posts (posts)",
+    "postsPlaceholder": "Select by post code (post.code)",
+    "deptsLabel": "Depts (depts)",
+    "deptsPlaceholder": "Select by direct dept code (dept.code)",
+    "rolesLabel": "Roles (roles)",
+    "rolesPlaceholder": "Select by role code (role.code)"
   },
   "forcePwd": {
     "title": "Change Password Required",
