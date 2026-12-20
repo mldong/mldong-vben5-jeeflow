@@ -51,3 +51,27 @@ export async function completeMultipartUpload(data: any) {
 export async function abortMultipartUpload(data: any) {
   return requestClient.post('/sys/fileInfo/abortMultipartUpload', data);
 }
+/**
+ * 申请客户端直传凭证
+ * /sys/fileInfo/initiateDirectUpload
+ */
+export async function initiateDirectUpload(data: any) {
+  return requestClient.post('/sys/fileInfo/initiateDirectUpload', data);
+}
+/**
+ * 完成客户端直传登记
+ * /sys/fileInfo/completeDirectUpload
+ */
+export async function completeDirectUpload(data: any) {
+  return requestClient.post('/sys/fileInfo/completeDirectUpload', data);
+}
+/**
+ * 取消客户端直传
+ * /sys/fileInfo/abortDirectUpload
+ */
+export async function abortDirectUpload(
+  data: any,
+  config?: { responseReturn?: 'body' | 'data' | 'raw' },
+) {
+  return requestClient.post('/sys/fileInfo/abortDirectUpload', data, config);
+}
