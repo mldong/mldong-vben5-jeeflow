@@ -1,7 +1,5 @@
 import type { Ref } from 'vue';
 
-import { toRaw } from 'vue';
-
 /**
  * 表单设计器属性面板非 ext 顶层字段列表
  * 这些字段存储在 record 顶层，而非 ext 对象中
@@ -60,10 +58,11 @@ export function createFormDesignerHandleValuesChange(options: {
       currentRow.value = { ...currentRow.value, ...updates };
     } else {
       // 表单属性：区分 ext 字段和顶层字段
-      // 注意：使用 toRaw + structuredClone 深拷贝，避免 Vue 响应式对象导致克隆失败
-      const rawRecord = toRaw(props.value);
-      if (!rawRecord) return;
-      const baseValue = structuredClone(rawRecord);
+      // record 可能来自 Vue/LogicFlow 响应式对象，嵌套代理不可 structuredClone，按 JSON 深拷贝
+      if (!props.value) return;
+      /* eslint-disable unicorn/prefer-structured-clone */
+      const baseValue = JSON.parse(JSON.stringify(props.value));
+      /* eslint-enable unicorn/prefer-structured-clone */
       const currentExt = baseValue?.ext || {};
       const newExt = { ...currentExt };
       const topLevelUpdates: Record<string, any> = {};
