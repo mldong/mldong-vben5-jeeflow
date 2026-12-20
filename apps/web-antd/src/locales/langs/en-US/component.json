@@ -36,9 +36,13 @@
   },
   "labelValueEditor": {
     "addOption": "Add option",
+    "groupColumn": "Group",
+    "groupPlaceholder": "Group",
     "label": "Label",
     "labelColumn": "Label",
     "labelTitle": "Label",
+    "sortColumn": "Sort",
+    "sortPlaceholder": "No.",
     "value": "Value",
     "valueColumn": "Value",
     "valueTitle": "Value"

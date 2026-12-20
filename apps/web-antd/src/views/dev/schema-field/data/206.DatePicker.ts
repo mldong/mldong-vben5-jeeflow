@@ -40,6 +40,7 @@ export default {
     },
     {
       fieldName: 'ext.format',
+      initialValue: 'YYYY-MM-DD HH:mm:ss',
       label: $t('dev.fieldType.DatePicker.formatLabel'),
       component: 'Input',
       help: $t('dev.fieldType.DatePicker.formatHelp'),
@@ -53,6 +54,7 @@ export default {
     },
     {
       fieldName: 'ext.valueFormat',
+      initialValue: 'YYYY-MM-DD HH:mm:ss',
       label: $t('dev.fieldType.DatePicker.valueFormatLabel'),
       component: 'Input',
       help: $t('dev.fieldType.DatePicker.valueFormatHelp'),

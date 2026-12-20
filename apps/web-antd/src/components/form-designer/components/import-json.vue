@@ -8,6 +8,11 @@ import { message, Textarea } from 'ant-design-vue';
 
 import { Icon } from '#/components/icon';
 
+import {
+  FIELD_NAME_PATTERN,
+  findValidationIssue,
+} from '../utils/form-designer-fields';
+
 const emit = defineEmits(['confirm']);
 
 const schemaJson = ref('');
@@ -57,8 +62,23 @@ const handleConfirm = () => {
         );
         return;
       }
+      if (!FIELD_NAME_PATTERN.test(String(col.fieldName))) {
+        message.error(
+          $t('dev.designer.fieldNameInvalid', { field: col.fieldName }),
+        );
+        return;
+      }
     }
 
+    const invalidRule = findValidationIssue(jsonData.columns);
+    if (invalidRule) {
+      message.error(
+        $t(`dev.designer.invalidRule${invalidRule.type}`, {
+          field: invalidRule.field,
+        }),
+      );
+      return;
+    }
     emit('confirm', jsonData);
     message.success($t('dev.designer.importSuccess'));
     drawerApi.close();

@@ -36,9 +36,13 @@
   },
   "labelValueEditor": {
     "addOption": "添加下拉选项",
+    "groupColumn": "分组",
+    "groupPlaceholder": "分组名",
     "label": "标签",
     "labelColumn": "显示标签（label）",
     "labelTitle": "显示标签",
+    "sortColumn": "排序",
+    "sortPlaceholder": "序号",
     "value": "值",
     "valueColumn": "选项值（value）",
     "valueTitle": "选项值"

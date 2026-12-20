@@ -4,14 +4,17 @@ import { computed } from 'vue';
 import { Table, TableColumn } from 'ant-design-vue';
 
 interface ColumnDef {
-  field: string;
-  title: string;
+  dataIndex?: string;
+  field?: string;
+  label?: string;
+  title?: string;
+  value?: string;
   width?: number | string;
 }
 
 const props = withDefaults(
   defineProps<{
-    columns?: ColumnDef[];
+    columns?: ColumnDef[] | string;
     showIndex?: boolean;
     value?: Record<string, any>[];
   }>(),
@@ -28,10 +31,27 @@ defineEmits<{
 
 const tableData = computed(() => props.value || []);
 
-const hasColumns = computed(() => props.columns?.length > 0);
+// 与表单端 EditTable 一致：设计器里列配置是 JSON 字符串，列可写 field/dataIndex/value 与 title/label
+const configColumns = computed(() => {
+  let cols: any = props.columns;
+  if (typeof cols === 'string') {
+    try {
+      cols = JSON.parse(cols);
+    } catch {
+      cols = [];
+    }
+  }
+  return (Array.isArray(cols) ? cols : []).map((col: ColumnDef) => ({
+    field: col.field || col.dataIndex || col.value || '',
+    title: col.title || col.label || '',
+    width: col.width,
+  }));
+});
+
+const hasColumns = computed(() => configColumns.value.length > 0);
 
 // 没有配置列时从数据自动生成
-const autoColumns = computed<ColumnDef[]>(() => {
+const autoColumns = computed(() => {
   if (hasColumns.value) return [];
   const keys: string[] = [];
   tableData.value.forEach((row) => {
@@ -39,11 +59,11 @@ const autoColumns = computed<ColumnDef[]>(() => {
       if (!keys.includes(k)) keys.push(k);
     });
   });
-  return keys.map((k) => ({ field: k, title: k }));
+  return keys.map((k) => ({ field: k, title: k, width: undefined }));
 });
 
 const displayColumns = computed(() =>
-  hasColumns.value ? props.columns : autoColumns.value,
+  hasColumns.value ? configColumns.value : autoColumns.value,
 );
 </script>
 

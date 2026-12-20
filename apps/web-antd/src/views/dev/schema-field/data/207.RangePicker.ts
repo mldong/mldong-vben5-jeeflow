@@ -8,6 +8,7 @@ export default {
   props: [
     {
       fieldName: 'ext.format',
+      initialValue: 'YYYY-MM-DD HH:mm:ss',
       label: $t('dev.fieldType.RangePicker.formatLabel'),
       component: 'Input',
       help: $t('dev.fieldType.RangePicker.formatHelp'),
@@ -21,6 +22,7 @@ export default {
     },
     {
       fieldName: 'ext.valueFormat',
+      initialValue: 'YYYY-MM-DD HH:mm:ss',
       label: $t('dev.fieldType.RangePicker.valueFormatLabel'),
       component: 'Input',
       help: $t('dev.fieldType.RangePicker.valueFormatHelp'),

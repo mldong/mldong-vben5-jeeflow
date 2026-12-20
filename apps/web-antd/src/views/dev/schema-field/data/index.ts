@@ -86,12 +86,18 @@ Object.keys(modules).forEach((key) => {
       const props = item.props || [];
       props.forEach((itemm: any) => {
         // 子项追加show控制是否显示（用show而非if，避免DOM移除触发vee-validate重注册死循环）
+        // 子项自带的 dependencies（如 componentProps）合并进来，触发字段并集
         itemm.dependencies = {
-          triggerFields: ['component'],
           show: (values: any) => {
             return values.component === item.value;
           },
           ...itemm.dependencies,
+          triggerFields: [
+            ...new Set([
+              'component',
+              ...(itemm.dependencies?.triggerFields || []),
+            ]),
+          ],
         };
         // 子项key增加组件名称前辍，例：ext.Input_type
         if (!itemm.fieldName.startsWith(`ext.${item.value}_`)) {

@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
-import { $t } from '@vben/locales';
 import { cloneDeep } from '@vben/utils';
 
-import {
-  componentSelectOptions,
-  formComponentData,
-} from '#/views/dev/schema-field/data';
+import { formComponentData } from '#/views/dev/schema-field/data';
 
 import { createFormDesignerHandleValuesChange } from '../utils/form-designer-props';
 
@@ -20,6 +16,10 @@ const props = defineProps({
   currentIndex: {
     type: Number,
     default: -1,
+  },
+  revision: {
+    type: Number,
+    default: 0,
   },
 });
 
@@ -48,16 +48,14 @@ const currentRow = computed({
         ...oldRow,
         ...val,
       };
-      const newValue = {
+      emits('update:value', {
         ...props.value,
         columns,
-      };
-      emits('update:value', newValue);
+      });
     }
   },
 });
 
-// 统一的 handleValuesChange 回调
 const handleValuesChange = createFormDesignerHandleValuesChange({
   emit: emits as (event: string, ...args: any[]) => void,
   props,
@@ -65,52 +63,20 @@ const handleValuesChange = createFormDesignerHandleValuesChange({
   isSettingValues,
 });
 
-const formSchema = [
-  {
-    fieldName: 'fieldName',
-    label: $t('dev.designer.fieldName'),
-    component: 'Input',
-    formItemClass: 'col-span-12',
-    componentProps: {
-      placeholder: $t('common.pleaseInput', {
-        field: $t('dev.designer.fieldName'),
-      }),
-    },
+// 组件专属配置的显隐依赖 values.component，这里只保留隐藏字段承载组件类型
+const componentField = {
+  fieldName: 'component',
+  component: 'Input',
+  hideLabel: true,
+  dependencies: {
+    show: false,
+    triggerFields: ['component'],
   },
-  {
-    fieldName: 'remark',
-    label: $t('dev.designer.fieldRemark'),
-    component: 'Input',
-    formItemClass: 'col-span-12',
-    componentProps: {
-      placeholder: $t('common.pleaseInput', {
-        field: $t('dev.designer.fieldRemark'),
-      }),
-    },
-  },
-  {
-    fieldName: 'component',
-    label: $t('dev.designer.componentType'),
-    component: 'Select',
-    formItemClass: 'col-span-12',
-    defaultValue: 'Input',
-    componentProps: {
-      class: 'w-full',
-      placeholder: $t('common.pleaseSelect', {
-        field: $t('dev.designer.componentType'),
-      }),
-      options: componentSelectOptions,
-      disabled: true,
-    },
-  },
-];
-
-// display 类型组件不再使用 DisplayForm，直接使用 componentMapData 中的表单
-// 删除 DisplayForm，统一使用 componentMapData
+};
 
 const componentMapData: Record<string, any> = {};
 formComponentData.forEach((item) => {
-  const cloneProps = cloneDeep(item.props);
+  const cloneProps = cloneDeep(item.props || []);
   cloneProps.forEach((p: any) => {
     p.formItemClass = 'col-span-12';
   });
@@ -121,25 +87,42 @@ formComponentData.forEach((item) => {
       formItemClass: 'p-2',
     },
     handleValuesChange,
-    schema: [...formSchema, ...cloneProps],
+    schema: [componentField, ...cloneProps],
   });
   componentMapData[item.value] = {
+    // 带默认值的配置项：字段未保存该键时不应回显默认值，否则面板与实际存储不一致
+    defaultKeys: cloneProps
+      .filter((p: any) => p.defaultValue !== undefined)
+      .map((p: any) => p.fieldName as string)
+      .filter((name: string) => name.startsWith('ext.')),
     form: Form,
     formApi: Api,
+    hasProps: cloneProps.length > 0,
   };
 });
 
-// 刷新表单
-const refreshForm = () => {
-  if (props.currentIndex >= 0) {
-    const component = currentRow.value.component;
-    const formApi = componentMapData[component]?.formApi;
-    if (formApi) {
-      isSettingValues.value = true;
-      formApi.resetForm();
-      formApi.setValues(currentRow.value);
-      isSettingValues.value = false;
-    }
+const currentComponent = computed(
+  () => componentMapData[currentRow.value.component],
+);
+
+let refreshVersion = 0;
+const refreshForm = async () => {
+  const version = ++refreshVersion;
+  const formApi = currentComponent.value?.formApi;
+  if (props.currentIndex >= 0 && formApi) {
+    const row = currentRow.value;
+    isSettingValues.value = true;
+    await formApi.resetForm();
+    if (version !== refreshVersion) return;
+    await formApi.setValues(row);
+    const unset = currentComponent.value.defaultKeys.filter(
+      (name: string) => row.ext?.[name.slice(4)] === undefined,
+    );
+    await Promise.all(
+      unset.map((name: string) => formApi.setFieldValue(name, undefined)),
+    );
+    await nextTick();
+    if (version === refreshVersion) isSettingValues.value = false;
   }
 };
 
@@ -147,24 +130,18 @@ onMounted(() => {
   refreshForm();
 });
 watch(
-  () => props.currentIndex,
+  [
+    () => props.currentIndex,
+    () => currentRow.value.component,
+    () => props.value?.columns?.length,
+    () => props.revision,
+  ],
   () => refreshForm(),
-);
-watch(
-  () => currentRow.value.component,
-  () => refreshForm(),
+  { flush: 'post' },
 );
 </script>
 <template>
-  <div v-if="currentIndex >= 0">
-    <!-- 所有组件类型统一使用 componentMapData 中的表单 -->
-    <template v-for="(item, key) in componentMapData" :key="key">
-      <component :is="item.form" v-if="currentRow.component === key" />
-    </template>
-  </div>
-  <div v-else class="flex h-full items-center justify-center">
-    <div class="text-center">
-      <div class="text-16 mb-4">{{ $t('dev.designer.selectLeftForm') }}</div>
-    </div>
+  <div v-if="currentIndex >= 0 && currentComponent?.hasProps">
+    <component :is="currentComponent.form" />
   </div>
 </template>

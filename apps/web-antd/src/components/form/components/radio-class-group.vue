@@ -176,14 +176,36 @@ function updateThemeVars(dark: boolean) {
 </template>
 
 <style scoped>
-/* 将所有 --checkbox- 替换为 --radio- */
+/* 响应式设计（与分组多选组保持一致） */
 @media screen and (min-width: 1601px) {
   .group-options-vertical {
     grid-template-columns: repeat(5, 1fr) !important;
   }
 }
 
-/* ... 其他响应式规则保持不变 ... */
+@media screen and (min-width: 1201px) and (max-width: 1600px) {
+  .group-options-vertical {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1200px) {
+  .group-options-vertical {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  .group-options-vertical {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .group-options-vertical {
+    grid-template-columns: 1fr !important;
+  }
+}
 
 .radio-group-container {
   width: 100%;
@@ -238,6 +260,17 @@ function updateThemeVars(dark: boolean) {
   display: flex;
   align-items: center;
   width: 100%;
+  padding-inline-end: 0;
+}
+
+/* 收紧 antd 单选默认的内外边距，窄列格子里 4 字选项不被折行 */
+.custom-radio-vertical :deep(.ant-radio) {
+  flex-shrink: 0;
+  margin-inline-end: 4px;
+}
+
+.custom-radio-vertical :deep(.ant-radio + span) {
+  padding-inline: 0;
 }
 
 .option-label-vertical {
@@ -249,6 +282,23 @@ function updateThemeVars(dark: boolean) {
   font-size: 12px;
   color: var(--radio-group-text-color);
   opacity: 0.7;
+}
+
+/* 根据列数调整间距 */
+.group-options-vertical[style*='grid-template-columns: repeat(5, 1fr)'] {
+  gap: 6px;
+}
+
+.group-options-vertical[style*='grid-template-columns: repeat(4, 1fr)'] {
+  gap: 8px;
+}
+
+.group-options-vertical[style*='grid-template-columns: repeat(3, 1fr)'] {
+  gap: 12px;
+}
+
+.group-options-vertical[style*='grid-template-columns: repeat(2, 1fr)'] {
+  gap: 16px;
 }
 
 /* 悬停效果 */

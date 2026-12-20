@@ -22,6 +22,24 @@ import { refreshTokenApi } from './core';
 
 const { apiURL } = useAppConfig(import.meta.env, import.meta.env.PROD);
 
+export interface ApiErrorInfo {
+  code?: number;
+  msg: string;
+  status?: number;
+  url: string;
+}
+
+// 页面可接管某些接口的报错（返回 true 即不弹通用提示），例如表单设计器里配置错误的远程组件接口
+const apiErrorHandlers = new Set<(info: ApiErrorInfo) => boolean>();
+export const onApiError = (handler: (info: ApiErrorInfo) => boolean) => {
+  apiErrorHandlers.add(handler);
+  return () => {
+    apiErrorHandlers.delete(handler);
+  };
+};
+const claimApiError = (info: ApiErrorInfo) =>
+  [...apiErrorHandlers].some((handler) => handler(info));
+
 function createRequestClient(baseURL: string, options?: RequestClientOptions) {
   const client = new RequestClient({
     ...options,
@@ -113,6 +131,18 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
   // 通用的错误处理,如果没有进入上面的错误处理逻辑，就会进入这里
   client.addResponseInterceptor(
     errorMessageResponseInterceptor((msg: string, _error) => {
+      const code = _error?.data?.code;
+      if (
+        code !== 99_990_403 &&
+        claimApiError({
+          code,
+          msg: _error?.data?.msg || msg,
+          status: _error?.status,
+          url: _error?.config?.url || '',
+        })
+      ) {
+        return;
+      }
       if (_error?.status === 500 || _error?.status === 404) {
         message.error($t('common.serverRestarting'));
         return;

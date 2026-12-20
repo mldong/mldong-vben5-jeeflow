@@ -12,6 +12,17 @@ export default {
       component: 'MSelectOptions',
       formItemClass: 'col-span-12',
       detailSpan: 12,
+      // 选项编辑器多出分组/排序列，键名跟随下方「分组字段 / 排序字段」配置
+      dependencies: {
+        triggerFields: [
+          'ext.RadioClassGroup_groupKey',
+          'ext.RadioClassGroup_sortKey',
+        ],
+        componentProps: (values: any) => ({
+          groupKey: values.ext?.RadioClassGroup_groupKey || 'appCodeName',
+          sortKey: values.ext?.RadioClassGroup_sortKey || 'sort',
+        }),
+      },
     },
     {
       fieldName: 'ext.RadioClassGroup_groupColumns',
