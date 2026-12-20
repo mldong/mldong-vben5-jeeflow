@@ -4,7 +4,14 @@
     "endDate": "End date",
     "displayComponentTip": "[Display] {component}",
     "hiddenFieldTip": "[Hidden field] {field}",
-    "notFound": "Data model not found"
+    "notFound": "Data model not found",
+    "required": "Please enter {field}",
+    "minLength": "{field} must be at least {min} characters",
+    "maxLength": "{field} must be at most {max} characters",
+    "minValue": "{field} must not be less than {min}",
+    "maxValue": "{field} must not be greater than {max}",
+    "patternInvalid": "{field} format is invalid",
+    "equalField": "Must match {field}"
   },
   "ws": {
     "closed": "Closed",

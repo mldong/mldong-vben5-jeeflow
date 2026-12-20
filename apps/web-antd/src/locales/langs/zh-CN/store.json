@@ -4,7 +4,14 @@
     "endDate": "结束日期",
     "displayComponentTip": "[回显组件] {component}",
     "hiddenFieldTip": "[隐藏字段] {field}",
-    "notFound": "数据模型不存在"
+    "notFound": "数据模型不存在",
+    "required": "请输入{field}",
+    "minLength": "{field}至少 {min} 个字符",
+    "maxLength": "{field}最多 {max} 个字符",
+    "minValue": "{field}不能小于 {min}",
+    "maxValue": "{field}不能大于 {max}",
+    "patternInvalid": "{field}格式不正确",
+    "equalField": "必须与{field}一致"
   },
   "ws": {
     "closed": "已关闭",

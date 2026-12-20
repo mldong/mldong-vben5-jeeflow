@@ -372,6 +372,29 @@ const handleTableSelectChange = (keys: any[], rows: any[]) => {
   }
 };
 
+// 点整行即可勾选/取消，不必瞄准行首的小方框
+const handleRowClick = (record: any) => {
+  const key = record[props.valueField];
+  if (!props.multiple) {
+    handleTableSelectChange([key], [record]);
+    return;
+  }
+  const pageRows = userList.value.filter((row) =>
+    selectedRowKeys.value.includes(row[props.valueField]),
+  );
+  const rows = pageRows.some((row) => row[props.valueField] === key)
+    ? pageRows.filter((row) => row[props.valueField] !== key)
+    : [...pageRows, record];
+  handleTableSelectChange(
+    rows.map((row) => row[props.valueField]),
+    rows,
+  );
+};
+const customRow = (record: any) => ({
+  onClick: () => handleRowClick(record),
+  style: { cursor: 'pointer' },
+});
+
 // 表格列定义（默认 用户名/姓名/所属部门，可自定义——候选场景只传姓名列）
 const columns = computed(() => {
   if (props.columns && props.columns.length > 0) {
@@ -551,6 +574,7 @@ onMounted(() => {
                   onChange: handleTableSelectChange,
                 }
           "
+          :custom-row="customRow"
           size="small"
           @change="handleTableChange"
         >

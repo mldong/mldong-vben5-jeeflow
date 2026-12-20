@@ -37,11 +37,14 @@ const schemaStore = useSchemaStore();
 const schema = computed(() => {
   // 模式1：直接传入 schemaData（流程内嵌表单），优先级最高
   if (Object.keys(props.schemaData || {}).length > 0) {
-    return schemaToFormOptions(props.schemaData);
+    return schemaToFormOptions(props.schemaData, props.view ? 'view' : 'add');
   }
   // 模式2：通过 tableName 异步获取（传统数据模型）
   if (props.tableName) {
-    return schemaStore.getSchema(props.tableName);
+    return schemaToFormOptions(
+      schemaStore.cache[props.tableName] || {},
+      props.view ? 'view' : 'add',
+    );
   }
   // 兜底：返回空配置
   return {};

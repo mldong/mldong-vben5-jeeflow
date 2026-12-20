@@ -19,7 +19,11 @@ const props = defineProps({
 const cValue = computed(() => {
   return Array.isArray(props.value)
     ? props.options
-        .filter((item: any) => (props.value as Array<any>).includes(item.value))
+        .filter((item: any) =>
+          (props.value as Array<any>).some(
+            (v) => v?.toString() === item.value?.toString(),
+          ),
+        )
         .map((item: any) => item.label)
         .join(props.join)
     : (

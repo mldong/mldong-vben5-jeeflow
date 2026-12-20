@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import { computed, markRaw, nextTick, onMounted, ref, watch } from 'vue';
+import {
+  computed,
+  h,
+  markRaw,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from 'vue';
 
 import { useVbenForm } from '@vben/common-ui';
 import { $t } from '@vben/locales';
@@ -11,21 +20,37 @@ import {
   Collapse,
   CollapsePanel,
   Input,
+  message,
+  Modal,
   TabPane,
   Tabs,
+  Tag,
   Tooltip,
 } from 'ant-design-vue';
 import Sortable from 'sortablejs';
 
+import { onApiError } from '#/api/request';
 import { Icon } from '#/components/icon';
 import { schemaToFormOptionsAll } from '#/store/schema';
 import { componentSelectGroups } from '#/views/dev/schema-field/data';
 
-import ComponentProps from './components/component-props.vue';
 import ControlProps from './components/control-props.vue';
 import FormProps from './components/form-props.vue';
 import ImportJson from './components/import-json.vue';
 import PreviewForm from './components/preview-form.vue';
+import {
+  calcDropIndex,
+  calcDropIndicator,
+  collectFieldApis,
+  findConditionConflicts,
+  findFieldIssues,
+  findUnconditionedDuplicates,
+  findValidationIssue,
+  hasDisplayCondition,
+  matchesKeyword,
+  matchFieldApi,
+  nextFieldSeq,
+} from './utils/form-designer-fields';
 
 const props = defineProps({
   record: {
@@ -36,13 +61,47 @@ const props = defineProps({
 const emits = defineEmits(['update:record', 'save']);
 const formDesignerRef = ref();
 const sortableRef = ref();
+let sortableTimer: ReturnType<typeof setTimeout> | undefined;
 const currentIndex = ref(-1);
-const tabActiveKey = ref('formProps');
 const activeKey = ref(componentSelectGroups.slice(0, 3).map((g) => g.label));
 const PreviewFormRef = ref();
 const ImportJsonRef = ref();
 const searchText = ref('');
 const isFullscreen = ref(false);
+
+// ==================== 布局：组件库收起、窄屏工具栏 ====================
+const leftCollapsed = ref(false);
+const designAreaRef = ref();
+const designAreaWidth = ref(0);
+const compactToolbar = computed(
+  () => designAreaWidth.value > 0 && designAreaWidth.value < 760,
+);
+let areaObserver: ResizeObserver | undefined;
+onMounted(() => {
+  const el = designAreaRef.value?.$el as HTMLElement | undefined;
+  if (!el) return;
+  areaObserver = new ResizeObserver(([entry]) => {
+    designAreaWidth.value = entry?.contentRect.width ?? 0;
+  });
+  areaObserver.observe(el);
+});
+onBeforeUnmount(() => areaObserver?.disconnect());
+
+const isCanvasEmpty = computed(() => !props.record?.columns?.length);
+const shortcutLines = computed(() => [
+  ['Ctrl+S', $t('dev.designer.save')],
+  [
+    'Ctrl+Z / Ctrl+Y',
+    `${$t('dev.designer.undo')} / ${$t('dev.designer.redo')}`,
+  ],
+  ['Ctrl+D', $t('dev.designer.copyField')],
+  ['Delete', $t('common.delete')],
+  ['↑ / ↓', $t('dev.designer.shortcutSelect')],
+  [
+    'Alt+↑ / Alt+↓',
+    `${$t('dev.designer.moveUp')} / ${$t('dev.designer.moveDown')}`,
+  ],
+]);
 
 // ==================== 主题适配 ====================
 const { isDark } = usePreferences();
@@ -86,8 +145,319 @@ const mRecord = computed({
     return props.record;
   },
   set(val: any) {
-    emits('update:record', val);
+    commitRecord(val);
   },
+});
+
+// ==================== 编辑历史与未保存状态 ====================
+// 设计器自身的修改都经 commitRecord 发出；props.record 的其他变化视为外部加载/保存回填
+const HISTORY_LIMIT = 50;
+const history = ref<string[]>([]);
+const historyIndex = ref(-1);
+const savedSnapshot = ref('');
+// 撤销/外部回填后通知属性面板重新回显
+const panelRevision = ref(0);
+let localEdit = false;
+let applyingHistory = false;
+let pendingSnapshot = false;
+let snapshotTimer: ReturnType<typeof setTimeout> | undefined;
+
+const snapshotOf = (record: any) => JSON.stringify(record ?? {});
+
+// ==================== 本地草稿 ====================
+// 未保存的修改存在浏览器本地，页面意外关闭后可恢复；不经过后端
+const DRAFT_PREFIX = 'mldong:form-designer:draft:';
+const draftKey = () =>
+  props.record?.id ? `${DRAFT_PREFIX}${props.record.id}` : '';
+
+const syncDraft = () => {
+  const key = draftKey();
+  if (!key) return;
+  try {
+    if (isDirty.value) {
+      localStorage.setItem(
+        key,
+        JSON.stringify({
+          base: savedSnapshot.value,
+          draft: snapshotOf(props.record),
+          time: Date.now(),
+        }),
+      );
+    } else {
+      localStorage.removeItem(key);
+    }
+  } catch {
+    // 存储空间不足或被禁用时放弃草稿，不影响编辑
+  }
+};
+
+const discardDraft = () => {
+  const key = draftKey();
+  if (key) localStorage.removeItem(key);
+};
+
+const readDraft = (key: string) => {
+  try {
+    const raw = localStorage.getItem(key);
+    const data = raw ? JSON.parse(raw) : null;
+    return typeof data?.draft === 'string' ? data : null;
+  } catch {
+    return null;
+  }
+};
+
+const offerDraftRestore = (snap: string) => {
+  const key = draftKey();
+  const data = key ? readDraft(key) : null;
+  if (!data) return;
+  if (data.draft === snap) {
+    localStorage.removeItem(key);
+    return;
+  }
+  const time = new Date(data.time).toLocaleString();
+  Modal.confirm({
+    title: $t('dev.designer.draftFoundTitle'),
+    content:
+      data.base === snap
+        ? $t('dev.designer.draftFoundContent', { time })
+        : $t('dev.designer.draftOutdatedContent', { time }),
+    okText: $t('dev.designer.draftRestore'),
+    cancelText: $t('dev.designer.draftDiscard'),
+    onOk: () => {
+      if (draftKey() !== key) return;
+      commitRecord(JSON.parse(data.draft));
+      currentIndex.value = -1;
+    },
+    onCancel: () => {
+      if (draftKey() === key) localStorage.removeItem(key);
+    },
+  });
+};
+
+function commitRecord(next: any) {
+  localEdit = true;
+  emits('update:record', next);
+}
+
+const flushSnapshot = () => {
+  clearTimeout(snapshotTimer);
+  snapshotTimer = undefined;
+  if (!pendingSnapshot) return;
+  pendingSnapshot = false;
+  const snap = snapshotOf(props.record);
+  syncDraft();
+  if (snap === history.value[historyIndex.value]) return;
+  const list = history.value.slice(0, historyIndex.value + 1);
+  list.push(snap);
+  if (list.length > HISTORY_LIMIT) list.shift();
+  history.value = list;
+  historyIndex.value = list.length - 1;
+};
+
+watch(
+  () => props.record,
+  (val, oldVal) => {
+    if (applyingHistory) {
+      applyingHistory = false;
+      return;
+    }
+    if (localEdit) {
+      localEdit = false;
+      // 连续输入合并为一步
+      pendingSnapshot = true;
+      clearTimeout(snapshotTimer);
+      snapshotTimer = setTimeout(flushSnapshot, 400);
+      return;
+    }
+    const snap = snapshotOf(val);
+    savedSnapshot.value = snap;
+    pendingSnapshot = false;
+    clearTimeout(snapshotTimer);
+    snapshotTimer = undefined;
+    panelRevision.value++;
+    // 同一模型的保存回填只刷新当前步，保留撤销记录
+    if (val?.id && val.id === oldVal?.id && historyIndex.value >= 0) {
+      history.value[historyIndex.value] = snap;
+      discardDraft();
+      return;
+    }
+    history.value = [snap];
+    historyIndex.value = 0;
+    offerDraftRestore(snap);
+  },
+  { immediate: true },
+);
+
+const isDirty = computed(
+  () => snapshotOf(props.record) !== savedSnapshot.value,
+);
+const canUndo = computed(
+  () =>
+    historyIndex.value > 0 ||
+    snapshotOf(props.record) !== history.value[historyIndex.value],
+);
+const canRedo = computed(() => historyIndex.value < history.value.length - 1);
+
+const applySnapshot = (index: number) => {
+  const snap = history.value[index];
+  if (snap === undefined) return;
+  historyIndex.value = index;
+  const record = JSON.parse(snap);
+  applyingHistory = true;
+  emits('update:record', record);
+  const count = record.columns?.length ?? 0;
+  if (currentIndex.value >= count) currentIndex.value = count - 1;
+  panelRevision.value++;
+  nextTick(syncDraft);
+};
+
+const handleUndo = () => {
+  flushSnapshot();
+  if (historyIndex.value > 0) applySnapshot(historyIndex.value - 1);
+};
+
+const handleRedo = () => {
+  flushSnapshot();
+  if (canRedo.value) applySnapshot(historyIndex.value + 1);
+};
+
+const isEditableTarget = (target: EventTarget | null) => {
+  const el = target as HTMLElement | null;
+  if (!el) return false;
+  return (
+    el.isContentEditable || ['INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName)
+  );
+};
+
+// 弹窗关闭后设计器可能仍挂载但不可见，此时不响应快捷键和离开提示
+const isDesignerVisible = () =>
+  (formDesignerRef.value?.getClientRects().length ?? 0) > 0;
+
+// 画布与预览会真实请求远程组件的接口：配错的接口由设计器接管，每个接口只提示一次并标到字段上
+const FIELD_API_BUILTIN: Record<string, string[]> = {
+  ApiDict: ['/sys/dict/getByDictType'],
+  UserSelect: ['/sys/user/select', '/sys/user/page', '/sys/dept/tree'],
+};
+const fieldApiDefaults: Record<string, string> = Object.fromEntries(
+  componentSelectGroups.flatMap((group: any) =>
+    group.items.flatMap((item: any) =>
+      (item.props || [])
+        .filter(
+          (p: any) =>
+            p.fieldName === `ext.${item.value}_api` &&
+            typeof (p.initialValue ?? p.defaultValue) === 'string',
+        )
+        .map((p: any) => [item.value, p.initialValue ?? p.defaultValue]),
+    ),
+  ),
+);
+const fieldApis = computed(() =>
+  collectFieldApis(props.record?.columns || [], {
+    builtin: FIELD_API_BUILTIN,
+    defaults: fieldApiDefaults,
+  }),
+);
+const apiIssues = ref<Record<string, string>>({});
+const notifiedApis = new Set<string>();
+const apiIssueByIndex = computed(() => {
+  const map = new Map<number, { api: string; reason: string }>();
+  fieldApis.value.forEach((indexes, api) => {
+    const reason = apiIssues.value[api];
+    if (reason) indexes.forEach((index) => map.set(index, { api, reason }));
+  });
+  return map;
+});
+const stopApiErrorWatch = onApiError((info) => {
+  if (!isDesignerVisible()) return false;
+  const api = matchFieldApi(fieldApis.value, info.url);
+  if (!api) return false;
+  const reason = info.msg || `HTTP ${info.status ?? ''}`.trim();
+  if (apiIssues.value[api] !== reason) {
+    apiIssues.value = { ...apiIssues.value, [api]: reason };
+  }
+  if (!notifiedApis.has(api)) {
+    notifiedApis.add(api);
+    const columns: any[] = props.record?.columns || [];
+    const fields = (fieldApis.value.get(api) || [])
+      .map((index) => columns[index]?.remark || columns[index]?.fieldName)
+      .join('、');
+    message.warning({
+      content: $t('dev.designer.fieldApiFailed', { api, fields, reason }),
+      duration: 6,
+    });
+  }
+  return true;
+});
+
+// 选中控件时的单键操作：删除、上下切换、Alt+方向键移动
+const handleFieldKey = (e: KeyboardEvent) => {
+  const index = currentIndex.value;
+  const count = props.record?.columns?.length ?? 0;
+  if (index < 0 || index >= count || e.ctrlKey || e.metaKey) return false;
+  if (e.key === 'Delete' || e.key === 'Backspace') {
+    handleRemoveField(index);
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    const delta = e.key === 'ArrowUp' ? -1 : 1;
+    if (e.altKey) {
+      moveField(index, delta);
+    } else if (index + delta >= 0 && index + delta < count) {
+      selectField(index + delta);
+    }
+  } else {
+    return false;
+  }
+  return true;
+};
+
+const handleKeydown = (e: KeyboardEvent) => {
+  if (!isDesignerVisible()) return;
+  if (
+    e.target instanceof HTMLElement &&
+    e.target !== document.body &&
+    !formDesignerRef.value?.contains(e.target)
+  )
+    return;
+  const key = e.key.toLowerCase();
+  const mod = (e.ctrlKey || e.metaKey) && !e.altKey;
+  if (mod && key === 's') {
+    e.preventDefault();
+    handleSave();
+    return;
+  }
+  // 输入框内保留浏览器原生的撤销、删除和光标移动
+  if (isEditableTarget(e.target)) return;
+  if (mod && key === 'z' && !e.shiftKey) {
+    e.preventDefault();
+    handleUndo();
+  } else if (mod && (key === 'y' || (key === 'z' && e.shiftKey))) {
+    e.preventDefault();
+    handleRedo();
+  } else if (mod && key === 'd') {
+    e.preventDefault();
+    if (currentIndex.value >= 0) handleCopyField(currentIndex.value);
+  } else if (handleFieldKey(e)) {
+    e.preventDefault();
+  }
+};
+
+const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+  if (!isDirty.value || !isDesignerVisible()) return;
+  flushSnapshot();
+  e.preventDefault();
+  e.returnValue = '';
+};
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown);
+  window.addEventListener('beforeunload', handleBeforeUnload);
+});
+onBeforeUnmount(() => {
+  stopApiErrorWatch();
+  window.removeEventListener('keydown', handleKeydown);
+  window.removeEventListener('beforeunload', handleBeforeUnload);
+  clearTimeout(snapshotTimer);
+  clearTimeout(sortableTimer);
+  sortableRef.value?.destroy();
 });
 
 // 表信息计算属性
@@ -132,8 +502,16 @@ const handleDragStart = (e: DragEvent, item: any) => {
   }
 };
 
+// 只处理从左侧组件库拖入；画布内排序由 SortableJS 自己显示占位
+const isComponentDrag = (e: DragEvent) =>
+  !isDragging.value &&
+  [...(e.dataTransfer?.types ?? [])].some(
+    (t) => t.toLowerCase() === 'componenttype',
+  );
+
 // 拖拽悬停在设计区域
 const handleDragOver = (e: DragEvent) => {
+  if (!isComponentDrag(e)) return;
   e.preventDefault();
   if (e.dataTransfer) {
     e.dataTransfer.dropEffect = 'copy';
@@ -143,49 +521,58 @@ const handleDragOver = (e: DragEvent) => {
   updateDropIndicator(dropZone, targetIndex);
 };
 
-// 根据鼠标位置计算插入索引
-const calculateDropIndex = (e: DragEvent, dropZone: HTMLElement) => {
+// 行坐标统一换算到放置区内容坐标系（含滚动偏移）
+const getDropGeometry = (dropZone: HTMLElement) => {
+  const zoneRect = dropZone.getBoundingClientRect();
+  const toLocal = (rect: DOMRect) => ({
+    bottom: rect.bottom - zoneRect.top + dropZone.scrollTop,
+    left: rect.left - zoneRect.left + dropZone.scrollLeft,
+    right: rect.right - zoneRect.left + dropZone.scrollLeft,
+    top: rect.top - zoneRect.top + dropZone.scrollTop,
+  });
   const rows = [...dropZone.querySelectorAll('.m-drag-row')] as HTMLElement[];
-  if (rows.length === 0) return 0;
-
-  const mouseY = e.clientY;
-  let insertIndex = rows.length; // 默认插入到最后
-
-  for (const [i, row_] of rows.entries()) {
-    const row = row_!;
-    const rect = row.getBoundingClientRect();
-    const midY = rect.top + rect.height / 2;
-
-    if (mouseY < midY) {
-      insertIndex = i;
-      break;
-    }
-  }
-
-  return insertIndex;
+  const wrap = dropZone.querySelector('.m-drag-wrap') as HTMLElement | null;
+  const container = wrap
+    ? toLocal(wrap.getBoundingClientRect())
+    : toLocal(zoneRect);
+  return {
+    container,
+    rects: rows.map((row) => toLocal(row.getBoundingClientRect())),
+    zoneRect,
+  };
 };
 
-// 更新放置指示器样式
+// 根据鼠标位置计算插入索引（多列行内按左右半区判断）
+const calculateDropIndex = (e: DragEvent, dropZone: HTMLElement) => {
+  const { container, rects, zoneRect } = getDropGeometry(dropZone);
+  return calcDropIndex(
+    rects,
+    e.clientX - zoneRect.left + dropZone.scrollLeft,
+    e.clientY - zoneRect.top + dropZone.scrollTop,
+    container.right - container.left,
+  );
+};
+
+const removeDropIndicator = (root: ParentNode = document) => {
+  root.querySelectorAll('.drop-indicator').forEach((el) => el.remove());
+};
+
+// 更新放置指示器：同一行内显示竖线，换行处显示横线
 const updateDropIndicator = (dropZone: HTMLElement, targetIndex: number) => {
-  // 移除所有现有的指示器
-  dropZone.querySelectorAll('.drop-indicator').forEach((el) => el.remove());
-
+  removeDropIndicator(dropZone);
   if (targetIndex < 0) return;
-
-  const rows = [...dropZone.querySelectorAll('.m-drag-row')] as HTMLElement[];
+  const { container, rects } = getDropGeometry(dropZone);
+  const pos = calcDropIndicator(rects, targetIndex, container);
   const indicator = document.createElement('div');
-  indicator.className = 'drop-indicator';
-
-  if (rows.length === 0) {
-    // 空状态，在 dropZone 开头插入
-    dropZone.insertBefore(indicator, dropZone.firstChild);
-  } else if (targetIndex >= rows.length) {
-    // 插入到最后一行之后
-    dropZone.insertBefore(indicator, rows[rows.length - 1]!.nextSibling);
+  indicator.className = `drop-indicator drop-indicator-${pos.orientation}`;
+  indicator.style.left = `${pos.left}px`;
+  indicator.style.top = `${pos.top}px`;
+  if (pos.orientation === 'vertical') {
+    indicator.style.height = `${pos.size}px`;
   } else {
-    // 插入到指定行之前
-    dropZone.insertBefore(indicator, rows[targetIndex]!);
+    indicator.style.width = `${pos.size}px`;
   }
+  dropZone.append(indicator);
 };
 
 // 离开设计区域
@@ -193,7 +580,7 @@ const handleDragLeave = (e: DragEvent) => {
   const relatedTarget = e.relatedTarget as HTMLElement | null;
   const dropZone = e.currentTarget as HTMLElement;
   if (!relatedTarget || !dropZone.contains(relatedTarget)) {
-    dropZone.querySelectorAll('.drop-indicator').forEach((el) => el.remove());
+    removeDropIndicator(dropZone);
   }
 };
 
@@ -207,25 +594,16 @@ const handleDropOnForm = (e: DragEvent) => {
     const insertIndex = calculateDropIndex(e, dropZone);
     addFieldToForm(componentType, componentLabel, insertIndex);
   }
-  dropZone.querySelectorAll('.drop-indicator').forEach((el) => el.remove());
+  removeDropIndicator(dropZone);
 };
 
 // 左侧拖拽结束
 const handleLeftDragEnd = () => {
-  document.querySelectorAll('.drop-indicator').forEach((el) => el.remove());
+  removeDropIndicator();
 };
 
-// 添加字段到设计区域
-const addFieldToForm = (
-  componentType: string,
-  componentLabel: string,
-  insertIndex: number = -1,
-) => {
-  const columns = props.record?.columns || [];
-  // 确定插入位置：如果有 dropIndicator，使用指示器位置；否则使用当前选中位置或末尾
-  const targetIndex = insertIndex >= 0 ? insertIndex : columns.length;
-
-  // 基础 ext 字段
+// 新建字段：默认 ext + 组件专属默认值，名称序号避开已有字段
+const createColumn = (item: any, columns: any[]) => {
   const ext: any = {
     addHide: 0,
     editHide: 0,
@@ -237,33 +615,127 @@ const addFieldToForm = (
     search: 0,
     span: 12,
   };
-
-  // 初始化组件专属 ext 默认值
-  const item = componentSelectGroups
-    .flatMap((g) => g.items)
-    .find((i) => i.value === componentType);
-  if (item?.props) {
-    item.props.forEach((prop: any) => {
-      if (
-        prop.defaultValue !== undefined &&
-        prop.fieldName?.startsWith('ext.')
-      ) {
-        const extKey = prop.fieldName.slice(4);
-        ext[extKey] = prop.defaultValue;
-      }
-    });
-  }
-
-  columns.splice(targetIndex, 0, {
-    fieldName: `${componentType}_${columns.length}`,
-    remark: `${componentLabel}_${columns.length}`,
-    component: componentType,
+  // initialValue 只写进新建控件，不参与运行时默认值合并，已保存的字段行为不变
+  item.props?.forEach((prop: any) => {
+    const value = prop.initialValue ?? prop.defaultValue;
+    if (value !== undefined && prop.fieldName?.startsWith('ext.')) {
+      ext[prop.fieldName.slice(4)] = value;
+    }
+  });
+  const seq = nextFieldSeq(columns, item.value);
+  return {
+    fieldName: `${item.value}_${seq}`,
+    remark: `${item.label}_${seq}`,
+    component: item.value,
     schemaId: props.record.id,
     ext,
-  });
+  };
+};
 
-  emits('update:record', { ...props.record, columns });
+const findComponentItem = (componentType: string, componentLabel = '') =>
+  componentSelectGroups
+    .flatMap((g) => g.items)
+    .find((i) => i.value === componentType) || {
+    label: componentLabel || componentType,
+    value: componentType,
+  };
+
+// 等表单按新 schema 渲染完再滚动，让新增或移动的控件出现在视野内
+const revealField = async (index: number) => {
+  await nextTick();
+  await nextTick();
+  const rows = formDesignerRef.value?.querySelectorAll(
+    '.m-drag-wrap .m-drag-row',
+  );
+  rows?.[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
+
+const insertColumn = (column: any, index: number) => {
+  const columns = [...(props.record?.columns || [])];
+  const targetIndex = Math.min(Math.max(index, 0), columns.length);
+  columns.splice(targetIndex, 0, column);
+  commitRecord({ ...props.record, columns });
   currentIndex.value = targetIndex;
+  showFormSettings.value = false;
+  revealField(targetIndex);
+};
+
+const moveField = (index: number, delta: number) => {
+  const columns = [...(props.record?.columns || [])];
+  const target = index + delta;
+  if (target < 0 || target >= columns.length) return;
+  const [moved] = columns.splice(index, 1);
+  columns.splice(target, 0, moved);
+  commitRecord({ ...props.record, columns });
+  currentIndex.value = target;
+  revealField(target);
+};
+
+// 未设置 span 时按整行渲染
+const isFullSpan = (col: any) => (Number(col?.ext?.span) || 24) >= 24;
+
+const toggleFieldSpan = (index: number) => {
+  const columns = [...(props.record?.columns || [])];
+  const col = columns[index];
+  if (!col) return;
+  columns[index] = {
+    ...col,
+    ext: { ...col.ext, span: isFullSpan(col) ? 12 : 24 },
+  };
+  commitRecord({ ...props.record, columns });
+  panelRevision.value++;
+};
+
+// 添加字段到设计区域（拖入时按指示器位置，否则追加到末尾）
+const addFieldToForm = (
+  componentType: string,
+  componentLabel: string,
+  insertIndex: number = -1,
+) => {
+  const columns = props.record?.columns || [];
+  const item = findComponentItem(componentType, componentLabel);
+  insertColumn(
+    createColumn(item, columns),
+    insertIndex >= 0 ? insertIndex : columns.length,
+  );
+};
+
+// 复制字段：插入到原字段之后，绑定字段换成新的不冲突名称
+const handleCopyField = (index: number) => {
+  const columns = props.record?.columns || [];
+  const source = columns[index];
+  if (!source) return;
+  // eslint-disable-next-line unicorn/prefer-structured-clone -- source 来自 Vue 响应式 record，Proxy 不可 structuredClone
+  const copy = JSON.parse(JSON.stringify(source));
+  delete copy.id;
+  const base = source.fieldName || source.component;
+  copy.fieldName = `${base}_${nextFieldSeq(columns, base)}`;
+  copy.remark = `${source.remark || base}${$t('dev.designer.copySuffix')}`;
+  insertColumn(copy, index + 1);
+};
+
+const handleRemoveField = (rowIndex: number) => {
+  const dataSource = [...props.record.columns];
+  dataSource.splice(rowIndex, 1);
+  commitRecord({
+    ...props.record,
+    columns: dataSource,
+  });
+  // 更新选中状态
+  if (dataSource.length === 0) {
+    currentIndex.value = -1;
+  } else if (rowIndex < currentIndex.value) {
+    currentIndex.value = currentIndex.value - 1;
+  } else if (rowIndex === currentIndex.value) {
+    currentIndex.value = Math.min(rowIndex, dataSource.length - 1);
+  }
+  // 立即更新 UI
+  nextTick(() => {
+    const domElement = formDesignerRef.value?.querySelector('.m-drag-wrap');
+    if (domElement) {
+      initOpDom(domElement, currentIndex.value);
+    }
+  });
 };
 
 // ==================== 搜索过滤 ====================
@@ -289,45 +761,187 @@ watch(searchText, (val) => {
     : componentSelectGroups.slice(0, 3).map((g) => g.label);
 });
 
-// ==================== 选中字段自动切 Tab ====================
-watch(currentIndex, (val) => {
-  if (val >= 0 && tabActiveKey.value === 'formProps') {
-    tabActiveKey.value = 'controlProps';
+// ==================== 右侧属性面板 ====================
+const leftTab = ref('components');
+const componentItemMap = new Map<string, any>(
+  componentSelectGroups.flatMap((g) => g.items).map((i: any) => [i.value, i]),
+);
+const conditionConflicts = computed(() =>
+  findConditionConflicts(props.record?.columns || []),
+);
+const outline = computed(() => {
+  const columns: any[] = props.record?.columns || [];
+  const counts = new Map<string, number>();
+  columns.forEach((col) => {
+    if (col?.fieldName) {
+      counts.set(col.fieldName, (counts.get(col.fieldName) || 0) + 1);
+    }
+  });
+  const conflicted = new Set(
+    conditionConflicts.value.flatMap((c) => c.indexes),
+  );
+  return columns.map((col, index) => {
+    const item = componentItemMap.get(col?.component);
+    return {
+      apiIssue: apiIssueByIndex.value.get(index),
+      componentLabel: item?.label || col?.component,
+      conditioned: hasDisplayCondition(col),
+      conflict: conflicted.has(index),
+      fieldName: col?.fieldName,
+      icon: item?.icon || 'ant-design:appstore-outlined',
+      index,
+      required: col?.ext?.required === 1,
+      sameName: (counts.get(col?.fieldName) || 0) > 1,
+      title: col?.remark || col?.fieldName || '-',
+    };
+  });
+});
+const outlineKeyword = ref('');
+const filteredOutline = computed(() =>
+  outline.value.filter((row) =>
+    matchesKeyword(
+      [row.title, row.fieldName, row.componentLabel],
+      outlineKeyword.value,
+    ),
+  ),
+);
+const handleOutlineEnter = () => {
+  const [first] = filteredOutline.value;
+  if (first) selectField(first.index);
+};
+const outlineTabLabel = computed(
+  () => `${$t('dev.designer.outlineTab')} (${outline.value.length})`,
+);
+// 画布选中字段时，大纲同步滚动到对应项
+watch(currentIndex, async (val) => {
+  if (val < 0 || leftTab.value !== 'outline') return;
+  await nextTick();
+  formDesignerRef.value
+    ?.querySelector(`.m-outline-item[data-index="${val}"]`)
+    ?.scrollIntoView({ block: 'nearest' });
+});
+const showFormSettings = ref(false);
+const panelMode = computed(() =>
+  currentIndex.value < 0 || showFormSettings.value ? 'form' : 'field',
+);
+const currentColumn = computed<Record<string, any>>(
+  () => props.record.columns?.[currentIndex.value] || {},
+);
+const currentComponentItem = computed<any>(() =>
+  componentSelectGroups
+    .flatMap((g) => g.items)
+    .find((i: any) => i.value === currentColumn.value.component),
+);
+watch(currentIndex, (val, oldVal) => {
+  if (val >= 0 && val !== oldVal) {
+    showFormSettings.value = false;
   }
 });
 
 // ==================== 拖拽 & 选中 ====================
-const handleRemove = function (this: any) {
-  const dataSource = [...props.record.columns];
-  const rowIndex = Number(this.dataset.index);
-  dataSource.splice(rowIndex, 1);
-  emits('update:record', {
-    ...props.record,
-    columns: dataSource,
-  });
-  // 更新选中状态
-  if (dataSource.length === 0) {
-    currentIndex.value = -1;
-  } else if (rowIndex < currentIndex.value) {
-    currentIndex.value = currentIndex.value - 1;
-  } else if (rowIndex === currentIndex.value) {
-    currentIndex.value = Math.min(rowIndex, dataSource.length - 1);
-  }
-  // 立即更新 UI
-  nextTick(() => {
-    const domElement = formDesignerRef.value?.querySelector('.m-drag-wrap');
-    if (domElement) {
-      initOpDom(domElement, currentIndex.value);
+const svg = (path: string) =>
+  `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="${path}"/></svg>`;
+const ROW_ICONS = {
+  copy: svg(
+    'M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z',
+  ),
+  down: svg('M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z'),
+  full: svg('M3 5h18v14H3V5zm2 2v10h14V7H5z'),
+  half: svg('M3 5h8v14H3V5zm2 2v10h4V7H5zm8-2h8v14h-8V5zm2 2v10h4V7h-4z'),
+  remove: svg(
+    'M9 3h6l1 1h4v2H4V4h4l1-1zM6 8h12l-1 13H7L6 8zm4 2v9h1.5v-9H10zm2.5 0v9H14v-9h-1.5z',
+  ),
+  up: svg('M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z'),
+};
+type RowAction = 'copy' | 'down' | 'remove' | 'span' | 'up';
+
+const handleRowAction = (e: Event) => {
+  e.stopPropagation();
+  const btn = e.currentTarget as HTMLElement;
+  if (btn.classList.contains('is-disabled')) return;
+  const index = Number(btn.dataset.index);
+  const action = btn.dataset.action as RowAction;
+  switch (action) {
+    case 'copy': {
+      handleCopyField(index);
+      break;
     }
+    case 'remove': {
+      handleRemoveField(index);
+      break;
+    }
+    case 'span': {
+      toggleFieldSpan(index);
+      break;
+    }
+    default: {
+      moveField(index, action === 'up' ? -1 : 1);
+    }
+  }
+};
+
+const createRowToolbar = () => {
+  const toolbar = document.createElement('div');
+  toolbar.className = 'm-drag-row-toolbar';
+  (['up', 'down', 'span', 'copy', 'remove'] as RowAction[]).forEach(
+    (action) => {
+      const btn = document.createElement('div');
+      btn.className = `m-drag-row-action m-drag-row-${action}`;
+      btn.dataset.action = action;
+      btn.addEventListener('click', handleRowAction);
+      toolbar.append(btn);
+    },
+  );
+  return toolbar;
+};
+
+const updateRowToolbar = (toolbar: HTMLElement, index: number) => {
+  const columns = props.record?.columns || [];
+  const full = isFullSpan(columns[index]);
+  const meta: Record<RowAction, [string, string, boolean]> = {
+    up: [ROW_ICONS.up, $t('dev.designer.moveUp'), index === 0],
+    down: [
+      ROW_ICONS.down,
+      $t('dev.designer.moveDown'),
+      index >= columns.length - 1,
+    ],
+    span: [
+      full ? ROW_ICONS.half : ROW_ICONS.full,
+      full ? $t('dev.designer.toHalfRow') : $t('dev.designer.toFullRow'),
+      false,
+    ],
+    copy: [ROW_ICONS.copy, $t('dev.designer.copyField'), false],
+    remove: [ROW_ICONS.remove, $t('common.delete'), false],
+  };
+  toolbar.querySelectorAll<HTMLElement>('.m-drag-row-action').forEach((btn) => {
+    const [icon, title, disabled] = meta[btn.dataset.action as RowAction];
+    btn.innerHTML = icon;
+    btn.title = title;
+    btn.dataset.index = `${index}`;
+    btn.classList.toggle('is-disabled', disabled);
   });
 };
 
+// 原生拖拽被 Esc 取消时没有 drop 事件，只剩 dropEffect 为 none 的 dragend
+const isDragCancelled = (e: any) =>
+  e.originalEvent?.type === 'dragend' &&
+  e.originalEvent.dataTransfer?.dropEffect === 'none';
+
 // SortableJS 拖拽排序结束
 const handleSortableEnd = (e: any) => {
+  if (isDragCancelled(e) && e.oldIndex !== e.newIndex) {
+    const rows = e.from.children;
+    e.from.insertBefore(
+      e.item,
+      rows[e.oldIndex + (e.oldIndex > e.newIndex ? 1 : 0)] ?? null,
+    );
+    return;
+  }
+  if (e.oldIndex === e.newIndex) return;
   const dataSource = [...props.record.columns];
   const [removed] = dataSource.splice(e.oldIndex, 1);
   dataSource.splice(e.newIndex, 0, removed);
-  emits('update:record', {
+  commitRecord({
     ...props.record,
     columns: dataSource,
   });
@@ -352,24 +966,19 @@ const initOpDom = (dom: any, selectedIndex: number) => {
       handle.title = $t('dev.designer.dragSort');
       item.insertBefore(handle, item.firstChild);
     }
-    // 添加删除按钮
-    let removeBtn = item.querySelector('.m-drag-row-remove');
-    if (!removeBtn) {
-      removeBtn = document.createElement('div');
-      removeBtn.className = 'm-drag-row-remove';
-      removeBtn.innerHTML = '×';
-      removeBtn.title = $t('common.delete');
-      removeBtn.addEventListener('click', handleRemove);
-      item.append(removeBtn);
+    // 选中行的操作条
+    let toolbar = item.querySelector('.m-drag-row-toolbar');
+    if (!toolbar) {
+      toolbar = createRowToolbar();
+      item.append(toolbar);
     }
-    removeBtn.dataset.index = `${index}`;
     // 点击行选中
     let clickHandler = item.querySelector('.m-drag-row-click-handler');
     if (!clickHandler) {
       clickHandler = document.createElement('div');
       clickHandler.className = 'm-drag-row-click-handler';
       clickHandler.style.cssText =
-        'position: absolute; top: 0; left: 32px; right: 32px; bottom: 0; cursor: pointer; z-index: 0;';
+        'position: absolute; top: 0; left: 32px; right: 0; bottom: 0; cursor: pointer; z-index: 0;';
       clickHandler.addEventListener('click', handleRowClick);
       item.append(clickHandler);
     }
@@ -377,10 +986,9 @@ const initOpDom = (dom: any, selectedIndex: number) => {
     // 更新选中状态
     if (selectedIndex === index) {
       item.classList.add('m-drag-row-active');
-      removeBtn?.classList.add('m-drag-row-remove-selected');
+      updateRowToolbar(toolbar, index);
     } else {
       item.classList.remove('m-drag-row-active');
-      removeBtn?.classList.remove('m-drag-row-remove-selected');
     }
   });
 };
@@ -394,9 +1002,7 @@ const handleRowClick = (e: Event) => {
   const target = e.currentTarget as HTMLElement;
   const rowIndex = Number(target.dataset.index);
   currentIndex.value = rowIndex;
-  if (tabActiveKey.value === 'formProps') {
-    tabActiveKey.value = 'controlProps';
-  }
+  showFormSettings.value = false;
   // 立即更新 UI
   const domElement = formDesignerRef.value?.querySelector('.m-drag-wrap');
   if (domElement) {
@@ -405,6 +1011,8 @@ const handleRowClick = (e: Event) => {
 };
 
 const initSortable = () => {
+  clearTimeout(sortableTimer);
+  if (!formDesignerRef.value?.isConnected) return;
   const dom = formDesignerRef.value.querySelector('.m-drag-wrap');
   if (dom) {
     if (sortableRef.value) {
@@ -415,6 +1023,7 @@ const initSortable = () => {
       chosenClass: 'm-drag-chosen',
       ghostClass: 'm-drag-ghost',
       dragClass: 'm-drag-dragging',
+      revertOnSpill: true,
       onStart() {
         isDragging.value = true;
       },
@@ -425,54 +1034,18 @@ const initSortable = () => {
     });
     initOpDom(dom, currentIndex.value);
   } else {
-    setTimeout(() => {
-      initSortable();
-    }, 100);
+    sortableTimer = setTimeout(initSortable, 100);
   }
 };
 
 const handleAdd = (item: any) => {
-  const columns = [...(props.record?.columns || [])];
-  // 计算插入位置：选中项之后，或末尾
+  const columns = props.record?.columns || [];
+  // 插入位置：选中项之后，或末尾
   const insertIndex =
     currentIndex.value >= 0 && currentIndex.value < columns.length
       ? currentIndex.value + 1
       : columns.length;
-
-  // 基础 ext 字段
-  const ext: any = {
-    addHide: 0,
-    editHide: 0,
-    viewHide: 0,
-    listHide: 0,
-    addDisabled: 0,
-    editDisabled: 0,
-    required: 0,
-    search: 0,
-    span: 12,
-  };
-  // 初始化组件专属 ext 默认值（从 schema-field 的 props defaultValue 提取）
-  if (item.props) {
-    item.props.forEach((prop: any) => {
-      if (
-        prop.defaultValue !== undefined &&
-        prop.fieldName?.startsWith('ext.')
-      ) {
-        const extKey = prop.fieldName.slice(4); // 去掉 'ext.' 前缀
-        ext[extKey] = prop.defaultValue;
-      }
-    });
-  }
-  columns.splice(insertIndex, 0, {
-    fieldName: `${item.value}_${columns.length}`,
-    remark: `${item.label}_${columns.length}`,
-    component: item.value,
-    schemaId: props.record.id,
-    ext,
-  });
-  emits('update:record', { ...props.record, columns });
-  // 新增后，选中新增的项
-  currentIndex.value = insertIndex;
+  insertColumn(createColumn(item, columns), insertIndex);
 };
 
 /**
@@ -515,12 +1088,98 @@ const cleanSchema = (record: any) => {
   return result;
 };
 
-const handleSave = () => {
+const selectField = (index: number) => {
+  currentIndex.value = index;
+  showFormSettings.value = false;
+  nextTick(() => {
+    const domElement = formDesignerRef.value?.querySelector('.m-drag-wrap');
+    if (!domElement) return;
+    initOpDom(domElement, index);
+    const rows = domElement.querySelectorAll('.m-drag-row');
+    rows[index]?.scrollIntoView({ block: 'nearest' });
+  });
+};
+
+const emitSave = () => {
+  flushSnapshot();
   const cleanedRecord = cleanSchema(props.record);
   emits('save', cleanedRecord);
 };
 
+// 保存前检查：绑定字段为空或不合法时阻断；同名且缺少显示条件时提醒确认
+const handleSave = () => {
+  const columns = props.record?.columns || [];
+  const [issue] = findFieldIssues(columns);
+  if (issue) {
+    selectField(issue.index);
+    message.error(
+      issue.type === 'empty'
+        ? $t('dev.designer.fieldNameRequired', { index: issue.index + 1 })
+        : $t('dev.designer.fieldNameInvalid', { field: issue.fieldName }),
+    );
+    return;
+  }
+  const invalidRule = findValidationIssue(columns);
+  if (invalidRule) {
+    selectField(invalidRule.index);
+    message.error(
+      $t(`dev.designer.invalidRule${invalidRule.type}`, {
+        field: invalidRule.field,
+      }),
+    );
+    return;
+  }
+  const duplicates = findUnconditionedDuplicates(columns);
+  const conflicts = conditionConflicts.value;
+  if (duplicates.length === 0 && conflicts.length === 0) {
+    emitSave();
+    return;
+  }
+  const lines = [
+    duplicates.length > 0 &&
+      $t('dev.designer.duplicateConfirmContent', {
+        fields: duplicates.join('、'),
+      }),
+    ...conflicts.map((c) =>
+      $t('dev.designer.conditionConflictLine', {
+        controller: c.controller,
+        field: c.fieldName,
+        values: c.values.join('、'),
+      }),
+    ),
+  ].filter(Boolean);
+  Modal.confirm({
+    title: $t('dev.designer.duplicateConfirmTitle'),
+    content: h(
+      'div',
+      lines.map((line) => h('p', { style: 'margin: 0 0 4px' }, line)),
+    ),
+    okText: $t('dev.designer.saveAnyway'),
+    onOk: emitSave,
+  });
+};
+
+defineExpose({
+  discardDraft,
+  isDirty: () => isDirty.value,
+  redo: handleRedo,
+  save: handleSave,
+  undo: handleUndo,
+});
+
 // ==================== 预览模式 ====================
+const handleExportJson = () => {
+  const content = JSON.stringify(cleanSchema(props.record), null, 2);
+  const url = URL.createObjectURL(
+    new Blob([content], { type: 'application/json' }),
+  );
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${props.record?.tableName || 'form-schema'}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+};
+
 const handlePreview = () => {
   PreviewFormRef.value.setData({ record: mRecord.value });
   PreviewFormRef.value.open();
@@ -552,11 +1211,12 @@ const handleImportConfirm = (jsonData: any) => {
     };
   });
 
-  emits('update:record', {
+  commitRecord({
     ...props.record,
     columns: newColumns,
   });
   currentIndex.value = -1;
+  message.info($t('dev.designer.importUndoTip'));
 };
 
 // ==================== 全屏切换 ====================
@@ -574,52 +1234,179 @@ const handleFullscreen = () => {
     ]"
   >
     <div
-      class="flex h-full w-[340px] flex-col overflow-hidden"
+      v-show="!leftCollapsed"
+      class="m-designer-left flex h-full w-[340px] flex-col overflow-hidden"
       style="background-color: var(--m-designer-bg)"
     >
-      <div class="mb-2 flex-shrink-0">
-        <Input
-          v-model:value="searchText"
-          :placeholder="$t('dev.designer.searchControls')"
-          allow-clear
-        >
-          <template #prefix>
-            <Icon icon="ant-design:search-outlined" />
-          </template>
-        </Input>
-      </div>
-      <div class="m-custom-scrollbar flex-1 overflow-y-auto">
-        <Collapse v-model:active-key="activeKey">
-          <CollapsePanel
-            v-for="group in filteredGroups"
-            :key="group.label"
-            :header="`${group.label} (${group.items.length})`"
-          >
-            <div class="grid grid-cols-2 gap-1">
-              <div
-                v-for="item in group.items"
-                :key="item.value"
-                class="col-span-1"
-                draggable="true"
-                @click="handleAdd(item)"
-                @dragstart="handleDragStart($event, item)"
-                @dragend="handleLeftDragEnd"
+      <Tabs v-model:active-key="leftTab" class="h-full" size="small">
+        <TabPane key="components" :tab="$t('dev.designer.componentsTab')">
+          <div class="flex h-full flex-col">
+            <div class="mb-2 flex-shrink-0">
+              <Input
+                v-model:value="searchText"
+                :placeholder="$t('dev.designer.searchControls')"
+                allow-clear
               >
-                <div
-                  class="flex cursor-pointer items-center justify-start divide-gray-400 border-2 border-solid pb-[4px] pl-2 pr-2 pt-[4px] hover:border-blue-400 hover:bg-blue-50 dark:border-[#434343] dark:hover:border-blue-400"
+                <template #prefix>
+                  <Icon icon="ant-design:search-outlined" />
+                </template>
+              </Input>
+            </div>
+            <div class="m-custom-scrollbar flex-1 overflow-y-auto">
+              <Collapse v-model:active-key="activeKey">
+                <CollapsePanel
+                  v-for="group in filteredGroups"
+                  :key="group.label"
+                  :header="`${group.label} (${group.items.length})`"
                 >
-                  <Icon :icon="item.icon || 'ant-design:appstore-outlined'" />
-                  <span class="ml-2">{{ item.label }}</span>
+                  <div class="grid grid-cols-2 gap-1">
+                    <div
+                      v-for="item in group.items"
+                      :key="item.value"
+                      class="col-span-1"
+                      draggable="true"
+                      @click="handleAdd(item)"
+                      @dragstart="handleDragStart($event, item)"
+                      @dragend="handleLeftDragEnd"
+                    >
+                      <div
+                        class="flex cursor-pointer items-center justify-start divide-gray-400 border-2 border-solid pb-[4px] pl-2 pr-2 pt-[4px] hover:border-blue-400 hover:bg-blue-50 dark:border-[#434343] dark:hover:border-blue-400"
+                      >
+                        <Icon
+                          :icon="item.icon || 'ant-design:appstore-outlined'"
+                        />
+                        <span class="ml-2">{{ item.label }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </CollapsePanel>
+              </Collapse>
+            </div>
+          </div>
+        </TabPane>
+        <TabPane key="outline" :tab="outlineTabLabel">
+          <div class="flex h-full flex-col">
+            <div v-if="outline.length > 0" class="mb-2 flex-shrink-0">
+              <Input
+                v-model:value="outlineKeyword"
+                :placeholder="$t('dev.designer.searchFields')"
+                allow-clear
+                @press-enter="handleOutlineEnter"
+              >
+                <template #prefix>
+                  <Icon icon="ant-design:search-outlined" />
+                </template>
+              </Input>
+            </div>
+            <div class="m-outline m-custom-scrollbar flex-1 overflow-y-auto">
+              <div v-if="outline.length === 0" class="m-outline-empty">
+                {{ $t('dev.designer.noFields') }}
+              </div>
+              <div
+                v-else-if="filteredOutline.length === 0"
+                class="m-outline-empty"
+              >
+                {{ $t('dev.designer.noMatchedFields') }}
+              </div>
+              <div
+                v-for="row in filteredOutline"
+                :key="row.index"
+                class="m-outline-item"
+                :class="{ 'is-active': row.index === currentIndex }"
+                :data-index="row.index"
+                @click="selectField(row.index)"
+              >
+                <Icon :icon="row.icon" class="m-outline-icon" />
+                <div class="m-outline-main">
+                  <div class="m-outline-title">{{ row.title }}</div>
+                  <div class="m-outline-sub">
+                    {{ row.componentLabel }} · {{ row.fieldName || '-' }}
+                  </div>
+                </div>
+                <div class="m-outline-tags">
+                  <Tag v-if="row.required" color="red">
+                    {{ $t('dev.designer.badgeRequired') }}
+                  </Tag>
+                  <Tag v-if="row.conditioned" color="blue">
+                    {{ $t('dev.designer.badgeCondition') }}
+                  </Tag>
+                  <Tooltip
+                    v-if="row.conflict"
+                    :title="$t('dev.designer.conditionConflictTip')"
+                  >
+                    <Tag color="error">
+                      {{ $t('dev.designer.badgeConflict') }}
+                    </Tag>
+                  </Tooltip>
+                  <Tag v-else-if="row.sameName" color="orange">
+                    {{ $t('dev.designer.badgeSameName') }}
+                  </Tag>
+                  <Tooltip
+                    v-if="row.apiIssue"
+                    :title="
+                      $t('dev.designer.fieldApiIssue', {
+                        api: row.apiIssue.api,
+                        reason: row.apiIssue.reason,
+                      })
+                    "
+                  >
+                    <Tag color="warning">
+                      {{ $t('dev.designer.badgeApiError') }}
+                    </Tag>
+                  </Tooltip>
+                </div>
+                <div class="m-outline-actions" @click.stop>
+                  <Tooltip :title="$t('dev.designer.copyField')">
+                    <Button
+                      size="small"
+                      type="text"
+                      @click="handleCopyField(row.index)"
+                    >
+                      <Icon icon="ant-design:copy-outlined" />
+                    </Button>
+                  </Tooltip>
+                  <Tooltip :title="$t('common.delete')">
+                    <Button
+                      danger
+                      size="small"
+                      type="text"
+                      @click="handleRemoveField(row.index)"
+                    >
+                      <Icon icon="ant-design:delete-outlined" />
+                    </Button>
+                  </Tooltip>
                 </div>
               </div>
             </div>
-          </CollapsePanel>
-        </Collapse>
-      </div>
+          </div>
+        </TabPane>
+      </Tabs>
     </div>
-    <div class="h-full flex-1 overflow-hidden pl-2 pr-2">
-      <Card class="form-design-area h-full">
+    <div class="h-full min-w-0 flex-1 overflow-hidden pl-2 pr-2">
+      <Card ref="designAreaRef" class="form-design-area h-full">
         <template #title>
+          <Tooltip
+            :title="
+              leftCollapsed
+                ? $t('dev.designer.expandComponents')
+                : $t('dev.designer.collapseComponents')
+            "
+          >
+            <Button
+              size="small"
+              type="text"
+              class="m-left-toggle mr-1"
+              @click="leftCollapsed = !leftCollapsed"
+            >
+              <Icon
+                :icon="
+                  leftCollapsed
+                    ? 'ant-design:menu-unfold-outlined'
+                    : 'ant-design:menu-fold-outlined'
+                "
+              />
+            </Button>
+          </Tooltip>
           <Tooltip
             placement="bottomLeft"
             :overlay-style="{ maxWidth: '400px' }"
@@ -656,66 +1443,187 @@ const handleFullscreen = () => {
           </Tooltip>
         </template>
         <template #extra>
-          <Button size="small" @click="handleFullscreen">
-            <Icon
-              :icon="
-                isFullscreen
-                  ? 'ant-design:fullscreen-exit-outlined'
-                  : 'ant-design:fullscreen-outlined'
-              "
-            />
-            {{
-              isFullscreen
-                ? $t('dev.designer.exitFullscreen')
-                : $t('dev.designer.fullscreen')
-            }}
-          </Button>
-          <Button size="small" class="ml-2" @click="handleImportJson">
-            <Icon icon="ant-design:upload-outlined" />
-            {{ $t('dev.designer.importJson') }}
-          </Button>
-          <Button size="small" class="ml-2" @click="handlePreview">
-            <Icon icon="ant-design:eye-outlined" />
-            {{ $t('dev.designer.dialogPreview') }}
-          </Button>
-          <Button type="primary" class="ml-2" size="small" @click="handleSave">
-            <Icon icon="ant-design:save-outlined" />
-            {{ $t('dev.designer.save') }}
-          </Button>
+          <Tag v-if="isDirty" color="orange" class="m-dirty-tag">
+            {{ $t('dev.designer.unsaved') }}
+          </Tag>
+          <Tooltip :title="`${$t('dev.designer.undo')} (Ctrl+Z)`">
+            <Button size="small" :disabled="!canUndo" @click="handleUndo">
+              <Icon icon="ant-design:undo-outlined" />
+            </Button>
+          </Tooltip>
+          <Tooltip :title="`${$t('dev.designer.redo')} (Ctrl+Y)`">
+            <Button
+              size="small"
+              class="ml-1"
+              :disabled="!canRedo"
+              @click="handleRedo"
+            >
+              <Icon icon="ant-design:redo-outlined" />
+            </Button>
+          </Tooltip>
+          <Tooltip placement="bottom" :overlay-style="{ maxWidth: '320px' }">
+            <template #title>
+              <div
+                v-for="line in shortcutLines"
+                :key="line[0]"
+                class="m-shortcut-line"
+              >
+                <kbd>{{ line[0] }}</kbd>
+                <span>{{ line[1] }}</span>
+              </div>
+            </template>
+            <Button size="small" type="text" class="ml-1">
+              <Icon icon="ant-design:question-circle-outlined" />
+            </Button>
+          </Tooltip>
+          <Tooltip
+            :title="
+              compactToolbar
+                ? isFullscreen
+                  ? $t('dev.designer.exitFullscreen')
+                  : $t('dev.designer.fullscreen')
+                : ''
+            "
+          >
+            <Button size="small" class="ml-2" @click="handleFullscreen">
+              <Icon
+                :icon="
+                  isFullscreen
+                    ? 'ant-design:fullscreen-exit-outlined'
+                    : 'ant-design:fullscreen-outlined'
+                "
+              />
+              <span v-if="!compactToolbar">
+                {{
+                  isFullscreen
+                    ? $t('dev.designer.exitFullscreen')
+                    : $t('dev.designer.fullscreen')
+                }}
+              </span>
+            </Button>
+          </Tooltip>
+          <Tooltip :title="compactToolbar ? $t('dev.designer.importJson') : ''">
+            <Button size="small" class="ml-2" @click="handleImportJson">
+              <Icon icon="ant-design:upload-outlined" />
+              <span v-if="!compactToolbar">
+                {{ $t('dev.designer.importJson') }}
+              </span>
+            </Button>
+          </Tooltip>
+          <Tooltip :title="$t('dev.designer.exportJson')">
+            <Button size="small" class="ml-1" @click="handleExportJson">
+              <Icon icon="ant-design:download-outlined" />
+            </Button>
+          </Tooltip>
+          <Tooltip
+            :title="compactToolbar ? $t('dev.designer.dialogPreview') : ''"
+          >
+            <Button size="small" class="ml-2" @click="handlePreview">
+              <Icon icon="ant-design:eye-outlined" />
+              <span v-if="!compactToolbar">
+                {{ $t('dev.designer.dialogPreview') }}
+              </span>
+            </Button>
+          </Tooltip>
+          <Tooltip
+            :title="compactToolbar ? `${$t('dev.designer.save')} (Ctrl+S)` : ''"
+          >
+            <Button
+              type="primary"
+              class="ml-2"
+              size="small"
+              @click="handleSave"
+            >
+              <Icon icon="ant-design:save-outlined" />
+              <span v-if="!compactToolbar">{{ $t('dev.designer.save') }}</span>
+            </Button>
+          </Tooltip>
         </template>
         <div
           class="design-drop-zone h-full min-h-[200px] overflow-y-auto"
-          :style="{ '--fd-drop-hint': $t('dev.designer.dropHint') }"
           @dragover="handleDragOver"
           @dragleave="handleDragLeave"
           @drop="handleDropOnForm"
         >
+          <div v-if="isCanvasEmpty" class="m-canvas-empty">
+            <Icon icon="ant-design:drag-outlined" class="m-canvas-empty-icon" />
+            <div class="m-canvas-empty-title">
+              {{ $t('dev.designer.dropHint') }}
+            </div>
+            <div class="m-canvas-empty-desc">
+              {{ $t('dev.designer.canvasEmptyDesc') }}
+            </div>
+          </div>
           <component :is="markRaw(Form)" />
         </div>
       </Card>
     </div>
     <div
-      class="m-form-designer-tabs h-full w-[340px] overflow-hidden"
+      class="m-form-designer-tabs flex h-full w-[340px] flex-col overflow-hidden"
       style="background-color: var(--m-designer-bg)"
     >
-      <Tabs
-        v-model:active-key="tabActiveKey"
-        class="h-full"
-        :destroy-inactive-tab-pane="false"
-      >
-        <TabPane key="formProps" :tab="$t('dev.designer.formProps')">
+      <div class="m-props-header">
+        <template v-if="panelMode === 'field'">
+          <div class="m-props-header-icon">
+            <Icon
+              :icon="
+                currentComponentItem?.icon || 'ant-design:appstore-outlined'
+              "
+            />
+          </div>
+          <div class="m-props-header-main">
+            <div class="m-props-header-title">
+              {{ currentColumn.remark || currentColumn.fieldName }}
+            </div>
+            <div class="m-props-header-sub">
+              {{ currentComponentItem?.label || currentColumn.component }} ·
+              {{ currentColumn.fieldName }}
+            </div>
+          </div>
+          <Button size="small" @click="showFormSettings = true">
+            <Icon icon="ant-design:setting-outlined" />
+            {{ $t('dev.designer.formSettings') }}
+          </Button>
+        </template>
+        <template v-else>
+          <div class="m-props-header-icon">
+            <Icon icon="ant-design:form-outlined" />
+          </div>
+          <div class="m-props-header-main">
+            <div class="m-props-header-title">
+              {{ $t('dev.designer.formSettings') }}
+            </div>
+            <div class="m-props-header-sub">
+              {{ mRecord.remark || mRecord.tableName }}
+            </div>
+          </div>
+          <Button
+            v-if="currentIndex >= 0"
+            size="small"
+            @click="showFormSettings = false"
+          >
+            <Icon icon="ant-design:arrow-left-outlined" />
+            {{ $t('dev.designer.backToField') }}
+          </Button>
+        </template>
+      </div>
+      <div class="m-props-body">
+        <div v-show="panelMode === 'form'" class="h-full overflow-y-auto">
           <FormProps v-model:value="mRecord" />
-        </TabPane>
-        <TabPane key="controlProps" :tab="$t('dev.designer.controlProps')">
-          <ControlProps v-model:value="mRecord" :current-index="currentIndex" />
-        </TabPane>
-        <TabPane key="componentProps" :tab="$t('dev.designer.componentProps')">
-          <ComponentProps
+        </div>
+        <div v-show="panelMode === 'field'" class="h-full">
+          <ControlProps
             v-model:value="mRecord"
+            :api-issue="apiIssueByIndex.get(currentIndex)"
             :current-index="currentIndex"
-          />
-        </TabPane>
-      </Tabs>
+            :revision="panelRevision"
+          >
+            <template #field-extra="slotProps">
+              <slot name="field-props-extra" v-bind="slotProps"></slot>
+            </template>
+          </ControlProps>
+        </div>
+      </div>
     </div>
     <PreviewForm ref="PreviewFormRef" />
     <ImportJson ref="ImportJsonRef" @confirm="handleImportConfirm" />
@@ -765,40 +1673,57 @@ const handleFullscreen = () => {
       }
     }
 
-    // 删除按钮
-    .m-drag-row-remove {
-      width: 20px;
-      height: 20px;
+    // 选中行的操作条：挂在选中框右下角，落在行间留白里，不压住控件本身
+    .m-drag-row-toolbar {
       position: absolute;
-      right: 4px;
-      top: -3px;
-      display: none;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      color: var(--m-designer-remove-color, #999);
-      font-size: 18px;
-      font-weight: bold;
+      right: 0;
+      bottom: -11px;
       // 只须压过 .m-drag-row-click-handler(z-index:0)；根节点已 isolation，别用大数外溢到抽屉/弹层之上
       z-index: 10;
+      display: none;
+      gap: 1px;
+      padding: 1px;
+      background: hsl(var(--primary));
+      border-radius: 0 0 4px 4px;
+    }
+
+    .m-drag-row-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 20px;
+      color: #fff;
+      cursor: pointer;
       border-radius: 2px;
-      transition: all 0.2s ease;
 
       &:hover {
-        color: var(--m-designer-remove-hover-color, #ff4d4f);
-        background: rgba(255, 77, 79, 0.1);
+        background: rgb(255 255 255 / 20%);
+      }
+
+      &.is-disabled {
+        cursor: not-allowed;
+        opacity: 0.4;
+
+        &:hover {
+          background: transparent;
+        }
       }
     }
-    .m-drag-row-remove-selected {
-      display: flex;
+
+    .m-drag-row-remove:not(.is-disabled):hover {
+      background: #ff4d4f;
     }
 
-    // 选中状态
+    // 选中状态：整框描边；顶部横线留给拖入时的插入指示
     &.m-drag-row-active {
-      border-top-color: var(--m-designer-active-border, #1890ff);
       background: var(--m-designer-active-bg, #e6f7ff);
-      box-shadow: 0 2px 8px
-        var(--m-designer-active-shadow, rgba(24, 144, 255, 0.2));
+      outline: 2px solid hsl(var(--primary));
+      outline-offset: -2px;
+
+      > .m-drag-row-toolbar {
+        display: flex;
+      }
     }
   }
 
@@ -813,9 +1738,7 @@ const handleFullscreen = () => {
       }
 
       &.m-drag-row-active {
-        border-top-color: #177ddc !important;
         background: #003a70 !important;
-        box-shadow: 0 2px 8px rgba(23, 125, 220, 0.4) !important;
       }
     }
   }
@@ -851,25 +1774,59 @@ const handleFullscreen = () => {
   .design-drop-zone {
     transition: all 0.2s ease;
 
-    // 空状态提示（文案经模板 --fd-drop-hint 注入，CSS content 无法直接走 $t）
-    &:empty::before {
-      content: var(--fd-drop-hint, '从左侧拖拽控件到这里，或点击添加');
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 180px;
-      color: var(--m-designer-empty-color, #999);
-      font-size: 14px;
-      border: 2px dashed var(--m-designer-empty-border, #d9d9d9);
-      border-radius: 4px;
-      background: var(--m-designer-empty-bg, #fafafa);
-    }
-
     // 拖拽悬停时
     &.drag-over {
       background: var(--m-designer-drop-hover-bg, #e6f7ff);
       border-color: var(--m-designer-drop-hover-border, #1890ff);
     }
+  }
+
+  // 空画布引导；不拦截鼠标，拖放仍落在放置区上
+  .m-canvas-empty {
+    position: absolute;
+    inset: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+    border: 2px dashed hsl(var(--border));
+    border-radius: 8px;
+
+    .m-canvas-empty-icon {
+      font-size: 36px;
+      opacity: 0.6;
+    }
+
+    .m-canvas-empty-title {
+      font-size: 15px;
+      color: hsl(var(--foreground));
+    }
+
+    .m-canvas-empty-desc {
+      font-size: 12px;
+    }
+  }
+
+  .m-shortcut-line {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    line-height: 22px;
+
+    kbd {
+      min-width: 108px;
+      font-family: inherit;
+      opacity: 0.85;
+    }
+  }
+
+  .form-design-area .ant-card-head-title {
+    display: flex;
+    align-items: center;
+    min-width: 0;
   }
 
   // SortableJS 拖拽占位符
@@ -888,34 +1845,187 @@ const handleFullscreen = () => {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   }
 
-  // 左侧拖拽放置指示器
+  // 左侧拖拽放置指示器（绝对定位在放置区内，多列行内显示竖线）
+  .design-drop-zone {
+    position: relative;
+  }
+
   .drop-indicator {
-    height: 4px;
-    background: linear-gradient(
-      90deg,
-      var(--m-designer-indicator-color, #1890ff),
-      var(--m-designer-indicator-color-end, #40a9ff),
-      var(--m-designer-indicator-color, #1890ff)
-    );
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    background: var(--m-designer-indicator-color, #1890ff);
     border-radius: 2px;
-    margin: 4px 0;
-    animation: drop-pulse 0.6s ease-in-out infinite;
+    box-shadow: 0 0 6px
+      var(--m-designer-indicator-color-end, rgba(24, 144, 255, 0.6));
+    animation: drop-pulse 0.8s ease-in-out infinite;
+  }
+
+  .drop-indicator-horizontal {
+    height: 4px;
+  }
+
+  .drop-indicator-vertical {
+    width: 4px;
   }
 
   @keyframes drop-pulse {
     0%,
     100% {
-      opacity: 0.6;
-      transform: scaleX(0.95);
+      opacity: 0.55;
     }
     50% {
       opacity: 1;
-      transform: scaleX(1);
     }
   }
 
-  // 右侧 Tabs 独立滚动
+  .m-dirty-tag {
+    margin-right: 8px;
+  }
+
+  // 左侧：组件库与字段大纲
+  .m-designer-left {
+    .ant-tabs {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .ant-tabs-nav {
+      padding: 0 12px;
+      margin-bottom: 8px;
+    }
+
+    .ant-tabs-content-holder {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .ant-tabs-content,
+    .ant-tabs-tabpane {
+      height: 100%;
+    }
+  }
+
+  .m-outline-empty {
+    padding: 32px 0;
+    color: hsl(var(--muted-foreground));
+    text-align: center;
+  }
+
+  .m-outline-item {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    &:hover {
+      background: hsl(var(--accent));
+    }
+
+    &.is-active {
+      background: hsl(var(--primary) / 10%);
+      border-color: hsl(var(--primary) / 40%);
+    }
+
+    .m-outline-icon {
+      flex-shrink: 0;
+      color: hsl(var(--primary));
+    }
+
+    .m-outline-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .m-outline-title,
+    .m-outline-sub {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .m-outline-sub {
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+    }
+
+    .m-outline-tags {
+      display: flex;
+      flex-shrink: 0;
+
+      .ant-tag {
+        margin-inline-end: 2px;
+        padding-inline: 4px;
+        font-size: 11px;
+        line-height: 18px;
+      }
+    }
+
+    .m-outline-actions {
+      display: none;
+      flex-shrink: 0;
+    }
+
+    &:hover .m-outline-actions,
+    &.is-active .m-outline-actions {
+      display: flex;
+    }
+  }
+
+  // 右侧属性面板：头部固定，主体内的 Tabs 独立滚动
   .m-form-designer-tabs {
+    .m-props-header {
+      display: flex;
+      flex-shrink: 0;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+
+    .m-props-header-icon {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      color: hsl(var(--primary));
+      background: hsl(var(--primary) / 10%);
+      border-radius: 6px;
+    }
+
+    .m-props-header-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .m-props-header-title {
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .m-props-header-sub {
+      overflow: hidden;
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .m-props-body {
+      flex: 1;
+      min-height: 0;
+    }
+
     .ant-tabs {
       height: 100%;
       display: flex;

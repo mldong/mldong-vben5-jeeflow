@@ -1,12 +1,12 @@
 <script lang="ts" setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router';
 
 import { Page } from '@vben/common-ui';
 import { $t } from '@vben/locales';
 import { preferencesManager } from '@vben/preferences';
 
-import { Button, message } from 'ant-design-vue';
+import { Button, message, Modal } from 'ant-design-vue';
 
 import { devSchemaDetail, updateDesigner } from '#/api/dev/schema';
 import { FormDesigner } from '#/components/form-designer';
@@ -16,6 +16,24 @@ const route = useRoute();
 const router = useRouter();
 const record = ref({});
 const loading = ref(false);
+const designerRef = ref<InstanceType<typeof FormDesigner>>();
+
+onBeforeRouteLeave(() => {
+  if (!designerRef.value?.isDirty()) return true;
+  return new Promise<boolean>((resolve) => {
+    Modal.confirm({
+      title: $t('dev.designer.leaveConfirmTitle'),
+      content: $t('dev.designer.leaveConfirmContent'),
+      okText: $t('dev.designer.leaveAnyway'),
+      okType: 'danger',
+      onCancel: () => resolve(false),
+      onOk: () => {
+        designerRef.value?.discardDraft();
+        resolve(true);
+      },
+    });
+  });
+});
 
 onMounted(() => {
   const id = route.query.id as string;
@@ -41,7 +59,8 @@ onBeforeUnmount(() => {
 const handleSave = (data: any) => {
   updateDesigner(data).then((res: any) => {
     message.success($t('common.saveSuccess'));
-    record.value = res;
+    // 部分栈保存只返回成功标志、不回传模型数据，避免把画布清空
+    record.value = res && typeof res === 'object' && res.id ? res : data;
   });
 };
 
@@ -61,6 +80,10 @@ const handleBack = () => {
         {{ $t('dev.schema.backToList') }}
       </Button>
     </template>
-    <FormDesigner v-model:record="record" @save="handleSave" />
+    <FormDesigner
+      ref="designerRef"
+      v-model:record="record"
+      @save="handleSave"
+    />
   </Page>
 </template>

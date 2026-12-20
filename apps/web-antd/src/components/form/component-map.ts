@@ -40,10 +40,13 @@ const extractComponent = (mod: any): Component | null => {
  * 从路径中提取组件名
  * - ./components/ApiDict.vue -> ApiDict
  * - ./components/user-select/index.ts -> UserSelect
+ * - ../../views/dev/schema-field/components/form/m-select-options.vue -> MSelectOptions
  */
 const extractComponentName = (key: string): null | string => {
-  // 匹配 ./components/xxx.vue 或 ./components/xxx/index.ts
-  const match = key.match(/\/components\/([^/]+)(?:\.vue|\/index\.ts)$/);
+  // 匹配 ./components/xxx.vue、./components/xxx/index.ts 或 views 下的 components/form/xxx.vue
+  const match = key.match(
+    /\/components\/(?:form\/(?=[^/]+\.vue$))?([^/]+)(?:\.vue|\/index\.ts)$/,
+  );
   if (match) {
     return toPascalCase(match[1]);
   }

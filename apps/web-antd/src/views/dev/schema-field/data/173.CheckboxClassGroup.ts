@@ -12,6 +12,17 @@ export default {
       component: 'MSelectOptions',
       formItemClass: 'col-span-12',
       detailSpan: 12,
+      // 选项编辑器多出分组/排序列，键名跟随下方「分组字段 / 排序字段」配置
+      dependencies: {
+        triggerFields: [
+          'ext.CheckboxClassGroup_groupKey',
+          'ext.CheckboxClassGroup_sortKey',
+        ],
+        componentProps: (values: any) => ({
+          groupKey: values.ext?.CheckboxClassGroup_groupKey || 'appCodeName',
+          sortKey: values.ext?.CheckboxClassGroup_sortKey || 'sort',
+        }),
+      },
     },
     {
       fieldName: 'ext.CheckboxClassGroup_groupColumns',

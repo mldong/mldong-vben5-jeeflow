@@ -128,6 +128,8 @@ const [Grid, gridApi] = useVbenVxeGrid({
   gridOptions: {
     columns: makeColumns.value,
     border: false,
+    checkboxConfig: { highlight: true, trigger: 'row' },
+    radioConfig: { highlight: true, trigger: 'row' },
     height: 400,
     keepSource: true,
     pagerConfig: {},

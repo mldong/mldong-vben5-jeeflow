@@ -1,12 +1,131 @@
+import { z } from '@vben/common-ui';
+
+import dayjs from 'dayjs';
 import { defineStore } from 'pinia';
 
 import { devSchemaGetByTableName } from '#/api/dev/schema';
+import { splitConditionValues } from '#/components/form-designer/utils/form-designer-fields';
 import { $t } from '#/locales';
 import { toCamelCase } from '#/util/tool';
 import {
   componentData,
   formComponentTypeMap,
 } from '#/views/dev/schema-field/data';
+
+const fieldKeyOf = (item: any) =>
+  item.fieldCamelName || toCamelCase(item.fieldName);
+
+const TEXT_RULE_COMPONENTS = new Set(['Input', 'InputPassword', 'Textarea']);
+
+// 格式带时分秒却不开时间面板，antd 会把当前钟点塞进值里；这里按格式自动打开，区间默认整天
+const TIME_TOKEN_RE = /[Hhms]/;
+const withTimePanel = (componentProps: Record<string, any>, range: boolean) => {
+  if (componentProps.showTime !== undefined) return componentProps;
+  const format = componentProps.valueFormat || componentProps.format;
+  if (typeof format !== 'string' || !TIME_TOKEN_RE.test(format)) {
+    return componentProps;
+  }
+  const start = dayjs('00:00:00', 'HH:mm:ss');
+  return {
+    ...componentProps,
+    showTime: {
+      defaultValue: range ? [start, dayjs('23:59:59', 'HH:mm:ss')] : start,
+    },
+  };
+};
+
+const toFiniteNumber = (value: any) => {
+  if (value === undefined || value === null || value === '') return undefined;
+  const num = Number(value);
+  return Number.isFinite(num) ? num : undefined;
+};
+
+// 控制字段原始名须换算成实际表单键名
+const buildDisplayCondition = (item: any, columns: any[]) => {
+  const controllerName = item.ext?.controlledFieldName;
+  const allowed = splitConditionValues(item.ext?.controlledFieldValue);
+  if (!controllerName || allowed.length === 0) return undefined;
+  const controller = columns.find((c) => c?.fieldName === controllerName);
+  const key = controller ? fieldKeyOf(controller) : toCamelCase(controllerName);
+  return {
+    key,
+    match(values: Record<string, any> = {}) {
+      const value = values[key];
+      const list = Array.isArray(value) ? value : [value];
+      return list.some(
+        (v) =>
+          v !== undefined && v !== null && allowed.includes(String(v).trim()),
+      );
+    },
+  };
+};
+
+/** 长度、范围、正则校验；未配置时返回 undefined，沿用原有 required 规则 */
+const buildValidationRules = (item: any) => {
+  const ext = item.ext || {};
+  const field = item.remark || item.fieldName;
+  const required = ext.required === 1;
+  const requiredMsg = $t('store.schema.required', { field });
+
+  if (TEXT_RULE_COMPONENTS.has(item.component)) {
+    const minLength = toFiniteNumber(ext.minLength);
+    const maxLength = toFiniteNumber(ext.maxLength);
+    let pattern: RegExp | undefined;
+    if (ext.pattern) {
+      try {
+        pattern = new RegExp(ext.pattern);
+      } catch {
+        pattern = undefined;
+      }
+    }
+    if (minLength === undefined && maxLength === undefined && !pattern) {
+      return undefined;
+    }
+    let rule = z.string({
+      invalid_type_error: requiredMsg,
+      required_error: requiredMsg,
+    });
+    if (required) rule = rule.min(1, requiredMsg);
+    if (minLength !== undefined) {
+      rule = rule.min(
+        minLength,
+        $t('store.schema.minLength', { field, min: minLength }),
+      );
+    }
+    if (maxLength !== undefined) {
+      rule = rule.max(
+        maxLength,
+        $t('store.schema.maxLength', { field, max: maxLength }),
+      );
+    }
+    if (pattern) {
+      rule = rule.regex(
+        pattern,
+        ext.patternMessage || $t('store.schema.patternInvalid', { field }),
+      );
+    }
+    // 非必填时允许留空，留空不触发长度与格式校验
+    return required ? rule : rule.or(z.literal('')).nullish();
+  }
+
+  if (item.component === 'InputNumber') {
+    const min = toFiniteNumber(ext.min);
+    const max = toFiniteNumber(ext.max);
+    if (min === undefined && max === undefined) return undefined;
+    let rule = z.number({
+      invalid_type_error: requiredMsg,
+      required_error: requiredMsg,
+    });
+    if (min !== undefined) {
+      rule = rule.min(min, $t('store.schema.minValue', { field, min }));
+    }
+    if (max !== undefined) {
+      rule = rule.max(max, $t('store.schema.maxValue', { field, max }));
+    }
+    return required ? rule : rule.nullish();
+  }
+  return undefined;
+};
 
 // 从 schema-field 组件定义中提取组件专属 ext 默认值（如 ApiSelectTable_api 等）
 const componentExtDefaults: Record<string, Record<string, any>> = {};
@@ -89,10 +208,9 @@ const toComponentProps = (column: any) => {
   return componentProps;
 };
 
-/**
- * 将单个 SchemaField 转换为 VbenForm schema 项（公共映射逻辑）
- */
-const buildFormFieldSchema = (item: any) => {
+// 设计画布不传 columns，以保持所有字段可见
+const buildFormFieldSchema = (item: any, columns?: any[]) => {
+  item = { ...item, ext: { ...item.ext } };
   const componentProps = toComponentProps(item);
   if (item.ext.span && Number(item.ext.span) > 24) {
     item.ext.span = 24;
@@ -115,19 +233,36 @@ const buildFormFieldSchema = (item: any) => {
     };
   }
 
+  const condition = columns ? buildDisplayCondition(item, columns) : undefined;
+  const equalFieldName = item.ext?.equalFieldName;
+  const equalField = columns?.find((col) => col.fieldName === equalFieldName);
+  const equalKey =
+    equalFieldName && columns
+      ? fieldKeyOf(equalField || { fieldName: equalFieldName })
+      : undefined;
   const res: any = {
     fieldName: item.fieldCamelName || toCamelCase(item.fieldName),
     label: item.remark,
     component: item.component,
     componentProps,
     help: item.ext.help || undefined,
+    description: item.ext.description || undefined,
     formItemClass: item.ext.span
       ? `md:col-span-${Number(item.ext.span) / 2} sm:col-span-1`
       : 'md:col-span-12 sm:col-span-1',
-    ifDetail() {
-      return !item.ext?.viewHide;
+    // 详情表单用 ifDetail 覆盖 dependencies.if，因此显示条件也要在这里生效
+    ifDetail(values?: Record<string, any>) {
+      if (item.ext?.viewHide) return false;
+      return condition ? condition.match(values) : true;
     },
   };
+  if (condition) {
+    // 用 if 而非 show：隐藏的控件卸载后不参与校验，同名字段的另一个控件才能独占取值
+    res.dependencies = {
+      triggerFields: [condition.key],
+      if: (values: Record<string, any>) => condition.match(values),
+    };
+  }
   // 只有当字段有单独的 labelWidth 时才设置，否则使用 commonConfig 的值
   if (item?.ext?.labelWidth) {
     res.labelWidth = Number.parseInt(item.ext.labelWidth);
@@ -151,16 +286,55 @@ const buildFormFieldSchema = (item: any) => {
       },
     };
   }
-  // 处理必填校验
-  if (item.ext.required === 1) {
+  // 处理必填校验；配置了长度/范围/格式时改用组合规则（已含必填）
+  const validationRules = buildValidationRules(item);
+  if (validationRules) {
+    res.rules = validationRules;
+  } else if (item.ext.required === 1) {
     res.rules = 'required';
   }
-  // 默认值处理
-  if (item.defaultValue) {
+  if (equalKey && TEXT_RULE_COMPONENTS.has(item.component)) {
+    res.dependencies = {
+      ...res.dependencies,
+      triggerFields: [
+        ...new Set([...(res.dependencies?.triggerFields || []), equalKey]),
+      ],
+      rules(values: Record<string, any>) {
+        const field = item.remark || item.fieldName;
+        const requiredMessage = $t('store.schema.required', { field });
+        const base: z.ZodTypeAny =
+          validationRules ||
+          (item.ext.required === 1
+            ? z
+                .string({ required_error: requiredMessage })
+                .min(1, requiredMessage)
+            : z.string().nullish());
+        return base.refine(
+          (value) =>
+            value === undefined ||
+            value === null ||
+            value === '' ||
+            value === values[equalKey],
+          {
+            message: $t('store.schema.equalField', {
+              field: equalField?.remark || equalFieldName,
+            }),
+          },
+        );
+      },
+    };
+  }
+  if (
+    item.defaultValue !== undefined &&
+    item.defaultValue !== null &&
+    item.defaultValue !== ''
+  ) {
     if (item.dataType === '12') {
       res.defaultValue = Number(item.defaultValue);
     } else if (item.dataType === '30') {
       res.defaultValue = JSON.parse(item.defaultValue);
+    } else {
+      res.defaultValue = item.defaultValue;
     }
   }
   switch (res.component) {
@@ -176,10 +350,10 @@ const buildFormFieldSchema = (item: any) => {
     // 否则 ant-picker 默认内容自适应宽度，视觉上不平铺
     case 'DatePicker':
     case 'RangePicker': {
-      res.componentProps = {
-        ...res.componentProps,
-        class: 'w-full',
-      };
+      res.componentProps = withTimePanel(
+        { ...res.componentProps, class: 'w-full' },
+        res.component === 'RangePicker',
+      );
       break;
     }
     case 'Divider': {
@@ -211,7 +385,7 @@ const buildFormFieldSchema = (item: any) => {
  */
 export const schemaToFormOptions = (
   schema: any,
-  mode: 'add' | 'edit' = 'add',
+  mode: 'add' | 'edit' | 'view' = 'add',
 ) => {
   if (!schema || Object.keys(schema).length === 0 || !schema.columns) {
     return {
@@ -224,7 +398,13 @@ export const schemaToFormOptions = (
     };
   }
   // 根据 mode 过滤字段
-  const hideField = mode === 'add' ? 'addHide' : 'editHide';
+  let hideField = 'editHide';
+  if (mode === 'view') {
+    hideField = 'viewHide';
+  } else if (mode === 'add') {
+    hideField = 'addHide';
+  }
+  const disabledField = mode === 'edit' ? 'editDisabled' : 'addDisabled';
   return {
     wrapperClass: 'md:grid-cols-12 sm:grid-cols-1 m-drag-wrap', // 24栅格,
     layout: schema?.ext?.layout || 'horizontal',
@@ -236,7 +416,13 @@ export const schemaToFormOptions = (
     },
     schema: schema.columns
       .filter((item: any) => item.ext[hideField] !== 1)
-      .map((item: any) => buildFormFieldSchema(item)),
+      .map((item: any) => {
+        const field = buildFormFieldSchema(item, schema.columns);
+        if (mode !== 'view' && item.ext?.[disabledField] === 1) {
+          field.componentProps = { ...field.componentProps, disabled: true };
+        }
+        return field;
+      }),
   };
 };
 
@@ -491,6 +677,7 @@ const adaptSearchComponentProps = (
         item.ext?.format ||
         componentProps.valueFormat;
     }
+    Object.assign(componentProps, withTimePanel(componentProps, true));
   } else if (searchComponent === 'DatePicker') {
     // 单日搜索（EQ 等）：勿套区间占位
     componentProps.placeholder =
