@@ -9,10 +9,14 @@ import { useAccessStore } from '@vben/stores';
 
 import { Button, message, Upload } from 'ant-design-vue';
 
+import { onApiError } from '#/api/request';
 import {
+  abortDirectUpload,
   abortMultipartUpload,
+  completeDirectUpload,
   completeMultipartUpload,
   getFileInfoByIds,
+  initiateDirectUpload,
   initiateMultipartUpload,
   sysFileInfoPreviewLink,
   uploadPart,
@@ -78,6 +82,11 @@ const props = defineProps({
   },
   multipart: {
     // 是否启用分片上传
+    type: Boolean,
+    default: false,
+  },
+  directUpload: {
+    // 是否启用客户端直传（默认关闭，保持旧 action/分片链路）
     type: Boolean,
     default: false,
   },
@@ -261,6 +270,138 @@ const uploadMultipart = async (file: File) => {
     uploadProgress.value = 0;
   }
 };
+const xhrDirectUpload = (
+  method: 'POST' | 'PUT',
+  url: string,
+  body: File | FormData,
+  uploadHeaders: Record<string, string> | undefined,
+  isFormData: boolean,
+) => {
+  return new Promise<void>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open(method, url, true);
+    xhr.upload.addEventListener('progress', (event) => {
+      if (event.lengthComputable && event.total > 0) {
+        uploadProgress.value = Math.round((event.loaded / event.total) * 100);
+      }
+    });
+    xhr.addEventListener('load', () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        uploadProgress.value = 100;
+        resolve();
+      } else {
+        reject(new Error(`upload failed: ${xhr.status}`));
+      }
+    });
+    xhr.addEventListener('error', () =>
+      reject(new Error('upload failed: network')),
+    );
+    xhr.addEventListener('abort', () =>
+      reject(new Error('upload failed: aborted')),
+    );
+    if (uploadHeaders && typeof uploadHeaders === 'object') {
+      for (const [key, value] of Object.entries(uploadHeaders)) {
+        if (value === undefined || value === null) continue;
+        const lower = key.toLowerCase();
+        if (lower === 'cookie') continue;
+        if (isFormData && lower === 'content-type') continue;
+        xhr.setRequestHeader(key, String(value));
+      }
+    }
+    xhr.send(body);
+  });
+};
+
+const uploadDirect = async (file: File) => {
+  const stopUnsupportedError = onApiError(
+    (info) =>
+      info.url.includes('/sys/fileInfo/initiateDirectUpload') &&
+      info.msg === '当前存储平台不支持直传',
+  );
+  let initData: any;
+  try {
+    initData = await initiateDirectUpload({
+      contentType: file.type || 'application/octet-stream',
+      objectType: props.objectType,
+      originalFilename: file.name,
+      size: file.size,
+    });
+  } catch (error: any) {
+    if (
+      error?.data?.msg === '当前存储平台不支持直传' ||
+      error?.msg === '当前存储平台不支持直传'
+    ) {
+      return 'fallback' as const;
+    }
+    throw error;
+  } finally {
+    stopUnsupportedError();
+  }
+
+  const fileInfoId = initData?.fileInfoId;
+  if (!fileInfoId) {
+    message.error($t('component.upload.uploadFailed', { name: file.name }));
+    return undefined;
+  }
+  try {
+    if (!initData?.uploadUrl) {
+      throw new Error('invalid direct upload url');
+    }
+    isUploading.value = true;
+    uploadProgress.value = 0;
+    const uploadHeaders = initData.uploadHeaders || {};
+    const method = String(initData.uploadMethod || 'PUT').toUpperCase();
+    if (method === 'PUT') {
+      await xhrDirectUpload(
+        'PUT',
+        initData.uploadUrl,
+        file,
+        uploadHeaders,
+        false,
+      );
+    } else if (method === 'POST') {
+      const formData = new FormData();
+      const fields = initData.uploadFields || {};
+      for (const [key, value] of Object.entries(fields)) {
+        if (value === undefined || value === null) continue;
+        formData.append(
+          key,
+          typeof value === 'string' ? value : JSON.stringify(value),
+        );
+      }
+      formData.append(initData.fileFieldName || 'file', file, file.name);
+      await xhrDirectUpload(
+        'POST',
+        initData.uploadUrl,
+        formData,
+        uploadHeaders,
+        true,
+      );
+    } else {
+      throw new Error(`unsupported direct upload method: ${method}`);
+    }
+    const completeRes = await completeDirectUpload({ fileInfoId });
+    const doneId = completeRes?.fileInfoId ?? fileInfoId;
+    return {
+      uid: doneId,
+      name: file.name,
+      response: { data: { fileInfoId: doneId } },
+    };
+  } catch (error) {
+    try {
+      await abortDirectUpload({ fileInfoId }, { responseReturn: 'body' });
+    } catch {
+      // 尽力清理 pending，不覆盖原始上传错误
+    }
+    message.error($t('component.upload.uploadFailed', { name: file.name }));
+    throw error;
+  } finally {
+    isUploading.value = false;
+    uploadProgress.value = 0;
+    totalChunks.value = 0;
+  }
+};
+
 const _getFileInfoByIds = (val: string | string[] | undefined) => {
   if (!val) return;
   getFileInfoByIds({
@@ -328,6 +469,32 @@ const handleRemove = (file: any) => {
     .join(props.separator);
   return true;
 };
+const appendUploadedFile = (result: any) => {
+  fileList.value = [
+    ...fileList.value,
+    {
+      ...result,
+      status: 'done',
+    },
+  ];
+  mValue.value = fileList.value.map((item) => item.uid).join(props.separator);
+};
+
+const runMultipartUpload = async (file: File) => {
+  try {
+    const result = await uploadMultipart(file);
+    if (Object.keys(result).length === 0) {
+      message.error($t('component.upload.chunkFailed'));
+      return Upload.LIST_IGNORE;
+    }
+    // 手动更新fileList和value
+    appendUploadedFile(result);
+    return Upload.LIST_IGNORE; // 返回false阻止后续action上传
+  } catch {
+    return Upload.LIST_IGNORE;
+  }
+};
+
 const beforeUpload = async (file: File) => {
   // 文件大小校验（maxSize 单位MB）
   if (file.size / 1024 / 1024 > props.maxSize) {
@@ -351,29 +518,23 @@ const beforeUpload = async (file: File) => {
     }
   }
 
-  // 分片上传
-  if (props.multipart) {
+  if (props.directUpload) {
     try {
-      const result = await uploadMultipart(file);
-      if (Object.keys(result).length === 0) {
-        message.error($t('component.upload.chunkFailed'));
-        return Upload.LIST_IGNORE;
+      const result = await uploadDirect(file);
+      if (result === 'fallback') {
+        return props.multipart ? runMultipartUpload(file) : true;
       }
-      // 手动更新fileList和value
-      fileList.value = [
-        ...fileList.value,
-        {
-          ...(result as any),
-          status: 'done',
-        },
-      ];
-      mValue.value = fileList.value
-        .map((item) => item.uid)
-        .join(props.separator);
-      return Upload.LIST_IGNORE; // 返回false阻止后续action上传
+      if (!result) return Upload.LIST_IGNORE;
+      appendUploadedFile(result);
+      return Upload.LIST_IGNORE;
     } catch {
       return Upload.LIST_IGNORE;
     }
+  }
+
+  // 分片上传
+  if (props.multipart) {
+    return runMultipartUpload(file);
   }
 
   return true; // 非分片上传保持原逻辑
@@ -442,7 +603,7 @@ onMounted(() => {
       <span>{{
         $t('component.upload.progress', { progress: uploadProgress })
       }}</span>
-      <span>{{
+      <span v-if="totalChunks > 0">{{
         $t('component.upload.chunkStatus', {
           current: currentChunk,
           total: totalChunks,
