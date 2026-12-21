@@ -39,7 +39,12 @@ const rawText = computed(() => {
 });
 
 const structuredText = computed(() => {
-  if (kind.value !== 'sso' && kind.value !== 'json' && kind.value !== 'pwd') {
+  if (
+    kind.value !== 'sso' &&
+    kind.value !== 'json' &&
+    kind.value !== 'pwd' &&
+    kind.value !== 'homePath'
+  ) {
     return null;
   }
   try {
@@ -65,7 +70,9 @@ const simpleText = computed(() => {
 
 <template>
   <div
-    v-if="kind === 'sso' || kind === 'json' || kind === 'pwd'"
+    v-if="
+      kind === 'sso' || kind === 'json' || kind === 'pwd' || kind === 'homePath'
+    "
     class="w-full"
   >
     <pre v-if="!isEmpty" class="sso-value-pre">{{ structuredText }}</pre>
