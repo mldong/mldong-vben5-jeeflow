@@ -498,6 +498,14 @@
       "listInvalid": "Rule #{index} field {field} must be an array of strings",
       "homePathInvalid": "Rule #{index} homePath must be an in-site absolute path (single leading /, no whitespace or backslash, at most 255 chars)",
       "selectorRequired": "Rule #{index} requires at least one user, post, dept or role selector"
+    },
+    "site": {
+      "jsonInvalid": "PUBLIC_SITE_CONFIG is not valid JSON",
+      "objectRequired": "PUBLIC_SITE_CONFIG must be a JSON object",
+      "fieldTypeInvalid": "Field {field} has an invalid type",
+      "urlInvalid": "{field} must be a valid image address (http(s):// full URL, a site-root path starting with /, or a relative upload key)",
+      "linkInvalid": "{field} must be an http(s):// link or empty",
+      "tooLong": "{field} must be at most {max} characters"
     }
   },
   "configJsonEditor": {
@@ -665,6 +673,42 @@
     "deptsPlaceholder": "Select by direct dept code (dept.code)",
     "rolesLabel": "Roles (roles)",
     "rolesPlaceholder": "Select by role code (role.code)"
+  },
+  "siteConfigEditor": {
+    "tip": "Site info is served anonymously via PUBLIC_SITE_CONFIG. Do not put sensitive data here; empty fields keep their defaults.",
+    "viewJson": "View JSON",
+    "copyJson": "Copy JSON",
+    "copySuccess": "Copied to clipboard",
+    "copyFailed": "Copy failed, please copy manually",
+    "basicTitle": "Basic Information",
+    "title": "Site Title (title)",
+    "titlePlaceholder": "Browser tab title / sidebar name",
+    "loginTitle": "Login Page Title (loginTitle)",
+    "loginTitlePlaceholder": "Main title on the login page; leave empty to keep the default",
+    "loginDesc": "Login Page Description (loginDesc)",
+    "loginDescPlaceholder": "Subtitle/description on the login page; leave empty to keep the default",
+    "imageTitle": "Image Assets (objectType=site)",
+    "logo": "Logo (Light)",
+    "logoDark": "Logo (Dark)",
+    "favicon": "Favicon",
+    "logoPlaceholder": "https://example.com/uploadfiles/site/logo.png or /uploadfiles/site/logo.png",
+    "logoDarkPlaceholder": "https://example.com/uploadfiles/site/logo-dark.png",
+    "faviconPlaceholder": "https://example.com/uploadfiles/site/favicon.png",
+    "modeUpload": "Upload",
+    "modeUrl": "URL",
+    "upload": "Upload Image",
+    "uploadTip": "Uploads save the relative URL and resolve to the full URL for display; namespace is fixed to site",
+    "uploadSuccess": "Image uploaded",
+    "uploadFailed": "Image upload failed",
+    "previewEmpty": "No preview",
+    "previewFailed": "Preview failed: make sure the address is anonymously reachable (default /uploadfiles), or use an external HTTPS full URL in production",
+    "copyrightTitle": "Copyright",
+    "copyrightEnable": "Enable copyright",
+    "companyName": "Company Name (companyName)",
+    "companySiteLink": "Company Site (companySiteLink)",
+    "date": "Year/Date (date)",
+    "icp": "ICP Filing (icp)",
+    "icpLink": "ICP Link (icpLink)"
   },
   "forcePwd": {
     "title": "Change Password Required",

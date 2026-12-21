@@ -4,6 +4,7 @@ import { preferencesManager } from './preferences';
 
 export const {
   getPreferences,
+  getBasePreferences,
   getCustomPreferences,
   getInitialCustomPreferences,
   getPreferencesExtension,
@@ -12,6 +13,8 @@ export const {
   resetPreferences,
   clearCache,
   initPreferences,
+  setRuntimeOverrides,
+  clearRuntimeOverrides,
 } = preferencesManager;
 
 export const preferences: Preferences = getPreferences();

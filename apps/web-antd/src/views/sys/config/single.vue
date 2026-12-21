@@ -17,9 +17,11 @@ import {
 import { sysConfigSingleDetail, sysConfigSingleUpdate } from '#/api/sys/config';
 import ConfigValueEditor from '#/components/form/components/config-value-editor.vue';
 import { $t } from '#/locales';
+import { reloadSiteConfig } from '#/store/site';
 
 import { configCodeFromRoutePath } from './config-single';
 import { validateConfigValue } from './config-value-registry';
+import { SITE_CONFIG_CODE } from './site-config';
 
 const route = useRoute();
 const configCode = computed(() =>
@@ -92,6 +94,9 @@ async function handleSave() {
   try {
     await sysConfigSingleUpdate({ code, content: content.value });
     message.success($t('common.saveSuccess'));
+    if (code === SITE_CONFIG_CODE) {
+      await reloadSiteConfig();
+    }
     await loadDetail();
   } catch {
     // 错误提示由 requestClient 统一弹出，保留当前编辑内容

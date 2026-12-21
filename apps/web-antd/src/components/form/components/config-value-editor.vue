@@ -11,6 +11,7 @@ import { getConfigValueKind } from '#/views/sys/config/config-value-registry';
 import ConfigJsonEditor from './config-json-editor.vue';
 import HomePathConfigEditor from './home-path-config-editor.vue';
 import PwdConfigEditor from './pwd-config-editor.vue';
+import SiteConfigEditor from './site-config-editor.vue';
 import SsoConfigEditor from './sso-config-editor.vue';
 
 const props = withDefaults(
@@ -76,6 +77,9 @@ function updateValue(value: any) {
     </template>
     <template v-else-if="kind === 'homePath'">
       <HomePathConfigEditor :value="rawValue" @update:value="updateValue" />
+    </template>
+    <template v-else-if="kind === 'site'">
+      <SiteConfigEditor :value="rawValue" @update:value="updateValue" />
     </template>
     <template v-else-if="kind === 'json'">
       <ConfigJsonEditor :value="rawValue" @update:value="updateValue" />

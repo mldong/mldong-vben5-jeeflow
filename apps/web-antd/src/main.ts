@@ -2,6 +2,7 @@ import { initPreferences, updatePreferences } from '@vben/preferences';
 import { unmountGlobalLoading } from '@vben/utils';
 
 import { overridesPreferences, preferencesExtension } from './preferences';
+import { applyCachedSiteConfig, refreshSiteConfig } from './store/site';
 
 /**
  * 应用初始化完成之后再进行页面加载渲染
@@ -19,6 +20,7 @@ async function initApplication() {
     namespace,
     overrides: overridesPreferences,
   });
+  await applyCachedSiteConfig();
 
   // 缓存偏好优先级高于 overrides：只改 overrides 对已有缓存的浏览器不生效。
   // 页面过渡会卡 fade-slide 起点致内容空白，这里每次启动强制关闭（见 preferences.ts）。
@@ -28,6 +30,7 @@ async function initApplication() {
   // vue应用主要逻辑及视图
   const { bootstrap } = await import('./bootstrap');
   await bootstrap(namespace);
+  void refreshSiteConfig();
   // 移除并销毁loading
   unmountGlobalLoading();
 }

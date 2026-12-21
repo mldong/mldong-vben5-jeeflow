@@ -498,6 +498,14 @@
       "listInvalid": "第 {index} 条规则的 {field} 必须是字符串数组",
       "homePathInvalid": "第 {index} 条规则的 homePath 必须是站内绝对路径（以单个 / 开头，不含空白与反斜杠，不超过 255 字符）",
       "selectorRequired": "第 {index} 条规则至少需要选择一个用户、岗位、部门或角色"
+    },
+    "site": {
+      "jsonInvalid": "PUBLIC_SITE_CONFIG 不是合法的 JSON",
+      "objectRequired": "PUBLIC_SITE_CONFIG 必须是 JSON 对象",
+      "fieldTypeInvalid": "{field} 字段类型不正确",
+      "urlInvalid": "{field} 必须是合法的图片地址（http(s):// 全地址、以 / 开头的站内路径或上传回包的相对键）",
+      "linkInvalid": "{field} 必须是 http(s):// 链接或留空",
+      "tooLong": "{field} 长度不能超过 {max} 个字符"
     }
   },
   "configJsonEditor": {
@@ -665,6 +673,42 @@
     "deptsPlaceholder": "按直属部门编码选择（dept.code）",
     "rolesLabel": "角色（roles）",
     "rolesPlaceholder": "按角色编码选择（role.code）"
+  },
+  "siteConfigEditor": {
+    "tip": "站点信息通过 PUBLIC_SITE_CONFIG 匿名下发，禁止填写敏感信息；留空字段沿用默认。",
+    "viewJson": "查看 JSON",
+    "copyJson": "复制 JSON",
+    "copySuccess": "已复制到剪贴板",
+    "copyFailed": "复制失败，请手动复制",
+    "basicTitle": "基础信息",
+    "title": "站点标题（title）",
+    "titlePlaceholder": "浏览器标签页标题 / 侧栏名称",
+    "loginTitle": "登录页标题（loginTitle）",
+    "loginTitlePlaceholder": "登录页主标题，留空沿用默认文案",
+    "loginDesc": "登录页描述（loginDesc）",
+    "loginDescPlaceholder": "登录页副标题/描述，留空沿用默认文案",
+    "imageTitle": "图片素材（objectType=site）",
+    "logo": "Logo（亮色）",
+    "logoDark": "Logo（暗色）",
+    "favicon": "Favicon",
+    "logoPlaceholder": "https://example.com/uploadfiles/site/logo.png 或 /uploadfiles/site/logo.png",
+    "logoDarkPlaceholder": "https://example.com/uploadfiles/site/logo-dark.png",
+    "faviconPlaceholder": "https://example.com/uploadfiles/site/favicon.png",
+    "modeUpload": "上传",
+    "modeUrl": "地址",
+    "upload": "上传图片",
+    "uploadTip": "上传成功后保存相对地址，展示时自动还原为全地址；命名空间固定为 site",
+    "uploadSuccess": "图片上传成功",
+    "uploadFailed": "图片上传失败",
+    "previewEmpty": "暂无预览",
+    "previewFailed": "预览加载失败：请确认地址可匿名访问（默认 /uploadfiles），生产可用外部 HTTPS 全地址",
+    "copyrightTitle": "版权信息",
+    "copyrightEnable": "启用版权信息",
+    "companyName": "公司名称（companyName）",
+    "companySiteLink": "公司官网（companySiteLink）",
+    "date": "年份/日期（date）",
+    "icp": "ICP 备案号（icp）",
+    "icpLink": "备案链接（icpLink）"
   },
   "forcePwd": {
     "title": "强制修改密码",

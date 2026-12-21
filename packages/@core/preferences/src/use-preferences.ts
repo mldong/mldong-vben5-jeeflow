@@ -7,6 +7,7 @@ import { isDarkTheme } from './update-css-variables';
 
 function usePreferences() {
   const preferences = preferencesManager.getPreferences();
+  const basePreferences = preferencesManager.getBasePreferences();
   const customPreferences = preferencesManager.getCustomPreferences();
   const initialPreferences = preferencesManager.getInitialPreferences();
   const initialCustomPreferences =
@@ -18,7 +19,7 @@ function usePreferences() {
    * @zh_CN 计算偏好设置的变化
    */
   const diffPreference = computed(() => {
-    return diff(initialPreferences, preferences);
+    return diff(initialPreferences, basePreferences);
   });
 
   const diffCustomPreference = computed(() => {

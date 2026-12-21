@@ -12,9 +12,11 @@ import {
   sysConfigSave,
   sysConfigUpdate,
 } from '#/api/sys/config';
+import { reloadSiteConfig } from '#/store/site';
 
 import { validateConfigValue } from './config-value-registry';
 import { formSchamas } from './schemas';
+import { SITE_CONFIG_CODE } from './site-config';
 
 const record = ref();
 const isUpdate = ref(false);
@@ -51,8 +53,15 @@ const [Modal, modalApi] = useVbenModal({
         modalApi.setState({ loading: true, confirmLoading: true });
         const submitApi = record.value?.id ? sysConfigUpdate : sysConfigSave;
         submitApi(values)
-          .then(() => {
+          .then(async () => {
             message.success($t('common.saveSuccess'));
+            if (
+              String(values.code ?? '')
+                .trim()
+                .toUpperCase() === SITE_CONFIG_CODE
+            ) {
+              await reloadSiteConfig();
+            }
             if (isUpdate.value) {
               gridApi.value?.query();
             } else {

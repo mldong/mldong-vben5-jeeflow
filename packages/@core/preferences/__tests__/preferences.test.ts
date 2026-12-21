@@ -544,3 +544,82 @@ describe('isDarkTheme', () => {
     );
   });
 });
+
+describe('runtime overrides', () => {
+  let manager: InstanceType<
+    typeof import('../src/preferences').PreferenceManager
+  >;
+
+  const getCachedRaw = (key = 'preferences') => {
+    const calls = vi.mocked(window.localStorage.setItem).mock.calls;
+    let matched: unknown;
+    for (const [name, value] of calls) {
+      if (name === key) {
+        matched = value;
+      }
+    }
+    return typeof matched === 'string' ? matched : '';
+  };
+
+  beforeEach(async () => {
+    const { PreferenceManager } = await import('../src/preferences');
+    window.localStorage.clear();
+    vi.mocked(window.localStorage.setItem).mockClear();
+    manager = new PreferenceManager();
+  });
+
+  it('applies overrides above base preferences without persisting them to cache', async () => {
+    manager.updatePreferences({ app: { locale: 'en-US' } });
+    manager.setRuntimeOverrides({
+      app: { name: 'Site Title' },
+      logo: { source: '/api/uploadfiles/site/logo.png' },
+    });
+
+    expect(manager.getPreferences().app.name).toBe('Site Title');
+    expect(manager.getPreferences().logo.source).toBe(
+      '/api/uploadfiles/site/logo.png',
+    );
+    expect(manager.getBasePreferences().app.name).not.toBe('Site Title');
+    expect(manager.getBasePreferences().app.locale).toBe('en-US');
+
+    await (manager as any).saveToCache();
+    const cacheRaw = getCachedRaw();
+    expect(cacheRaw).toContain('en-US');
+    expect(cacheRaw).not.toContain('Site Title');
+    expect(cacheRaw).not.toContain('/api/uploadfiles/site/logo.png');
+  });
+
+  it('replaces the whole override set and clears back to base', () => {
+    manager.setRuntimeOverrides({
+      app: { name: 'First Site' },
+      logo: { source: '/first.png' },
+    });
+    manager.setRuntimeOverrides({ logo: { source: '/second.png' } });
+    expect(manager.getPreferences().app.name).toBe(
+      manager.getBasePreferences().app.name,
+    );
+    expect(manager.getPreferences().logo.source).toBe('/second.png');
+
+    manager.updatePreferences({ app: { locale: 'en-US' } });
+    expect(manager.getPreferences().logo.source).toBe('/second.png');
+    expect(manager.getBasePreferences().app.locale).toBe('en-US');
+
+    manager.clearRuntimeOverrides();
+    expect(manager.getPreferences().logo.source).toBe(
+      manager.getBasePreferences().logo.source,
+    );
+  });
+
+  it('keeps runtime overrides across resetPreferences and base updates', async () => {
+    manager.updatePreferences({ app: { locale: 'en-US' } });
+    manager.setRuntimeOverrides({ app: { name: 'Site Brand' } });
+
+    await manager.resetPreferences();
+    expect(manager.getPreferences().app.name).toBe('Site Brand');
+    expect(manager.getBasePreferences().app.locale).toBe('zh-CN');
+
+    await (manager as any).saveToCache();
+    const cacheRaw = getCachedRaw();
+    expect(cacheRaw).not.toContain('Site Brand');
+  });
+});
