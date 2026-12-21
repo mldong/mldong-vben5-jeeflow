@@ -253,6 +253,16 @@
     "remark": "Remark",
     "pleaseSelect": "Please select"
   },
+  "configSingle": {
+    "title": "Parameter Configuration",
+    "invalidPathTitle": "Unrecognized configuration path",
+    "invalidPathHint": "The last route segment must be the lowercase hyphenated form of the config code, e.g. /sys/config/pwd-config maps to PWD_CONFIG",
+    "loadFailed": "Failed to load configuration",
+    "loadErrorHint": "Check that the configuration exists and the current account has permission for it, then retry",
+    "retry": "Retry",
+    "save": "Save",
+    "reset": "Reset"
+  },
   "message": {
     "setReadSuccess": "Marked as read",
     "setRead": "Mark as Read",
