@@ -1,4 +1,4 @@
-import { requestClient } from '#/api/request';
+import { baseRequestClient, requestClient } from '#/api/request';
 
 /**
  * 分页查询参数配置列表
@@ -49,4 +49,28 @@ export async function sysConfigSingleUpdate(data: {
   content: string;
 }) {
   return requestClient.post('/sys/config/singleUpdate', data);
+}
+
+/**
+ * 免登录公开配置（PUBLIC 前缀键值映射；启动期站点信息读取用，带 2.5s 超时）
+ */
+export async function sysConfigPublic() {
+  let response: any;
+  try {
+    response = await baseRequestClient.post(
+      '/sys/config/public',
+      {},
+      {
+        timeout: 2500,
+      },
+    );
+  } catch (error: any) {
+    const body = error?.data ?? error?.response?.data ?? error;
+    throw new Error(body?.msg || '加载站点信息配置失败', { cause: error });
+  }
+  const body = response?.data ?? response;
+  if (!body || body.code !== 0) {
+    throw new Error(body?.msg || '加载站点信息配置失败');
+  }
+  return (body.data ?? {}) as Record<string, string>;
 }

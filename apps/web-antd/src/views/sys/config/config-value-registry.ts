@@ -2,6 +2,7 @@ import { $t } from '#/locales';
 
 import { validateHomePathConfigPayload } from './home-path-config';
 import { validatePwdConfigPayload } from './pwd-config';
+import { SITE_CONFIG_CODE, validateSiteConfigPayload } from './site-config';
 
 export type ConfigValueKind =
   | 'boolean'
@@ -9,6 +10,7 @@ export type ConfigValueKind =
   | 'json'
   | 'number'
   | 'pwd'
+  | 'site'
   | 'sso';
 
 const registry = new Map<string, ConfigValueKind>();
@@ -161,6 +163,42 @@ function validateHomePathConfig(value: unknown): null | string {
   }
 }
 
+function validateSiteConfig(value: unknown): null | string {
+  const error = validateSiteConfigPayload(value);
+  if (!error) {
+    return null;
+  }
+  switch (error.type) {
+    case 'fieldTypeInvalid': {
+      return $t('sys.configValue.site.fieldTypeInvalid', {
+        field: error.field ?? '',
+      });
+    }
+    case 'jsonInvalid': {
+      return $t('sys.configValue.site.jsonInvalid');
+    }
+    case 'linkInvalid': {
+      return $t('sys.configValue.site.linkInvalid', {
+        field: error.field ?? '',
+      });
+    }
+    case 'objectRequired': {
+      return $t('sys.configValue.site.objectRequired');
+    }
+    case 'tooLong': {
+      return $t('sys.configValue.site.tooLong', {
+        field: error.field ?? '',
+        max: error.max ?? 500,
+      });
+    }
+    case 'urlInvalid': {
+      return $t('sys.configValue.site.urlInvalid', {
+        field: error.field ?? '',
+      });
+    }
+  }
+}
+
 export function validateConfigValue(
   code: string | undefined,
   value: unknown,
@@ -175,6 +213,9 @@ export function validateConfigValue(
   if (kind === 'homePath') {
     return validateHomePathConfig(value);
   }
+  if (kind === 'site') {
+    return validateSiteConfig(value);
+  }
   return null;
 }
 
@@ -183,6 +224,7 @@ registerConfigValueKind('SSO_CONFIG', 'sso');
 registerConfigValueKind('PWD_ENABLED', 'boolean');
 registerConfigValueKind('PWD_CONFIG', 'pwd');
 registerConfigValueKind('HOME_PATH_CONFIG', 'homePath');
+registerConfigValueKind(SITE_CONFIG_CODE, 'site');
 registerConfigValueKind('MOLE_CAPTCHA_OPEN', 'boolean');
 registerConfigValueKind('MOLE_SM2_OPEN_FLAG', 'boolean');
 registerConfigValueKind('RESUBMIT_LIMIT_OPEN', 'boolean');

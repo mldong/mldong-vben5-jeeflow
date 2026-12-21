@@ -30,6 +30,7 @@ const STORAGE_KEYS = {
 } as const;
 
 class PreferenceManager {
+  private baseState: Preferences;
   private cache: StorageManager;
   private customPreferencesExtension: null | PreferencesExtension<any> = null;
   private customState = reactive<CustomPreferencesRecord>({});
@@ -37,13 +38,15 @@ class PreferenceManager {
   private initialCustomPreferences: CustomPreferencesRecord = {};
   private initialPreferences: Preferences = defaultPreferences;
   private isInitialized = false;
+  private runtimeOverrides: DeepPartial<Preferences> = {};
   private state: Preferences;
 
   constructor() {
     this.cache = new StorageManager();
     // 构造函数不再同步读取缓存，使用默认值初始化
     // 真正的缓存加载在 initPreferences 中完成（已经是 async）
-    this.state = reactive<Preferences>({ ...defaultPreferences });
+    this.baseState = reactive<Preferences>(merge({}, defaultPreferences));
+    this.state = reactive<Preferences>(merge({}, defaultPreferences));
     this.debouncedSave = useDebounceFn(() => this.saveToCache(), 150);
   }
 
@@ -54,6 +57,20 @@ class PreferenceManager {
     await Promise.all(
       Object.values(STORAGE_KEYS).map((key) => this.cache.removeItem(key)),
     );
+  };
+
+  /**
+   * 清除运行时覆盖，回落到基础偏好
+   */
+  clearRuntimeOverrides = () => {
+    this.setRuntimeOverrides({});
+  };
+
+  /**
+   * 获取基础偏好设置（只读，不含运行时覆盖；供 diff/重置判断使用）
+   */
+  getBasePreferences = () => {
+    return readonly(this.baseState);
   };
 
   /**
@@ -84,7 +101,7 @@ class PreferenceManager {
   };
 
   /**
-   * 获取当前偏好设置（只读）
+   * 获取当前实际生效的偏好设置（只读，含运行时覆盖）
    */
   getPreferences = () => {
     return readonly(this.state);
@@ -140,8 +157,10 @@ class PreferenceManager {
       this.initialPreferences,
     );
 
-    // 更新偏好设置
-    this.updatePreferences(mergedPreference);
+    // 更新基础偏好与生效状态（运行时覆盖不在此处丢失）
+    Object.assign(this.baseState, merge({}, mergedPreference));
+    this.syncState();
+    this.handleUpdates(mergedPreference);
 
     const cachedCustom = (await this.loadCustomFromCache()) || {};
     this.replaceCustomPreferences(
@@ -166,8 +185,9 @@ class PreferenceManager {
    * 重置偏好设置到初始状态
    */
   resetPreferences = async () => {
-    // 将状态重置为初始偏好设置
-    Object.assign(this.state, this.initialPreferences);
+    // 只重置基础偏好；运行时覆盖（服务端站点配置）继续生效
+    Object.assign(this.baseState, merge({}, this.initialPreferences));
+    this.syncState();
     this.replaceCustomPreferences(this.initialCustomPreferences);
 
     // 保存偏好设置至缓存
@@ -175,6 +195,15 @@ class PreferenceManager {
 
     // 直接触发 UI 更新
     this.handleUpdates(this.state);
+  };
+
+  /**
+   * 整体替换运行时覆盖集（仅内存，不写入 preferences 缓存）；传 {} 即清除
+   */
+  setRuntimeOverrides = (updates: DeepPartial<Preferences>) => {
+    this.runtimeOverrides = merge({}, updates ?? {});
+    this.syncState();
+    this.handleUpdates(updates ?? {});
   };
 
   /**
@@ -205,9 +234,10 @@ class PreferenceManager {
    * @param updates - 要更新的偏好设置
    */
   updatePreferences = (updates: DeepPartial<Preferences>) => {
-    // 深度合并更新内容和当前状态
-    const mergedState = merge({}, updates, markRaw(this.state));
-    Object.assign(this.state, mergedState);
+    // 深度合并更新内容和基础状态（运行时覆盖在 syncState 中叠加并优先）
+    const mergedBaseState = merge({}, updates, markRaw(this.baseState));
+    Object.assign(this.baseState, mergedBaseState);
+    this.syncState();
 
     // 根据更新的值执行更新
     this.handleUpdates(updates);
@@ -390,9 +420,9 @@ class PreferenceManager {
    */
   private async saveToCache() {
     try {
-      await this.cache.setItem(STORAGE_KEYS.MAIN, this.state);
-      await this.cache.setItem(STORAGE_KEYS.LOCALE, this.state.app.locale);
-      await this.cache.setItem(STORAGE_KEYS.THEME, this.state.theme.mode);
+      await this.cache.setItem(STORAGE_KEYS.MAIN, this.baseState);
+      await this.cache.setItem(STORAGE_KEYS.LOCALE, this.baseState.app.locale);
+      await this.cache.setItem(STORAGE_KEYS.THEME, this.baseState.theme.mode);
 
       if (this.customPreferencesExtension) {
         await this.cache.setItem(STORAGE_KEYS.CUSTOM, {
@@ -445,6 +475,15 @@ class PreferenceManager {
           });
         }
       });
+  }
+
+  private syncState() {
+    const effectiveState = merge(
+      {},
+      markRaw(this.runtimeOverrides),
+      this.baseState,
+    );
+    Object.assign(this.state, effectiveState);
   }
 
   /**

@@ -43,7 +43,8 @@ const structuredText = computed(() => {
     kind.value !== 'sso' &&
     kind.value !== 'json' &&
     kind.value !== 'pwd' &&
-    kind.value !== 'homePath'
+    kind.value !== 'homePath' &&
+    kind.value !== 'site'
   ) {
     return null;
   }
@@ -71,7 +72,11 @@ const simpleText = computed(() => {
 <template>
   <div
     v-if="
-      kind === 'sso' || kind === 'json' || kind === 'pwd' || kind === 'homePath'
+      kind === 'sso' ||
+      kind === 'json' ||
+      kind === 'pwd' ||
+      kind === 'homePath' ||
+      kind === 'site'
     "
     class="w-full"
   >

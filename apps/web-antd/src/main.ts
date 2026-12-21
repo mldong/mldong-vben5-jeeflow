@@ -2,6 +2,7 @@ import { initPreferences } from '@vben/preferences';
 import { unmountGlobalLoading } from '@vben/utils';
 
 import { overridesPreferences, preferencesExtension } from './preferences';
+import { applyCachedSiteConfig, refreshSiteConfig } from './store/site';
 
 /**
  * 应用初始化完成之后再进行页面加载渲染
@@ -19,11 +20,13 @@ async function initApplication() {
     namespace,
     overrides: overridesPreferences,
   });
+  await applyCachedSiteConfig();
 
   // 启动应用并挂载
   // vue应用主要逻辑及视图
   const { bootstrap } = await import('./bootstrap');
   await bootstrap(namespace);
+  void refreshSiteConfig();
   // 移除并销毁loading
   unmountGlobalLoading();
 }
