@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, onActivated, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 
 import { Page } from '@vben/common-ui';
@@ -19,13 +19,14 @@ import ConfigValueEditor from '#/components/form/components/config-value-editor.
 import { $t } from '#/locales';
 import { reloadSiteConfig } from '#/store/site';
 
-import { configCodeFromRoutePath } from './config-single';
+import { configCodeFromActiveRoute } from './config-single';
 import { validateConfigValue } from './config-value-registry';
 import { SITE_CONFIG_CODE } from './site-config';
 
 const route = useRoute();
+const ownRouteRecord = route.matched[route.matched.length - 1];
 const configCode = computed(() =>
-  configCodeFromRoutePath(String(route.path ?? '')),
+  configCodeFromActiveRoute(route, ownRouteRecord),
 );
 const invalidPath = computed(() => !configCode.value);
 
@@ -121,14 +122,6 @@ watch(
   },
   { immediate: true },
 );
-
-let activatedOnce = false;
-onActivated(() => {
-  if (activatedOnce && configCode.value) {
-    void loadDetail();
-  }
-  activatedOnce = true;
-});
 </script>
 
 <template>
