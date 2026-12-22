@@ -60,7 +60,8 @@ pre-commit:
     stylelint:
       glob: "*.{vue,css,less,scss}"
       exclude: ".qoder/**"
-      run: pnpm exec stylelint {staged_files} --cache
+      # common-form/common-detail 在 .stylelintignore 中，单独改动时避免 AllFilesIgnoredError 阻断提交
+      run: pnpm exec stylelint {staged_files} --cache --allow-empty-input
     # typecheck: incremental via turbo --filter=...[HEAD]
     # (vs HEAD = staged + unstaged changes; include dependents)
     # glob 跳过:staged 没有 .ts/.tsx/.vue 时整条不跑
